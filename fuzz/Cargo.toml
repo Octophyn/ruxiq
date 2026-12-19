@@ -1,0 +1,56 @@
+[package]
+name = "ruxiq-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+ruxiq-rag = { path = "../crates/ruxiq-rag", features = ["parsers"] }
+ruxiq-tools = { path = "../crates/ruxiq-tools", default-features = false }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt"] }
+
+# not part of the main workspace: built with nightly by `cargo fuzz`
+[workspace]
+
+[[bin]]
+name = "parse_pdf"
+path = "fuzz_targets/parse_pdf.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_html"
+path = "fuzz_targets/parse_html.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_docx"
+path = "fuzz_targets/parse_docx.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "parse_csv"
+path = "fuzz_targets/parse_csv.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "tool_args"
+path = "fuzz_targets/tool_args.rs"
+test = false
+doc = false
+bench = false

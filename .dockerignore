@@ -1,0 +1,10 @@
+# keep the build context to what the build needs, and keep local state and secrets out of images
+target/
+.git/
+docs/
+**/*.db
+**/*.db-*
+**/.env
+**/.env.*
+**/*.pem
+**/*.key

@@ -1,0 +1,181 @@
+[package]
+name = "ruxiq"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Build agentic AI applications in Rust: models, tools, agents, graphs, retrieval, memory, workflows and serving, behind feature flags."
+readme = "README.md"
+keywords = ["ai", "agents", "llm", "rag", "workflow"]
+categories = ["asynchronous", "web-programming", "development-tools"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = []
+
+models = ["dep:ruxiq-models"]
+tools = ["dep:ruxiq-tools"]
+tools-fs = ["tools", "ruxiq-tools/fs"]
+tools-shell = ["tools", "ruxiq-tools/shell"]
+tools-http = ["tools", "ruxiq-tools/http"]
+tools-code = ["tools", "ruxiq-tools/code"]
+tools-sql = ["tools", "ruxiq-tools/sql"]
+tools-openapi = ["tools", "ruxiq-tools/openapi"]
+tools-builtin = ["tools", "ruxiq-tools/builtin"]
+mcp = ["dep:ruxiq-mcp"]
+mcp-http = ["mcp", "ruxiq-mcp/http"]
+# with `store-postgres`, also its pgvector, full-text and entity-graph stores
+rag = ["dep:ruxiq-rag", "ruxiq-store-postgres?/rag"]
+# an agent always uses models and tools, so their modules come with it
+agent = ["dep:ruxiq-agent", "models", "tools"]
+memory = ["dep:ruxiq-memory"]
+obs = ["dep:ruxiq-obs", "agent"]
+obs-otlp = ["obs", "ruxiq-obs/otlp"]
+serve = ["dep:ruxiq-serve", "obs"]
+sec = ["dep:ruxiq-sec", "agent"]
+eval = ["dep:ruxiq-eval", "agent"]
+workflow = ["dep:ruxiq-workflow", "agent"]
+# graphs; with `serve`, `grpc` or `config` enabled they support graphs too
+graph = ["dep:ruxiq-graph", "agent", "tools", "models", "ruxiq-serve?/graph", "ruxiq-grpc?/graph", "ruxiq-config?/graph"]
+graph-sqlite = ["graph", "ruxiq-graph/sqlite"]
+graph-memory = ["graph", "memory", "ruxiq-graph/memory"]
+multi = ["dep:ruxiq-multi", "agent"]
+plan = ["dep:ruxiq-plan", "agent"]
+plugin = ["dep:ruxiq-plugin", "agent"]
+# with `store-postgres`, also its A2A task store
+a2a = ["dep:ruxiq-a2a", "agent", "ruxiq-store-postgres?/a2a"]
+a2a-sqlite = ["a2a", "ruxiq-a2a/sqlite"]
+# sessions, artifacts and the session runner
+session = ["dep:ruxiq-session", "agent", "tools"]
+session-sqlite = ["session", "ruxiq-session/sqlite"]
+session-object-store = ["session", "ruxiq-session/object-store"]
+session-s3 = ["session", "ruxiq-session/s3"]
+session-memory = ["session", "memory", "ruxiq-session/memory"]
+auth = ["dep:ruxiq-auth", "serve"]
+worker = ["dep:ruxiq-worker", "agent"]
+store-postgres = ["dep:ruxiq-store-postgres", "agent", "memory", "worker", "workflow", "cache", "graph", "session"]
+grpc = ["dep:ruxiq-grpc", "serve"]
+cache = ["dep:ruxiq-cache"]
+config = ["dep:ruxiq-config", "agent"]
+cache-rag = ["cache", "rag", "ruxiq-cache/rag"]
+memory-agent-tool = ["memory", "tools", "ruxiq-memory/agent-tool"]
+memory-sqlite = ["memory", "ruxiq-memory/sqlite"]
+agent-memory = ["agent", "memory", "ruxiq-agent/memory"]
+rag-sqlite = ["rag", "ruxiq-rag/sqlite"]
+rag-qdrant = ["rag", "ruxiq-rag/qdrant"]
+rag-rerank-http = ["rag", "ruxiq-rag/rerank-http"]
+rag-parsers = ["rag", "ruxiq-rag/parsers"]
+rag-web = ["rag", "ruxiq-rag/web"]
+rag-git = ["rag", "ruxiq-rag/git"]
+rag-api = ["rag", "ruxiq-rag/api"]
+rag-code = ["rag", "ruxiq-rag/treesitter"]
+rag-agent-tool = ["rag", "tools", "ruxiq-rag/agent-tool"]
+rag-object-store = ["rag", "ruxiq-rag/object-store"]
+rag-s3 = ["rag", "ruxiq-rag/s3"]
+# `artifacts.s3` and `s3://` knowledge sources in configurations
+config-s3 = ["config", "ruxiq-config/s3"]
+openai = ["models", "ruxiq-models/openai", "ruxiq-config?/openai"]
+anthropic = ["models", "ruxiq-models/anthropic", "ruxiq-config?/anthropic"]
+gemini = ["models", "ruxiq-models/gemini", "ruxiq-config?/gemini"]
+
+[dependencies]
+async-trait = "0.1"
+ruxiq-models = {version = "0.1.0", path = "../ruxiq-models", optional = true}
+ruxiq-tools = {version = "0.1.0", path = "../ruxiq-tools", optional = true}
+ruxiq-mcp = {version = "0.1.0", path = "../ruxiq-mcp", optional = true}
+ruxiq-rag = {version = "0.1.0", path = "../ruxiq-rag", optional = true}
+ruxiq-agent = {version = "0.1.0", path = "../ruxiq-agent", optional = true}
+ruxiq-memory = {version = "0.1.0", path = "../ruxiq-memory", optional = true}
+ruxiq-obs = {version = "0.1.0", path = "../ruxiq-obs", optional = true}
+ruxiq-serve = {version = "0.1.0", path = "../ruxiq-serve", optional = true}
+ruxiq-sec = {version = "0.1.0", path = "../ruxiq-sec", optional = true}
+ruxiq-eval = {version = "0.1.0", path = "../ruxiq-eval", optional = true}
+ruxiq-workflow = {version = "0.1.0", path = "../ruxiq-workflow", optional = true}
+ruxiq-graph = {version = "0.1.0", path = "../ruxiq-graph", optional = true}
+ruxiq-multi = {version = "0.1.0", path = "../ruxiq-multi", optional = true}
+ruxiq-plan = {version = "0.1.0", path = "../ruxiq-plan", optional = true}
+ruxiq-plugin = {version = "0.1.0", path = "../ruxiq-plugin", optional = true}
+ruxiq-a2a = {version = "0.1.0", path = "../ruxiq-a2a", optional = true}
+ruxiq-session = {version = "0.1.0", path = "../ruxiq-session", optional = true}
+ruxiq-auth = {version = "0.1.0", path = "../ruxiq-auth", optional = true}
+ruxiq-worker = {version = "0.1.0", path = "../ruxiq-worker", optional = true}
+ruxiq-store-postgres = {version = "0.1.0", path = "../ruxiq-store-postgres", optional = true}
+ruxiq-grpc = {version = "0.1.0", path = "../ruxiq-grpc", optional = true}
+ruxiq-cache = {version = "0.1.0", path = "../ruxiq-cache", optional = true}
+ruxiq-config = {version = "0.1.0", path = "../ruxiq-config", optional = true}
+
+[dev-dependencies]
+ruxiq-testkit = { path = "../ruxiq-testkit", features = ["models"] }
+futures-util = "0.3"
+reqwest = { version = "0.13.4", default-features = false, features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+
+# Every example runs without a model service or API key (scripted models and local test servers stand in), so CI
+# runs them all: scripts/run-examples.sh
+[[example]]
+name = "quickstart"
+required-features = ["agent", "tools"]
+
+[[example]]
+name = "providers"
+required-features = ["agent", "openai", "anthropic", "gemini"]
+
+[[example]]
+name = "custom_provider"
+required-features = ["agent"]
+
+[[example]]
+name = "tools"
+required-features = ["agent", "tools"]
+
+[[example]]
+name = "rag"
+required-features = ["agent", "rag-agent-tool"]
+
+[[example]]
+name = "memory"
+required-features = ["agent-memory", "memory-agent-tool"]
+
+[[example]]
+name = "graph"
+required-features = ["graph"]
+
+[[example]]
+name = "sessions"
+required-features = ["session", "graph"]
+
+[[example]]
+name = "hooks_and_guards"
+required-features = ["agent", "sec"]
+
+[[example]]
+name = "evaluation"
+required-features = ["eval"]
+
+[[example]]
+name = "workflow"
+required-features = ["workflow"]
+
+[[example]]
+name = "multi_agent"
+required-features = ["multi"]
+
+[[example]]
+name = "serve"
+required-features = ["serve"]
+
+[[example]]
+name = "worker"
+required-features = ["worker"]
+
+[[example]]
+name = "config"
+required-features = ["config"]
+
+[lints]
+workspace = true

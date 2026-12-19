@@ -1,0 +1,55 @@
+[package]
+name = "ruxiq-tools"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Typed tools for agents: schema validation, permissions, approvals and sandboxed built-ins."
+readme = "README.md"
+keywords = ["ai", "agents", "llm", "tools", "function-calling"]
+categories = ["asynchronous", "development-tools"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = []
+# read/write/list files inside a sandbox directory
+fs = ["tokio/fs", "tokio/io-util"]
+# run allow-listed programs (no shell)
+shell = ["tokio/process", "tokio/io-util"]
+# fetch web pages with SSRF protection
+http = ["dep:reqwest", "tokio/net", "tokio/process"]
+# one tool per operation of an OpenAPI 3.0/3.1 document
+openapi = ["http", "dep:serde_yaml_ng"]
+# query SQLite databases, read-only by default
+sql = ["dep:rusqlite"]
+# run code in a sandbox (bubblewrap / user namespaces / limits) or a container
+code = ["tokio/process", "tokio/io-util", "tokio/fs"]
+builtin = ["fs", "shell", "http", "code", "sql", "openapi"]
+
+[dependencies]
+async-trait = "0.1"
+ruxiq-macros = { version = "0.1.0", path = "../ruxiq-macros" }
+ruxiq-models = { version = "0.1.0", path = "../ruxiq-models", default-features = false }
+futures-util = "0.3"
+jsonschema = { version = "0.60.2", default-features = false }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+tracing = "0.1"
+rusqlite = { version = "0.41.1", optional = true, features = ["bundled", "hooks", "limits"] }
+reqwest = { version = "0.13.4", optional = true, features = ["stream"] }
+serde_yaml_ng = { version = "0.10", optional = true }
+
+[dev-dependencies]
+ruxiq-testkit = { path = "../ruxiq-testkit", features = ["tools"] }
+tempfile = "3"
+trybuild = "1"
+tokio = { version = "1", features = ["full", "test-util"] }
+
+[lints]
+workspace = true

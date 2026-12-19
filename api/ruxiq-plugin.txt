@@ -1,0 +1,186 @@
+pub mod ruxiq_plugin
+#[non_exhaustive] pub enum ruxiq_plugin::PluginError
+pub ruxiq_plugin::PluginError::ApiVersion
+pub ruxiq_plugin::PluginError::ApiVersion::have: u32
+pub ruxiq_plugin::PluginError::ApiVersion::plugin: alloc::string::String
+pub ruxiq_plugin::PluginError::ApiVersion::wanted: u32
+pub ruxiq_plugin::PluginError::Conflict
+pub ruxiq_plugin::PluginError::Conflict::kind: &'static str
+pub ruxiq_plugin::PluginError::Conflict::name: alloc::string::String
+pub ruxiq_plugin::PluginError::Conflict::plugin: alloc::string::String
+pub ruxiq_plugin::PluginError::Duplicate(alloc::string::String)
+pub ruxiq_plugin::PluginError::Failed
+pub ruxiq_plugin::PluginError::Failed::message: alloc::string::String
+pub ruxiq_plugin::PluginError::Failed::plugin: alloc::string::String
+pub ruxiq_plugin::PluginError::InUse
+pub ruxiq_plugin::PluginError::InUse::dependent: alloc::string::String
+pub ruxiq_plugin::PluginError::InUse::plugin: alloc::string::String
+pub ruxiq_plugin::PluginError::Isolation
+pub ruxiq_plugin::PluginError::Isolation::message: alloc::string::String
+pub ruxiq_plugin::PluginError::Isolation::plugin: alloc::string::String
+pub ruxiq_plugin::PluginError::Manifest
+pub ruxiq_plugin::PluginError::Manifest::message: alloc::string::String
+pub ruxiq_plugin::PluginError::Manifest::path: alloc::string::String
+pub ruxiq_plugin::PluginError::NotLoaded(alloc::string::String)
+pub ruxiq_plugin::PluginError::Requirement
+pub ruxiq_plugin::PluginError::Requirement::plugin: alloc::string::String
+pub ruxiq_plugin::PluginError::Requirement::requirement: alloc::string::String
+pub ruxiq_plugin::PluginError::Requirement::why: alloc::string::String
+impl core::error::Error for ruxiq_plugin::PluginError
+impl core::fmt::Debug for ruxiq_plugin::PluginError
+pub fn ruxiq_plugin::PluginError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_plugin::PluginError
+pub fn ruxiq_plugin::PluginError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_plugin::PluginError
+impl core::marker::Freeze for ruxiq_plugin::PluginError
+impl core::marker::Move for ruxiq_plugin::PluginError
+impl core::marker::Send for ruxiq_plugin::PluginError
+impl core::marker::Sync for ruxiq_plugin::PluginError
+impl core::marker::Unpin for ruxiq_plugin::PluginError
+impl core::marker::UnsafeUnpin for ruxiq_plugin::PluginError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_plugin::PluginError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_plugin::PluginError
+pub struct ruxiq_plugin::Manifest
+pub ruxiq_plugin::Manifest::api_version: u32
+pub ruxiq_plugin::Manifest::description: alloc::string::String
+pub ruxiq_plugin::Manifest::name: alloc::string::String
+pub ruxiq_plugin::Manifest::permissions: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_plugin::Manifest::requires: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>
+pub ruxiq_plugin::Manifest::version: alloc::string::String
+impl ruxiq_plugin::Manifest
+pub fn ruxiq_plugin::Manifest::description(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_plugin::Manifest::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_plugin::Manifest::permission(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_plugin::Manifest::requires(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_plugin::Manifest::valid_name(&self) -> bool
+impl core::clone::Clone for ruxiq_plugin::Manifest
+pub fn ruxiq_plugin::Manifest::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_plugin::Manifest
+pub fn ruxiq_plugin::Manifest::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_plugin::Manifest
+pub fn ruxiq_plugin::Manifest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_plugin::Manifest
+impl serde_core::ser::Serialize for ruxiq_plugin::Manifest
+pub fn ruxiq_plugin::Manifest::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_plugin::Manifest
+pub fn ruxiq_plugin::Manifest::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_plugin::Manifest
+impl core::marker::Freeze for ruxiq_plugin::Manifest
+impl core::marker::Move for ruxiq_plugin::Manifest
+impl core::marker::Send for ruxiq_plugin::Manifest
+impl core::marker::Sync for ruxiq_plugin::Manifest
+impl core::marker::Unpin for ruxiq_plugin::Manifest
+impl core::marker::UnsafeUnpin for ruxiq_plugin::Manifest
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_plugin::Manifest
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_plugin::Manifest
+pub struct ruxiq_plugin::PluginInfo
+pub ruxiq_plugin::PluginInfo::enabled: bool
+pub ruxiq_plugin::PluginInfo::manifest: ruxiq_plugin::Manifest
+pub ruxiq_plugin::PluginInfo::models: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_plugin::PluginInfo::tools: alloc::vec::Vec<alloc::string::String>
+impl core::clone::Clone for ruxiq_plugin::PluginInfo
+pub fn ruxiq_plugin::PluginInfo::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_plugin::PluginInfo
+pub fn ruxiq_plugin::PluginInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl serde_core::ser::Serialize for ruxiq_plugin::PluginInfo
+pub fn ruxiq_plugin::PluginInfo::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_plugin::PluginInfo
+impl core::marker::Freeze for ruxiq_plugin::PluginInfo
+impl core::marker::Move for ruxiq_plugin::PluginInfo
+impl core::marker::Send for ruxiq_plugin::PluginInfo
+impl core::marker::Sync for ruxiq_plugin::PluginInfo
+impl core::marker::Unpin for ruxiq_plugin::PluginInfo
+impl core::marker::UnsafeUnpin for ruxiq_plugin::PluginInfo
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_plugin::PluginInfo
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_plugin::PluginInfo
+pub struct ruxiq_plugin::PluginManager
+impl ruxiq_plugin::PluginManager
+pub fn ruxiq_plugin::PluginManager::guards(&self) -> alloc::vec::Vec<alloc::rcs::arc::Arc<dyn ruxiq_agent::guard::Guard>>
+pub fn ruxiq_plugin::PluginManager::info(&self) -> alloc::vec::Vec<ruxiq_plugin::PluginInfo>
+pub async fn ruxiq_plugin::PluginManager::load(&mut self, alloc::rcs::arc::Arc<dyn ruxiq_plugin::Plugin>) -> ruxiq_plugin::Result<()>
+pub async fn ruxiq_plugin::PluginManager::load_all(&mut self, alloc::vec::Vec<alloc::rcs::arc::Arc<dyn ruxiq_plugin::Plugin>>) -> ruxiq_plugin::Result<()>
+pub fn ruxiq_plugin::PluginManager::models(&self) -> alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>>
+pub fn ruxiq_plugin::PluginManager::namespaced(self, bool) -> Self
+pub fn ruxiq_plugin::PluginManager::new() -> Self
+pub fn ruxiq_plugin::PluginManager::observers(&self) -> alloc::vec::Vec<alloc::rcs::arc::Arc<dyn ruxiq_agent::event::Observer>>
+pub fn ruxiq_plugin::PluginManager::registry(&self) -> ruxiq_tools::registry::ToolRegistry
+pub fn ruxiq_plugin::PluginManager::set_enabled(&mut self, &str, bool) -> ruxiq_plugin::Result<()>
+pub async fn ruxiq_plugin::PluginManager::shutdown(&mut self)
+pub fn ruxiq_plugin::PluginManager::tools(&self) -> alloc::vec::Vec<alloc::rcs::arc::Arc<dyn ruxiq_tools::tool::Tool>>
+pub async fn ruxiq_plugin::PluginManager::unload(&mut self, &str) -> ruxiq_plugin::Result<()>
+impl core::default::Default for ruxiq_plugin::PluginManager
+pub fn ruxiq_plugin::PluginManager::default() -> Self
+impl core::marker::Forget for ruxiq_plugin::PluginManager
+impl core::marker::Freeze for ruxiq_plugin::PluginManager
+impl core::marker::Move for ruxiq_plugin::PluginManager
+impl core::marker::Send for ruxiq_plugin::PluginManager
+impl core::marker::Sync for ruxiq_plugin::PluginManager
+impl core::marker::Unpin for ruxiq_plugin::PluginManager
+impl core::marker::UnsafeUnpin for ruxiq_plugin::PluginManager
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_plugin::PluginManager
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_plugin::PluginManager
+#[non_exhaustive] pub struct ruxiq_plugin::ProcessOptions
+pub ruxiq_plugin::ProcessOptions::allow_unsandboxed: bool
+pub ruxiq_plugin::ProcessOptions::grant_network: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_plugin::ProcessOptions::grant_read_paths: alloc::vec::Vec<std::path::PathBuf>
+impl core::clone::Clone for ruxiq_plugin::ProcessOptions
+pub fn ruxiq_plugin::ProcessOptions::clone(&self) -> Self
+impl core::default::Default for ruxiq_plugin::ProcessOptions
+pub fn ruxiq_plugin::ProcessOptions::default() -> Self
+impl core::fmt::Debug for ruxiq_plugin::ProcessOptions
+pub fn ruxiq_plugin::ProcessOptions::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_plugin::ProcessOptions
+impl core::marker::Freeze for ruxiq_plugin::ProcessOptions
+impl core::marker::Move for ruxiq_plugin::ProcessOptions
+impl core::marker::Send for ruxiq_plugin::ProcessOptions
+impl core::marker::Sync for ruxiq_plugin::ProcessOptions
+impl core::marker::Unpin for ruxiq_plugin::ProcessOptions
+impl core::marker::UnsafeUnpin for ruxiq_plugin::ProcessOptions
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_plugin::ProcessOptions
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_plugin::ProcessOptions
+pub struct ruxiq_plugin::ProcessPlugin
+impl ruxiq_plugin::ProcessPlugin
+pub fn ruxiq_plugin::ProcessPlugin::discover(impl core::convert::AsRef<std::path::Path>, ruxiq_plugin::ProcessOptions) -> ruxiq_plugin::Result<alloc::vec::Vec<Self>>
+pub fn ruxiq_plugin::ProcessPlugin::from_dir(impl core::convert::AsRef<std::path::Path>, ruxiq_plugin::ProcessOptions) -> ruxiq_plugin::Result<Self>
+impl ruxiq_plugin::Plugin for ruxiq_plugin::ProcessPlugin
+pub fn ruxiq_plugin::ProcessPlugin::manifest(&self) -> ruxiq_plugin::Manifest
+pub fn ruxiq_plugin::ProcessPlugin::register<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 mut ruxiq_plugin::Registrar) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_plugin::ProcessPlugin::shutdown<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ()> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl core::marker::Forget for ruxiq_plugin::ProcessPlugin
+impl !core::marker::Freeze for ruxiq_plugin::ProcessPlugin
+impl core::marker::Move for ruxiq_plugin::ProcessPlugin
+impl core::marker::Send for ruxiq_plugin::ProcessPlugin
+impl core::marker::Sync for ruxiq_plugin::ProcessPlugin
+impl core::marker::Unpin for ruxiq_plugin::ProcessPlugin
+impl core::marker::UnsafeUnpin for ruxiq_plugin::ProcessPlugin
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_plugin::ProcessPlugin
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_plugin::ProcessPlugin
+pub struct ruxiq_plugin::Registrar
+impl ruxiq_plugin::Registrar
+pub fn ruxiq_plugin::Registrar::guard(&mut self, alloc::rcs::arc::Arc<dyn ruxiq_agent::guard::Guard>) -> &mut Self
+pub fn ruxiq_plugin::Registrar::model(&mut self, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>) -> &mut Self
+pub fn ruxiq_plugin::Registrar::observer(&mut self, alloc::rcs::arc::Arc<dyn ruxiq_agent::event::Observer>) -> &mut Self
+pub fn ruxiq_plugin::Registrar::tool(&mut self, alloc::rcs::arc::Arc<dyn ruxiq_tools::tool::Tool>) -> &mut Self
+impl core::default::Default for ruxiq_plugin::Registrar
+pub fn ruxiq_plugin::Registrar::default() -> Self
+impl core::marker::Forget for ruxiq_plugin::Registrar
+impl core::marker::Freeze for ruxiq_plugin::Registrar
+impl core::marker::Move for ruxiq_plugin::Registrar
+impl core::marker::Send for ruxiq_plugin::Registrar
+impl core::marker::Sync for ruxiq_plugin::Registrar
+impl core::marker::Unpin for ruxiq_plugin::Registrar
+impl core::marker::UnsafeUnpin for ruxiq_plugin::Registrar
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_plugin::Registrar
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_plugin::Registrar
+pub const ruxiq_plugin::PLUGIN_API_VERSION: u32
+pub trait ruxiq_plugin::Plugin: core::marker::Send + core::marker::Sync
+pub fn ruxiq_plugin::Plugin::manifest(&self) -> ruxiq_plugin::Manifest
+pub fn ruxiq_plugin::Plugin::register<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 mut ruxiq_plugin::Registrar) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_plugin::Plugin::shutdown<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ()> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl ruxiq_plugin::Plugin for ruxiq_plugin::ProcessPlugin
+pub fn ruxiq_plugin::ProcessPlugin::manifest(&self) -> ruxiq_plugin::Manifest
+pub fn ruxiq_plugin::ProcessPlugin::register<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 mut ruxiq_plugin::Registrar) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_plugin::ProcessPlugin::shutdown<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ()> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_plugin::parse_version(&str) -> core::option::Option<(u64, u64, u64)>
+pub fn ruxiq_plugin::satisfies(&str, &str) -> core::result::Result<bool, alloc::string::String>
+pub type ruxiq_plugin::Result<T> = core::result::Result<T, ruxiq_plugin::PluginError>

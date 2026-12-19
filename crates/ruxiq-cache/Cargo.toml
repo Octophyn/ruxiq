@@ -1,0 +1,41 @@
+[package]
+name = "ruxiq-cache"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Model, tool and retrieval caching for Ruxiq."
+readme = "README.md"
+keywords = ["ai", "agents", "llm", "cache", "rag"]
+categories = ["caching", "asynchronous"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = []
+# cache for ruxiq-rag retrievers
+rag = ["dep:ruxiq-rag"]
+
+[dependencies]
+async-trait = "0.1"
+ruxiq-models = { version = "0.1.0", path = "../ruxiq-models", default-features = false }
+ruxiq-rag = { version = "0.1.0", path = "../ruxiq-rag", optional = true }
+ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools" }
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["sync", "time", "rt", "macros"] }
+tracing = "0.1"
+
+[dev-dependencies]
+ruxiq-testkit = { path = "../ruxiq-testkit", features = ["cache"] }
+ruxiq-rag = { path = "../ruxiq-rag" }
+ruxiq-agent = { path = "../ruxiq-agent" }
+schemars = "1"
+tokio = { version = "1", features = ["full", "test-util"] }
+
+[lints]
+workspace = true

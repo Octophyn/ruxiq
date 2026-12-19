@@ -1,0 +1,17 @@
+error: GraphState needs named fields
+ --> tests/ui/fail_shapes.rs:4:8
+  |
+4 | struct Tuple(u32);
+  |        ^^^^^
+
+error: GraphState can only be derived for structs
+ --> tests/ui/fail_shapes.rs:7:6
+  |
+7 | enum E {
+  |      ^
+
+error: GraphState cannot be derived for generic structs
+  --> tests/ui/fail_shapes.rs:12:15
+   |
+12 | struct Generic<T> {
+   |               ^

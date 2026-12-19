@@ -1,0 +1,277 @@
+syntax = "proto3";
+
+package ruxiq.v1;
+
+// Talk to Ruxiq agents over gRPC. Send an `authorization: Bearer <token>` metadata entry with every call
+// (and, optionally, `traceparent` to continue a distributed trace).
+service AgentService {
+  // Lists the agents this server runs.
+  rpc ListAgents(ListAgentsRequest) returns (ListAgentsResponse);
+
+  // Runs an agent to completion.
+  rpc Run(RunRequest) returns (RunResponse);
+
+  // Runs an agent and streams what happens. The last message has kind "report".
+  rpc Stream(RunRequest) returns (stream Event);
+
+  // A conversation: send messages, get events back. Each `input` continues the same conversation; `decisions`
+  // answer approval requests; `cancel` stops the run in progress. Closing the stream ends the conversation.
+  rpc Chat(stream ChatMessage) returns (stream Event);
+
+  // Answers the approval requests of a run that stopped waiting for them (the agent needs a run store).
+  rpc Approve(ApproveRequest) returns (RunResponse);
+
+  // Stops a streaming run in progress.
+  rpc Cancel(CancelRequest) returns (CancelResponse);
+}
+
+message ListAgentsRequest {}
+
+message ListAgentsResponse {
+  repeated string agents = 1;
+}
+
+message RunRequest {
+  string agent = 1;
+  string input = 2;
+  // Passed to tools as run metadata.
+  map<string, string> metadata = 3;
+}
+
+message RunResponse {
+  string run_id = 1;
+  // completed, failed, waiting_approval, cancelled, limit_reached, paused
+  string status = 2;
+  // Why it failed or stopped, when it did.
+  string detail = 3;
+  optional string output = 4;
+  repeated ApprovalRequest pending_approvals = 5;
+  uint64 total_tokens = 6;
+  uint32 steps = 7;
+}
+
+message ApprovalRequest {
+  string call_id = 1;
+  string tool = 2;
+  // The arguments as JSON.
+  string arguments_json = 3;
+  string reason = 4;
+  string risk = 5;
+}
+
+// One thing that happened in a run.
+message Event {
+  // run_started, step_started, text_delta, model_replied, tool_call_started, tool_call_finished, approval_required,
+  // approval_decided, recovery, run_finished, report, error
+  string kind = 1;
+  string run_id = 2;
+  // The streamed text, for kind "text_delta".
+  string text = 3;
+  // The whole event as JSON (the same shape the HTTP API sends).
+  string json = 4;
+  // Set on kind "report" and "error": the outcome.
+  optional RunResponse report = 5;
+}
+
+message ChatMessage {
+  string agent = 1;  // needed on the first message only
+  string input = 2;
+  repeated Decision decisions = 3;
+  bool cancel = 4;
+}
+
+message Decision {
+  string call_id = 1;
+  // approve or deny
+  string decision = 2;
+  // Why, when denying.
+  string reason = 3;
+}
+
+message ApproveRequest {
+  string agent = 1;
+  string run_id = 2;
+  repeated Decision decisions = 3;
+}
+
+message CancelRequest {
+  string agent = 1;
+  string run_id = 2;
+}
+
+message CancelResponse {
+  bool cancelled = 1;
+}
+
+// Conversations (threads) with graphs. Each caller has threads of their own. Values the graph defines (input, state,
+// answers, events) travel as JSON text, in the shape the HTTP API uses.
+service GraphService {
+  // Lists the graphs this server runs.
+  rpc ListGraphs(ListGraphsRequest) returns (ListGraphsResponse);
+
+  // Lists the caller's threads, sorted by id.
+  rpc ListThreads(ListThreadsRequest) returns (ListThreadsResponse);
+
+  // Gives a new thread id, or copies a thread.
+  rpc CreateThread(CreateThreadRequest) returns (CreateThreadResponse);
+
+  // Runs a graph in a thread until it ends or stops for an answer.
+  rpc RunThread(RunThreadRequest) returns (GraphRun);
+
+  // The same, streaming what happens. The last message has kind "report" or "error".
+  rpc StreamThread(RunThreadRequest) returns (stream GraphEvent);
+
+  // The thread as it is now or was at a checkpoint.
+  rpc GetState(GetStateRequest) returns (ThreadState);
+
+  // Earlier checkpoints, newest first.
+  rpc GetHistory(GetHistoryRequest) returns (GetHistoryResponse);
+
+  // Edits the state of a thread. Servers refuse this unless it is switched on.
+  rpc UpdateState(UpdateStateRequest) returns (ThreadState);
+
+  // Stops the run in progress.
+  rpc CancelThread(ThreadRef) returns (CancelResponse);
+
+  rpc DeleteThread(ThreadRef) returns (DeleteThreadResponse);
+}
+
+message ListGraphsRequest {}
+
+message ListGraphsResponse {
+  repeated string graphs = 1;
+}
+
+message ListThreadsRequest {
+  string graph = 1;
+  // Only ids after this one.
+  string after = 2;
+  // At most 100, which is also the default.
+  uint32 limit = 3;
+}
+
+message ListThreadsResponse {
+  repeated string thread_ids = 1;
+}
+
+message CreateThreadRequest {
+  string graph = 1;
+  // Copy this thread...
+  string fork = 2;
+  // ...as it was at this checkpoint (the newest when empty).
+  string checkpoint_id = 3;
+}
+
+message CreateThreadResponse {
+  string thread_id = 1;
+}
+
+message ThreadRef {
+  string graph = 1;
+  string thread_id = 2;
+}
+
+message RunThreadRequest {
+  string graph = 1;
+  string thread_id = 2;
+  // Without any of these the thread carries on where it stopped.
+  oneof action {
+    // An update to the state, which starts the graph.
+    string input_json = 3;
+    // The answer to the open interrupt.
+    string resume_json = 4;
+    // Answers as a JSON object by interrupt id.
+    string answers_json = 5;
+  }
+  // Start from this checkpoint instead of the newest.
+  string checkpoint_id = 6;
+  // What to do if the thread is busy: reject (default), enqueue, interrupt, rollback.
+  string double_text = 7;
+  // Fewer steps than the graph allows; 0 for the graph's own limit.
+  uint32 recursion_limit = 8;
+  // A JSON object available to nodes and tools.
+  string metadata_json = 9;
+  // What a stream carries: values, updates (default), messages, custom, debug.
+  repeated string modes = 10;
+  repeated string interrupt_before = 11;
+  repeated string interrupt_after = 12;
+}
+
+message GraphRun {
+  // completed, interrupted, cancelled
+  string status = 1;
+  string state_json = 2;
+  repeated Interrupt interrupts = 3;
+  // Nodes still to run.
+  repeated string next = 4;
+  uint32 steps = 5;
+  string thread_id = 6;
+  string checkpoint_id = 7;
+}
+
+message Interrupt {
+  string id = 1;
+  string node = 2;
+  string payload_json = 3;
+  // Why the previous answer was not accepted.
+  string rejected = 4;
+}
+
+message GraphEvent {
+  // values, update, message, reasoning, custom, interrupted, task_started, task_finished, task_retried, checkpoint,
+  // agent, report, error
+  string kind = 1;
+  // The streamed text, for kinds "message" and "reasoning".
+  string text = 2;
+  // The whole event as JSON.
+  string json = 3;
+  // Set on kind "report".
+  optional GraphRun report = 4;
+}
+
+message GetStateRequest {
+  string graph = 1;
+  string thread_id = 2;
+  string checkpoint_id = 3;
+}
+
+message ThreadState {
+  string state_json = 1;
+  repeated string next = 2;
+  repeated Interrupt interrupts = 3;
+  // Why nodes failed, by node.
+  map<string, string> errors = 4;
+  string checkpoint_id = 5;
+  string parent_id = 6;
+  uint64 seq = 7;
+  uint64 step = 8;
+  // input, step, resume, update, fork
+  string source = 9;
+  uint64 created_ms = 10;
+}
+
+message GetHistoryRequest {
+  string graph = 1;
+  string thread_id = 2;
+  // Only checkpoints with a smaller seq; none for the newest.
+  optional uint64 before = 3;
+  // At most 100; 20 when 0.
+  uint32 limit = 4;
+}
+
+message GetHistoryResponse {
+  repeated ThreadState history = 1;
+}
+
+message UpdateStateRequest {
+  string graph = 1;
+  string thread_id = 2;
+  string update_json = 3;
+  // Count the update as made by this node.
+  string as_node = 4;
+  string checkpoint_id = 5;
+}
+
+message DeleteThreadResponse {
+  bool deleted = 1;
+}

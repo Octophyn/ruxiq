@@ -1,0 +1,616 @@
+pub mod ruxiq_worker
+pub mod ruxiq_worker::ops
+pub fn ruxiq_worker::ops::cancel(&mut ruxiq_worker::Job, u64) -> bool
+pub fn ruxiq_worker::ops::complete(&mut ruxiq_worker::Job, &str, ruxiq_worker::JobResult, u64) -> bool
+pub fn ruxiq_worker::ops::fail(&mut ruxiq_worker::Job, &str, &str, core::option::Option<u64>, u64) -> bool
+pub fn ruxiq_worker::ops::finish_cancelled(&mut ruxiq_worker::Job, &str, u64) -> bool
+pub fn ruxiq_worker::ops::heartbeat(&mut ruxiq_worker::Job, &str, u64, u64) -> ruxiq_worker::Lease
+pub fn ruxiq_worker::ops::is_due(&ruxiq_worker::Job, u64) -> bool
+pub fn ruxiq_worker::ops::order_key(&ruxiq_worker::Job) -> (core::cmp::Reverse<i32>, u64, u64, u64)
+pub fn ruxiq_worker::ops::release(&mut ruxiq_worker::Job, &str) -> bool
+pub fn ruxiq_worker::ops::try_claim(&mut ruxiq_worker::Job, &str, u64, u64, &dyn core::ops::function::Fn(&ruxiq_worker::Job) -> bool) -> core::option::Option<bool>
+#[non_exhaustive] pub enum ruxiq_worker::EventKind
+pub ruxiq_worker::EventKind::Cancelled
+pub ruxiq_worker::EventKind::Completed
+pub ruxiq_worker::EventKind::Dead
+pub ruxiq_worker::EventKind::Dead::error: alloc::string::String
+pub ruxiq_worker::EventKind::FallbackUsed
+pub ruxiq_worker::EventKind::FallbackUsed::fallback: alloc::string::String
+pub ruxiq_worker::EventKind::Released
+pub ruxiq_worker::EventKind::Retrying
+pub ruxiq_worker::EventKind::Retrying::at_ms: u64
+pub ruxiq_worker::EventKind::Retrying::error: alloc::string::String
+pub ruxiq_worker::EventKind::Started
+pub ruxiq_worker::EventKind::Started::attempt: u32
+impl core::clone::Clone for ruxiq_worker::EventKind
+pub fn ruxiq_worker::EventKind::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_worker::EventKind
+pub fn ruxiq_worker::EventKind::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_worker::EventKind
+pub fn ruxiq_worker::EventKind::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_worker::EventKind
+impl serde_core::ser::Serialize for ruxiq_worker::EventKind
+pub fn ruxiq_worker::EventKind::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_worker::EventKind
+impl core::marker::Freeze for ruxiq_worker::EventKind
+impl core::marker::Move for ruxiq_worker::EventKind
+impl core::marker::Send for ruxiq_worker::EventKind
+impl core::marker::Sync for ruxiq_worker::EventKind
+impl core::marker::Unpin for ruxiq_worker::EventKind
+impl core::marker::UnsafeUnpin for ruxiq_worker::EventKind
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::EventKind
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::EventKind
+#[non_exhaustive] pub enum ruxiq_worker::JobStatus
+pub ruxiq_worker::JobStatus::Cancelled
+pub ruxiq_worker::JobStatus::Completed
+pub ruxiq_worker::JobStatus::Dead
+pub ruxiq_worker::JobStatus::Queued
+pub ruxiq_worker::JobStatus::Running
+impl ruxiq_worker::JobStatus
+pub fn ruxiq_worker::JobStatus::as_str(self) -> &'static str
+pub fn ruxiq_worker::JobStatus::is_finished(self) -> bool
+impl core::clone::Clone for ruxiq_worker::JobStatus
+pub fn ruxiq_worker::JobStatus::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_worker::JobStatus
+impl core::cmp::PartialEq for ruxiq_worker::JobStatus
+pub fn ruxiq_worker::JobStatus::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_worker::JobStatus
+pub fn ruxiq_worker::JobStatus::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_worker::JobStatus
+impl core::marker::StructuralPartialEq for ruxiq_worker::JobStatus
+impl serde_core::ser::Serialize for ruxiq_worker::JobStatus
+pub fn ruxiq_worker::JobStatus::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_worker::JobStatus
+pub fn ruxiq_worker::JobStatus::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_worker::JobStatus
+impl core::marker::Freeze for ruxiq_worker::JobStatus
+impl core::marker::Move for ruxiq_worker::JobStatus
+impl core::marker::Send for ruxiq_worker::JobStatus
+impl core::marker::Sync for ruxiq_worker::JobStatus
+impl core::marker::Unpin for ruxiq_worker::JobStatus
+impl core::marker::UnsafeUnpin for ruxiq_worker::JobStatus
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::JobStatus
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::JobStatus
+pub enum ruxiq_worker::Lease
+pub ruxiq_worker::Lease::CancelRequested
+pub ruxiq_worker::Lease::Held
+pub ruxiq_worker::Lease::Lost
+impl core::clone::Clone for ruxiq_worker::Lease
+pub fn ruxiq_worker::Lease::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_worker::Lease
+impl core::cmp::PartialEq for ruxiq_worker::Lease
+pub fn ruxiq_worker::Lease::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_worker::Lease
+pub fn ruxiq_worker::Lease::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_worker::Lease
+impl core::marker::StructuralPartialEq for ruxiq_worker::Lease
+impl core::marker::Forget for ruxiq_worker::Lease
+impl core::marker::Freeze for ruxiq_worker::Lease
+impl core::marker::Move for ruxiq_worker::Lease
+impl core::marker::Send for ruxiq_worker::Lease
+impl core::marker::Sync for ruxiq_worker::Lease
+impl core::marker::Unpin for ruxiq_worker::Lease
+impl core::marker::UnsafeUnpin for ruxiq_worker::Lease
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::Lease
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::Lease
+#[non_exhaustive] pub enum ruxiq_worker::QueueError
+pub ruxiq_worker::QueueError::NotFound(alloc::string::String)
+pub ruxiq_worker::QueueError::Schedule(alloc::string::String)
+pub ruxiq_worker::QueueError::Setup(alloc::string::String)
+pub ruxiq_worker::QueueError::Store(alloc::string::String)
+pub ruxiq_worker::QueueError::Timeout
+impl core::error::Error for ruxiq_worker::QueueError
+impl core::fmt::Debug for ruxiq_worker::QueueError
+pub fn ruxiq_worker::QueueError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_worker::QueueError
+pub fn ruxiq_worker::QueueError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_worker::QueueError
+impl core::marker::Freeze for ruxiq_worker::QueueError
+impl core::marker::Move for ruxiq_worker::QueueError
+impl core::marker::Send for ruxiq_worker::QueueError
+impl core::marker::Sync for ruxiq_worker::QueueError
+impl core::marker::Unpin for ruxiq_worker::QueueError
+impl core::marker::UnsafeUnpin for ruxiq_worker::QueueError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::QueueError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::QueueError
+pub enum ruxiq_worker::Schedule
+pub ruxiq_worker::Schedule::Cron(ruxiq_worker::Cron)
+pub ruxiq_worker::Schedule::Every(core::time::Duration)
+impl ruxiq_worker::Schedule
+pub fn ruxiq_worker::Schedule::cron(&str) -> ruxiq_worker::Result<Self>
+pub fn ruxiq_worker::Schedule::every(core::time::Duration) -> ruxiq_worker::Result<Self>
+pub fn ruxiq_worker::Schedule::next_after(&self, u64) -> core::option::Option<u64>
+impl core::clone::Clone for ruxiq_worker::Schedule
+pub fn ruxiq_worker::Schedule::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_worker::Schedule
+pub fn ruxiq_worker::Schedule::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_worker::Schedule
+impl core::marker::Freeze for ruxiq_worker::Schedule
+impl core::marker::Move for ruxiq_worker::Schedule
+impl core::marker::Send for ruxiq_worker::Schedule
+impl core::marker::Sync for ruxiq_worker::Schedule
+impl core::marker::Unpin for ruxiq_worker::Schedule
+impl core::marker::UnsafeUnpin for ruxiq_worker::Schedule
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::Schedule
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::Schedule
+pub struct ruxiq_worker::Backoff
+pub ruxiq_worker::Backoff::base: core::time::Duration
+pub ruxiq_worker::Backoff::factor: f64
+pub ruxiq_worker::Backoff::max: core::time::Duration
+impl ruxiq_worker::Backoff
+pub fn ruxiq_worker::Backoff::delay(&self, u32) -> core::time::Duration
+impl core::clone::Clone for ruxiq_worker::Backoff
+pub fn ruxiq_worker::Backoff::clone(&self) -> Self
+impl core::default::Default for ruxiq_worker::Backoff
+pub fn ruxiq_worker::Backoff::default() -> Self
+impl core::fmt::Debug for ruxiq_worker::Backoff
+pub fn ruxiq_worker::Backoff::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_worker::Backoff
+impl core::marker::Freeze for ruxiq_worker::Backoff
+impl core::marker::Move for ruxiq_worker::Backoff
+impl core::marker::Send for ruxiq_worker::Backoff
+impl core::marker::Sync for ruxiq_worker::Backoff
+impl core::marker::Unpin for ruxiq_worker::Backoff
+impl core::marker::UnsafeUnpin for ruxiq_worker::Backoff
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::Backoff
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::Backoff
+pub struct ruxiq_worker::Counts
+pub ruxiq_worker::Counts::cancelled: usize
+pub ruxiq_worker::Counts::completed: usize
+pub ruxiq_worker::Counts::dead: usize
+pub ruxiq_worker::Counts::queued: usize
+pub ruxiq_worker::Counts::running: usize
+impl core::clone::Clone for ruxiq_worker::Counts
+pub fn ruxiq_worker::Counts::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_worker::Counts
+impl core::cmp::PartialEq for ruxiq_worker::Counts
+pub fn ruxiq_worker::Counts::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_worker::Counts
+pub fn ruxiq_worker::Counts::default() -> Self
+impl core::fmt::Debug for ruxiq_worker::Counts
+pub fn ruxiq_worker::Counts::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_worker::Counts
+impl core::marker::StructuralPartialEq for ruxiq_worker::Counts
+impl serde_core::ser::Serialize for ruxiq_worker::Counts
+pub fn ruxiq_worker::Counts::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_worker::Counts
+impl core::marker::Freeze for ruxiq_worker::Counts
+impl core::marker::Move for ruxiq_worker::Counts
+impl core::marker::Send for ruxiq_worker::Counts
+impl core::marker::Sync for ruxiq_worker::Counts
+impl core::marker::Unpin for ruxiq_worker::Counts
+impl core::marker::UnsafeUnpin for ruxiq_worker::Counts
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::Counts
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::Counts
+pub struct ruxiq_worker::Cron
+impl ruxiq_worker::Cron
+pub fn ruxiq_worker::Cron::next_after(&self, u64) -> core::option::Option<u64>
+pub fn ruxiq_worker::Cron::parse(&str) -> ruxiq_worker::Result<Self>
+impl core::clone::Clone for ruxiq_worker::Cron
+pub fn ruxiq_worker::Cron::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_worker::Cron
+impl core::cmp::PartialEq for ruxiq_worker::Cron
+pub fn ruxiq_worker::Cron::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_worker::Cron
+pub fn ruxiq_worker::Cron::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_worker::Cron
+impl core::marker::Forget for ruxiq_worker::Cron
+impl core::marker::Freeze for ruxiq_worker::Cron
+impl core::marker::Move for ruxiq_worker::Cron
+impl core::marker::Send for ruxiq_worker::Cron
+impl core::marker::Sync for ruxiq_worker::Cron
+impl core::marker::Unpin for ruxiq_worker::Cron
+impl core::marker::UnsafeUnpin for ruxiq_worker::Cron
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::Cron
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::Cron
+pub struct ruxiq_worker::InMemoryJobStore
+impl ruxiq_worker::InMemoryJobStore
+pub fn ruxiq_worker::InMemoryJobStore::new() -> Self
+impl core::default::Default for ruxiq_worker::InMemoryJobStore
+pub fn ruxiq_worker::InMemoryJobStore::default() -> Self
+impl ruxiq_worker::JobStore for ruxiq_worker::InMemoryJobStore
+pub fn ruxiq_worker::InMemoryJobStore::cancel<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::claim<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, u64, u64, ruxiq_worker::Eligible) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<core::option::Option<ruxiq_worker::Job>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::complete<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, ruxiq_worker::JobResult, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::counts<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<ruxiq_worker::Counts>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::enqueue<'life0, 'async_trait>(&'life0 self, ruxiq_worker::NewJob, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<ruxiq_worker::Job>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::fail<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, &'life3 str, core::option::Option<u64>, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::finish_cancelled<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::get<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<core::option::Option<ruxiq_worker::Job>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::heartbeat<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, u64, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<ruxiq_worker::Lease>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::list<'life0, 'async_trait>(&'life0 self, core::option::Option<ruxiq_worker::JobStatus>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<alloc::vec::Vec<ruxiq_worker::Job>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::purge<'life0, 'async_trait>(&'life0 self, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<usize>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::release<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_worker::InMemoryJobStore
+impl !core::marker::Freeze for ruxiq_worker::InMemoryJobStore
+impl core::marker::Move for ruxiq_worker::InMemoryJobStore
+impl core::marker::Send for ruxiq_worker::InMemoryJobStore
+impl core::marker::Sync for ruxiq_worker::InMemoryJobStore
+impl core::marker::Unpin for ruxiq_worker::InMemoryJobStore
+impl core::marker::UnsafeUnpin for ruxiq_worker::InMemoryJobStore
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::InMemoryJobStore
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::InMemoryJobStore
+pub struct ruxiq_worker::Job
+pub ruxiq_worker::Job::agent: alloc::string::String
+pub ruxiq_worker::Job::attempts: u32
+pub ruxiq_worker::Job::cancel_requested: bool
+pub ruxiq_worker::Job::created_ms: u64
+pub ruxiq_worker::Job::error: core::option::Option<alloc::string::String>
+pub ruxiq_worker::Job::finished_ms: core::option::Option<u64>
+pub ruxiq_worker::Job::id: alloc::string::String
+pub ruxiq_worker::Job::idempotency_key: core::option::Option<alloc::string::String>
+pub ruxiq_worker::Job::identity: core::option::Option<ruxiq_worker::JobIdentity>
+pub ruxiq_worker::Job::input: alloc::string::String
+pub ruxiq_worker::Job::lease_until_ms: core::option::Option<u64>
+pub ruxiq_worker::Job::max_attempts: u32
+pub ruxiq_worker::Job::metadata: serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub ruxiq_worker::Job::priority: i32
+pub ruxiq_worker::Job::result: core::option::Option<ruxiq_worker::JobResult>
+pub ruxiq_worker::Job::run_at_ms: u64
+pub ruxiq_worker::Job::seq: u64
+pub ruxiq_worker::Job::status: ruxiq_worker::JobStatus
+pub ruxiq_worker::Job::tenant: core::option::Option<alloc::string::String>
+pub ruxiq_worker::Job::timeout_secs: core::option::Option<u64>
+pub ruxiq_worker::Job::worker: core::option::Option<alloc::string::String>
+impl core::clone::Clone for ruxiq_worker::Job
+pub fn ruxiq_worker::Job::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_worker::Job
+pub fn ruxiq_worker::Job::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_worker::Job
+pub fn ruxiq_worker::Job::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_worker::Job
+impl serde_core::ser::Serialize for ruxiq_worker::Job
+pub fn ruxiq_worker::Job::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_worker::Job
+pub fn ruxiq_worker::Job::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_worker::Job
+impl core::marker::Freeze for ruxiq_worker::Job
+impl core::marker::Move for ruxiq_worker::Job
+impl core::marker::Send for ruxiq_worker::Job
+impl core::marker::Sync for ruxiq_worker::Job
+impl core::marker::Unpin for ruxiq_worker::Job
+impl core::marker::UnsafeUnpin for ruxiq_worker::Job
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::Job
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::Job
+pub struct ruxiq_worker::JobEvent
+pub ruxiq_worker::JobEvent::agent: alloc::string::String
+pub ruxiq_worker::JobEvent::job_id: alloc::string::String
+pub ruxiq_worker::JobEvent::kind: ruxiq_worker::EventKind
+impl core::clone::Clone for ruxiq_worker::JobEvent
+pub fn ruxiq_worker::JobEvent::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_worker::JobEvent
+pub fn ruxiq_worker::JobEvent::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_worker::JobEvent
+pub fn ruxiq_worker::JobEvent::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_worker::JobEvent
+impl serde_core::ser::Serialize for ruxiq_worker::JobEvent
+pub fn ruxiq_worker::JobEvent::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_worker::JobEvent
+impl core::marker::Freeze for ruxiq_worker::JobEvent
+impl core::marker::Move for ruxiq_worker::JobEvent
+impl core::marker::Send for ruxiq_worker::JobEvent
+impl core::marker::Sync for ruxiq_worker::JobEvent
+impl core::marker::Unpin for ruxiq_worker::JobEvent
+impl core::marker::UnsafeUnpin for ruxiq_worker::JobEvent
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::JobEvent
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::JobEvent
+pub struct ruxiq_worker::JobIdentity
+pub ruxiq_worker::JobIdentity::permissions: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_worker::JobIdentity::subject: core::option::Option<alloc::string::String>
+pub ruxiq_worker::JobIdentity::tenant: core::option::Option<alloc::string::String>
+impl ruxiq_worker::JobIdentity
+pub fn ruxiq_worker::JobIdentity::of(&ruxiq_tools::spec::Principal) -> Self
+pub fn ruxiq_worker::JobIdentity::to_principal(&self) -> ruxiq_tools::spec::Principal
+impl core::clone::Clone for ruxiq_worker::JobIdentity
+pub fn ruxiq_worker::JobIdentity::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_worker::JobIdentity
+impl core::cmp::PartialEq for ruxiq_worker::JobIdentity
+pub fn ruxiq_worker::JobIdentity::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_worker::JobIdentity
+pub fn ruxiq_worker::JobIdentity::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_worker::JobIdentity
+impl serde_core::ser::Serialize for ruxiq_worker::JobIdentity
+pub fn ruxiq_worker::JobIdentity::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_worker::JobIdentity
+pub fn ruxiq_worker::JobIdentity::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_worker::JobIdentity
+impl core::marker::Freeze for ruxiq_worker::JobIdentity
+impl core::marker::Move for ruxiq_worker::JobIdentity
+impl core::marker::Send for ruxiq_worker::JobIdentity
+impl core::marker::Sync for ruxiq_worker::JobIdentity
+impl core::marker::Unpin for ruxiq_worker::JobIdentity
+impl core::marker::UnsafeUnpin for ruxiq_worker::JobIdentity
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::JobIdentity
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::JobIdentity
+pub struct ruxiq_worker::JobResult
+pub ruxiq_worker::JobResult::output: core::option::Option<alloc::string::String>
+pub ruxiq_worker::JobResult::run_id: alloc::string::String
+pub ruxiq_worker::JobResult::tokens: u64
+pub ruxiq_worker::JobResult::via_fallback: core::option::Option<alloc::string::String>
+impl core::clone::Clone for ruxiq_worker::JobResult
+pub fn ruxiq_worker::JobResult::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_worker::JobResult
+pub fn ruxiq_worker::JobResult::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_worker::JobResult
+pub fn ruxiq_worker::JobResult::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_worker::JobResult
+impl serde_core::ser::Serialize for ruxiq_worker::JobResult
+pub fn ruxiq_worker::JobResult::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_worker::JobResult
+pub fn ruxiq_worker::JobResult::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_worker::JobResult
+impl core::marker::Freeze for ruxiq_worker::JobResult
+impl core::marker::Move for ruxiq_worker::JobResult
+impl core::marker::Send for ruxiq_worker::JobResult
+impl core::marker::Sync for ruxiq_worker::JobResult
+impl core::marker::Unpin for ruxiq_worker::JobResult
+impl core::marker::UnsafeUnpin for ruxiq_worker::JobResult
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::JobResult
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::JobResult
+pub struct ruxiq_worker::NewJob
+pub ruxiq_worker::NewJob::agent: alloc::string::String
+pub ruxiq_worker::NewJob::idempotency_key: core::option::Option<alloc::string::String>
+pub ruxiq_worker::NewJob::identity: core::option::Option<ruxiq_worker::JobIdentity>
+pub ruxiq_worker::NewJob::input: alloc::string::String
+pub ruxiq_worker::NewJob::max_attempts: u32
+pub ruxiq_worker::NewJob::metadata: serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub ruxiq_worker::NewJob::priority: i32
+pub ruxiq_worker::NewJob::run_at_ms: core::option::Option<u64>
+pub ruxiq_worker::NewJob::tenant: core::option::Option<alloc::string::String>
+pub ruxiq_worker::NewJob::timeout_secs: core::option::Option<u64>
+impl ruxiq_worker::NewJob
+pub fn ruxiq_worker::NewJob::idempotency_key(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_worker::NewJob::max_attempts(self, u32) -> Self
+pub fn ruxiq_worker::NewJob::meta(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<serde_json::value::Value>) -> Self
+pub fn ruxiq_worker::NewJob::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_worker::NewJob::principal(self, &ruxiq_tools::spec::Principal) -> Self
+pub fn ruxiq_worker::NewJob::priority(self, i32) -> Self
+pub fn ruxiq_worker::NewJob::run_at_ms(self, u64) -> Self
+pub fn ruxiq_worker::NewJob::tenant(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_worker::NewJob::timeout_secs(self, u64) -> Self
+impl core::clone::Clone for ruxiq_worker::NewJob
+pub fn ruxiq_worker::NewJob::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_worker::NewJob
+pub fn ruxiq_worker::NewJob::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_worker::NewJob
+impl core::marker::Freeze for ruxiq_worker::NewJob
+impl core::marker::Move for ruxiq_worker::NewJob
+impl core::marker::Send for ruxiq_worker::NewJob
+impl core::marker::Sync for ruxiq_worker::NewJob
+impl core::marker::Unpin for ruxiq_worker::NewJob
+impl core::marker::UnsafeUnpin for ruxiq_worker::NewJob
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::NewJob
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::NewJob
+pub struct ruxiq_worker::PoolBuilder
+impl ruxiq_worker::PoolBuilder
+pub fn ruxiq_worker::PoolBuilder::agent(self, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>) -> Self
+pub fn ruxiq_worker::PoolBuilder::backoff(self, ruxiq_worker::Backoff) -> Self
+pub fn ruxiq_worker::PoolBuilder::circuit_breaker(self, u32, core::time::Duration) -> Self
+pub fn ruxiq_worker::PoolBuilder::clock(self, alloc::rcs::arc::Arc<dyn ruxiq_worker::Clock>) -> Self
+pub fn ruxiq_worker::PoolBuilder::default_timeout(self, core::time::Duration) -> Self
+pub fn ruxiq_worker::PoolBuilder::fallback(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_worker::PoolBuilder::lease(self, core::time::Duration) -> Self
+pub fn ruxiq_worker::PoolBuilder::on_dead(self, impl core::ops::function::Fn(&ruxiq_worker::Job) + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_worker::PoolBuilder::per_tenant_limit(self, usize) -> Self
+pub fn ruxiq_worker::PoolBuilder::poll_interval(self, core::time::Duration) -> Self
+pub fn ruxiq_worker::PoolBuilder::rate_limit(self, impl core::convert::Into<alloc::string::String>, f64, u32) -> Self
+pub fn ruxiq_worker::PoolBuilder::start(self) -> ruxiq_worker::Result<ruxiq_worker::WorkerPool>
+pub fn ruxiq_worker::PoolBuilder::workers(self, usize) -> Self
+impl core::marker::Forget for ruxiq_worker::PoolBuilder
+impl core::marker::Freeze for ruxiq_worker::PoolBuilder
+impl core::marker::Move for ruxiq_worker::PoolBuilder
+impl core::marker::Send for ruxiq_worker::PoolBuilder
+impl core::marker::Sync for ruxiq_worker::PoolBuilder
+impl core::marker::Unpin for ruxiq_worker::PoolBuilder
+impl core::marker::UnsafeUnpin for ruxiq_worker::PoolBuilder
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::PoolBuilder
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_worker::PoolBuilder
+pub struct ruxiq_worker::PoolStats
+pub ruxiq_worker::PoolStats::cancelled: u64
+pub ruxiq_worker::PoolStats::completed: u64
+pub ruxiq_worker::PoolStats::dead: u64
+pub ruxiq_worker::PoolStats::fallbacks: u64
+pub ruxiq_worker::PoolStats::released: u64
+pub ruxiq_worker::PoolStats::retried: u64
+pub ruxiq_worker::PoolStats::running_now: usize
+pub ruxiq_worker::PoolStats::started: u64
+impl core::clone::Clone for ruxiq_worker::PoolStats
+pub fn ruxiq_worker::PoolStats::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_worker::PoolStats
+impl core::cmp::PartialEq for ruxiq_worker::PoolStats
+pub fn ruxiq_worker::PoolStats::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_worker::PoolStats
+pub fn ruxiq_worker::PoolStats::default() -> Self
+impl core::fmt::Debug for ruxiq_worker::PoolStats
+pub fn ruxiq_worker::PoolStats::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_worker::PoolStats
+impl core::marker::StructuralPartialEq for ruxiq_worker::PoolStats
+impl serde_core::ser::Serialize for ruxiq_worker::PoolStats
+pub fn ruxiq_worker::PoolStats::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_worker::PoolStats
+impl core::marker::Freeze for ruxiq_worker::PoolStats
+impl core::marker::Move for ruxiq_worker::PoolStats
+impl core::marker::Send for ruxiq_worker::PoolStats
+impl core::marker::Sync for ruxiq_worker::PoolStats
+impl core::marker::Unpin for ruxiq_worker::PoolStats
+impl core::marker::UnsafeUnpin for ruxiq_worker::PoolStats
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::PoolStats
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::PoolStats
+pub struct ruxiq_worker::Scheduler
+impl ruxiq_worker::Scheduler
+pub fn ruxiq_worker::Scheduler::add(self, impl core::convert::Into<alloc::string::String>, ruxiq_worker::Schedule, ruxiq_worker::NewJob) -> Self
+pub fn ruxiq_worker::Scheduler::add_no_overlap(self, impl core::convert::Into<alloc::string::String>, ruxiq_worker::Schedule, ruxiq_worker::NewJob) -> Self
+pub fn ruxiq_worker::Scheduler::clock(self, alloc::rcs::arc::Arc<dyn ruxiq_worker::Clock>) -> Self
+pub fn ruxiq_worker::Scheduler::new(alloc::rcs::arc::Arc<dyn ruxiq_worker::JobStore>) -> Self
+pub fn ruxiq_worker::Scheduler::start(self) -> ruxiq_worker::SchedulerHandle
+impl core::marker::Forget for ruxiq_worker::Scheduler
+impl core::marker::Freeze for ruxiq_worker::Scheduler
+impl core::marker::Move for ruxiq_worker::Scheduler
+impl core::marker::Send for ruxiq_worker::Scheduler
+impl core::marker::Sync for ruxiq_worker::Scheduler
+impl core::marker::Unpin for ruxiq_worker::Scheduler
+impl core::marker::UnsafeUnpin for ruxiq_worker::Scheduler
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::Scheduler
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_worker::Scheduler
+pub struct ruxiq_worker::SchedulerHandle
+impl ruxiq_worker::SchedulerHandle
+pub async fn ruxiq_worker::SchedulerHandle::stop(self)
+impl core::marker::Forget for ruxiq_worker::SchedulerHandle
+impl core::marker::Freeze for ruxiq_worker::SchedulerHandle
+impl core::marker::Move for ruxiq_worker::SchedulerHandle
+impl core::marker::Send for ruxiq_worker::SchedulerHandle
+impl core::marker::Sync for ruxiq_worker::SchedulerHandle
+impl core::marker::Unpin for ruxiq_worker::SchedulerHandle
+impl core::marker::UnsafeUnpin for ruxiq_worker::SchedulerHandle
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::SchedulerHandle
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::SchedulerHandle
+pub struct ruxiq_worker::ShutdownReport
+pub ruxiq_worker::ShutdownReport::finished: usize
+pub ruxiq_worker::ShutdownReport::released: usize
+impl core::clone::Clone for ruxiq_worker::ShutdownReport
+pub fn ruxiq_worker::ShutdownReport::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_worker::ShutdownReport
+impl core::cmp::PartialEq for ruxiq_worker::ShutdownReport
+pub fn ruxiq_worker::ShutdownReport::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_worker::ShutdownReport
+pub fn ruxiq_worker::ShutdownReport::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_worker::ShutdownReport
+impl core::marker::StructuralPartialEq for ruxiq_worker::ShutdownReport
+impl core::marker::Forget for ruxiq_worker::ShutdownReport
+impl core::marker::Freeze for ruxiq_worker::ShutdownReport
+impl core::marker::Move for ruxiq_worker::ShutdownReport
+impl core::marker::Send for ruxiq_worker::ShutdownReport
+impl core::marker::Sync for ruxiq_worker::ShutdownReport
+impl core::marker::Unpin for ruxiq_worker::ShutdownReport
+impl core::marker::UnsafeUnpin for ruxiq_worker::ShutdownReport
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::ShutdownReport
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::ShutdownReport
+pub struct ruxiq_worker::SqliteJobStore
+impl ruxiq_worker::SqliteJobStore
+pub fn ruxiq_worker::SqliteJobStore::in_memory() -> ruxiq_worker::Result<Self>
+pub fn ruxiq_worker::SqliteJobStore::open(impl core::convert::AsRef<std::path::Path>) -> ruxiq_worker::Result<Self>
+impl core::clone::Clone for ruxiq_worker::SqliteJobStore
+pub fn ruxiq_worker::SqliteJobStore::clone(&self) -> Self
+impl ruxiq_worker::JobStore for ruxiq_worker::SqliteJobStore
+pub fn ruxiq_worker::SqliteJobStore::cancel<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::claim<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, u64, u64, ruxiq_worker::Eligible) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<core::option::Option<ruxiq_worker::Job>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::complete<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, ruxiq_worker::JobResult, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::counts<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<ruxiq_worker::Counts>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::enqueue<'life0, 'async_trait>(&'life0 self, ruxiq_worker::NewJob, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<ruxiq_worker::Job>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::fail<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, &'life3 str, core::option::Option<u64>, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::finish_cancelled<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::get<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<core::option::Option<ruxiq_worker::Job>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::heartbeat<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, u64, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<ruxiq_worker::Lease>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::list<'life0, 'async_trait>(&'life0 self, core::option::Option<ruxiq_worker::JobStatus>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<alloc::vec::Vec<ruxiq_worker::Job>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::purge<'life0, 'async_trait>(&'life0 self, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<usize>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::release<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_worker::SqliteJobStore
+impl core::marker::Freeze for ruxiq_worker::SqliteJobStore
+impl core::marker::Move for ruxiq_worker::SqliteJobStore
+impl core::marker::Send for ruxiq_worker::SqliteJobStore
+impl core::marker::Sync for ruxiq_worker::SqliteJobStore
+impl core::marker::Unpin for ruxiq_worker::SqliteJobStore
+impl core::marker::UnsafeUnpin for ruxiq_worker::SqliteJobStore
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::SqliteJobStore
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::SqliteJobStore
+pub struct ruxiq_worker::SystemClock
+impl ruxiq_worker::Clock for ruxiq_worker::SystemClock
+pub fn ruxiq_worker::SystemClock::now_ms(&self) -> u64
+impl core::marker::Forget for ruxiq_worker::SystemClock
+impl core::marker::Freeze for ruxiq_worker::SystemClock
+impl core::marker::Move for ruxiq_worker::SystemClock
+impl core::marker::Send for ruxiq_worker::SystemClock
+impl core::marker::Sync for ruxiq_worker::SystemClock
+impl core::marker::Unpin for ruxiq_worker::SystemClock
+impl core::marker::UnsafeUnpin for ruxiq_worker::SystemClock
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::SystemClock
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::SystemClock
+pub struct ruxiq_worker::TokioClock
+impl ruxiq_worker::TokioClock
+pub fn ruxiq_worker::TokioClock::starting_at(u64) -> Self
+impl ruxiq_worker::Clock for ruxiq_worker::TokioClock
+pub fn ruxiq_worker::TokioClock::now_ms(&self) -> u64
+impl core::marker::Forget for ruxiq_worker::TokioClock
+impl core::marker::Freeze for ruxiq_worker::TokioClock
+impl core::marker::Move for ruxiq_worker::TokioClock
+impl core::marker::Send for ruxiq_worker::TokioClock
+impl core::marker::Sync for ruxiq_worker::TokioClock
+impl core::marker::Unpin for ruxiq_worker::TokioClock
+impl core::marker::UnsafeUnpin for ruxiq_worker::TokioClock
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::TokioClock
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_worker::TokioClock
+pub struct ruxiq_worker::WorkerPool
+impl ruxiq_worker::WorkerPool
+pub fn ruxiq_worker::WorkerPool::builder(alloc::rcs::arc::Arc<dyn ruxiq_worker::JobStore>) -> ruxiq_worker::PoolBuilder
+pub async fn ruxiq_worker::WorkerPool::cancel(&self, &str) -> ruxiq_worker::Result<bool>
+pub async fn ruxiq_worker::WorkerPool::enqueue(&self, ruxiq_worker::NewJob) -> ruxiq_worker::Result<ruxiq_worker::Job>
+pub async fn ruxiq_worker::WorkerPool::get(&self, &str) -> ruxiq_worker::Result<core::option::Option<ruxiq_worker::Job>>
+pub fn ruxiq_worker::WorkerPool::is_paused(&self) -> bool
+pub fn ruxiq_worker::WorkerPool::now_ms(&self) -> u64
+pub fn ruxiq_worker::WorkerPool::pause(&self)
+pub fn ruxiq_worker::WorkerPool::resume(&self)
+pub async fn ruxiq_worker::WorkerPool::shutdown(&self, core::time::Duration) -> ruxiq_worker::ShutdownReport
+pub fn ruxiq_worker::WorkerPool::stats(&self) -> ruxiq_worker::PoolStats
+pub fn ruxiq_worker::WorkerPool::store(&self) -> alloc::rcs::arc::Arc<dyn ruxiq_worker::JobStore>
+pub fn ruxiq_worker::WorkerPool::subscribe(&self) -> tokio::sync::broadcast::Receiver<ruxiq_worker::JobEvent>
+pub async fn ruxiq_worker::WorkerPool::wait(&self, &str, core::time::Duration) -> ruxiq_worker::Result<ruxiq_worker::Job>
+impl core::clone::Clone for ruxiq_worker::WorkerPool
+pub fn ruxiq_worker::WorkerPool::clone(&self) -> Self
+impl core::marker::Forget for ruxiq_worker::WorkerPool
+impl core::marker::Freeze for ruxiq_worker::WorkerPool
+impl core::marker::Move for ruxiq_worker::WorkerPool
+impl core::marker::Send for ruxiq_worker::WorkerPool
+impl core::marker::Sync for ruxiq_worker::WorkerPool
+impl core::marker::Unpin for ruxiq_worker::WorkerPool
+impl core::marker::UnsafeUnpin for ruxiq_worker::WorkerPool
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_worker::WorkerPool
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_worker::WorkerPool
+pub trait ruxiq_worker::Clock: core::marker::Send + core::marker::Sync
+pub fn ruxiq_worker::Clock::now_ms(&self) -> u64
+impl ruxiq_worker::Clock for ruxiq_worker::SystemClock
+pub fn ruxiq_worker::SystemClock::now_ms(&self) -> u64
+impl ruxiq_worker::Clock for ruxiq_worker::TokioClock
+pub fn ruxiq_worker::TokioClock::now_ms(&self) -> u64
+pub trait ruxiq_worker::JobStore: core::marker::Send + core::marker::Sync
+pub fn ruxiq_worker::JobStore::cancel<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_worker::JobStore::claim<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, u64, u64, ruxiq_worker::Eligible) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<core::option::Option<ruxiq_worker::Job>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_worker::JobStore::complete<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, ruxiq_worker::JobResult, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_worker::JobStore::counts<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<ruxiq_worker::Counts>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::JobStore::enqueue<'life0, 'async_trait>(&'life0 self, ruxiq_worker::NewJob, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<ruxiq_worker::Job>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::JobStore::fail<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, &'life3 str, core::option::Option<u64>, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_worker::JobStore::finish_cancelled<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_worker::JobStore::get<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<core::option::Option<ruxiq_worker::Job>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_worker::JobStore::heartbeat<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, u64, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<ruxiq_worker::Lease>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_worker::JobStore::list<'life0, 'async_trait>(&'life0 self, core::option::Option<ruxiq_worker::JobStatus>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<alloc::vec::Vec<ruxiq_worker::Job>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::JobStore::purge<'life0, 'async_trait>(&'life0 self, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<usize>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::JobStore::release<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_worker::JobStore for ruxiq_worker::InMemoryJobStore
+pub fn ruxiq_worker::InMemoryJobStore::cancel<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::claim<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, u64, u64, ruxiq_worker::Eligible) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<core::option::Option<ruxiq_worker::Job>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::complete<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, ruxiq_worker::JobResult, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::counts<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<ruxiq_worker::Counts>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::enqueue<'life0, 'async_trait>(&'life0 self, ruxiq_worker::NewJob, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<ruxiq_worker::Job>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::fail<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, &'life3 str, core::option::Option<u64>, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::finish_cancelled<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::get<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<core::option::Option<ruxiq_worker::Job>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::heartbeat<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, u64, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<ruxiq_worker::Lease>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::list<'life0, 'async_trait>(&'life0 self, core::option::Option<ruxiq_worker::JobStatus>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<alloc::vec::Vec<ruxiq_worker::Job>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::purge<'life0, 'async_trait>(&'life0 self, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<usize>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::InMemoryJobStore::release<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_worker::JobStore for ruxiq_worker::SqliteJobStore
+pub fn ruxiq_worker::SqliteJobStore::cancel<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::claim<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, u64, u64, ruxiq_worker::Eligible) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<core::option::Option<ruxiq_worker::Job>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::complete<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, ruxiq_worker::JobResult, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::counts<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<ruxiq_worker::Counts>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::enqueue<'life0, 'async_trait>(&'life0 self, ruxiq_worker::NewJob, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<ruxiq_worker::Job>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::fail<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, &'life3 str, core::option::Option<u64>, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::finish_cancelled<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::get<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<core::option::Option<ruxiq_worker::Job>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::heartbeat<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, u64, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<ruxiq_worker::Lease>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::list<'life0, 'async_trait>(&'life0 self, core::option::Option<ruxiq_worker::JobStatus>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<alloc::vec::Vec<ruxiq_worker::Job>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::purge<'life0, 'async_trait>(&'life0 self, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<usize>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_worker::SqliteJobStore::release<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_worker::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_worker::new_job(ruxiq_worker::NewJob, u64) -> ruxiq_worker::Job
+pub fn ruxiq_worker::utc_ms(i64, u32, u32, u32, u32) -> u64
+pub type ruxiq_worker::Eligible = alloc::rcs::arc::Arc<(dyn core::ops::function::Fn(&ruxiq_worker::Job) -> bool + core::marker::Send + core::marker::Sync)>
+pub type ruxiq_worker::Result<T> = core::result::Result<T, ruxiq_worker::QueueError>

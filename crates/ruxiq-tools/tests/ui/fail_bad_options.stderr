@@ -1,0 +1,23 @@
+error: expected `Safe`, `Sensitive` or `Dangerous`
+ --> tests/ui/fail_bad_options.rs:2:28
+  |
+2 | #[ruxiq_tools::tool(risk = Scary)]
+  |                            ^^^^^
+
+error: expected `name`, `description`, `read_only`, `idempotent`, `long_running`, `risk`, `permission`, `tag`, `timeout_ms` or `crate`
+ --> tests/ui/fail_bad_options.rs:8:21
+  |
+8 | #[ruxiq_tools::tool(fast)]
+  |                     ^^^^
+
+error: the doc comment describes `y`, which is not a parameter
+  --> tests/ui/fail_bad_options.rs:18:10
+   |
+18 | async fn c(x: u32) -> u32 {
+   |          ^
+
+error: expected `default`, `default = value`, `rename = "..."` or `description = "..."`
+  --> tests/ui/fail_bad_options.rs:24:18
+   |
+24 | async fn d(#[arg(optional)] x: u32) -> u32 {
+   |                  ^^^^^^^^

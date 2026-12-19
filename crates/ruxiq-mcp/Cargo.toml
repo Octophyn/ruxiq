@@ -1,0 +1,36 @@
+[package]
+name = "ruxiq-mcp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Model Context Protocol client and server for Ruxiq tools."
+readme = "README.md"
+keywords = ["ai", "agents", "llm", "mcp", "model-context"]
+categories = ["asynchronous", "network-programming"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = []
+# MCP over HTTP (streamable HTTP transport)
+http = ["dep:reqwest"]
+
+[dependencies]
+async-trait = "0.1"
+ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools" }
+reqwest = { version = "0.13.4", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros", "process", "io-util", "io-std"] }
+tracing = "0.1"
+
+[dev-dependencies]
+schemars = "1"
+tokio = { version = "1", features = ["full", "test-util"] }
+
+[lints]
+workspace = true

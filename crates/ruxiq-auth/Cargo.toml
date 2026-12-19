@@ -1,0 +1,40 @@
+[package]
+name = "ruxiq-auth"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "JWT/OpenID Connect and token introspection authentication for Ruxiq servers."
+readme = "README.md"
+keywords = ["ai", "agents", "jwt", "oidc", "authentication"]
+categories = ["authentication", "web-programming"]
+# throwaway keys used only by the tests
+exclude = ["tests/keys"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[dependencies]
+async-trait = "0.1"
+axum = { version = "0.8", default-features = false }
+ruxiq-serve = { version = "0.1.0", path = "../ruxiq-serve" }
+ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools" }
+jsonwebtoken = "9"
+reqwest = { version = "0.13.4", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["sync", "time", "macros"] }
+tracing = "0.1"
+
+[dev-dependencies]
+ruxiq-testkit = { path = "../ruxiq-testkit" }
+ruxiq-agent = { path = "../ruxiq-agent" }
+reqwest = { version = "0.13.4", features = ["json"] }
+axum = "0.8"
+tokio = { version = "1", features = ["full", "test-util"] }
+
+[lints]
+workspace = true

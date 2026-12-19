@@ -1,0 +1,194 @@
+pub mod ruxiq_store_postgres
+#[non_exhaustive] pub enum ruxiq_store_postgres::PgError
+pub ruxiq_store_postgres::PgError::Config(alloc::string::String)
+pub ruxiq_store_postgres::PgError::Database(alloc::string::String)
+impl core::convert::From<tokio_postgres::error::Error> for ruxiq_store_postgres::PgError
+pub fn ruxiq_store_postgres::PgError::from(tokio_postgres::error::Error) -> Self
+impl core::error::Error for ruxiq_store_postgres::PgError
+impl core::fmt::Debug for ruxiq_store_postgres::PgError
+pub fn ruxiq_store_postgres::PgError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_store_postgres::PgError
+pub fn ruxiq_store_postgres::PgError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_store_postgres::PgError
+impl core::marker::Freeze for ruxiq_store_postgres::PgError
+impl core::marker::Move for ruxiq_store_postgres::PgError
+impl core::marker::Send for ruxiq_store_postgres::PgError
+impl core::marker::Sync for ruxiq_store_postgres::PgError
+impl core::marker::Unpin for ruxiq_store_postgres::PgError
+impl core::marker::UnsafeUnpin for ruxiq_store_postgres::PgError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_store_postgres::PgError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_store_postgres::PgError
+pub struct ruxiq_store_postgres::PgGraphStore
+impl ruxiq_store_postgres::PgGraphStore
+pub fn ruxiq_store_postgres::PgGraphStore::tenant(self, impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_store_postgres::PgGraphStore
+pub fn ruxiq_store_postgres::PgGraphStore::clone(&self) -> Self
+impl ruxiq_rag::graph::persist::GraphStore for ruxiq_store_postgres::PgGraphStore
+pub fn ruxiq_store_postgres::PgGraphStore::delete_document<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_rag::error::Result<usize>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PgGraphStore::load<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_rag::error::Result<alloc::vec::Vec<ruxiq_rag::model::Chunk>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_store_postgres::PgGraphStore::save_document<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_rag::model::Chunk]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_rag::error::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_store_postgres::PgGraphStore
+impl core::marker::Freeze for ruxiq_store_postgres::PgGraphStore
+impl core::marker::Move for ruxiq_store_postgres::PgGraphStore
+impl core::marker::Send for ruxiq_store_postgres::PgGraphStore
+impl core::marker::Sync for ruxiq_store_postgres::PgGraphStore
+impl core::marker::Unpin for ruxiq_store_postgres::PgGraphStore
+impl core::marker::UnsafeUnpin for ruxiq_store_postgres::PgGraphStore
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_store_postgres::PgGraphStore
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_store_postgres::PgGraphStore
+pub struct ruxiq_store_postgres::PgKeywordIndex
+impl ruxiq_store_postgres::PgKeywordIndex
+pub fn ruxiq_store_postgres::PgKeywordIndex::language(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_store_postgres::PgKeywordIndex::tenant(self, impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_store_postgres::PgKeywordIndex
+pub fn ruxiq_store_postgres::PgKeywordIndex::clone(&self) -> Self
+impl ruxiq_rag::keyword::KeywordIndex for ruxiq_store_postgres::PgKeywordIndex
+pub fn ruxiq_store_postgres::PgKeywordIndex::count<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_rag::error::Result<usize>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_store_postgres::PgKeywordIndex::delete_document<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_rag::error::Result<usize>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PgKeywordIndex::replace_document<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_rag::model::Chunk]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_rag::error::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_store_postgres::PgKeywordIndex::search<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, usize, core::option::Option<&'life2 ruxiq_rag::filter::Filter>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_rag::error::Result<alloc::vec::Vec<ruxiq_rag::store::ScoredChunk>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_store_postgres::PgKeywordIndex
+impl core::marker::Freeze for ruxiq_store_postgres::PgKeywordIndex
+impl core::marker::Move for ruxiq_store_postgres::PgKeywordIndex
+impl core::marker::Send for ruxiq_store_postgres::PgKeywordIndex
+impl core::marker::Sync for ruxiq_store_postgres::PgKeywordIndex
+impl core::marker::Unpin for ruxiq_store_postgres::PgKeywordIndex
+impl core::marker::UnsafeUnpin for ruxiq_store_postgres::PgKeywordIndex
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_store_postgres::PgKeywordIndex
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_store_postgres::PgKeywordIndex
+pub struct ruxiq_store_postgres::PgVectorStore
+impl ruxiq_store_postgres::PgVectorStore
+pub fn ruxiq_store_postgres::PgVectorStore::collection(&self) -> &str
+pub fn ruxiq_store_postgres::PgVectorStore::tenant(self, impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_store_postgres::PgVectorStore
+pub fn ruxiq_store_postgres::PgVectorStore::clone(&self) -> Self
+impl ruxiq_rag::store::VectorStore for ruxiq_store_postgres::PgVectorStore
+pub fn ruxiq_store_postgres::PgVectorStore::chunk_ids<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_rag::error::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PgVectorStore::count<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_rag::error::Result<usize>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_store_postgres::PgVectorStore::delete_chunks<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 [alloc::string::String]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_rag::error::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PgVectorStore::delete_document<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_rag::error::Result<usize>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PgVectorStore::documents<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_rag::error::Result<alloc::vec::Vec<ruxiq_rag::store::StoredDocument>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_store_postgres::PgVectorStore::info<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_rag::error::Result<ruxiq_rag::store::StoreInfo>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_store_postgres::PgVectorStore::scan<'life0, 'life1, 'async_trait>(&'life0 self, core::option::Option<&'life1 str>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_rag::error::Result<ruxiq_rag::store::ScanPage>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PgVectorStore::search<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 [f32], usize, core::option::Option<&'life2 ruxiq_rag::filter::Filter>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_rag::error::Result<alloc::vec::Vec<ruxiq_rag::store::ScoredChunk>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_store_postgres::PgVectorStore::upsert<'life0, 'async_trait>(&'life0 self, alloc::vec::Vec<ruxiq_rag::model::EmbeddedChunk>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_rag::error::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl core::marker::Forget for ruxiq_store_postgres::PgVectorStore
+impl core::marker::Freeze for ruxiq_store_postgres::PgVectorStore
+impl core::marker::Move for ruxiq_store_postgres::PgVectorStore
+impl core::marker::Send for ruxiq_store_postgres::PgVectorStore
+impl core::marker::Sync for ruxiq_store_postgres::PgVectorStore
+impl core::marker::Unpin for ruxiq_store_postgres::PgVectorStore
+impl core::marker::UnsafeUnpin for ruxiq_store_postgres::PgVectorStore
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_store_postgres::PgVectorStore
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_store_postgres::PgVectorStore
+pub struct ruxiq_store_postgres::PostgresBuilder
+impl ruxiq_store_postgres::PostgresBuilder
+pub async fn ruxiq_store_postgres::PostgresBuilder::connect(self) -> core::result::Result<ruxiq_store_postgres::PostgresStore, ruxiq_store_postgres::PgError>
+pub fn ruxiq_store_postgres::PostgresBuilder::max_connections(self, usize) -> Self
+pub fn ruxiq_store_postgres::PostgresBuilder::root_certificates(self, impl core::convert::Into<alloc::vec::Vec<u8>>) -> Self
+pub fn ruxiq_store_postgres::PostgresBuilder::schema(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_store_postgres::PostgresBuilder::timeout(self, core::time::Duration) -> Self
+impl core::clone::Clone for ruxiq_store_postgres::PostgresBuilder
+pub fn ruxiq_store_postgres::PostgresBuilder::clone(&self) -> Self
+impl core::marker::Forget for ruxiq_store_postgres::PostgresBuilder
+impl core::marker::Freeze for ruxiq_store_postgres::PostgresBuilder
+impl core::marker::Move for ruxiq_store_postgres::PostgresBuilder
+impl core::marker::Send for ruxiq_store_postgres::PostgresBuilder
+impl core::marker::Sync for ruxiq_store_postgres::PostgresBuilder
+impl core::marker::Unpin for ruxiq_store_postgres::PostgresBuilder
+impl core::marker::UnsafeUnpin for ruxiq_store_postgres::PostgresBuilder
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_store_postgres::PostgresBuilder
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_store_postgres::PostgresBuilder
+pub struct ruxiq_store_postgres::PostgresStore
+impl ruxiq_store_postgres::PostgresStore
+pub fn ruxiq_store_postgres::PostgresStore::builder(impl core::convert::Into<alloc::string::String>) -> ruxiq_store_postgres::PostgresBuilder
+pub async fn ruxiq_store_postgres::PostgresStore::connect(&str) -> core::result::Result<Self, ruxiq_store_postgres::PgError>
+pub async fn ruxiq_store_postgres::PostgresStore::from_pool(deadpool_postgres::Pool) -> core::result::Result<Self, ruxiq_store_postgres::PgError>
+pub async fn ruxiq_store_postgres::PostgresStore::migrate(&self) -> core::result::Result<(), ruxiq_store_postgres::PgError>
+pub async fn ruxiq_store_postgres::PostgresStore::purge_expired_cache(&self) -> core::result::Result<u64, ruxiq_store_postgres::PgError>
+pub async fn ruxiq_store_postgres::PostgresStore::with_schema(&str, &str) -> core::result::Result<Self, ruxiq_store_postgres::PgError>
+impl ruxiq_store_postgres::PostgresStore
+pub fn ruxiq_store_postgres::PostgresStore::graph_chunks(&self, &str) -> core::result::Result<ruxiq_store_postgres::PgGraphStore, ruxiq_store_postgres::PgError>
+impl ruxiq_store_postgres::PostgresStore
+pub fn ruxiq_store_postgres::PostgresStore::keywords(&self, &str) -> core::result::Result<ruxiq_store_postgres::PgKeywordIndex, ruxiq_store_postgres::PgError>
+impl ruxiq_store_postgres::PostgresStore
+pub async fn ruxiq_store_postgres::PostgresStore::purge_rate_limits(&self, core::time::Duration) -> core::result::Result<u64, ruxiq_store_postgres::PgError>
+impl ruxiq_store_postgres::PostgresStore
+pub async fn ruxiq_store_postgres::PostgresStore::vectors(&self, &str) -> core::result::Result<ruxiq_store_postgres::PgVectorStore, ruxiq_store_postgres::PgError>
+impl core::clone::Clone for ruxiq_store_postgres::PostgresStore
+pub fn ruxiq_store_postgres::PostgresStore::clone(&self) -> Self
+impl ruxiq_a2a::store::TaskStore for ruxiq_store_postgres::PostgresStore
+pub fn ruxiq_store_postgres::PostgresStore::get_task<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_a2a::store::TaskRecord>, ruxiq_a2a::error::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::prune<'life0, 'async_trait>(&'life0 self, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<usize, ruxiq_a2a::error::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::put_context<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::state::RunState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_a2a::error::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::put_task<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_a2a::store::TaskRecord) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_a2a::error::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::take_context<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_agent::state::RunState>, ruxiq_a2a::error::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_agent::store::RunStore for ruxiq_store_postgres::PostgresStore
+pub fn ruxiq_store_postgres::PostgresStore::delete<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<bool, ruxiq_agent::error::AgentError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::list<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<alloc::string::String>, ruxiq_agent::error::AgentError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::load<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_agent::state::RunState>, ruxiq_agent::error::AgentError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::request_cancel<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<bool, ruxiq_agent::error::AgentError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::save<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::state::RunState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_agent::error::AgentError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::take_cancel_request<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<bool, ruxiq_agent::error::AgentError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_cache::cache::Cache for ruxiq_store_postgres::PostgresStore
+pub fn ruxiq_store_postgres::PostgresStore::get<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::option::Option<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::invalidate<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = bool> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::invalidate_prefix<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = usize> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::peek<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::option::Option<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::put<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, serde_json::value::Value, core::option::Option<core::time::Duration>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ()> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::stats(&self) -> ruxiq_cache::cache::CacheStats
+impl ruxiq_graph::checkpoint::CheckpointStore for ruxiq_store_postgres::PostgresStore
+pub fn ruxiq_store_postgres::PostgresStore::delete_after<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::checkpoint::ThreadKey, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<u64, ruxiq_graph::error::GraphError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::delete_thread<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::checkpoint::ThreadKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<bool, ruxiq_graph::error::GraphError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::get<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::checkpoint::ThreadKey, core::option::Option<&'life2 str>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_graph::checkpoint::Checkpoint>, ruxiq_graph::error::GraphError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::checkpoint::ThreadKey, core::option::Option<u64>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<ruxiq_graph::checkpoint::Checkpoint>, ruxiq_graph::error::GraphError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::put<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::checkpoint::ThreadKey, &'life2 ruxiq_graph::checkpoint::Checkpoint) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_graph::error::GraphError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::threads<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::checkpoint::ThreadKey, core::option::Option<&'life2 str>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<alloc::string::String>, ruxiq_graph::error::GraphError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_memory::store::MemoryStore for ruxiq_store_postgres::PostgresStore
+pub fn ruxiq_store_postgres::PostgresStore::get<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_memory::model::Memory>, ruxiq_memory::error::MemoryError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<ruxiq_memory::model::Memory>, ruxiq_memory::error::MemoryError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::list_scopes<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_memory::model::Scope]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<ruxiq_memory::model::Memory>, ruxiq_memory::error::MemoryError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::put<'life0, 'async_trait>(&'life0 self, ruxiq_memory::model::Memory) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_memory::error::MemoryError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::remove<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<bool, ruxiq_memory::error::MemoryError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_session::artifact::ArtifactStore for ruxiq_store_postgres::PostgresStore
+pub fn ruxiq_store_postgres::PostgresStore::delete<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::artifact::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<bool, ruxiq_session::error::SessionError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::artifact::ArtifactScope) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<alloc::string::String>, ruxiq_session::error::SessionError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::load<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::artifact::ArtifactScope, &'life2 str, core::option::Option<u64>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<(ruxiq_session::artifact::ArtifactInfo, ruxiq_session::artifact::Artifact)>, ruxiq_session::error::SessionError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::save<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 ruxiq_session::artifact::ArtifactScope, &'life2 str, &'life3 ruxiq_session::artifact::Artifact) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_session::artifact::ArtifactInfo, ruxiq_session::error::SessionError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::versions<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::artifact::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<ruxiq_session::artifact::ArtifactInfo>, ruxiq_session::error::SessionError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_session::store::SessionStore for ruxiq_store_postgres::PostgresStore
+pub fn ruxiq_store_postgres::PostgresStore::commit<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::session::SessionKey, ruxiq_session::session::Commit) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<u64, ruxiq_session::error::SessionError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::create<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::session::SessionKey, serde_json::map::Map<alloc::string::String, serde_json::value::Value>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_session::session::Session, ruxiq_session::error::SessionError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::delete<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::session::SessionKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<bool, ruxiq_session::error::SessionError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::get<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::session::SessionKey, core::option::Option<usize>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_session::session::Session>, ruxiq_session::error::SessionError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::session::SessionOwner) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<ruxiq_session::session::SessionInfo>, ruxiq_session::error::SessionError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_tools::limit::RateLimitBackend for ruxiq_store_postgres::PostgresStore
+pub fn ruxiq_store_postgres::PostgresStore::acquire<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::spec::RateLimit) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::limit::Admission, ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::breaker_allow<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::limit::BreakerConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::limit::Admission, ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::breaker_record<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::limit::Outcome, ruxiq_tools::limit::BreakerConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_worker::store::JobStore for ruxiq_store_postgres::PostgresStore
+pub fn ruxiq_store_postgres::PostgresStore::cancel<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<bool, ruxiq_worker::error::QueueError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::claim<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, u64, u64, ruxiq_worker::store::Eligible) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_worker::job::Job>, ruxiq_worker::error::QueueError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::complete<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, ruxiq_worker::job::JobResult, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<bool, ruxiq_worker::error::QueueError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::counts<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_worker::job::Counts, ruxiq_worker::error::QueueError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::enqueue<'life0, 'async_trait>(&'life0 self, ruxiq_worker::job::NewJob, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_worker::job::Job, ruxiq_worker::error::QueueError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::fail<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, &'life3 str, core::option::Option<u64>, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<bool, ruxiq_worker::error::QueueError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::finish_cancelled<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<bool, ruxiq_worker::error::QueueError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::get<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_worker::job::Job>, ruxiq_worker::error::QueueError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::heartbeat<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, u64, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_worker::job::Lease, ruxiq_worker::error::QueueError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::list<'life0, 'async_trait>(&'life0 self, core::option::Option<ruxiq_worker::job::JobStatus>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<ruxiq_worker::job::Job>, ruxiq_worker::error::QueueError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::purge<'life0, 'async_trait>(&'life0 self, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<usize, ruxiq_worker::error::QueueError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::release<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<bool, ruxiq_worker::error::QueueError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_workflow::store::StateStore for ruxiq_store_postgres::PostgresStore
+pub fn ruxiq_store_postgres::PostgresStore::list<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<alloc::string::String>, ruxiq_workflow::error::WorkflowError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::load<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_workflow::state::WorkflowState>, ruxiq_workflow::error::WorkflowError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_store_postgres::PostgresStore::save<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_workflow::state::WorkflowState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_workflow::error::WorkflowError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_store_postgres::PostgresStore
+impl core::marker::Freeze for ruxiq_store_postgres::PostgresStore
+impl core::marker::Move for ruxiq_store_postgres::PostgresStore
+impl core::marker::Send for ruxiq_store_postgres::PostgresStore
+impl core::marker::Sync for ruxiq_store_postgres::PostgresStore
+impl core::marker::Unpin for ruxiq_store_postgres::PostgresStore
+impl core::marker::UnsafeUnpin for ruxiq_store_postgres::PostgresStore
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_store_postgres::PostgresStore
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_store_postgres::PostgresStore

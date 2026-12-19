@@ -1,0 +1,34 @@
+[package]
+name = "ruxiq-multi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Multi-agent patterns for Ruxiq: handoff, delegation, routing and shared state."
+readme = "README.md"
+keywords = ["ai", "agents", "llm", "multi-agent", "handoff"]
+categories = ["asynchronous", "development-tools"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[dependencies]
+async-trait = "0.1"
+ruxiq-agent = { version = "0.1.0", path = "../ruxiq-agent" }
+ruxiq-models = { version = "0.1.0", path = "../ruxiq-models", default-features = false }
+ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools" }
+futures-util = "0.3"
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+tracing = "0.1"
+
+[dev-dependencies]
+ruxiq-testkit = { path = "../ruxiq-testkit" }
+tokio = { version = "1", features = ["full", "test-util"] }
+
+[lints]
+workspace = true

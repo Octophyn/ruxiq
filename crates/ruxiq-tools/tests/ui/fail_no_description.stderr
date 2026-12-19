@@ -1,0 +1,5 @@
+error: a tool needs a description for the model: add a doc comment or `#[tool(description = "...")]`
+ --> tests/ui/fail_no_description.rs:2:10
+  |
+2 | async fn secret(x: u32) -> u32 {
+  |          ^^^^^^

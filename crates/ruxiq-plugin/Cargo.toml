@@ -1,0 +1,35 @@
+[package]
+name = "ruxiq-plugin"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Plugins for Ruxiq, including sandboxed process plugins."
+readme = "README.md"
+keywords = ["ai", "agents", "llm", "plugin", "sandbox"]
+categories = ["asynchronous", "development-tools"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[dependencies]
+async-trait = "0.1"
+ruxiq-agent = { version = "0.1.0", path = "../ruxiq-agent" }
+ruxiq-mcp = { version = "0.1.0", path = "../ruxiq-mcp" }
+ruxiq-models = { version = "0.1.0", path = "../ruxiq-models", default-features = false }
+ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools", features = ["code"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros", "fs"] }
+toml = "1"
+tracing = "0.1"
+
+[dev-dependencies]
+ruxiq-testkit = { path = "../ruxiq-testkit" }
+tempfile = "3"
+tokio = { version = "1", features = ["full", "test-util"] }
+
+[lints]
+workspace = true

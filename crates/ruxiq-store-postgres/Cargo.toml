@@ -1,0 +1,54 @@
+[package]
+name = "ruxiq-store-postgres"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "PostgreSQL backends for Ruxiq: run store, memory store, job queue, workflow state, graph checkpoints, sessions, artifacts, cache, vectors (pgvector), full-text search, shareable between many processes and hosts."
+readme = "README.md"
+keywords = ["ai", "agents", "llm", "postgres", "pgvector"]
+categories = ["database", "asynchronous"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = []
+# `TaskStore` for `ruxiq-a2a` servers
+a2a = ["dep:ruxiq-a2a"]
+# pgvector `VectorStore`, full-text `KeywordIndex` and entity-graph `GraphStore` for `ruxiq-rag`
+rag = ["dep:ruxiq-rag"]
+
+[dependencies]
+async-trait = "0.1"
+ruxiq-a2a = { version = "0.1.0", path = "../ruxiq-a2a", optional = true }
+ruxiq-agent = { version = "0.1.0", path = "../ruxiq-agent" }
+ruxiq-cache = { version = "0.1.0", path = "../ruxiq-cache" }
+ruxiq-graph = { version = "0.1.0", path = "../ruxiq-graph" }
+ruxiq-rag = { version = "0.1.0", path = "../ruxiq-rag", default-features = false, optional = true }
+ruxiq-memory = { version = "0.1.0", path = "../ruxiq-memory", default-features = false }
+ruxiq-session = { version = "0.1.0", path = "../ruxiq-session" }
+ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools" }
+ruxiq-worker = { version = "0.1.0", path = "../ruxiq-worker", default-features = false }
+ruxiq-workflow = { version = "0.1.0", path = "../ruxiq-workflow" }
+deadpool-postgres = "0.14"
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "std", "tls12"] }
+rustls-native-certs = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+tokio-postgres = { version = "0.7", features = ["with-serde_json-1"] }
+tokio-postgres-rustls = { version = "0.14", default-features = false, features = ["aws-lc-rs"] }
+tracing = "0.1"
+
+[dev-dependencies]
+ruxiq-testkit = { path = "../ruxiq-testkit", features = ["a2a", "cache", "graph", "jobs", "memory", "rag", "runs", "sessions", "tools", "workflow"] }
+tokio = { version = "1", features = ["full", "test-util"] }
+async-trait = "0.1"
+ruxiq-models = { path = "../ruxiq-models", default-features = false }
+serde_json = "1"
+
+[lints]
+workspace = true

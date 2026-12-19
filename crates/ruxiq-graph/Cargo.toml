@@ -1,0 +1,50 @@
+[package]
+name = "ruxiq-graph"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Stateful agent graphs for Ruxiq: typed state with reducers, cycles, checkpoints, interrupts, time travel and streaming."
+readme = "README.md"
+keywords = ["ai", "agents", "llm", "graph", "workflow"]
+categories = ["asynchronous", "development-tools"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = []
+# `SqliteCheckpoints`
+sqlite = ["dep:rusqlite"]
+# long-term memory through `NodeCtx::memory`
+memory = ["dep:ruxiq-memory"]
+
+[dependencies]
+async-trait = "0.1"
+ruxiq-agent = { version = "0.1.0", path = "../ruxiq-agent" }
+ruxiq-macros = { version = "0.1.0", path = "../ruxiq-macros" }
+ruxiq-memory = { version = "0.1.0", path = "../ruxiq-memory", default-features = false, optional = true }
+ruxiq-models = { version = "0.1.0", path = "../ruxiq-models", default-features = false }
+ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools" }
+futures-util = "0.3"
+rusqlite = { version = "0.41.1", features = ["bundled"], optional = true }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+tracing = "0.1"
+
+[dev-dependencies]
+ruxiq-testkit = { path = "../ruxiq-testkit", features = ["graph"] }
+tempfile = "3"
+trybuild = "1"
+tokio = { version = "1", features = ["full", "test-util"] }
+
+[[example]]
+name = "graph_memory"
+required-features = ["memory"]
+
+[lints]
+workspace = true

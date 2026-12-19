@@ -1,0 +1,345 @@
+pub mod ruxiq_plan
+#[non_exhaustive] pub enum ruxiq_plan::ExecutionStatus
+pub ruxiq_plan::ExecutionStatus::BudgetExceeded
+pub ruxiq_plan::ExecutionStatus::BudgetExceeded::reason: alloc::string::String
+pub ruxiq_plan::ExecutionStatus::Cancelled
+pub ruxiq_plan::ExecutionStatus::Completed
+pub ruxiq_plan::ExecutionStatus::Failed
+pub ruxiq_plan::ExecutionStatus::Failed::reason: alloc::string::String
+impl core::clone::Clone for ruxiq_plan::ExecutionStatus
+pub fn ruxiq_plan::ExecutionStatus::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_plan::ExecutionStatus
+pub fn ruxiq_plan::ExecutionStatus::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_plan::ExecutionStatus
+pub fn ruxiq_plan::ExecutionStatus::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_plan::ExecutionStatus
+impl serde_core::ser::Serialize for ruxiq_plan::ExecutionStatus
+pub fn ruxiq_plan::ExecutionStatus::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_plan::ExecutionStatus
+impl core::marker::Freeze for ruxiq_plan::ExecutionStatus
+impl core::marker::Move for ruxiq_plan::ExecutionStatus
+impl core::marker::Send for ruxiq_plan::ExecutionStatus
+impl core::marker::Sync for ruxiq_plan::ExecutionStatus
+impl core::marker::Unpin for ruxiq_plan::ExecutionStatus
+impl core::marker::UnsafeUnpin for ruxiq_plan::ExecutionStatus
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_plan::ExecutionStatus
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_plan::ExecutionStatus
+#[non_exhaustive] pub enum ruxiq_plan::PlanError
+pub ruxiq_plan::PlanError::Invalid(alloc::string::String)
+pub ruxiq_plan::PlanError::OverBudget(alloc::string::String)
+pub ruxiq_plan::PlanError::Planner(alloc::string::String)
+pub ruxiq_plan::PlanError::Setup(alloc::string::String)
+impl core::error::Error for ruxiq_plan::PlanError
+impl core::fmt::Debug for ruxiq_plan::PlanError
+pub fn ruxiq_plan::PlanError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_plan::PlanError
+pub fn ruxiq_plan::PlanError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_plan::PlanError
+impl core::marker::Freeze for ruxiq_plan::PlanError
+impl core::marker::Move for ruxiq_plan::PlanError
+impl core::marker::Send for ruxiq_plan::PlanError
+impl core::marker::Sync for ruxiq_plan::PlanError
+impl core::marker::Unpin for ruxiq_plan::PlanError
+impl core::marker::UnsafeUnpin for ruxiq_plan::PlanError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_plan::PlanError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_plan::PlanError
+#[non_exhaustive] pub enum ruxiq_plan::TaskStatus
+pub ruxiq_plan::TaskStatus::Done
+pub ruxiq_plan::TaskStatus::Failed
+pub ruxiq_plan::TaskStatus::Failed::error: alloc::string::String
+pub ruxiq_plan::TaskStatus::Skipped
+pub ruxiq_plan::TaskStatus::Skipped::reason: alloc::string::String
+impl core::clone::Clone for ruxiq_plan::TaskStatus
+pub fn ruxiq_plan::TaskStatus::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_plan::TaskStatus
+pub fn ruxiq_plan::TaskStatus::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_plan::TaskStatus
+pub fn ruxiq_plan::TaskStatus::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_plan::TaskStatus
+impl serde_core::ser::Serialize for ruxiq_plan::TaskStatus
+pub fn ruxiq_plan::TaskStatus::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_plan::TaskStatus
+impl core::marker::Freeze for ruxiq_plan::TaskStatus
+impl core::marker::Move for ruxiq_plan::TaskStatus
+impl core::marker::Send for ruxiq_plan::TaskStatus
+impl core::marker::Sync for ruxiq_plan::TaskStatus
+impl core::marker::Unpin for ruxiq_plan::TaskStatus
+impl core::marker::UnsafeUnpin for ruxiq_plan::TaskStatus
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_plan::TaskStatus
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_plan::TaskStatus
+pub struct ruxiq_plan::Budget
+pub ruxiq_plan::Budget::max_cost: core::option::Option<f64>
+pub ruxiq_plan::Budget::max_secs: core::option::Option<f64>
+pub ruxiq_plan::Budget::max_tokens: core::option::Option<u64>
+pub ruxiq_plan::Budget::price_per_1k_tokens: f64
+impl ruxiq_plan::Budget
+pub fn ruxiq_plan::Budget::allows(&self, &ruxiq_plan::Estimate) -> bool
+pub fn ruxiq_plan::Budget::cost(self, f64, f64) -> Self
+pub fn ruxiq_plan::Budget::new() -> Self
+pub fn ruxiq_plan::Budget::secs(self, f64) -> Self
+pub fn ruxiq_plan::Budget::tokens(self, u64) -> Self
+impl core::clone::Clone for ruxiq_plan::Budget
+pub fn ruxiq_plan::Budget::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_plan::Budget
+pub fn ruxiq_plan::Budget::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_plan::Budget
+pub fn ruxiq_plan::Budget::default() -> Self
+impl core::fmt::Debug for ruxiq_plan::Budget
+pub fn ruxiq_plan::Budget::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_plan::Budget
+impl core::marker::StructuralPartialEq for ruxiq_plan::Budget
+impl core::marker::Forget for ruxiq_plan::Budget
+impl core::marker::Freeze for ruxiq_plan::Budget
+impl core::marker::Move for ruxiq_plan::Budget
+impl core::marker::Send for ruxiq_plan::Budget
+impl core::marker::Sync for ruxiq_plan::Budget
+impl core::marker::Unpin for ruxiq_plan::Budget
+impl core::marker::UnsafeUnpin for ruxiq_plan::Budget
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_plan::Budget
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_plan::Budget
+pub struct ruxiq_plan::Estimate
+pub ruxiq_plan::Estimate::cost: f64
+pub ruxiq_plan::Estimate::secs: f64
+pub ruxiq_plan::Estimate::tokens: u64
+impl core::clone::Clone for ruxiq_plan::Estimate
+pub fn ruxiq_plan::Estimate::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_plan::Estimate
+pub fn ruxiq_plan::Estimate::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_plan::Estimate
+pub fn ruxiq_plan::Estimate::default() -> Self
+impl core::fmt::Debug for ruxiq_plan::Estimate
+pub fn ruxiq_plan::Estimate::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_plan::Estimate
+impl core::marker::StructuralPartialEq for ruxiq_plan::Estimate
+impl serde_core::ser::Serialize for ruxiq_plan::Estimate
+pub fn ruxiq_plan::Estimate::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_plan::Estimate
+impl core::marker::Freeze for ruxiq_plan::Estimate
+impl core::marker::Move for ruxiq_plan::Estimate
+impl core::marker::Send for ruxiq_plan::Estimate
+impl core::marker::Sync for ruxiq_plan::Estimate
+impl core::marker::Unpin for ruxiq_plan::Estimate
+impl core::marker::UnsafeUnpin for ruxiq_plan::Estimate
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_plan::Estimate
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_plan::Estimate
+pub struct ruxiq_plan::ExecutionReport
+pub ruxiq_plan::ExecutionReport::answer: core::option::Option<alloc::string::String>
+pub ruxiq_plan::ExecutionReport::dropped: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_plan::ExecutionReport::elapsed: core::time::Duration
+pub ruxiq_plan::ExecutionReport::goal: alloc::string::String
+pub ruxiq_plan::ExecutionReport::replans: usize
+pub ruxiq_plan::ExecutionReport::status: ruxiq_plan::ExecutionStatus
+pub ruxiq_plan::ExecutionReport::tasks: alloc::vec::Vec<ruxiq_plan::TaskRecord>
+pub ruxiq_plan::ExecutionReport::tokens: u64
+impl ruxiq_plan::ExecutionReport
+pub fn ruxiq_plan::ExecutionReport::is_completed(&self) -> bool
+pub fn ruxiq_plan::ExecutionReport::task(&self, &str) -> core::option::Option<&ruxiq_plan::TaskRecord>
+impl core::clone::Clone for ruxiq_plan::ExecutionReport
+pub fn ruxiq_plan::ExecutionReport::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_plan::ExecutionReport
+pub fn ruxiq_plan::ExecutionReport::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_plan::ExecutionReport
+impl core::marker::Freeze for ruxiq_plan::ExecutionReport
+impl core::marker::Move for ruxiq_plan::ExecutionReport
+impl core::marker::Send for ruxiq_plan::ExecutionReport
+impl core::marker::Sync for ruxiq_plan::ExecutionReport
+impl core::marker::Unpin for ruxiq_plan::ExecutionReport
+impl core::marker::UnsafeUnpin for ruxiq_plan::ExecutionReport
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_plan::ExecutionReport
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_plan::ExecutionReport
+pub struct ruxiq_plan::Executor
+impl ruxiq_plan::Executor
+pub fn ruxiq_plan::Executor::budget(self, ruxiq_plan::Budget) -> Self
+pub async fn ruxiq_plan::Executor::execute(&self, ruxiq_plan::Plan, ruxiq_agent::agent::RunOptions) -> ruxiq_plan::Result<ruxiq_plan::ExecutionReport>
+pub fn ruxiq_plan::Executor::max_parallel(self, usize) -> Self
+pub fn ruxiq_plan::Executor::max_replans(self, usize) -> Self
+pub fn ruxiq_plan::Executor::new() -> Self
+pub fn ruxiq_plan::Executor::planner(self, alloc::rcs::arc::Arc<dyn ruxiq_plan::Planner>) -> Self
+pub async fn ruxiq_plan::Executor::run_goal(&self, &str, &dyn ruxiq_plan::Planner) -> ruxiq_plan::Result<ruxiq_plan::ExecutionReport>
+pub fn ruxiq_plan::Executor::synthesizer(self, alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>) -> Self
+pub fn ruxiq_plan::Executor::worker(self, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>) -> Self
+impl core::default::Default for ruxiq_plan::Executor
+pub fn ruxiq_plan::Executor::default() -> Self
+impl core::marker::Forget for ruxiq_plan::Executor
+impl core::marker::Freeze for ruxiq_plan::Executor
+impl core::marker::Move for ruxiq_plan::Executor
+impl core::marker::Send for ruxiq_plan::Executor
+impl core::marker::Sync for ruxiq_plan::Executor
+impl core::marker::Unpin for ruxiq_plan::Executor
+impl core::marker::UnsafeUnpin for ruxiq_plan::Executor
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_plan::Executor
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_plan::Executor
+pub struct ruxiq_plan::Fit
+pub ruxiq_plan::Fit::dropped: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_plan::Fit::estimate: ruxiq_plan::Estimate
+pub ruxiq_plan::Fit::plan: ruxiq_plan::Plan
+impl core::clone::Clone for ruxiq_plan::Fit
+pub fn ruxiq_plan::Fit::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_plan::Fit
+pub fn ruxiq_plan::Fit::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_plan::Fit
+pub fn ruxiq_plan::Fit::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_plan::Fit
+impl core::marker::Forget for ruxiq_plan::Fit
+impl core::marker::Freeze for ruxiq_plan::Fit
+impl core::marker::Move for ruxiq_plan::Fit
+impl core::marker::Send for ruxiq_plan::Fit
+impl core::marker::Sync for ruxiq_plan::Fit
+impl core::marker::Unpin for ruxiq_plan::Fit
+impl core::marker::UnsafeUnpin for ruxiq_plan::Fit
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_plan::Fit
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_plan::Fit
+pub struct ruxiq_plan::LlmPlanner
+impl ruxiq_plan::LlmPlanner
+pub fn ruxiq_plan::LlmPlanner::assignee(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_plan::LlmPlanner::hierarchical(self, usize) -> Self
+pub fn ruxiq_plan::LlmPlanner::max_tasks(self, usize) -> Self
+pub fn ruxiq_plan::LlmPlanner::new(alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>) -> Self
+pub fn ruxiq_plan::LlmPlanner::repairs(self, usize) -> Self
+impl ruxiq_plan::Planner for ruxiq_plan::LlmPlanner
+pub fn ruxiq_plan::LlmPlanner::plan<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_plan::Result<ruxiq_plan::Plan>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_plan::LlmPlanner::replan<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_plan::ReplanInput) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_plan::Result<alloc::vec::Vec<ruxiq_plan::Task>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_plan::LlmPlanner
+impl core::marker::Freeze for ruxiq_plan::LlmPlanner
+impl core::marker::Move for ruxiq_plan::LlmPlanner
+impl core::marker::Send for ruxiq_plan::LlmPlanner
+impl core::marker::Sync for ruxiq_plan::LlmPlanner
+impl core::marker::Unpin for ruxiq_plan::LlmPlanner
+impl core::marker::UnsafeUnpin for ruxiq_plan::LlmPlanner
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_plan::LlmPlanner
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_plan::LlmPlanner
+pub struct ruxiq_plan::Plan
+pub ruxiq_plan::Plan::goal: alloc::string::String
+pub ruxiq_plan::Plan::tasks: alloc::vec::Vec<ruxiq_plan::Task>
+impl ruxiq_plan::Plan
+pub fn ruxiq_plan::Plan::critical_path(&self) -> (alloc::vec::Vec<alloc::string::String>, f64)
+pub fn ruxiq_plan::Plan::downstream_of(&self, &str) -> alloc::collections::btree::set::BTreeSet<alloc::string::String>
+pub fn ruxiq_plan::Plan::estimate(&self, usize, f64) -> ruxiq_plan::Estimate
+pub fn ruxiq_plan::Plan::fit(&self, &ruxiq_plan::Budget, usize) -> ruxiq_plan::Result<ruxiq_plan::Fit>
+pub fn ruxiq_plan::Plan::levels(&self) -> alloc::vec::Vec<alloc::vec::Vec<alloc::string::String>>
+pub fn ruxiq_plan::Plan::new(impl core::convert::Into<alloc::string::String>, alloc::vec::Vec<ruxiq_plan::Task>) -> Self
+pub fn ruxiq_plan::Plan::order(&self) -> alloc::vec::Vec<alloc::string::String>
+pub fn ruxiq_plan::Plan::task(&self, &str) -> core::option::Option<&ruxiq_plan::Task>
+pub fn ruxiq_plan::Plan::validate(&self, usize) -> ruxiq_plan::Result<()>
+pub fn ruxiq_plan::Plan::validate_with(&self, usize, &alloc::collections::btree::set::BTreeSet<alloc::string::String>) -> ruxiq_plan::Result<()>
+impl core::clone::Clone for ruxiq_plan::Plan
+pub fn ruxiq_plan::Plan::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_plan::Plan
+pub fn ruxiq_plan::Plan::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_plan::Plan
+pub fn ruxiq_plan::Plan::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_plan::Plan
+impl serde_core::ser::Serialize for ruxiq_plan::Plan
+pub fn ruxiq_plan::Plan::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_plan::Plan
+pub fn ruxiq_plan::Plan::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_plan::Plan
+impl core::marker::Freeze for ruxiq_plan::Plan
+impl core::marker::Move for ruxiq_plan::Plan
+impl core::marker::Send for ruxiq_plan::Plan
+impl core::marker::Sync for ruxiq_plan::Plan
+impl core::marker::Unpin for ruxiq_plan::Plan
+impl core::marker::UnsafeUnpin for ruxiq_plan::Plan
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_plan::Plan
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_plan::Plan
+pub struct ruxiq_plan::ReplanInput
+pub ruxiq_plan::ReplanInput::completed: alloc::vec::Vec<(alloc::string::String, alloc::string::String, alloc::string::String)>
+pub ruxiq_plan::ReplanInput::error: alloc::string::String
+pub ruxiq_plan::ReplanInput::failed: ruxiq_plan::Task
+pub ruxiq_plan::ReplanInput::goal: alloc::string::String
+pub ruxiq_plan::ReplanInput::remaining: alloc::vec::Vec<ruxiq_plan::Task>
+impl core::clone::Clone for ruxiq_plan::ReplanInput
+pub fn ruxiq_plan::ReplanInput::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_plan::ReplanInput
+pub fn ruxiq_plan::ReplanInput::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_plan::ReplanInput
+impl core::marker::Freeze for ruxiq_plan::ReplanInput
+impl core::marker::Move for ruxiq_plan::ReplanInput
+impl core::marker::Send for ruxiq_plan::ReplanInput
+impl core::marker::Sync for ruxiq_plan::ReplanInput
+impl core::marker::Unpin for ruxiq_plan::ReplanInput
+impl core::marker::UnsafeUnpin for ruxiq_plan::ReplanInput
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_plan::ReplanInput
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_plan::ReplanInput
+pub struct ruxiq_plan::StaticPlanner(pub ruxiq_plan::Plan)
+impl ruxiq_plan::Planner for ruxiq_plan::StaticPlanner
+pub fn ruxiq_plan::StaticPlanner::plan<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_plan::Result<ruxiq_plan::Plan>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_plan::StaticPlanner::replan<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_plan::ReplanInput) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_plan::Result<alloc::vec::Vec<ruxiq_plan::Task>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_plan::StaticPlanner
+impl core::marker::Freeze for ruxiq_plan::StaticPlanner
+impl core::marker::Move for ruxiq_plan::StaticPlanner
+impl core::marker::Send for ruxiq_plan::StaticPlanner
+impl core::marker::Sync for ruxiq_plan::StaticPlanner
+impl core::marker::Unpin for ruxiq_plan::StaticPlanner
+impl core::marker::UnsafeUnpin for ruxiq_plan::StaticPlanner
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_plan::StaticPlanner
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_plan::StaticPlanner
+pub struct ruxiq_plan::Task
+pub ruxiq_plan::Task::assignee: core::option::Option<alloc::string::String>
+pub ruxiq_plan::Task::complex: bool
+pub ruxiq_plan::Task::depends_on: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_plan::Task::description: alloc::string::String
+pub ruxiq_plan::Task::est_secs: f64
+pub ruxiq_plan::Task::est_tokens: u64
+pub ruxiq_plan::Task::id: alloc::string::String
+pub ruxiq_plan::Task::optional: bool
+pub ruxiq_plan::Task::priority: u32
+impl ruxiq_plan::Task
+pub fn ruxiq_plan::Task::after(self, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
+pub fn ruxiq_plan::Task::assignee(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_plan::Task::estimate(self, u64, f64) -> Self
+pub fn ruxiq_plan::Task::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_plan::Task::optional(self, u32) -> Self
+impl core::clone::Clone for ruxiq_plan::Task
+pub fn ruxiq_plan::Task::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_plan::Task
+pub fn ruxiq_plan::Task::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_plan::Task
+pub fn ruxiq_plan::Task::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_plan::Task
+impl serde_core::ser::Serialize for ruxiq_plan::Task
+pub fn ruxiq_plan::Task::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_plan::Task
+pub fn ruxiq_plan::Task::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_plan::Task
+impl core::marker::Freeze for ruxiq_plan::Task
+impl core::marker::Move for ruxiq_plan::Task
+impl core::marker::Send for ruxiq_plan::Task
+impl core::marker::Sync for ruxiq_plan::Task
+impl core::marker::Unpin for ruxiq_plan::Task
+impl core::marker::UnsafeUnpin for ruxiq_plan::Task
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_plan::Task
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_plan::Task
+pub struct ruxiq_plan::TaskRecord
+pub ruxiq_plan::TaskRecord::assignee: alloc::string::String
+pub ruxiq_plan::TaskRecord::description: alloc::string::String
+pub ruxiq_plan::TaskRecord::id: alloc::string::String
+pub ruxiq_plan::TaskRecord::result: core::option::Option<alloc::string::String>
+pub ruxiq_plan::TaskRecord::secs: f64
+pub ruxiq_plan::TaskRecord::status: ruxiq_plan::TaskStatus
+pub ruxiq_plan::TaskRecord::tokens: u64
+impl core::clone::Clone for ruxiq_plan::TaskRecord
+pub fn ruxiq_plan::TaskRecord::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_plan::TaskRecord
+pub fn ruxiq_plan::TaskRecord::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl serde_core::ser::Serialize for ruxiq_plan::TaskRecord
+pub fn ruxiq_plan::TaskRecord::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_plan::TaskRecord
+impl core::marker::Freeze for ruxiq_plan::TaskRecord
+impl core::marker::Move for ruxiq_plan::TaskRecord
+impl core::marker::Send for ruxiq_plan::TaskRecord
+impl core::marker::Sync for ruxiq_plan::TaskRecord
+impl core::marker::Unpin for ruxiq_plan::TaskRecord
+impl core::marker::UnsafeUnpin for ruxiq_plan::TaskRecord
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_plan::TaskRecord
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_plan::TaskRecord
+pub trait ruxiq_plan::Planner: core::marker::Send + core::marker::Sync
+pub fn ruxiq_plan::Planner::plan<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_plan::Result<ruxiq_plan::Plan>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_plan::Planner::replan<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_plan::ReplanInput) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_plan::Result<alloc::vec::Vec<ruxiq_plan::Task>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_plan::Planner for ruxiq_plan::LlmPlanner
+pub fn ruxiq_plan::LlmPlanner::plan<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_plan::Result<ruxiq_plan::Plan>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_plan::LlmPlanner::replan<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_plan::ReplanInput) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_plan::Result<alloc::vec::Vec<ruxiq_plan::Task>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_plan::Planner for ruxiq_plan::StaticPlanner
+pub fn ruxiq_plan::StaticPlanner::plan<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_plan::Result<ruxiq_plan::Plan>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_plan::StaticPlanner::replan<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_plan::ReplanInput) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_plan::Result<alloc::vec::Vec<ruxiq_plan::Task>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub type ruxiq_plan::Result<T> = core::result::Result<T, ruxiq_plan::PlanError>

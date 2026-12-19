@@ -1,0 +1,1204 @@
+pub mod ruxiq_config
+pub mod ruxiq_config::template
+pub fn ruxiq_config::template::condition(&str, &serde_json::value::Value) -> bool
+pub fn ruxiq_config::template::lookup<'a>(&'a serde_json::value::Value, &str) -> core::option::Option<&'a serde_json::value::Value>
+pub fn ruxiq_config::template::render_lossy(&str, &serde_json::value::Value) -> alloc::string::String
+pub fn ruxiq_config::template::render_str(&str, &serde_json::value::Value) -> core::result::Result<serde_json::value::Value, alloc::string::String>
+pub fn ruxiq_config::template::render_value(&serde_json::value::Value, &serde_json::value::Value) -> core::result::Result<serde_json::value::Value, alloc::string::String>
+#[non_exhaustive] pub enum ruxiq_config::ConfigError
+pub ruxiq_config::ConfigError::Build
+pub ruxiq_config::ConfigError::Build::message: alloc::string::String
+pub ruxiq_config::ConfigError::Build::what: alloc::string::String
+pub ruxiq_config::ConfigError::Invalid
+pub ruxiq_config::ConfigError::Invalid::message: alloc::string::String
+pub ruxiq_config::ConfigError::Invalid::path: alloc::string::String
+pub ruxiq_config::ConfigError::Io
+pub ruxiq_config::ConfigError::Io::message: alloc::string::String
+pub ruxiq_config::ConfigError::Io::path: alloc::string::String
+pub ruxiq_config::ConfigError::MissingEnv(alloc::string::String)
+pub ruxiq_config::ConfigError::Parse
+pub ruxiq_config::ConfigError::Parse::message: alloc::string::String
+pub ruxiq_config::ConfigError::Parse::source_name: alloc::string::String
+pub ruxiq_config::ConfigError::Unresolved(alloc::string::String)
+impl core::error::Error for ruxiq_config::ConfigError
+impl core::fmt::Debug for ruxiq_config::ConfigError
+pub fn ruxiq_config::ConfigError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_config::ConfigError
+pub fn ruxiq_config::ConfigError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_config::ConfigError
+impl core::marker::Freeze for ruxiq_config::ConfigError
+impl core::marker::Move for ruxiq_config::ConfigError
+impl core::marker::Send for ruxiq_config::ConfigError
+impl core::marker::Sync for ruxiq_config::ConfigError
+impl core::marker::Unpin for ruxiq_config::ConfigError
+impl core::marker::UnsafeUnpin for ruxiq_config::ConfigError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::ConfigError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::ConfigError
+pub enum ruxiq_config::Format
+pub ruxiq_config::Format::Json
+pub ruxiq_config::Format::Toml
+pub ruxiq_config::Format::Yaml
+impl ruxiq_config::Format
+pub fn ruxiq_config::Format::from_path(&std::path::Path) -> core::option::Option<Self>
+impl core::clone::Clone for ruxiq_config::Format
+pub fn ruxiq_config::Format::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_config::Format
+impl core::cmp::PartialEq for ruxiq_config::Format
+pub fn ruxiq_config::Format::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_config::Format
+pub fn ruxiq_config::Format::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_config::Format
+impl core::marker::StructuralPartialEq for ruxiq_config::Format
+impl core::marker::Forget for ruxiq_config::Format
+impl core::marker::Freeze for ruxiq_config::Format
+impl core::marker::Move for ruxiq_config::Format
+impl core::marker::Send for ruxiq_config::Format
+impl core::marker::Sync for ruxiq_config::Format
+impl core::marker::Unpin for ruxiq_config::Format
+impl core::marker::UnsafeUnpin for ruxiq_config::Format
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::Format
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::Format
+pub enum ruxiq_config::OneOrMany
+pub ruxiq_config::OneOrMany::Many(alloc::vec::Vec<alloc::string::String>)
+pub ruxiq_config::OneOrMany::One(alloc::string::String)
+impl ruxiq_config::OneOrMany
+pub fn ruxiq_config::OneOrMany::names(&self) -> alloc::vec::Vec<alloc::string::String>
+impl core::clone::Clone for ruxiq_config::OneOrMany
+pub fn ruxiq_config::OneOrMany::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_config::OneOrMany
+pub fn ruxiq_config::OneOrMany::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_config::OneOrMany
+pub fn ruxiq_config::OneOrMany::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_config::OneOrMany
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::OneOrMany
+pub fn ruxiq_config::OneOrMany::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::OneOrMany
+impl core::marker::Freeze for ruxiq_config::OneOrMany
+impl core::marker::Move for ruxiq_config::OneOrMany
+impl core::marker::Send for ruxiq_config::OneOrMany
+impl core::marker::Sync for ruxiq_config::OneOrMany
+impl core::marker::Unpin for ruxiq_config::OneOrMany
+impl core::marker::UnsafeUnpin for ruxiq_config::OneOrMany
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::OneOrMany
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::OneOrMany
+pub struct ruxiq_config::AgentMemorySpec
+pub ruxiq_config::AgentMemorySpec::limit: core::option::Option<usize>
+pub ruxiq_config::AgentMemorySpec::recall: bool
+pub ruxiq_config::AgentMemorySpec::tools: bool
+impl core::clone::Clone for ruxiq_config::AgentMemorySpec
+pub fn ruxiq_config::AgentMemorySpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::AgentMemorySpec
+pub fn ruxiq_config::AgentMemorySpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::AgentMemorySpec
+pub fn ruxiq_config::AgentMemorySpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::AgentMemorySpec
+impl core::marker::Freeze for ruxiq_config::AgentMemorySpec
+impl core::marker::Move for ruxiq_config::AgentMemorySpec
+impl core::marker::Send for ruxiq_config::AgentMemorySpec
+impl core::marker::Sync for ruxiq_config::AgentMemorySpec
+impl core::marker::Unpin for ruxiq_config::AgentMemorySpec
+impl core::marker::UnsafeUnpin for ruxiq_config::AgentMemorySpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::AgentMemorySpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::AgentMemorySpec
+pub struct ruxiq_config::AgentSpec
+pub ruxiq_config::AgentSpec::approval: ruxiq_config::ApprovalSpec
+pub ruxiq_config::AgentSpec::artifacts: bool
+pub ruxiq_config::AgentSpec::cache: core::option::Option<ruxiq_config::CacheSpec>
+pub ruxiq_config::AgentSpec::context: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::AgentSpec::guards: ruxiq_config::GuardsSpec
+pub ruxiq_config::AgentSpec::hooks: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::AgentSpec::knowledge: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::AgentSpec::limits: ruxiq_config::LimitsSpec
+pub ruxiq_config::AgentSpec::memory: core::option::Option<ruxiq_config::AgentMemorySpec>
+pub ruxiq_config::AgentSpec::model: ruxiq_config::ModelSpec
+pub ruxiq_config::AgentSpec::name: core::option::Option<alloc::string::String>
+pub ruxiq_config::AgentSpec::output_key: core::option::Option<alloc::string::String>
+pub ruxiq_config::AgentSpec::system_prompt: core::option::Option<alloc::string::String>
+pub ruxiq_config::AgentSpec::system_prompt_file: core::option::Option<alloc::string::String>
+pub ruxiq_config::AgentSpec::tools: ruxiq_config::ToolsSpec
+impl core::clone::Clone for ruxiq_config::AgentSpec
+pub fn ruxiq_config::AgentSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::AgentSpec
+pub fn ruxiq_config::AgentSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::AgentSpec
+pub fn ruxiq_config::AgentSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::AgentSpec
+impl core::marker::Freeze for ruxiq_config::AgentSpec
+impl core::marker::Move for ruxiq_config::AgentSpec
+impl core::marker::Send for ruxiq_config::AgentSpec
+impl core::marker::Sync for ruxiq_config::AgentSpec
+impl core::marker::Unpin for ruxiq_config::AgentSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::AgentSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::AgentSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::AgentSpec
+#[non_exhaustive] pub struct ruxiq_config::App
+pub ruxiq_config::App::agents: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>>
+pub ruxiq_config::App::artifacts: core::option::Option<alloc::rcs::arc::Arc<dyn ruxiq_session::artifact::ArtifactStore>>
+pub ruxiq_config::App::graphs: alloc::collections::btree::map::BTreeMap<alloc::string::String, ruxiq_graph::graph::Graph<ruxiq_graph::state::JsonState>>
+pub ruxiq_config::App::knowledge: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::rcs::arc::Arc<ruxiq_rag::kb::KnowledgeBase>>
+pub ruxiq_config::App::memory: core::option::Option<alloc::rcs::arc::Arc<ruxiq_memory::manager::MemoryManager>>
+pub ruxiq_config::App::sessions: core::option::Option<alloc::rcs::arc::Arc<dyn ruxiq_session::store::SessionStore>>
+pub ruxiq_config::App::workflow_store: core::option::Option<alloc::rcs::arc::Arc<dyn ruxiq_workflow::store::StateStore>>
+pub ruxiq_config::App::workflows: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::rcs::arc::Arc<ruxiq_workflow::workflow::Workflow>>
+impl ruxiq_config::App
+pub fn ruxiq_config::App::agent(&self, &str) -> core::option::Option<alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>>
+pub fn ruxiq_config::App::engine(&self) -> ruxiq_workflow::engine::Engine
+pub fn ruxiq_config::App::graph(&self, &str) -> core::option::Option<&ruxiq_graph::graph::Graph<ruxiq_graph::state::JsonState>>
+pub fn ruxiq_config::App::runner(&self, &str) -> core::option::Option<ruxiq_session::runner::Runner>
+pub async fn ruxiq_config::App::sync_knowledge(&self, &str) -> ruxiq_config::Result<alloc::vec::Vec<(alloc::string::String, ruxiq_rag::ingest::SyncReport)>>
+pub fn ruxiq_config::App::workflow(&self, &str) -> core::option::Option<alloc::rcs::arc::Arc<ruxiq_workflow::workflow::Workflow>>
+impl core::marker::Forget for ruxiq_config::App
+impl core::marker::Freeze for ruxiq_config::App
+impl core::marker::Move for ruxiq_config::App
+impl core::marker::Send for ruxiq_config::App
+impl core::marker::Sync for ruxiq_config::App
+impl core::marker::Unpin for ruxiq_config::App
+impl core::marker::UnsafeUnpin for ruxiq_config::App
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::App
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_config::App
+pub struct ruxiq_config::ApprovalSpec
+pub ruxiq_config::ApprovalSpec::allow: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::ApprovalSpec::approver: core::option::Option<alloc::string::String>
+pub ruxiq_config::ApprovalSpec::deny: alloc::vec::Vec<ruxiq_config::DenySpec>
+pub ruxiq_config::ApprovalSpec::require: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::ApprovalSpec::risk_threshold: core::option::Option<alloc::string::String>
+impl core::clone::Clone for ruxiq_config::ApprovalSpec
+pub fn ruxiq_config::ApprovalSpec::clone(&self) -> Self
+impl core::default::Default for ruxiq_config::ApprovalSpec
+pub fn ruxiq_config::ApprovalSpec::default() -> Self
+impl core::fmt::Debug for ruxiq_config::ApprovalSpec
+pub fn ruxiq_config::ApprovalSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::ApprovalSpec
+pub fn ruxiq_config::ApprovalSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::ApprovalSpec
+impl core::marker::Freeze for ruxiq_config::ApprovalSpec
+impl core::marker::Move for ruxiq_config::ApprovalSpec
+impl core::marker::Send for ruxiq_config::ApprovalSpec
+impl core::marker::Sync for ruxiq_config::ApprovalSpec
+impl core::marker::Unpin for ruxiq_config::ApprovalSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::ApprovalSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::ApprovalSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::ApprovalSpec
+pub struct ruxiq_config::ArtifactsSpec
+pub ruxiq_config::ArtifactsSpec::allow: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::ArtifactsSpec::dir: core::option::Option<alloc::string::String>
+pub ruxiq_config::ArtifactsSpec::max_bytes: core::option::Option<u64>
+pub ruxiq_config::ArtifactsSpec::s3: core::option::Option<ruxiq_config::S3Spec>
+impl core::clone::Clone for ruxiq_config::ArtifactsSpec
+pub fn ruxiq_config::ArtifactsSpec::clone(&self) -> Self
+impl core::default::Default for ruxiq_config::ArtifactsSpec
+pub fn ruxiq_config::ArtifactsSpec::default() -> Self
+impl core::fmt::Debug for ruxiq_config::ArtifactsSpec
+pub fn ruxiq_config::ArtifactsSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::ArtifactsSpec
+pub fn ruxiq_config::ArtifactsSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::ArtifactsSpec
+impl core::marker::Freeze for ruxiq_config::ArtifactsSpec
+impl core::marker::Move for ruxiq_config::ArtifactsSpec
+impl core::marker::Send for ruxiq_config::ArtifactsSpec
+impl core::marker::Sync for ruxiq_config::ArtifactsSpec
+impl core::marker::Unpin for ruxiq_config::ArtifactsSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::ArtifactsSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::ArtifactsSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::ArtifactsSpec
+pub struct ruxiq_config::CacheSpec
+pub ruxiq_config::CacheSpec::max_entries: usize
+pub ruxiq_config::CacheSpec::ttl_secs: u64
+pub ruxiq_config::CacheSpec::when: alloc::string::String
+impl core::clone::Clone for ruxiq_config::CacheSpec
+pub fn ruxiq_config::CacheSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::CacheSpec
+pub fn ruxiq_config::CacheSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::CacheSpec
+pub fn ruxiq_config::CacheSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::CacheSpec
+impl core::marker::Freeze for ruxiq_config::CacheSpec
+impl core::marker::Move for ruxiq_config::CacheSpec
+impl core::marker::Send for ruxiq_config::CacheSpec
+impl core::marker::Sync for ruxiq_config::CacheSpec
+impl core::marker::Unpin for ruxiq_config::CacheSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::CacheSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::CacheSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::CacheSpec
+pub struct ruxiq_config::CaseSpec
+pub ruxiq_config::CaseSpec::to: alloc::string::String
+pub ruxiq_config::CaseSpec::when: alloc::string::String
+impl core::clone::Clone for ruxiq_config::CaseSpec
+pub fn ruxiq_config::CaseSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::CaseSpec
+pub fn ruxiq_config::CaseSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::CaseSpec
+pub fn ruxiq_config::CaseSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::CaseSpec
+impl core::marker::Freeze for ruxiq_config::CaseSpec
+impl core::marker::Move for ruxiq_config::CaseSpec
+impl core::marker::Send for ruxiq_config::CaseSpec
+impl core::marker::Sync for ruxiq_config::CaseSpec
+impl core::marker::Unpin for ruxiq_config::CaseSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::CaseSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::CaseSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::CaseSpec
+pub struct ruxiq_config::Catalog
+impl ruxiq_config::Catalog
+pub fn ruxiq_config::Catalog::approver(self, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<dyn ruxiq_agent::approval::Approver>) -> Self
+pub fn ruxiq_config::Catalog::artifacts(self, alloc::rcs::arc::Arc<dyn ruxiq_session::artifact::ArtifactStore>) -> Self
+pub fn ruxiq_config::Catalog::cache(self, alloc::rcs::arc::Arc<dyn ruxiq_cache::cache::Cache>) -> Self
+pub fn ruxiq_config::Catalog::context_provider(self, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<dyn ruxiq_agent::provider::ContextProvider>) -> Self
+pub fn ruxiq_config::Catalog::credentials(self, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<dyn ruxiq_tools::credential::CredentialProvider>) -> Self
+pub fn ruxiq_config::Catalog::embedder(self, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<dyn ruxiq_models::embedding::EmbeddingModel>) -> Self
+pub fn ruxiq_config::Catalog::guard(self, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<dyn ruxiq_agent::guard::Guard>) -> Self
+pub fn ruxiq_config::Catalog::hook(self, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<dyn ruxiq_agent::hook::Hook>) -> Self
+pub fn ruxiq_config::Catalog::keyword_index(self, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<dyn ruxiq_rag::keyword::KeywordIndex>) -> Self
+pub fn ruxiq_config::Catalog::limits(self, alloc::rcs::arc::Arc<dyn ruxiq_tools::limit::RateLimitBackend>) -> Self
+pub fn ruxiq_config::Catalog::llm(self, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>) -> Self
+pub fn ruxiq_config::Catalog::llm_provider(self, impl core::convert::Into<alloc::string::String>, impl core::ops::function::Fn(&ruxiq_config::ModelSpec) -> core::result::Result<alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>, alloc::string::String> + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_config::Catalog::memory_store(self, alloc::rcs::arc::Arc<dyn ruxiq_memory::store::MemoryStore>) -> Self
+pub fn ruxiq_config::Catalog::new() -> Self
+pub fn ruxiq_config::Catalog::observer(self, alloc::rcs::arc::Arc<dyn ruxiq_agent::event::Observer>) -> Self
+pub fn ruxiq_config::Catalog::run_store(self, alloc::rcs::arc::Arc<dyn ruxiq_agent::store::RunStore>) -> Self
+pub fn ruxiq_config::Catalog::sessions(self, alloc::rcs::arc::Arc<dyn ruxiq_session::store::SessionStore>) -> Self
+pub fn ruxiq_config::Catalog::task<F, Fut>(self, impl core::convert::Into<alloc::string::String>, F) -> Self where F: core::ops::function::Fn(ruxiq_config::TaskCall) -> Fut + core::marker::Send + core::marker::Sync + 'static, Fut: core::future::future::Future<Output = core::result::Result<serde_json::value::Value, alloc::string::String>> + core::marker::Send + 'static
+pub fn ruxiq_config::Catalog::tool(self, alloc::rcs::arc::Arc<dyn ruxiq_tools::tool::Tool>) -> Self
+pub fn ruxiq_config::Catalog::tool_selector(self, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<dyn ruxiq_tools::select::ToolSelector>) -> Self
+pub fn ruxiq_config::Catalog::vector_store(self, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<dyn ruxiq_rag::store::VectorStore>) -> Self
+pub fn ruxiq_config::Catalog::workflow_store(self, alloc::rcs::arc::Arc<dyn ruxiq_workflow::store::StateStore>) -> Self
+impl ruxiq_config::Catalog
+pub fn ruxiq_config::Catalog::checkpoints(self, alloc::rcs::arc::Arc<dyn ruxiq_graph::checkpoint::CheckpointStore>) -> Self
+pub fn ruxiq_config::Catalog::graph_node(self, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<dyn ruxiq_graph::node::Node<ruxiq_graph::state::JsonState>>) -> Self
+pub fn ruxiq_config::Catalog::reducer(self, impl core::convert::Into<alloc::string::String>, impl core::ops::function::Fn(serde_json::value::Value, serde_json::value::Value) -> core::result::Result<serde_json::value::Value, alloc::string::String> + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_config::Catalog::router<N: core::convert::Into<ruxiq_graph::graph::Next>>(self, impl core::convert::Into<alloc::string::String>, impl core::ops::function::Fn(&ruxiq_graph::state::JsonState) -> N + core::marker::Send + core::marker::Sync + 'static) -> Self
+impl core::clone::Clone for ruxiq_config::Catalog
+pub fn ruxiq_config::Catalog::clone(&self) -> Self
+impl core::default::Default for ruxiq_config::Catalog
+pub fn ruxiq_config::Catalog::default() -> Self
+impl core::marker::Forget for ruxiq_config::Catalog
+impl core::marker::Freeze for ruxiq_config::Catalog
+impl core::marker::Move for ruxiq_config::Catalog
+impl core::marker::Send for ruxiq_config::Catalog
+impl core::marker::Sync for ruxiq_config::Catalog
+impl core::marker::Unpin for ruxiq_config::Catalog
+impl core::marker::UnsafeUnpin for ruxiq_config::Catalog
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::Catalog
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_config::Catalog
+pub struct ruxiq_config::CodeSpec
+pub ruxiq_config::CodeSpec::allow_weak_isolation: bool
+pub ruxiq_config::CodeSpec::languages: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::CodeSpec::memory_mb: core::option::Option<u64>
+pub ruxiq_config::CodeSpec::network: bool
+pub ruxiq_config::CodeSpec::timeout_secs: core::option::Option<u64>
+impl core::clone::Clone for ruxiq_config::CodeSpec
+pub fn ruxiq_config::CodeSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::CodeSpec
+pub fn ruxiq_config::CodeSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::CodeSpec
+pub fn ruxiq_config::CodeSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::CodeSpec
+impl core::marker::Freeze for ruxiq_config::CodeSpec
+impl core::marker::Move for ruxiq_config::CodeSpec
+impl core::marker::Send for ruxiq_config::CodeSpec
+impl core::marker::Sync for ruxiq_config::CodeSpec
+impl core::marker::Unpin for ruxiq_config::CodeSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::CodeSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::CodeSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::CodeSpec
+pub struct ruxiq_config::Config
+pub ruxiq_config::Config::agent: core::option::Option<ruxiq_config::AgentSpec>
+pub ruxiq_config::Config::agents: alloc::collections::btree::map::BTreeMap<alloc::string::String, ruxiq_config::AgentSpec>
+pub ruxiq_config::Config::artifacts: core::option::Option<ruxiq_config::ArtifactsSpec>
+pub ruxiq_config::Config::cache: core::option::Option<ruxiq_config::SharedCacheSpec>
+pub ruxiq_config::Config::graphs: alloc::collections::btree::map::BTreeMap<alloc::string::String, ruxiq_config::GraphSpec>
+pub ruxiq_config::Config::knowledge: alloc::collections::btree::map::BTreeMap<alloc::string::String, ruxiq_config::KnowledgeSpec>
+pub ruxiq_config::Config::limits: core::option::Option<ruxiq_config::SharedLimitsSpec>
+pub ruxiq_config::Config::memory: core::option::Option<ruxiq_config::MemorySpec>
+pub ruxiq_config::Config::plugins: core::option::Option<ruxiq_config::PluginsSpec>
+pub ruxiq_config::Config::queue: core::option::Option<ruxiq_config::QueueSpec>
+pub ruxiq_config::Config::sessions: core::option::Option<ruxiq_config::SessionsSpec>
+pub ruxiq_config::Config::store: core::option::Option<ruxiq_config::StoreSpec>
+pub ruxiq_config::Config::workflows: alloc::collections::btree::map::BTreeMap<alloc::string::String, ruxiq_config::WorkflowSpec>
+impl ruxiq_config::Config
+pub async fn ruxiq_config::Config::build(&self, &ruxiq_config::Catalog) -> ruxiq_config::Result<ruxiq_config::App>
+impl ruxiq_config::Config
+pub fn ruxiq_config::Config::from_value(serde_json::value::Value) -> ruxiq_config::Result<Self>
+impl ruxiq_config::Config
+pub async fn ruxiq_config::Config::load(&[&dyn ruxiq_config::ConfigSource]) -> ruxiq_config::Result<ruxiq_config::Config>
+impl core::clone::Clone for ruxiq_config::Config
+pub fn ruxiq_config::Config::clone(&self) -> Self
+impl core::default::Default for ruxiq_config::Config
+pub fn ruxiq_config::Config::default() -> Self
+impl core::fmt::Debug for ruxiq_config::Config
+pub fn ruxiq_config::Config::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::Config
+pub fn ruxiq_config::Config::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::Config
+impl core::marker::Freeze for ruxiq_config::Config
+impl core::marker::Move for ruxiq_config::Config
+impl core::marker::Send for ruxiq_config::Config
+impl core::marker::Sync for ruxiq_config::Config
+impl core::marker::Unpin for ruxiq_config::Config
+impl core::marker::UnsafeUnpin for ruxiq_config::Config
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::Config
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::Config
+pub struct ruxiq_config::DenySpec
+pub ruxiq_config::DenySpec::reason: alloc::string::String
+pub ruxiq_config::DenySpec::tool: alloc::string::String
+impl core::clone::Clone for ruxiq_config::DenySpec
+pub fn ruxiq_config::DenySpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::DenySpec
+pub fn ruxiq_config::DenySpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::DenySpec
+pub fn ruxiq_config::DenySpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::DenySpec
+impl core::marker::Freeze for ruxiq_config::DenySpec
+impl core::marker::Move for ruxiq_config::DenySpec
+impl core::marker::Send for ruxiq_config::DenySpec
+impl core::marker::Sync for ruxiq_config::DenySpec
+impl core::marker::Unpin for ruxiq_config::DenySpec
+impl core::marker::UnsafeUnpin for ruxiq_config::DenySpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::DenySpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::DenySpec
+pub struct ruxiq_config::EdgeSpec
+pub ruxiq_config::EdgeSpec::from: ruxiq_config::OneOrMany
+pub ruxiq_config::EdgeSpec::to: ruxiq_config::OneOrMany
+impl core::clone::Clone for ruxiq_config::EdgeSpec
+pub fn ruxiq_config::EdgeSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::EdgeSpec
+pub fn ruxiq_config::EdgeSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::EdgeSpec
+pub fn ruxiq_config::EdgeSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::EdgeSpec
+impl core::marker::Freeze for ruxiq_config::EdgeSpec
+impl core::marker::Move for ruxiq_config::EdgeSpec
+impl core::marker::Send for ruxiq_config::EdgeSpec
+impl core::marker::Sync for ruxiq_config::EdgeSpec
+impl core::marker::Unpin for ruxiq_config::EdgeSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::EdgeSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::EdgeSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::EdgeSpec
+pub struct ruxiq_config::EmbeddingSpec
+pub ruxiq_config::EmbeddingSpec::api_key_env: core::option::Option<alloc::string::String>
+pub ruxiq_config::EmbeddingSpec::base_url: core::option::Option<alloc::string::String>
+pub ruxiq_config::EmbeddingSpec::dimensions: core::option::Option<u32>
+pub ruxiq_config::EmbeddingSpec::host: core::option::Option<alloc::string::String>
+pub ruxiq_config::EmbeddingSpec::model: alloc::string::String
+pub ruxiq_config::EmbeddingSpec::port: core::option::Option<u16>
+pub ruxiq_config::EmbeddingSpec::provider: alloc::string::String
+impl core::clone::Clone for ruxiq_config::EmbeddingSpec
+pub fn ruxiq_config::EmbeddingSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::EmbeddingSpec
+pub fn ruxiq_config::EmbeddingSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::EmbeddingSpec
+pub fn ruxiq_config::EmbeddingSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::EmbeddingSpec
+impl core::marker::Freeze for ruxiq_config::EmbeddingSpec
+impl core::marker::Move for ruxiq_config::EmbeddingSpec
+impl core::marker::Send for ruxiq_config::EmbeddingSpec
+impl core::marker::Sync for ruxiq_config::EmbeddingSpec
+impl core::marker::Unpin for ruxiq_config::EmbeddingSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::EmbeddingSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::EmbeddingSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::EmbeddingSpec
+pub struct ruxiq_config::EnvSource
+impl ruxiq_config::EnvSource
+pub fn ruxiq_config::EnvSource::prefix(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_config::EnvSource::with_vars(self, alloc::vec::Vec<(alloc::string::String, alloc::string::String)>) -> Self
+impl ruxiq_config::ConfigSource for ruxiq_config::EnvSource
+pub fn ruxiq_config::EnvSource::load<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_config::Result<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_config::EnvSource::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_config::EnvSource
+impl core::marker::Freeze for ruxiq_config::EnvSource
+impl core::marker::Move for ruxiq_config::EnvSource
+impl core::marker::Send for ruxiq_config::EnvSource
+impl core::marker::Sync for ruxiq_config::EnvSource
+impl core::marker::Unpin for ruxiq_config::EnvSource
+impl core::marker::UnsafeUnpin for ruxiq_config::EnvSource
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::EnvSource
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::EnvSource
+pub struct ruxiq_config::FieldSpec
+pub ruxiq_config::FieldSpec::default: core::option::Option<serde_json::value::Value>
+pub ruxiq_config::FieldSpec::reducer: core::option::Option<alloc::string::String>
+impl core::clone::Clone for ruxiq_config::FieldSpec
+pub fn ruxiq_config::FieldSpec::clone(&self) -> Self
+impl core::default::Default for ruxiq_config::FieldSpec
+pub fn ruxiq_config::FieldSpec::default() -> Self
+impl core::fmt::Debug for ruxiq_config::FieldSpec
+pub fn ruxiq_config::FieldSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::FieldSpec
+pub fn ruxiq_config::FieldSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::FieldSpec
+impl core::marker::Freeze for ruxiq_config::FieldSpec
+impl core::marker::Move for ruxiq_config::FieldSpec
+impl core::marker::Send for ruxiq_config::FieldSpec
+impl core::marker::Sync for ruxiq_config::FieldSpec
+impl core::marker::Unpin for ruxiq_config::FieldSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::FieldSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::FieldSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::FieldSpec
+pub struct ruxiq_config::FileSource
+impl ruxiq_config::FileSource
+pub fn ruxiq_config::FileSource::new(impl core::convert::Into<std::path::PathBuf>) -> Self
+pub fn ruxiq_config::FileSource::optional(self) -> Self
+impl ruxiq_config::ConfigSource for ruxiq_config::FileSource
+pub fn ruxiq_config::FileSource::load<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_config::Result<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_config::FileSource::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_config::FileSource
+impl core::marker::Freeze for ruxiq_config::FileSource
+impl core::marker::Move for ruxiq_config::FileSource
+impl core::marker::Send for ruxiq_config::FileSource
+impl core::marker::Sync for ruxiq_config::FileSource
+impl core::marker::Unpin for ruxiq_config::FileSource
+impl core::marker::UnsafeUnpin for ruxiq_config::FileSource
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::FileSource
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::FileSource
+pub struct ruxiq_config::FilesSpec
+pub ruxiq_config::FilesSpec::root: alloc::string::String
+pub ruxiq_config::FilesSpec::writable: bool
+impl core::clone::Clone for ruxiq_config::FilesSpec
+pub fn ruxiq_config::FilesSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::FilesSpec
+pub fn ruxiq_config::FilesSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::FilesSpec
+pub fn ruxiq_config::FilesSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::FilesSpec
+impl core::marker::Freeze for ruxiq_config::FilesSpec
+impl core::marker::Move for ruxiq_config::FilesSpec
+impl core::marker::Send for ruxiq_config::FilesSpec
+impl core::marker::Sync for ruxiq_config::FilesSpec
+impl core::marker::Unpin for ruxiq_config::FilesSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::FilesSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::FilesSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::FilesSpec
+pub struct ruxiq_config::ForbidSpec
+pub ruxiq_config::ForbidSpec::pattern: alloc::string::String
+pub ruxiq_config::ForbidSpec::reason: alloc::string::String
+pub ruxiq_config::ForbidSpec::tool: alloc::string::String
+impl core::clone::Clone for ruxiq_config::ForbidSpec
+pub fn ruxiq_config::ForbidSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::ForbidSpec
+pub fn ruxiq_config::ForbidSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::ForbidSpec
+pub fn ruxiq_config::ForbidSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::ForbidSpec
+impl core::marker::Freeze for ruxiq_config::ForbidSpec
+impl core::marker::Move for ruxiq_config::ForbidSpec
+impl core::marker::Send for ruxiq_config::ForbidSpec
+impl core::marker::Sync for ruxiq_config::ForbidSpec
+impl core::marker::Unpin for ruxiq_config::ForbidSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::ForbidSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::ForbidSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::ForbidSpec
+pub struct ruxiq_config::GraphNodeSpec
+pub ruxiq_config::GraphNodeSpec::agent: core::option::Option<alloc::string::String>
+pub ruxiq_config::GraphNodeSpec::args: core::option::Option<serde_json::value::Value>
+pub ruxiq_config::GraphNodeSpec::chat: core::option::Option<alloc::string::String>
+pub ruxiq_config::GraphNodeSpec::graph: core::option::Option<alloc::string::String>
+pub ruxiq_config::GraphNodeSpec::id: alloc::string::String
+pub ruxiq_config::GraphNodeSpec::input: core::option::Option<alloc::string::String>
+pub ruxiq_config::GraphNodeSpec::interrupt: core::option::Option<serde_json::value::Value>
+pub ruxiq_config::GraphNodeSpec::node: core::option::Option<alloc::string::String>
+pub ruxiq_config::GraphNodeSpec::output: core::option::Option<alloc::string::String>
+pub ruxiq_config::GraphNodeSpec::retry: core::option::Option<ruxiq_config::RetrySpec>
+pub ruxiq_config::GraphNodeSpec::set: core::option::Option<alloc::collections::btree::map::BTreeMap<alloc::string::String, serde_json::value::Value>>
+pub ruxiq_config::GraphNodeSpec::task: core::option::Option<alloc::string::String>
+pub ruxiq_config::GraphNodeSpec::timeout_secs: core::option::Option<u64>
+pub ruxiq_config::GraphNodeSpec::tool: core::option::Option<alloc::string::String>
+pub ruxiq_config::GraphNodeSpec::update: core::option::Option<alloc::collections::btree::map::BTreeMap<alloc::string::String, serde_json::value::Value>>
+impl core::clone::Clone for ruxiq_config::GraphNodeSpec
+pub fn ruxiq_config::GraphNodeSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::GraphNodeSpec
+pub fn ruxiq_config::GraphNodeSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::GraphNodeSpec
+pub fn ruxiq_config::GraphNodeSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::GraphNodeSpec
+impl core::marker::Freeze for ruxiq_config::GraphNodeSpec
+impl core::marker::Move for ruxiq_config::GraphNodeSpec
+impl core::marker::Send for ruxiq_config::GraphNodeSpec
+impl core::marker::Sync for ruxiq_config::GraphNodeSpec
+impl core::marker::Unpin for ruxiq_config::GraphNodeSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::GraphNodeSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::GraphNodeSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::GraphNodeSpec
+pub struct ruxiq_config::GraphSpec
+pub ruxiq_config::GraphSpec::client_fields: core::option::Option<alloc::vec::Vec<alloc::string::String>>
+pub ruxiq_config::GraphSpec::edges: alloc::vec::Vec<ruxiq_config::EdgeSpec>
+pub ruxiq_config::GraphSpec::interrupt_after: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::GraphSpec::interrupt_before: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::GraphSpec::max_concurrency: core::option::Option<usize>
+pub ruxiq_config::GraphSpec::nodes: alloc::vec::Vec<ruxiq_config::GraphNodeSpec>
+pub ruxiq_config::GraphSpec::recursion_limit: core::option::Option<usize>
+pub ruxiq_config::GraphSpec::routes: alloc::vec::Vec<ruxiq_config::RouteSpec>
+pub ruxiq_config::GraphSpec::state: alloc::collections::btree::map::BTreeMap<alloc::string::String, ruxiq_config::FieldSpec>
+impl core::clone::Clone for ruxiq_config::GraphSpec
+pub fn ruxiq_config::GraphSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::GraphSpec
+pub fn ruxiq_config::GraphSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::GraphSpec
+pub fn ruxiq_config::GraphSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::GraphSpec
+impl core::marker::Freeze for ruxiq_config::GraphSpec
+impl core::marker::Move for ruxiq_config::GraphSpec
+impl core::marker::Send for ruxiq_config::GraphSpec
+impl core::marker::Sync for ruxiq_config::GraphSpec
+impl core::marker::Unpin for ruxiq_config::GraphSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::GraphSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::GraphSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::GraphSpec
+pub struct ruxiq_config::GuardsSpec
+pub ruxiq_config::GuardsSpec::allow_tools: core::option::Option<alloc::vec::Vec<alloc::string::String>>
+pub ruxiq_config::GuardsSpec::ban: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::GuardsSpec::deny_tools: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::GuardsSpec::forbid_arguments: alloc::vec::Vec<ruxiq_config::ForbidSpec>
+pub ruxiq_config::GuardsSpec::injection: bool
+pub ruxiq_config::GuardsSpec::max_input_chars: core::option::Option<usize>
+pub ruxiq_config::GuardsSpec::pii: bool
+pub ruxiq_config::GuardsSpec::rate_limit: core::option::Option<ruxiq_config::RateSpec>
+pub ruxiq_config::GuardsSpec::use_: alloc::vec::Vec<alloc::string::String>
+impl core::clone::Clone for ruxiq_config::GuardsSpec
+pub fn ruxiq_config::GuardsSpec::clone(&self) -> Self
+impl core::default::Default for ruxiq_config::GuardsSpec
+pub fn ruxiq_config::GuardsSpec::default() -> Self
+impl core::fmt::Debug for ruxiq_config::GuardsSpec
+pub fn ruxiq_config::GuardsSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::GuardsSpec
+pub fn ruxiq_config::GuardsSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::GuardsSpec
+impl core::marker::Freeze for ruxiq_config::GuardsSpec
+impl core::marker::Move for ruxiq_config::GuardsSpec
+impl core::marker::Send for ruxiq_config::GuardsSpec
+impl core::marker::Sync for ruxiq_config::GuardsSpec
+impl core::marker::Unpin for ruxiq_config::GuardsSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::GuardsSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::GuardsSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::GuardsSpec
+pub struct ruxiq_config::HttpSpec
+pub ruxiq_config::HttpSpec::hosts: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::HttpSpec::max_bytes: core::option::Option<usize>
+impl core::clone::Clone for ruxiq_config::HttpSpec
+pub fn ruxiq_config::HttpSpec::clone(&self) -> Self
+impl core::default::Default for ruxiq_config::HttpSpec
+pub fn ruxiq_config::HttpSpec::default() -> Self
+impl core::fmt::Debug for ruxiq_config::HttpSpec
+pub fn ruxiq_config::HttpSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::HttpSpec
+pub fn ruxiq_config::HttpSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::HttpSpec
+impl core::marker::Freeze for ruxiq_config::HttpSpec
+impl core::marker::Move for ruxiq_config::HttpSpec
+impl core::marker::Send for ruxiq_config::HttpSpec
+impl core::marker::Sync for ruxiq_config::HttpSpec
+impl core::marker::Unpin for ruxiq_config::HttpSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::HttpSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::HttpSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::HttpSpec
+pub struct ruxiq_config::KnowledgeSpec
+pub ruxiq_config::KnowledgeSpec::description: core::option::Option<alloc::string::String>
+pub ruxiq_config::KnowledgeSpec::embedding: ruxiq_config::EmbeddingSpec
+pub ruxiq_config::KnowledgeSpec::hybrid: bool
+pub ruxiq_config::KnowledgeSpec::sources: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::KnowledgeSpec::sqlite: core::option::Option<alloc::string::String>
+pub ruxiq_config::KnowledgeSpec::top_k: core::option::Option<usize>
+impl core::clone::Clone for ruxiq_config::KnowledgeSpec
+pub fn ruxiq_config::KnowledgeSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::KnowledgeSpec
+pub fn ruxiq_config::KnowledgeSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::KnowledgeSpec
+pub fn ruxiq_config::KnowledgeSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::KnowledgeSpec
+impl core::marker::Freeze for ruxiq_config::KnowledgeSpec
+impl core::marker::Move for ruxiq_config::KnowledgeSpec
+impl core::marker::Send for ruxiq_config::KnowledgeSpec
+impl core::marker::Sync for ruxiq_config::KnowledgeSpec
+impl core::marker::Unpin for ruxiq_config::KnowledgeSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::KnowledgeSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::KnowledgeSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::KnowledgeSpec
+pub struct ruxiq_config::LimitsSpec
+pub ruxiq_config::LimitsSpec::context_tokens: core::option::Option<usize>
+pub ruxiq_config::LimitsSpec::max_calls_per_step: core::option::Option<usize>
+pub ruxiq_config::LimitsSpec::max_consecutive_tool_errors: core::option::Option<usize>
+pub ruxiq_config::LimitsSpec::max_cost: core::option::Option<f64>
+pub ruxiq_config::LimitsSpec::max_identical_calls: core::option::Option<usize>
+pub ruxiq_config::LimitsSpec::max_steps: core::option::Option<usize>
+pub ruxiq_config::LimitsSpec::max_tool_calls: core::option::Option<usize>
+pub ruxiq_config::LimitsSpec::max_total_tokens: core::option::Option<u64>
+pub ruxiq_config::LimitsSpec::model_rate: core::option::Option<ruxiq_config::ModelRateSpec>
+pub ruxiq_config::LimitsSpec::model_retries: core::option::Option<u32>
+pub ruxiq_config::LimitsSpec::model_timeout_secs: core::option::Option<u64>
+pub ruxiq_config::LimitsSpec::parallel_tools: core::option::Option<bool>
+pub ruxiq_config::LimitsSpec::stream: core::option::Option<bool>
+pub ruxiq_config::LimitsSpec::summarize_over: core::option::Option<usize>
+pub ruxiq_config::LimitsSpec::tool_concurrency: core::option::Option<usize>
+impl core::clone::Clone for ruxiq_config::LimitsSpec
+pub fn ruxiq_config::LimitsSpec::clone(&self) -> Self
+impl core::default::Default for ruxiq_config::LimitsSpec
+pub fn ruxiq_config::LimitsSpec::default() -> Self
+impl core::fmt::Debug for ruxiq_config::LimitsSpec
+pub fn ruxiq_config::LimitsSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::LimitsSpec
+pub fn ruxiq_config::LimitsSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::LimitsSpec
+impl core::marker::Freeze for ruxiq_config::LimitsSpec
+impl core::marker::Move for ruxiq_config::LimitsSpec
+impl core::marker::Send for ruxiq_config::LimitsSpec
+impl core::marker::Sync for ruxiq_config::LimitsSpec
+impl core::marker::Unpin for ruxiq_config::LimitsSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::LimitsSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::LimitsSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::LimitsSpec
+pub struct ruxiq_config::McpServerSpec
+pub ruxiq_config::McpServerSpec::args: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::McpServerSpec::bearer_token_env: core::option::Option<alloc::string::String>
+pub ruxiq_config::McpServerSpec::command: core::option::Option<alloc::string::String>
+pub ruxiq_config::McpServerSpec::cwd: core::option::Option<alloc::string::String>
+pub ruxiq_config::McpServerSpec::env: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>
+pub ruxiq_config::McpServerSpec::headers: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>
+pub ruxiq_config::McpServerSpec::name: alloc::string::String
+pub ruxiq_config::McpServerSpec::timeout_secs: core::option::Option<u64>
+pub ruxiq_config::McpServerSpec::url: core::option::Option<alloc::string::String>
+impl core::clone::Clone for ruxiq_config::McpServerSpec
+pub fn ruxiq_config::McpServerSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::McpServerSpec
+pub fn ruxiq_config::McpServerSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::McpServerSpec
+pub fn ruxiq_config::McpServerSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::McpServerSpec
+impl core::marker::Freeze for ruxiq_config::McpServerSpec
+impl core::marker::Move for ruxiq_config::McpServerSpec
+impl core::marker::Send for ruxiq_config::McpServerSpec
+impl core::marker::Sync for ruxiq_config::McpServerSpec
+impl core::marker::Unpin for ruxiq_config::McpServerSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::McpServerSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::McpServerSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::McpServerSpec
+pub struct ruxiq_config::MemorySpec
+pub ruxiq_config::MemorySpec::sqlite: core::option::Option<alloc::string::String>
+impl core::clone::Clone for ruxiq_config::MemorySpec
+pub fn ruxiq_config::MemorySpec::clone(&self) -> Self
+impl core::default::Default for ruxiq_config::MemorySpec
+pub fn ruxiq_config::MemorySpec::default() -> Self
+impl core::fmt::Debug for ruxiq_config::MemorySpec
+pub fn ruxiq_config::MemorySpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::MemorySpec
+pub fn ruxiq_config::MemorySpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::MemorySpec
+impl core::marker::Freeze for ruxiq_config::MemorySpec
+impl core::marker::Move for ruxiq_config::MemorySpec
+impl core::marker::Send for ruxiq_config::MemorySpec
+impl core::marker::Sync for ruxiq_config::MemorySpec
+impl core::marker::Unpin for ruxiq_config::MemorySpec
+impl core::marker::UnsafeUnpin for ruxiq_config::MemorySpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::MemorySpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::MemorySpec
+pub struct ruxiq_config::ModelRateSpec
+pub ruxiq_config::ModelRateSpec::burst: u32
+pub ruxiq_config::ModelRateSpec::key: core::option::Option<alloc::string::String>
+pub ruxiq_config::ModelRateSpec::per_second: f64
+impl core::clone::Clone for ruxiq_config::ModelRateSpec
+pub fn ruxiq_config::ModelRateSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::ModelRateSpec
+pub fn ruxiq_config::ModelRateSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::ModelRateSpec
+pub fn ruxiq_config::ModelRateSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::ModelRateSpec
+impl core::marker::Freeze for ruxiq_config::ModelRateSpec
+impl core::marker::Move for ruxiq_config::ModelRateSpec
+impl core::marker::Send for ruxiq_config::ModelRateSpec
+impl core::marker::Sync for ruxiq_config::ModelRateSpec
+impl core::marker::Unpin for ruxiq_config::ModelRateSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::ModelRateSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::ModelRateSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::ModelRateSpec
+pub struct ruxiq_config::ModelSpec
+pub ruxiq_config::ModelSpec::api_key: core::option::Option<alloc::string::String>
+pub ruxiq_config::ModelSpec::api_key_env: core::option::Option<alloc::string::String>
+pub ruxiq_config::ModelSpec::base_url: core::option::Option<alloc::string::String>
+pub ruxiq_config::ModelSpec::host: core::option::Option<alloc::string::String>
+pub ruxiq_config::ModelSpec::location: core::option::Option<alloc::string::String>
+pub ruxiq_config::ModelSpec::max_tokens: core::option::Option<u32>
+pub ruxiq_config::ModelSpec::model: alloc::string::String
+pub ruxiq_config::ModelSpec::options: serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub ruxiq_config::ModelSpec::port: core::option::Option<u16>
+pub ruxiq_config::ModelSpec::project: core::option::Option<alloc::string::String>
+pub ruxiq_config::ModelSpec::provider: alloc::string::String
+pub ruxiq_config::ModelSpec::temperature: core::option::Option<f64>
+pub ruxiq_config::ModelSpec::thinking: core::option::Option<alloc::string::String>
+impl core::clone::Clone for ruxiq_config::ModelSpec
+pub fn ruxiq_config::ModelSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::ModelSpec
+pub fn ruxiq_config::ModelSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::ModelSpec
+pub fn ruxiq_config::ModelSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::ModelSpec
+impl core::marker::Freeze for ruxiq_config::ModelSpec
+impl core::marker::Move for ruxiq_config::ModelSpec
+impl core::marker::Send for ruxiq_config::ModelSpec
+impl core::marker::Sync for ruxiq_config::ModelSpec
+impl core::marker::Unpin for ruxiq_config::ModelSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::ModelSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::ModelSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::ModelSpec
+pub struct ruxiq_config::NodeSpec
+pub ruxiq_config::NodeSpec::after: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::NodeSpec::agent: core::option::Option<alloc::string::String>
+pub ruxiq_config::NodeSpec::allow_failure: bool
+pub ruxiq_config::NodeSpec::approval: core::option::Option<alloc::string::String>
+pub ruxiq_config::NodeSpec::args: core::option::Option<serde_json::value::Value>
+pub ruxiq_config::NodeSpec::concurrency: core::option::Option<usize>
+pub ruxiq_config::NodeSpec::id: alloc::string::String
+pub ruxiq_config::NodeSpec::input: core::option::Option<alloc::string::String>
+pub ruxiq_config::NodeSpec::map: core::option::Option<alloc::string::String>
+pub ruxiq_config::NodeSpec::retry: core::option::Option<ruxiq_config::RetrySpec>
+pub ruxiq_config::NodeSpec::set: core::option::Option<serde_json::value::Value>
+pub ruxiq_config::NodeSpec::task: core::option::Option<alloc::string::String>
+pub ruxiq_config::NodeSpec::timeout_secs: core::option::Option<u64>
+pub ruxiq_config::NodeSpec::tool: core::option::Option<alloc::string::String>
+pub ruxiq_config::NodeSpec::trigger: core::option::Option<alloc::string::String>
+pub ruxiq_config::NodeSpec::when: core::option::Option<alloc::string::String>
+impl core::clone::Clone for ruxiq_config::NodeSpec
+pub fn ruxiq_config::NodeSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::NodeSpec
+pub fn ruxiq_config::NodeSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::NodeSpec
+pub fn ruxiq_config::NodeSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::NodeSpec
+impl core::marker::Freeze for ruxiq_config::NodeSpec
+impl core::marker::Move for ruxiq_config::NodeSpec
+impl core::marker::Send for ruxiq_config::NodeSpec
+impl core::marker::Sync for ruxiq_config::NodeSpec
+impl core::marker::Unpin for ruxiq_config::NodeSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::NodeSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::NodeSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::NodeSpec
+pub struct ruxiq_config::OpenApiSpec
+pub ruxiq_config::OpenApiSpec::allow_private: bool
+pub ruxiq_config::OpenApiSpec::base_url: core::option::Option<alloc::string::String>
+pub ruxiq_config::OpenApiSpec::basic: alloc::collections::btree::map::BTreeMap<alloc::string::String, [alloc::string::String; 2]>
+pub ruxiq_config::OpenApiSpec::credentials: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>
+pub ruxiq_config::OpenApiSpec::credentials_provider: core::option::Option<alloc::string::String>
+pub ruxiq_config::OpenApiSpec::exclude: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::OpenApiSpec::max_bytes: core::option::Option<usize>
+pub ruxiq_config::OpenApiSpec::only: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::OpenApiSpec::prefix: core::option::Option<alloc::string::String>
+pub ruxiq_config::OpenApiSpec::spec: alloc::string::String
+pub ruxiq_config::OpenApiSpec::timeout_secs: core::option::Option<u64>
+impl core::clone::Clone for ruxiq_config::OpenApiSpec
+pub fn ruxiq_config::OpenApiSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::OpenApiSpec
+pub fn ruxiq_config::OpenApiSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::OpenApiSpec
+pub fn ruxiq_config::OpenApiSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::OpenApiSpec
+impl core::marker::Freeze for ruxiq_config::OpenApiSpec
+impl core::marker::Move for ruxiq_config::OpenApiSpec
+impl core::marker::Send for ruxiq_config::OpenApiSpec
+impl core::marker::Sync for ruxiq_config::OpenApiSpec
+impl core::marker::Unpin for ruxiq_config::OpenApiSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::OpenApiSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::OpenApiSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::OpenApiSpec
+pub struct ruxiq_config::PluginsSpec
+pub ruxiq_config::PluginsSpec::allow_unsandboxed: bool
+pub ruxiq_config::PluginsSpec::dirs: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::PluginsSpec::grant_network: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::PluginsSpec::grant_read_paths: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::PluginsSpec::namespaced: bool
+impl core::clone::Clone for ruxiq_config::PluginsSpec
+pub fn ruxiq_config::PluginsSpec::clone(&self) -> Self
+impl core::default::Default for ruxiq_config::PluginsSpec
+pub fn ruxiq_config::PluginsSpec::default() -> Self
+impl core::fmt::Debug for ruxiq_config::PluginsSpec
+pub fn ruxiq_config::PluginsSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::PluginsSpec
+pub fn ruxiq_config::PluginsSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::PluginsSpec
+impl core::marker::Freeze for ruxiq_config::PluginsSpec
+impl core::marker::Move for ruxiq_config::PluginsSpec
+impl core::marker::Send for ruxiq_config::PluginsSpec
+impl core::marker::Sync for ruxiq_config::PluginsSpec
+impl core::marker::Unpin for ruxiq_config::PluginsSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::PluginsSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::PluginsSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::PluginsSpec
+pub struct ruxiq_config::QueueSpec
+pub ruxiq_config::QueueSpec::breaker_cooldown_secs: core::option::Option<u64>
+pub ruxiq_config::QueueSpec::breaker_threshold: core::option::Option<u32>
+pub ruxiq_config::QueueSpec::default_timeout_secs: core::option::Option<u64>
+pub ruxiq_config::QueueSpec::fallbacks: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>
+pub ruxiq_config::QueueSpec::lease_secs: core::option::Option<u64>
+pub ruxiq_config::QueueSpec::path: core::option::Option<alloc::string::String>
+pub ruxiq_config::QueueSpec::per_tenant_limit: core::option::Option<usize>
+pub ruxiq_config::QueueSpec::schedules: alloc::vec::Vec<ruxiq_config::ScheduleSpec>
+pub ruxiq_config::QueueSpec::workers: usize
+impl ruxiq_config::QueueSpec
+pub fn ruxiq_config::QueueSpec::sqlite_path(&self) -> &str
+impl core::clone::Clone for ruxiq_config::QueueSpec
+pub fn ruxiq_config::QueueSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::QueueSpec
+pub fn ruxiq_config::QueueSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::QueueSpec
+pub fn ruxiq_config::QueueSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::QueueSpec
+impl core::marker::Freeze for ruxiq_config::QueueSpec
+impl core::marker::Move for ruxiq_config::QueueSpec
+impl core::marker::Send for ruxiq_config::QueueSpec
+impl core::marker::Sync for ruxiq_config::QueueSpec
+impl core::marker::Unpin for ruxiq_config::QueueSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::QueueSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::QueueSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::QueueSpec
+pub struct ruxiq_config::RateSpec
+pub ruxiq_config::RateSpec::burst: u32
+pub ruxiq_config::RateSpec::per_second: f64
+impl core::clone::Clone for ruxiq_config::RateSpec
+pub fn ruxiq_config::RateSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::RateSpec
+pub fn ruxiq_config::RateSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::RateSpec
+pub fn ruxiq_config::RateSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::RateSpec
+impl core::marker::Freeze for ruxiq_config::RateSpec
+impl core::marker::Move for ruxiq_config::RateSpec
+impl core::marker::Send for ruxiq_config::RateSpec
+impl core::marker::Sync for ruxiq_config::RateSpec
+impl core::marker::Unpin for ruxiq_config::RateSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::RateSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::RateSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::RateSpec
+pub struct ruxiq_config::Reloadable
+impl ruxiq_config::Reloadable
+pub fn ruxiq_config::Reloadable::current(&self) -> serde_json::value::Value
+pub async fn ruxiq_config::Reloadable::new(alloc::vec::Vec<alloc::boxed::Box<dyn ruxiq_config::ConfigSource>>) -> ruxiq_config::Result<Self>
+pub async fn ruxiq_config::Reloadable::reload(&self) -> ruxiq_config::Result<bool>
+pub fn ruxiq_config::Reloadable::watch(&self) -> tokio::sync::watch::Receiver<serde_json::value::Value>
+impl core::marker::Forget for ruxiq_config::Reloadable
+impl core::marker::Freeze for ruxiq_config::Reloadable
+impl core::marker::Move for ruxiq_config::Reloadable
+impl core::marker::Send for ruxiq_config::Reloadable
+impl core::marker::Sync for ruxiq_config::Reloadable
+impl core::marker::Unpin for ruxiq_config::Reloadable
+impl core::marker::UnsafeUnpin for ruxiq_config::Reloadable
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::Reloadable
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_config::Reloadable
+pub struct ruxiq_config::RetrySpec
+pub ruxiq_config::RetrySpec::attempts: u32
+pub ruxiq_config::RetrySpec::base_delay_ms: core::option::Option<u64>
+impl core::clone::Clone for ruxiq_config::RetrySpec
+pub fn ruxiq_config::RetrySpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::RetrySpec
+pub fn ruxiq_config::RetrySpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::RetrySpec
+pub fn ruxiq_config::RetrySpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::RetrySpec
+impl core::marker::Freeze for ruxiq_config::RetrySpec
+impl core::marker::Move for ruxiq_config::RetrySpec
+impl core::marker::Send for ruxiq_config::RetrySpec
+impl core::marker::Sync for ruxiq_config::RetrySpec
+impl core::marker::Unpin for ruxiq_config::RetrySpec
+impl core::marker::UnsafeUnpin for ruxiq_config::RetrySpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::RetrySpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::RetrySpec
+pub struct ruxiq_config::RouteSpec
+pub ruxiq_config::RouteSpec::cases: alloc::vec::Vec<ruxiq_config::CaseSpec>
+pub ruxiq_config::RouteSpec::each: core::option::Option<alloc::string::String>
+pub ruxiq_config::RouteSpec::from: alloc::string::String
+pub ruxiq_config::RouteSpec::otherwise: core::option::Option<alloc::string::String>
+pub ruxiq_config::RouteSpec::router: core::option::Option<alloc::string::String>
+pub ruxiq_config::RouteSpec::to: core::option::Option<ruxiq_config::OneOrMany>
+impl core::clone::Clone for ruxiq_config::RouteSpec
+pub fn ruxiq_config::RouteSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::RouteSpec
+pub fn ruxiq_config::RouteSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::RouteSpec
+pub fn ruxiq_config::RouteSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::RouteSpec
+impl core::marker::Freeze for ruxiq_config::RouteSpec
+impl core::marker::Move for ruxiq_config::RouteSpec
+impl core::marker::Send for ruxiq_config::RouteSpec
+impl core::marker::Sync for ruxiq_config::RouteSpec
+impl core::marker::Unpin for ruxiq_config::RouteSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::RouteSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::RouteSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::RouteSpec
+pub struct ruxiq_config::S3Spec
+pub ruxiq_config::S3Spec::bucket: alloc::string::String
+pub ruxiq_config::S3Spec::endpoint: core::option::Option<alloc::string::String>
+pub ruxiq_config::S3Spec::kms_key: core::option::Option<alloc::string::String>
+pub ruxiq_config::S3Spec::prefix: core::option::Option<alloc::string::String>
+pub ruxiq_config::S3Spec::region: core::option::Option<alloc::string::String>
+impl core::clone::Clone for ruxiq_config::S3Spec
+pub fn ruxiq_config::S3Spec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::S3Spec
+pub fn ruxiq_config::S3Spec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::S3Spec
+pub fn ruxiq_config::S3Spec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::S3Spec
+impl core::marker::Freeze for ruxiq_config::S3Spec
+impl core::marker::Move for ruxiq_config::S3Spec
+impl core::marker::Send for ruxiq_config::S3Spec
+impl core::marker::Sync for ruxiq_config::S3Spec
+impl core::marker::Unpin for ruxiq_config::S3Spec
+impl core::marker::UnsafeUnpin for ruxiq_config::S3Spec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::S3Spec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::S3Spec
+pub struct ruxiq_config::ScheduleSpec
+pub ruxiq_config::ScheduleSpec::agent: alloc::string::String
+pub ruxiq_config::ScheduleSpec::cron: core::option::Option<alloc::string::String>
+pub ruxiq_config::ScheduleSpec::every_secs: core::option::Option<u64>
+pub ruxiq_config::ScheduleSpec::input: alloc::string::String
+pub ruxiq_config::ScheduleSpec::max_attempts: core::option::Option<u32>
+pub ruxiq_config::ScheduleSpec::name: alloc::string::String
+pub ruxiq_config::ScheduleSpec::no_overlap: bool
+pub ruxiq_config::ScheduleSpec::priority: i32
+pub ruxiq_config::ScheduleSpec::tenant: core::option::Option<alloc::string::String>
+impl core::clone::Clone for ruxiq_config::ScheduleSpec
+pub fn ruxiq_config::ScheduleSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::ScheduleSpec
+pub fn ruxiq_config::ScheduleSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::ScheduleSpec
+pub fn ruxiq_config::ScheduleSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::ScheduleSpec
+impl core::marker::Freeze for ruxiq_config::ScheduleSpec
+impl core::marker::Move for ruxiq_config::ScheduleSpec
+impl core::marker::Send for ruxiq_config::ScheduleSpec
+impl core::marker::Sync for ruxiq_config::ScheduleSpec
+impl core::marker::Unpin for ruxiq_config::ScheduleSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::ScheduleSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::ScheduleSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::ScheduleSpec
+pub struct ruxiq_config::SearchSpec
+pub ruxiq_config::SearchSpec::max_results: core::option::Option<usize>
+pub ruxiq_config::SearchSpec::searxng: alloc::string::String
+impl core::clone::Clone for ruxiq_config::SearchSpec
+pub fn ruxiq_config::SearchSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::SearchSpec
+pub fn ruxiq_config::SearchSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::SearchSpec
+pub fn ruxiq_config::SearchSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::SearchSpec
+impl core::marker::Freeze for ruxiq_config::SearchSpec
+impl core::marker::Move for ruxiq_config::SearchSpec
+impl core::marker::Send for ruxiq_config::SearchSpec
+impl core::marker::Sync for ruxiq_config::SearchSpec
+impl core::marker::Unpin for ruxiq_config::SearchSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::SearchSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::SearchSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::SearchSpec
+pub struct ruxiq_config::SessionsSpec
+pub ruxiq_config::SessionsSpec::auto_create: core::option::Option<bool>
+pub ruxiq_config::SessionsSpec::sqlite: core::option::Option<alloc::string::String>
+impl core::clone::Clone for ruxiq_config::SessionsSpec
+pub fn ruxiq_config::SessionsSpec::clone(&self) -> Self
+impl core::default::Default for ruxiq_config::SessionsSpec
+pub fn ruxiq_config::SessionsSpec::default() -> Self
+impl core::fmt::Debug for ruxiq_config::SessionsSpec
+pub fn ruxiq_config::SessionsSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::SessionsSpec
+pub fn ruxiq_config::SessionsSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::SessionsSpec
+impl core::marker::Freeze for ruxiq_config::SessionsSpec
+impl core::marker::Move for ruxiq_config::SessionsSpec
+impl core::marker::Send for ruxiq_config::SessionsSpec
+impl core::marker::Sync for ruxiq_config::SessionsSpec
+impl core::marker::Unpin for ruxiq_config::SessionsSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::SessionsSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::SessionsSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::SessionsSpec
+pub struct ruxiq_config::SharedCacheSpec
+pub ruxiq_config::SharedCacheSpec::max_entries: core::option::Option<usize>
+impl core::clone::Clone for ruxiq_config::SharedCacheSpec
+pub fn ruxiq_config::SharedCacheSpec::clone(&self) -> Self
+impl core::default::Default for ruxiq_config::SharedCacheSpec
+pub fn ruxiq_config::SharedCacheSpec::default() -> Self
+impl core::fmt::Debug for ruxiq_config::SharedCacheSpec
+pub fn ruxiq_config::SharedCacheSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::SharedCacheSpec
+pub fn ruxiq_config::SharedCacheSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::SharedCacheSpec
+impl core::marker::Freeze for ruxiq_config::SharedCacheSpec
+impl core::marker::Move for ruxiq_config::SharedCacheSpec
+impl core::marker::Send for ruxiq_config::SharedCacheSpec
+impl core::marker::Sync for ruxiq_config::SharedCacheSpec
+impl core::marker::Unpin for ruxiq_config::SharedCacheSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::SharedCacheSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::SharedCacheSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::SharedCacheSpec
+pub struct ruxiq_config::SharedLimitsSpec
+pub ruxiq_config::SharedLimitsSpec::shared: bool
+impl core::clone::Clone for ruxiq_config::SharedLimitsSpec
+pub fn ruxiq_config::SharedLimitsSpec::clone(&self) -> Self
+impl core::default::Default for ruxiq_config::SharedLimitsSpec
+pub fn ruxiq_config::SharedLimitsSpec::default() -> Self
+impl core::fmt::Debug for ruxiq_config::SharedLimitsSpec
+pub fn ruxiq_config::SharedLimitsSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::SharedLimitsSpec
+pub fn ruxiq_config::SharedLimitsSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::SharedLimitsSpec
+impl core::marker::Freeze for ruxiq_config::SharedLimitsSpec
+impl core::marker::Move for ruxiq_config::SharedLimitsSpec
+impl core::marker::Send for ruxiq_config::SharedLimitsSpec
+impl core::marker::Sync for ruxiq_config::SharedLimitsSpec
+impl core::marker::Unpin for ruxiq_config::SharedLimitsSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::SharedLimitsSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::SharedLimitsSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::SharedLimitsSpec
+pub struct ruxiq_config::ShellSpec
+pub ruxiq_config::ShellSpec::allow: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_config::ShellSpec::cwd: core::option::Option<alloc::string::String>
+pub ruxiq_config::ShellSpec::timeout_secs: core::option::Option<u64>
+impl core::clone::Clone for ruxiq_config::ShellSpec
+pub fn ruxiq_config::ShellSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::ShellSpec
+pub fn ruxiq_config::ShellSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::ShellSpec
+pub fn ruxiq_config::ShellSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::ShellSpec
+impl core::marker::Freeze for ruxiq_config::ShellSpec
+impl core::marker::Move for ruxiq_config::ShellSpec
+impl core::marker::Send for ruxiq_config::ShellSpec
+impl core::marker::Sync for ruxiq_config::ShellSpec
+impl core::marker::Unpin for ruxiq_config::ShellSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::ShellSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::ShellSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::ShellSpec
+pub struct ruxiq_config::SqlSpec
+pub ruxiq_config::SqlSpec::max_rows: core::option::Option<usize>
+pub ruxiq_config::SqlSpec::path: alloc::string::String
+pub ruxiq_config::SqlSpec::tables: core::option::Option<alloc::vec::Vec<alloc::string::String>>
+pub ruxiq_config::SqlSpec::writable: bool
+impl core::clone::Clone for ruxiq_config::SqlSpec
+pub fn ruxiq_config::SqlSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::SqlSpec
+pub fn ruxiq_config::SqlSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::SqlSpec
+pub fn ruxiq_config::SqlSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::SqlSpec
+impl core::marker::Freeze for ruxiq_config::SqlSpec
+impl core::marker::Move for ruxiq_config::SqlSpec
+impl core::marker::Send for ruxiq_config::SqlSpec
+impl core::marker::Sync for ruxiq_config::SqlSpec
+impl core::marker::Unpin for ruxiq_config::SqlSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::SqlSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::SqlSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::SqlSpec
+pub struct ruxiq_config::StoreSpec
+pub ruxiq_config::StoreSpec::postgres: core::option::Option<alloc::string::String>
+pub ruxiq_config::StoreSpec::runs_dir: core::option::Option<alloc::string::String>
+pub ruxiq_config::StoreSpec::schema: core::option::Option<alloc::string::String>
+pub ruxiq_config::StoreSpec::threads: core::option::Option<alloc::string::String>
+pub ruxiq_config::StoreSpec::workflows: core::option::Option<alloc::string::String>
+impl core::clone::Clone for ruxiq_config::StoreSpec
+pub fn ruxiq_config::StoreSpec::clone(&self) -> Self
+impl core::default::Default for ruxiq_config::StoreSpec
+pub fn ruxiq_config::StoreSpec::default() -> Self
+impl core::fmt::Debug for ruxiq_config::StoreSpec
+pub fn ruxiq_config::StoreSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::StoreSpec
+pub fn ruxiq_config::StoreSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::StoreSpec
+impl core::marker::Freeze for ruxiq_config::StoreSpec
+impl core::marker::Move for ruxiq_config::StoreSpec
+impl core::marker::Send for ruxiq_config::StoreSpec
+impl core::marker::Sync for ruxiq_config::StoreSpec
+impl core::marker::Unpin for ruxiq_config::StoreSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::StoreSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::StoreSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::StoreSpec
+pub struct ruxiq_config::StringSource
+impl ruxiq_config::StringSource
+pub fn ruxiq_config::StringSource::new(impl core::convert::Into<alloc::string::String>, ruxiq_config::Format) -> Self
+pub fn ruxiq_config::StringSource::with_env(self, impl core::ops::function::Fn(&str) -> core::option::Option<alloc::string::String> + core::marker::Send + core::marker::Sync + 'static) -> Self
+impl ruxiq_config::ConfigSource for ruxiq_config::StringSource
+pub fn ruxiq_config::StringSource::load<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_config::Result<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_config::StringSource::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_config::StringSource
+impl core::marker::Freeze for ruxiq_config::StringSource
+impl core::marker::Move for ruxiq_config::StringSource
+impl core::marker::Send for ruxiq_config::StringSource
+impl core::marker::Sync for ruxiq_config::StringSource
+impl core::marker::Unpin for ruxiq_config::StringSource
+impl core::marker::UnsafeUnpin for ruxiq_config::StringSource
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::StringSource
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_config::StringSource
+#[non_exhaustive] pub struct ruxiq_config::TaskCall
+pub ruxiq_config::TaskCall::args: serde_json::value::Value
+pub ruxiq_config::TaskCall::inputs: serde_json::value::Value
+pub ruxiq_config::TaskCall::nodes: serde_json::value::Value
+pub ruxiq_config::TaskCall::run_id: alloc::string::String
+impl core::clone::Clone for ruxiq_config::TaskCall
+pub fn ruxiq_config::TaskCall::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::TaskCall
+pub fn ruxiq_config::TaskCall::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_config::TaskCall
+impl core::marker::Freeze for ruxiq_config::TaskCall
+impl core::marker::Move for ruxiq_config::TaskCall
+impl core::marker::Send for ruxiq_config::TaskCall
+impl core::marker::Sync for ruxiq_config::TaskCall
+impl core::marker::Unpin for ruxiq_config::TaskCall
+impl core::marker::UnsafeUnpin for ruxiq_config::TaskCall
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::TaskCall
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::TaskCall
+pub struct ruxiq_config::ToolsSpec
+pub ruxiq_config::ToolsSpec::code: core::option::Option<ruxiq_config::CodeSpec>
+pub ruxiq_config::ToolsSpec::files: core::option::Option<ruxiq_config::FilesSpec>
+pub ruxiq_config::ToolsSpec::http: core::option::Option<ruxiq_config::HttpSpec>
+pub ruxiq_config::ToolsSpec::max_tools: core::option::Option<usize>
+pub ruxiq_config::ToolsSpec::mcp: alloc::vec::Vec<ruxiq_config::McpServerSpec>
+pub ruxiq_config::ToolsSpec::openapi: alloc::vec::Vec<ruxiq_config::OpenApiSpec>
+pub ruxiq_config::ToolsSpec::search: core::option::Option<ruxiq_config::SearchSpec>
+pub ruxiq_config::ToolsSpec::selector: core::option::Option<alloc::string::String>
+pub ruxiq_config::ToolsSpec::shell: core::option::Option<ruxiq_config::ShellSpec>
+pub ruxiq_config::ToolsSpec::sql: core::option::Option<ruxiq_config::SqlSpec>
+pub ruxiq_config::ToolsSpec::use_: alloc::vec::Vec<alloc::string::String>
+impl core::clone::Clone for ruxiq_config::ToolsSpec
+pub fn ruxiq_config::ToolsSpec::clone(&self) -> Self
+impl core::default::Default for ruxiq_config::ToolsSpec
+pub fn ruxiq_config::ToolsSpec::default() -> Self
+impl core::fmt::Debug for ruxiq_config::ToolsSpec
+pub fn ruxiq_config::ToolsSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::ToolsSpec
+pub fn ruxiq_config::ToolsSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::ToolsSpec
+impl core::marker::Freeze for ruxiq_config::ToolsSpec
+impl core::marker::Move for ruxiq_config::ToolsSpec
+impl core::marker::Send for ruxiq_config::ToolsSpec
+impl core::marker::Sync for ruxiq_config::ToolsSpec
+impl core::marker::Unpin for ruxiq_config::ToolsSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::ToolsSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::ToolsSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::ToolsSpec
+pub struct ruxiq_config::WorkflowSpec
+pub ruxiq_config::WorkflowSpec::compensate_on_failure: bool
+pub ruxiq_config::WorkflowSpec::max_parallel: core::option::Option<usize>
+pub ruxiq_config::WorkflowSpec::nodes: alloc::vec::Vec<ruxiq_config::NodeSpec>
+impl core::clone::Clone for ruxiq_config::WorkflowSpec
+pub fn ruxiq_config::WorkflowSpec::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_config::WorkflowSpec
+pub fn ruxiq_config::WorkflowSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_config::WorkflowSpec
+pub fn ruxiq_config::WorkflowSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_config::WorkflowSpec
+impl core::marker::Freeze for ruxiq_config::WorkflowSpec
+impl core::marker::Move for ruxiq_config::WorkflowSpec
+impl core::marker::Send for ruxiq_config::WorkflowSpec
+impl core::marker::Sync for ruxiq_config::WorkflowSpec
+impl core::marker::Unpin for ruxiq_config::WorkflowSpec
+impl core::marker::UnsafeUnpin for ruxiq_config::WorkflowSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_config::WorkflowSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::WorkflowSpec
+pub trait ruxiq_config::ConfigSource: core::marker::Send + core::marker::Sync
+pub fn ruxiq_config::ConfigSource::load<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_config::Result<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_config::ConfigSource::name(&self) -> alloc::string::String
+impl ruxiq_config::ConfigSource for ruxiq_config::EnvSource
+pub fn ruxiq_config::EnvSource::load<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_config::Result<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_config::EnvSource::name(&self) -> alloc::string::String
+impl ruxiq_config::ConfigSource for ruxiq_config::FileSource
+pub fn ruxiq_config::FileSource::load<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_config::Result<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_config::FileSource::name(&self) -> alloc::string::String
+impl ruxiq_config::ConfigSource for ruxiq_config::StringSource
+pub fn ruxiq_config::StringSource::load<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_config::Result<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_config::StringSource::name(&self) -> alloc::string::String
+pub async fn ruxiq_config::load_all(&[&dyn ruxiq_config::ConfigSource]) -> ruxiq_config::Result<serde_json::value::Value>
+pub fn ruxiq_config::merge(&mut serde_json::value::Value, serde_json::value::Value)
+pub fn ruxiq_config::parse(&str, ruxiq_config::Format, &str, &dyn core::ops::function::Fn(&str) -> core::option::Option<alloc::string::String>) -> ruxiq_config::Result<serde_json::value::Value>
+pub fn ruxiq_config::substitute_env(&str, &dyn core::ops::function::Fn(&str) -> core::option::Option<alloc::string::String>) -> ruxiq_config::Result<alloc::string::String>
+pub type ruxiq_config::LlmFactory = alloc::rcs::arc::Arc<(dyn core::ops::function::Fn(&ruxiq_config::ModelSpec) -> core::result::Result<alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>, alloc::string::String> + core::marker::Send + core::marker::Sync)>
+pub type ruxiq_config::Result<T> = core::result::Result<T, ruxiq_config::ConfigError>

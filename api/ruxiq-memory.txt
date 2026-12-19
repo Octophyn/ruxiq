@@ -1,0 +1,615 @@
+pub mod ruxiq_memory
+pub enum ruxiq_memory::Kind
+pub ruxiq_memory::Kind::Episodic
+pub ruxiq_memory::Kind::General
+pub ruxiq_memory::Kind::Preference
+pub ruxiq_memory::Kind::Procedural
+pub ruxiq_memory::Kind::Semantic
+pub ruxiq_memory::Kind::Task
+impl core::clone::Clone for ruxiq_memory::Kind
+pub fn ruxiq_memory::Kind::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_memory::Kind
+impl core::cmp::PartialEq for ruxiq_memory::Kind
+pub fn ruxiq_memory::Kind::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_memory::Kind
+pub fn ruxiq_memory::Kind::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_memory::Kind
+pub fn ruxiq_memory::Kind::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for ruxiq_memory::Kind
+impl core::marker::StructuralPartialEq for ruxiq_memory::Kind
+impl serde_core::ser::Serialize for ruxiq_memory::Kind
+pub fn ruxiq_memory::Kind::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_memory::Kind
+pub fn ruxiq_memory::Kind::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_memory::Kind
+impl core::marker::Freeze for ruxiq_memory::Kind
+impl core::marker::Move for ruxiq_memory::Kind
+impl core::marker::Send for ruxiq_memory::Kind
+impl core::marker::Sync for ruxiq_memory::Kind
+impl core::marker::Unpin for ruxiq_memory::Kind
+impl core::marker::UnsafeUnpin for ruxiq_memory::Kind
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::Kind
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::Kind
+#[non_exhaustive] pub enum ruxiq_memory::MemoryError
+pub ruxiq_memory::MemoryError::Denied(alloc::string::String)
+pub ruxiq_memory::MemoryError::Invalid(alloc::string::String)
+pub ruxiq_memory::MemoryError::Model(ruxiq_models::error::model_error::ModelError)
+pub ruxiq_memory::MemoryError::NotFound(alloc::string::String)
+pub ruxiq_memory::MemoryError::Store(alloc::string::String)
+impl core::convert::From<ruxiq_models::error::model_error::ModelError> for ruxiq_memory::MemoryError
+pub fn ruxiq_memory::MemoryError::from(ruxiq_models::error::model_error::ModelError) -> Self
+impl core::error::Error for ruxiq_memory::MemoryError
+pub fn ruxiq_memory::MemoryError::source(&self) -> core::option::Option<&(dyn core::error::Error + 'static)>
+impl core::fmt::Debug for ruxiq_memory::MemoryError
+pub fn ruxiq_memory::MemoryError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_memory::MemoryError
+pub fn ruxiq_memory::MemoryError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_memory::MemoryError
+impl core::marker::Freeze for ruxiq_memory::MemoryError
+impl core::marker::Move for ruxiq_memory::MemoryError
+impl core::marker::Send for ruxiq_memory::MemoryError
+impl core::marker::Sync for ruxiq_memory::MemoryError
+impl core::marker::Unpin for ruxiq_memory::MemoryError
+impl core::marker::UnsafeUnpin for ruxiq_memory::MemoryError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::MemoryError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::MemoryError
+pub enum ruxiq_memory::Outcome
+pub ruxiq_memory::Outcome::Created
+pub ruxiq_memory::Outcome::Merged
+impl core::clone::Clone for ruxiq_memory::Outcome
+pub fn ruxiq_memory::Outcome::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_memory::Outcome
+impl core::cmp::PartialEq for ruxiq_memory::Outcome
+pub fn ruxiq_memory::Outcome::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_memory::Outcome
+pub fn ruxiq_memory::Outcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_memory::Outcome
+impl core::marker::StructuralPartialEq for ruxiq_memory::Outcome
+impl serde_core::ser::Serialize for ruxiq_memory::Outcome
+pub fn ruxiq_memory::Outcome::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_memory::Outcome
+impl core::marker::Freeze for ruxiq_memory::Outcome
+impl core::marker::Move for ruxiq_memory::Outcome
+impl core::marker::Send for ruxiq_memory::Outcome
+impl core::marker::Sync for ruxiq_memory::Outcome
+impl core::marker::Unpin for ruxiq_memory::Outcome
+impl core::marker::UnsafeUnpin for ruxiq_memory::Outcome
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::Outcome
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::Outcome
+pub enum ruxiq_memory::Scope
+pub ruxiq_memory::Scope::Agent(alloc::string::String)
+pub ruxiq_memory::Scope::Organization
+pub ruxiq_memory::Scope::Session(alloc::string::String)
+pub ruxiq_memory::Scope::Shared(alloc::string::String)
+pub ruxiq_memory::Scope::Task(alloc::string::String)
+pub ruxiq_memory::Scope::User(alloc::string::String)
+impl ruxiq_memory::Scope
+pub fn ruxiq_memory::Scope::storage_key(&self) -> alloc::string::String
+impl core::clone::Clone for ruxiq_memory::Scope
+pub fn ruxiq_memory::Scope::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_memory::Scope
+impl core::cmp::PartialEq for ruxiq_memory::Scope
+pub fn ruxiq_memory::Scope::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_memory::Scope
+pub fn ruxiq_memory::Scope::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_memory::Scope
+pub fn ruxiq_memory::Scope::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_memory::Scope
+impl serde_core::ser::Serialize for ruxiq_memory::Scope
+pub fn ruxiq_memory::Scope::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_memory::Scope
+pub fn ruxiq_memory::Scope::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_memory::Scope
+impl core::marker::Freeze for ruxiq_memory::Scope
+impl core::marker::Move for ruxiq_memory::Scope
+impl core::marker::Send for ruxiq_memory::Scope
+impl core::marker::Sync for ruxiq_memory::Scope
+impl core::marker::Unpin for ruxiq_memory::Scope
+impl core::marker::UnsafeUnpin for ruxiq_memory::Scope
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::Scope
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::Scope
+pub enum ruxiq_memory::Tier
+pub ruxiq_memory::Tier::LongTerm
+pub ruxiq_memory::Tier::ShortTerm
+pub ruxiq_memory::Tier::Working
+impl core::clone::Clone for ruxiq_memory::Tier
+pub fn ruxiq_memory::Tier::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_memory::Tier
+impl core::cmp::PartialEq for ruxiq_memory::Tier
+pub fn ruxiq_memory::Tier::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_memory::Tier
+pub fn ruxiq_memory::Tier::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_memory::Tier
+pub fn ruxiq_memory::Tier::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for ruxiq_memory::Tier
+impl core::marker::StructuralPartialEq for ruxiq_memory::Tier
+impl serde_core::ser::Serialize for ruxiq_memory::Tier
+pub fn ruxiq_memory::Tier::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_memory::Tier
+pub fn ruxiq_memory::Tier::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_memory::Tier
+impl core::marker::Freeze for ruxiq_memory::Tier
+impl core::marker::Move for ruxiq_memory::Tier
+impl core::marker::Send for ruxiq_memory::Tier
+impl core::marker::Sync for ruxiq_memory::Tier
+impl core::marker::Unpin for ruxiq_memory::Tier
+impl core::marker::UnsafeUnpin for ruxiq_memory::Tier
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::Tier
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::Tier
+pub struct ruxiq_memory::AuditEvent
+pub ruxiq_memory::AuditEvent::actor: alloc::string::String
+pub ruxiq_memory::AuditEvent::at: ruxiq_memory::UnixSeconds
+pub ruxiq_memory::AuditEvent::detail: alloc::string::String
+pub ruxiq_memory::AuditEvent::memory_id: core::option::Option<alloc::string::String>
+pub ruxiq_memory::AuditEvent::operation: &'static str
+pub ruxiq_memory::AuditEvent::tenant: alloc::string::String
+impl core::clone::Clone for ruxiq_memory::AuditEvent
+pub fn ruxiq_memory::AuditEvent::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_memory::AuditEvent
+pub fn ruxiq_memory::AuditEvent::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl serde_core::ser::Serialize for ruxiq_memory::AuditEvent
+pub fn ruxiq_memory::AuditEvent::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_memory::AuditEvent
+impl core::marker::Freeze for ruxiq_memory::AuditEvent
+impl core::marker::Move for ruxiq_memory::AuditEvent
+impl core::marker::Send for ruxiq_memory::AuditEvent
+impl core::marker::Sync for ruxiq_memory::AuditEvent
+impl core::marker::Unpin for ruxiq_memory::AuditEvent
+impl core::marker::UnsafeUnpin for ruxiq_memory::AuditEvent
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::AuditEvent
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::AuditEvent
+pub struct ruxiq_memory::Caller
+pub ruxiq_memory::Caller::admin: bool
+pub ruxiq_memory::Caller::agent: core::option::Option<alloc::string::String>
+pub ruxiq_memory::Caller::groups: alloc::collections::btree::set::BTreeSet<alloc::string::String>
+pub ruxiq_memory::Caller::org_writer: bool
+pub ruxiq_memory::Caller::session: core::option::Option<alloc::string::String>
+pub ruxiq_memory::Caller::task: core::option::Option<alloc::string::String>
+pub ruxiq_memory::Caller::tenant: alloc::string::String
+pub ruxiq_memory::Caller::user: core::option::Option<alloc::string::String>
+impl ruxiq_memory::Caller
+pub fn ruxiq_memory::Caller::admin(self) -> Self
+pub fn ruxiq_memory::Caller::agent(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_memory::Caller::can_read(&self, &ruxiq_memory::Memory) -> bool
+pub fn ruxiq_memory::Caller::can_write(&self, &ruxiq_memory::Memory) -> bool
+pub fn ruxiq_memory::Caller::can_write_scope(&self, &ruxiq_memory::Scope) -> bool
+pub fn ruxiq_memory::Caller::group(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_memory::Caller::in_scope(&self, &ruxiq_memory::Scope) -> bool
+pub fn ruxiq_memory::Caller::new(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_memory::Caller::org_writer(self) -> Self
+pub fn ruxiq_memory::Caller::readable_scopes(&self) -> core::option::Option<alloc::vec::Vec<ruxiq_memory::Scope>>
+pub fn ruxiq_memory::Caller::session(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_memory::Caller::task(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_memory::Caller::user(self, impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_memory::Caller
+pub fn ruxiq_memory::Caller::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_memory::Caller
+impl core::cmp::PartialEq for ruxiq_memory::Caller
+pub fn ruxiq_memory::Caller::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_memory::Caller
+pub fn ruxiq_memory::Caller::default() -> Self
+impl core::fmt::Debug for ruxiq_memory::Caller
+pub fn ruxiq_memory::Caller::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_memory::Caller
+impl serde_core::ser::Serialize for ruxiq_memory::Caller
+pub fn ruxiq_memory::Caller::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_memory::Caller
+pub fn ruxiq_memory::Caller::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_memory::Caller
+impl core::marker::Freeze for ruxiq_memory::Caller
+impl core::marker::Move for ruxiq_memory::Caller
+impl core::marker::Send for ruxiq_memory::Caller
+impl core::marker::Sync for ruxiq_memory::Caller
+impl core::marker::Unpin for ruxiq_memory::Caller
+impl core::marker::UnsafeUnpin for ruxiq_memory::Caller
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::Caller
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::Caller
+pub struct ruxiq_memory::Consolidated
+pub ruxiq_memory::Consolidated::merged: usize
+pub ruxiq_memory::Consolidated::summary_id: alloc::string::String
+impl core::clone::Clone for ruxiq_memory::Consolidated
+pub fn ruxiq_memory::Consolidated::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_memory::Consolidated
+pub fn ruxiq_memory::Consolidated::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_memory::Consolidated
+impl core::marker::Freeze for ruxiq_memory::Consolidated
+impl core::marker::Move for ruxiq_memory::Consolidated
+impl core::marker::Send for ruxiq_memory::Consolidated
+impl core::marker::Sync for ruxiq_memory::Consolidated
+impl core::marker::Unpin for ruxiq_memory::Consolidated
+impl core::marker::UnsafeUnpin for ruxiq_memory::Consolidated
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::Consolidated
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::Consolidated
+pub struct ruxiq_memory::InMemoryStore
+impl ruxiq_memory::InMemoryStore
+pub fn ruxiq_memory::InMemoryStore::new() -> Self
+pub fn ruxiq_memory::InMemoryStore::restore(&self, alloc::vec::Vec<ruxiq_memory::Memory>)
+pub fn ruxiq_memory::InMemoryStore::snapshot(&self) -> alloc::vec::Vec<ruxiq_memory::Memory>
+impl core::default::Default for ruxiq_memory::InMemoryStore
+pub fn ruxiq_memory::InMemoryStore::default() -> Self
+impl ruxiq_memory::MemoryStore for ruxiq_memory::InMemoryStore
+pub fn ruxiq_memory::InMemoryStore::get<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<core::option::Option<ruxiq_memory::Memory>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_memory::InMemoryStore::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<alloc::vec::Vec<ruxiq_memory::Memory>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_memory::InMemoryStore::list_scopes<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_memory::Scope]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<alloc::vec::Vec<ruxiq_memory::Memory>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_memory::InMemoryStore::put<'life0, 'async_trait>(&'life0 self, ruxiq_memory::Memory) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_memory::InMemoryStore::remove<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_memory::InMemoryStore
+impl !core::marker::Freeze for ruxiq_memory::InMemoryStore
+impl core::marker::Move for ruxiq_memory::InMemoryStore
+impl core::marker::Send for ruxiq_memory::InMemoryStore
+impl core::marker::Sync for ruxiq_memory::InMemoryStore
+impl core::marker::Unpin for ruxiq_memory::InMemoryStore
+impl core::marker::UnsafeUnpin for ruxiq_memory::InMemoryStore
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::InMemoryStore
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::InMemoryStore
+pub struct ruxiq_memory::LlmContradiction(pub alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>)
+impl ruxiq_memory::ContradictionDetector for ruxiq_memory::LlmContradiction
+pub fn ruxiq_memory::LlmContradiction::contradicts<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_memory::LlmContradiction
+impl core::marker::Freeze for ruxiq_memory::LlmContradiction
+impl core::marker::Move for ruxiq_memory::LlmContradiction
+impl core::marker::Send for ruxiq_memory::LlmContradiction
+impl core::marker::Sync for ruxiq_memory::LlmContradiction
+impl core::marker::Unpin for ruxiq_memory::LlmContradiction
+impl core::marker::UnsafeUnpin for ruxiq_memory::LlmContradiction
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::LlmContradiction
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_memory::LlmContradiction
+pub struct ruxiq_memory::LlmSummarizer(pub alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>)
+impl ruxiq_memory::Summarizer for ruxiq_memory::LlmSummarizer
+pub fn ruxiq_memory::LlmSummarizer::summarize<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 [alloc::string::String]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_memory::LlmSummarizer
+impl core::marker::Freeze for ruxiq_memory::LlmSummarizer
+impl core::marker::Move for ruxiq_memory::LlmSummarizer
+impl core::marker::Send for ruxiq_memory::LlmSummarizer
+impl core::marker::Sync for ruxiq_memory::LlmSummarizer
+impl core::marker::Unpin for ruxiq_memory::LlmSummarizer
+impl core::marker::UnsafeUnpin for ruxiq_memory::LlmSummarizer
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::LlmSummarizer
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_memory::LlmSummarizer
+pub struct ruxiq_memory::ManualClock(_)
+impl ruxiq_memory::ManualClock
+pub fn ruxiq_memory::ManualClock::advance(&self, u64)
+pub fn ruxiq_memory::ManualClock::new(ruxiq_memory::UnixSeconds) -> alloc::rcs::arc::Arc<Self>
+impl core::default::Default for ruxiq_memory::ManualClock
+pub fn ruxiq_memory::ManualClock::default() -> Self
+impl core::fmt::Debug for ruxiq_memory::ManualClock
+pub fn ruxiq_memory::ManualClock::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl ruxiq_memory::Clock for ruxiq_memory::ManualClock
+pub fn ruxiq_memory::ManualClock::now(&self) -> ruxiq_memory::UnixSeconds
+impl core::marker::Forget for ruxiq_memory::ManualClock
+impl !core::marker::Freeze for ruxiq_memory::ManualClock
+impl core::marker::Move for ruxiq_memory::ManualClock
+impl core::marker::Send for ruxiq_memory::ManualClock
+impl core::marker::Sync for ruxiq_memory::ManualClock
+impl core::marker::Unpin for ruxiq_memory::ManualClock
+impl core::marker::UnsafeUnpin for ruxiq_memory::ManualClock
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::ManualClock
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::ManualClock
+pub struct ruxiq_memory::Memory
+pub ruxiq_memory::Memory::access_count: u32
+pub ruxiq_memory::Memory::author: core::option::Option<alloc::string::String>
+pub ruxiq_memory::Memory::confidence: f32
+pub ruxiq_memory::Memory::created_at: ruxiq_memory::UnixSeconds
+pub ruxiq_memory::Memory::embedding: core::option::Option<alloc::vec::Vec<f32>>
+pub ruxiq_memory::Memory::expires_at: core::option::Option<ruxiq_memory::UnixSeconds>
+pub ruxiq_memory::Memory::id: alloc::string::String
+pub ruxiq_memory::Memory::importance: f32
+pub ruxiq_memory::Memory::kind: ruxiq_memory::Kind
+pub ruxiq_memory::Memory::last_accessed: ruxiq_memory::UnixSeconds
+pub ruxiq_memory::Memory::metadata: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>
+pub ruxiq_memory::Memory::pinned: bool
+pub ruxiq_memory::Memory::scope: ruxiq_memory::Scope
+pub ruxiq_memory::Memory::superseded_by: core::option::Option<alloc::string::String>
+pub ruxiq_memory::Memory::tenant: alloc::string::String
+pub ruxiq_memory::Memory::text: alloc::string::String
+pub ruxiq_memory::Memory::tier: ruxiq_memory::Tier
+pub ruxiq_memory::Memory::updated_at: ruxiq_memory::UnixSeconds
+impl ruxiq_memory::Memory
+pub fn ruxiq_memory::Memory::is_active(&self) -> bool
+impl core::clone::Clone for ruxiq_memory::Memory
+pub fn ruxiq_memory::Memory::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_memory::Memory
+pub fn ruxiq_memory::Memory::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_memory::Memory
+pub fn ruxiq_memory::Memory::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_memory::Memory
+impl serde_core::ser::Serialize for ruxiq_memory::Memory
+pub fn ruxiq_memory::Memory::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_memory::Memory
+pub fn ruxiq_memory::Memory::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_memory::Memory
+impl core::marker::Freeze for ruxiq_memory::Memory
+impl core::marker::Move for ruxiq_memory::Memory
+impl core::marker::Send for ruxiq_memory::Memory
+impl core::marker::Sync for ruxiq_memory::Memory
+impl core::marker::Unpin for ruxiq_memory::Memory
+impl core::marker::UnsafeUnpin for ruxiq_memory::Memory
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::Memory
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::Memory
+pub struct ruxiq_memory::MemoryAudit(_)
+impl ruxiq_memory::MemoryAudit
+pub fn ruxiq_memory::MemoryAudit::events(&self) -> alloc::vec::Vec<ruxiq_memory::AuditEvent>
+impl core::default::Default for ruxiq_memory::MemoryAudit
+pub fn ruxiq_memory::MemoryAudit::default() -> Self
+impl ruxiq_memory::AuditSink for ruxiq_memory::MemoryAudit
+pub fn ruxiq_memory::MemoryAudit::record(&self, ruxiq_memory::AuditEvent)
+impl core::marker::Forget for ruxiq_memory::MemoryAudit
+impl !core::marker::Freeze for ruxiq_memory::MemoryAudit
+impl core::marker::Move for ruxiq_memory::MemoryAudit
+impl core::marker::Send for ruxiq_memory::MemoryAudit
+impl core::marker::Sync for ruxiq_memory::MemoryAudit
+impl core::marker::Unpin for ruxiq_memory::MemoryAudit
+impl core::marker::UnsafeUnpin for ruxiq_memory::MemoryAudit
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::MemoryAudit
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::MemoryAudit
+#[non_exhaustive] pub struct ruxiq_memory::MemoryConfig
+pub ruxiq_memory::MemoryConfig::contradiction_similarity: f32
+pub ruxiq_memory::MemoryConfig::dedup_similarity: f32
+pub ruxiq_memory::MemoryConfig::half_life_long: u64
+pub ruxiq_memory::MemoryConfig::half_life_short: u64
+pub ruxiq_memory::MemoryConfig::half_life_working: u64
+pub ruxiq_memory::MemoryConfig::max_text_chars: usize
+pub ruxiq_memory::MemoryConfig::min_relevance: f32
+pub ruxiq_memory::MemoryConfig::prune_below: f32
+pub ruxiq_memory::MemoryConfig::reinforce: f32
+pub ruxiq_memory::MemoryConfig::ttl_long: core::option::Option<u64>
+pub ruxiq_memory::MemoryConfig::ttl_short: core::option::Option<u64>
+pub ruxiq_memory::MemoryConfig::ttl_working: core::option::Option<u64>
+pub ruxiq_memory::MemoryConfig::w_importance: f32
+pub ruxiq_memory::MemoryConfig::w_recency: f32
+pub ruxiq_memory::MemoryConfig::w_relevance: f32
+impl core::clone::Clone for ruxiq_memory::MemoryConfig
+pub fn ruxiq_memory::MemoryConfig::clone(&self) -> Self
+impl core::default::Default for ruxiq_memory::MemoryConfig
+pub fn ruxiq_memory::MemoryConfig::default() -> Self
+impl core::fmt::Debug for ruxiq_memory::MemoryConfig
+pub fn ruxiq_memory::MemoryConfig::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_memory::MemoryConfig
+impl core::marker::Freeze for ruxiq_memory::MemoryConfig
+impl core::marker::Move for ruxiq_memory::MemoryConfig
+impl core::marker::Send for ruxiq_memory::MemoryConfig
+impl core::marker::Sync for ruxiq_memory::MemoryConfig
+impl core::marker::Unpin for ruxiq_memory::MemoryConfig
+impl core::marker::UnsafeUnpin for ruxiq_memory::MemoryConfig
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::MemoryConfig
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::MemoryConfig
+pub struct ruxiq_memory::MemoryManager
+impl ruxiq_memory::MemoryManager
+pub fn ruxiq_memory::MemoryManager::audit(self, alloc::rcs::arc::Arc<dyn ruxiq_memory::AuditSink>) -> Self
+pub fn ruxiq_memory::MemoryManager::clock(self, alloc::rcs::arc::Arc<dyn ruxiq_memory::Clock>) -> Self
+pub fn ruxiq_memory::MemoryManager::config(self, ruxiq_memory::MemoryConfig) -> Self
+pub async fn ruxiq_memory::MemoryManager::consolidate(&self, &ruxiq_memory::Caller, &ruxiq_memory::Scope, &dyn ruxiq_memory::Summarizer, usize, u64) -> ruxiq_memory::Result<core::option::Option<ruxiq_memory::Consolidated>>
+pub fn ruxiq_memory::MemoryManager::contradiction_detector(self, alloc::rcs::arc::Arc<dyn ruxiq_memory::ContradictionDetector>) -> Self
+pub fn ruxiq_memory::MemoryManager::embedder(self, alloc::rcs::arc::Arc<dyn ruxiq_models::embedding::EmbeddingModel>) -> Self
+pub async fn ruxiq_memory::MemoryManager::erase(&self, &ruxiq_memory::Caller, &ruxiq_memory::Scope) -> ruxiq_memory::Result<usize>
+pub async fn ruxiq_memory::MemoryManager::forget(&self, &ruxiq_memory::Caller, &str) -> ruxiq_memory::Result<()>
+pub async fn ruxiq_memory::MemoryManager::get(&self, &ruxiq_memory::Caller, &str) -> ruxiq_memory::Result<ruxiq_memory::Memory>
+pub fn ruxiq_memory::MemoryManager::new(alloc::rcs::arc::Arc<dyn ruxiq_memory::MemoryStore>) -> Self
+pub async fn ruxiq_memory::MemoryManager::recall(&self, &ruxiq_memory::Caller, ruxiq_memory::RecallQuery) -> ruxiq_memory::Result<alloc::vec::Vec<ruxiq_memory::Recalled>>
+pub fn ruxiq_memory::MemoryManager::redact(self, &str, impl core::convert::Into<alloc::string::String>) -> ruxiq_memory::Result<Self>
+pub fn ruxiq_memory::MemoryManager::redact_common_pii(self) -> Self
+pub async fn ruxiq_memory::MemoryManager::remember(&self, &ruxiq_memory::Caller, ruxiq_memory::NewMemory) -> ruxiq_memory::Result<ruxiq_memory::Remembered>
+pub async fn ruxiq_memory::MemoryManager::sweep(&self, &str) -> ruxiq_memory::Result<ruxiq_memory::SweepReport>
+pub async fn ruxiq_memory::MemoryManager::update(&self, &ruxiq_memory::Caller, &str, ruxiq_memory::Update) -> ruxiq_memory::Result<ruxiq_memory::Memory>
+impl core::marker::Forget for ruxiq_memory::MemoryManager
+impl !core::marker::Freeze for ruxiq_memory::MemoryManager
+impl core::marker::Move for ruxiq_memory::MemoryManager
+impl core::marker::Send for ruxiq_memory::MemoryManager
+impl core::marker::Sync for ruxiq_memory::MemoryManager
+impl core::marker::Unpin for ruxiq_memory::MemoryManager
+impl core::marker::UnsafeUnpin for ruxiq_memory::MemoryManager
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::MemoryManager
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_memory::MemoryManager
+pub struct ruxiq_memory::NewMemory
+pub ruxiq_memory::NewMemory::confidence: f32
+pub ruxiq_memory::NewMemory::importance: f32
+pub ruxiq_memory::NewMemory::kind: ruxiq_memory::Kind
+pub ruxiq_memory::NewMemory::metadata: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>
+pub ruxiq_memory::NewMemory::pinned: bool
+pub ruxiq_memory::NewMemory::scope: ruxiq_memory::Scope
+pub ruxiq_memory::NewMemory::text: alloc::string::String
+pub ruxiq_memory::NewMemory::tier: ruxiq_memory::Tier
+pub ruxiq_memory::NewMemory::ttl_secs: core::option::Option<u64>
+impl ruxiq_memory::NewMemory
+pub fn ruxiq_memory::NewMemory::confidence(self, f32) -> Self
+pub fn ruxiq_memory::NewMemory::importance(self, f32) -> Self
+pub fn ruxiq_memory::NewMemory::kind(self, ruxiq_memory::Kind) -> Self
+pub fn ruxiq_memory::NewMemory::meta(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_memory::NewMemory::new(ruxiq_memory::Scope, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_memory::NewMemory::pinned(self) -> Self
+pub fn ruxiq_memory::NewMemory::tier(self, ruxiq_memory::Tier) -> Self
+pub fn ruxiq_memory::NewMemory::ttl_secs(self, u64) -> Self
+impl core::clone::Clone for ruxiq_memory::NewMemory
+pub fn ruxiq_memory::NewMemory::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_memory::NewMemory
+pub fn ruxiq_memory::NewMemory::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_memory::NewMemory
+impl core::marker::Freeze for ruxiq_memory::NewMemory
+impl core::marker::Move for ruxiq_memory::NewMemory
+impl core::marker::Send for ruxiq_memory::NewMemory
+impl core::marker::Sync for ruxiq_memory::NewMemory
+impl core::marker::Unpin for ruxiq_memory::NewMemory
+impl core::marker::UnsafeUnpin for ruxiq_memory::NewMemory
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::NewMemory
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::NewMemory
+pub struct ruxiq_memory::RecallQuery
+pub ruxiq_memory::RecallQuery::kinds: alloc::vec::Vec<ruxiq_memory::Kind>
+pub ruxiq_memory::RecallQuery::limit: usize
+pub ruxiq_memory::RecallQuery::scopes: alloc::vec::Vec<ruxiq_memory::Scope>
+pub ruxiq_memory::RecallQuery::text: alloc::string::String
+pub ruxiq_memory::RecallQuery::tiers: alloc::vec::Vec<ruxiq_memory::Tier>
+impl ruxiq_memory::RecallQuery
+pub fn ruxiq_memory::RecallQuery::kind(self, ruxiq_memory::Kind) -> Self
+pub fn ruxiq_memory::RecallQuery::limit(self, usize) -> Self
+pub fn ruxiq_memory::RecallQuery::new(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_memory::RecallQuery::scope(self, ruxiq_memory::Scope) -> Self
+pub fn ruxiq_memory::RecallQuery::tier(self, ruxiq_memory::Tier) -> Self
+impl core::clone::Clone for ruxiq_memory::RecallQuery
+pub fn ruxiq_memory::RecallQuery::clone(&self) -> Self
+impl core::default::Default for ruxiq_memory::RecallQuery
+pub fn ruxiq_memory::RecallQuery::default() -> Self
+impl core::fmt::Debug for ruxiq_memory::RecallQuery
+pub fn ruxiq_memory::RecallQuery::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_memory::RecallQuery
+impl core::marker::Freeze for ruxiq_memory::RecallQuery
+impl core::marker::Move for ruxiq_memory::RecallQuery
+impl core::marker::Send for ruxiq_memory::RecallQuery
+impl core::marker::Sync for ruxiq_memory::RecallQuery
+impl core::marker::Unpin for ruxiq_memory::RecallQuery
+impl core::marker::UnsafeUnpin for ruxiq_memory::RecallQuery
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::RecallQuery
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::RecallQuery
+pub struct ruxiq_memory::Recalled
+pub ruxiq_memory::Recalled::memory: ruxiq_memory::Memory
+pub ruxiq_memory::Recalled::relevance: f32
+pub ruxiq_memory::Recalled::score: f32
+impl core::clone::Clone for ruxiq_memory::Recalled
+pub fn ruxiq_memory::Recalled::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_memory::Recalled
+pub fn ruxiq_memory::Recalled::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_memory::Recalled
+impl core::marker::Freeze for ruxiq_memory::Recalled
+impl core::marker::Move for ruxiq_memory::Recalled
+impl core::marker::Send for ruxiq_memory::Recalled
+impl core::marker::Sync for ruxiq_memory::Recalled
+impl core::marker::Unpin for ruxiq_memory::Recalled
+impl core::marker::UnsafeUnpin for ruxiq_memory::Recalled
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::Recalled
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::Recalled
+pub struct ruxiq_memory::Remembered
+pub ruxiq_memory::Remembered::id: alloc::string::String
+pub ruxiq_memory::Remembered::outcome: ruxiq_memory::Outcome
+pub ruxiq_memory::Remembered::superseded: alloc::vec::Vec<alloc::string::String>
+impl core::clone::Clone for ruxiq_memory::Remembered
+pub fn ruxiq_memory::Remembered::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_memory::Remembered
+pub fn ruxiq_memory::Remembered::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl serde_core::ser::Serialize for ruxiq_memory::Remembered
+pub fn ruxiq_memory::Remembered::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_memory::Remembered
+impl core::marker::Freeze for ruxiq_memory::Remembered
+impl core::marker::Move for ruxiq_memory::Remembered
+impl core::marker::Send for ruxiq_memory::Remembered
+impl core::marker::Sync for ruxiq_memory::Remembered
+impl core::marker::Unpin for ruxiq_memory::Remembered
+impl core::marker::UnsafeUnpin for ruxiq_memory::Remembered
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::Remembered
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::Remembered
+pub struct ruxiq_memory::SqliteStore
+impl ruxiq_memory::SqliteStore
+pub fn ruxiq_memory::SqliteStore::in_memory() -> ruxiq_memory::Result<Self>
+pub fn ruxiq_memory::SqliteStore::open(impl core::convert::AsRef<std::path::Path>) -> ruxiq_memory::Result<Self>
+impl core::clone::Clone for ruxiq_memory::SqliteStore
+pub fn ruxiq_memory::SqliteStore::clone(&self) -> Self
+impl ruxiq_memory::MemoryStore for ruxiq_memory::SqliteStore
+pub fn ruxiq_memory::SqliteStore::get<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<core::option::Option<ruxiq_memory::Memory>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_memory::SqliteStore::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<alloc::vec::Vec<ruxiq_memory::Memory>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_memory::SqliteStore::list_scopes<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_memory::Scope]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<alloc::vec::Vec<ruxiq_memory::Memory>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_memory::SqliteStore::put<'life0, 'async_trait>(&'life0 self, ruxiq_memory::Memory) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_memory::SqliteStore::remove<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_memory::SqliteStore
+impl core::marker::Freeze for ruxiq_memory::SqliteStore
+impl core::marker::Move for ruxiq_memory::SqliteStore
+impl core::marker::Send for ruxiq_memory::SqliteStore
+impl core::marker::Sync for ruxiq_memory::SqliteStore
+impl core::marker::Unpin for ruxiq_memory::SqliteStore
+impl core::marker::UnsafeUnpin for ruxiq_memory::SqliteStore
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::SqliteStore
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::SqliteStore
+pub struct ruxiq_memory::SweepReport
+pub ruxiq_memory::SweepReport::expired: usize
+pub ruxiq_memory::SweepReport::pruned: usize
+impl core::clone::Clone for ruxiq_memory::SweepReport
+pub fn ruxiq_memory::SweepReport::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_memory::SweepReport
+impl core::cmp::PartialEq for ruxiq_memory::SweepReport
+pub fn ruxiq_memory::SweepReport::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_memory::SweepReport
+pub fn ruxiq_memory::SweepReport::default() -> Self
+impl core::fmt::Debug for ruxiq_memory::SweepReport
+pub fn ruxiq_memory::SweepReport::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_memory::SweepReport
+impl core::marker::Forget for ruxiq_memory::SweepReport
+impl core::marker::Freeze for ruxiq_memory::SweepReport
+impl core::marker::Move for ruxiq_memory::SweepReport
+impl core::marker::Send for ruxiq_memory::SweepReport
+impl core::marker::Sync for ruxiq_memory::SweepReport
+impl core::marker::Unpin for ruxiq_memory::SweepReport
+impl core::marker::UnsafeUnpin for ruxiq_memory::SweepReport
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::SweepReport
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::SweepReport
+pub struct ruxiq_memory::SystemClock
+impl ruxiq_memory::Clock for ruxiq_memory::SystemClock
+pub fn ruxiq_memory::SystemClock::now(&self) -> ruxiq_memory::UnixSeconds
+impl core::marker::Forget for ruxiq_memory::SystemClock
+impl core::marker::Freeze for ruxiq_memory::SystemClock
+impl core::marker::Move for ruxiq_memory::SystemClock
+impl core::marker::Send for ruxiq_memory::SystemClock
+impl core::marker::Sync for ruxiq_memory::SystemClock
+impl core::marker::Unpin for ruxiq_memory::SystemClock
+impl core::marker::UnsafeUnpin for ruxiq_memory::SystemClock
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::SystemClock
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::SystemClock
+pub struct ruxiq_memory::Update
+pub ruxiq_memory::Update::confidence: core::option::Option<f32>
+pub ruxiq_memory::Update::importance: core::option::Option<f32>
+pub ruxiq_memory::Update::pinned: core::option::Option<bool>
+pub ruxiq_memory::Update::text: core::option::Option<alloc::string::String>
+impl core::clone::Clone for ruxiq_memory::Update
+pub fn ruxiq_memory::Update::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_memory::Update
+pub fn ruxiq_memory::Update::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_memory::Update
+pub fn ruxiq_memory::Update::default() -> Self
+impl core::fmt::Debug for ruxiq_memory::Update
+pub fn ruxiq_memory::Update::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_memory::Update
+impl core::marker::Forget for ruxiq_memory::Update
+impl core::marker::Freeze for ruxiq_memory::Update
+impl core::marker::Move for ruxiq_memory::Update
+impl core::marker::Send for ruxiq_memory::Update
+impl core::marker::Sync for ruxiq_memory::Update
+impl core::marker::Unpin for ruxiq_memory::Update
+impl core::marker::UnsafeUnpin for ruxiq_memory::Update
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_memory::Update
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_memory::Update
+pub trait ruxiq_memory::AuditSink: core::marker::Send + core::marker::Sync
+pub fn ruxiq_memory::AuditSink::record(&self, ruxiq_memory::AuditEvent)
+impl ruxiq_memory::AuditSink for ruxiq_memory::MemoryAudit
+pub fn ruxiq_memory::MemoryAudit::record(&self, ruxiq_memory::AuditEvent)
+pub trait ruxiq_memory::Clock: core::marker::Send + core::marker::Sync
+pub fn ruxiq_memory::Clock::now(&self) -> ruxiq_memory::UnixSeconds
+impl ruxiq_memory::Clock for ruxiq_memory::ManualClock
+pub fn ruxiq_memory::ManualClock::now(&self) -> ruxiq_memory::UnixSeconds
+impl ruxiq_memory::Clock for ruxiq_memory::SystemClock
+pub fn ruxiq_memory::SystemClock::now(&self) -> ruxiq_memory::UnixSeconds
+pub trait ruxiq_memory::ContradictionDetector: core::marker::Send + core::marker::Sync
+pub fn ruxiq_memory::ContradictionDetector::contradicts<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_memory::ContradictionDetector for ruxiq_memory::LlmContradiction
+pub fn ruxiq_memory::LlmContradiction::contradicts<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub trait ruxiq_memory::MemoryStore: core::marker::Send + core::marker::Sync
+pub fn ruxiq_memory::MemoryStore::get<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<core::option::Option<ruxiq_memory::Memory>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_memory::MemoryStore::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<alloc::vec::Vec<ruxiq_memory::Memory>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_memory::MemoryStore::list_scopes<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_memory::Scope]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<alloc::vec::Vec<ruxiq_memory::Memory>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_memory::MemoryStore::put<'life0, 'async_trait>(&'life0 self, ruxiq_memory::Memory) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_memory::MemoryStore::remove<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_memory::MemoryStore for ruxiq_memory::InMemoryStore
+pub fn ruxiq_memory::InMemoryStore::get<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<core::option::Option<ruxiq_memory::Memory>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_memory::InMemoryStore::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<alloc::vec::Vec<ruxiq_memory::Memory>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_memory::InMemoryStore::list_scopes<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_memory::Scope]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<alloc::vec::Vec<ruxiq_memory::Memory>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_memory::InMemoryStore::put<'life0, 'async_trait>(&'life0 self, ruxiq_memory::Memory) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_memory::InMemoryStore::remove<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_memory::MemoryStore for ruxiq_memory::SqliteStore
+pub fn ruxiq_memory::SqliteStore::get<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<core::option::Option<ruxiq_memory::Memory>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_memory::SqliteStore::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<alloc::vec::Vec<ruxiq_memory::Memory>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_memory::SqliteStore::list_scopes<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_memory::Scope]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<alloc::vec::Vec<ruxiq_memory::Memory>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_memory::SqliteStore::put<'life0, 'async_trait>(&'life0 self, ruxiq_memory::Memory) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_memory::SqliteStore::remove<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub trait ruxiq_memory::Summarizer: core::marker::Send + core::marker::Sync
+pub fn ruxiq_memory::Summarizer::summarize<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 [alloc::string::String]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_memory::Summarizer for ruxiq_memory::LlmSummarizer
+pub fn ruxiq_memory::LlmSummarizer::summarize<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 [alloc::string::String]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_memory::Result<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_memory::memory_tools(alloc::rcs::arc::Arc<ruxiq_memory::MemoryManager>, impl core::convert::Into<alloc::string::String>) -> alloc::vec::Vec<alloc::rcs::arc::Arc<dyn ruxiq_tools::tool::Tool>>
+pub fn ruxiq_memory::shared_memory_tools(alloc::rcs::arc::Arc<ruxiq_memory::MemoryManager>, impl core::convert::Into<alloc::string::String>) -> alloc::vec::Vec<alloc::rcs::arc::Arc<dyn ruxiq_tools::tool::Tool>>
+pub type ruxiq_memory::Result<T> = core::result::Result<T, ruxiq_memory::MemoryError>
+pub type ruxiq_memory::UnixSeconds = u64

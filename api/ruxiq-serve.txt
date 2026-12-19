@@ -1,0 +1,313 @@
+pub mod ruxiq_serve
+pub mod ruxiq_serve::tls
+#[non_exhaustive] pub enum ruxiq_serve::tls::ClientAuth
+pub ruxiq_serve::tls::ClientAuth::Optional
+pub ruxiq_serve::tls::ClientAuth::Required
+impl core::clone::Clone for ruxiq_serve::tls::ClientAuth
+pub fn ruxiq_serve::tls::ClientAuth::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_serve::tls::ClientAuth
+impl core::cmp::PartialEq for ruxiq_serve::tls::ClientAuth
+pub fn ruxiq_serve::tls::ClientAuth::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_serve::tls::ClientAuth
+pub fn ruxiq_serve::tls::ClientAuth::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_serve::tls::ClientAuth
+impl core::marker::StructuralPartialEq for ruxiq_serve::tls::ClientAuth
+impl core::marker::Forget for ruxiq_serve::tls::ClientAuth
+impl core::marker::Freeze for ruxiq_serve::tls::ClientAuth
+impl core::marker::Move for ruxiq_serve::tls::ClientAuth
+impl core::marker::Send for ruxiq_serve::tls::ClientAuth
+impl core::marker::Sync for ruxiq_serve::tls::ClientAuth
+impl core::marker::Unpin for ruxiq_serve::tls::ClientAuth
+impl core::marker::UnsafeUnpin for ruxiq_serve::tls::ClientAuth
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_serve::tls::ClientAuth
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_serve::tls::ClientAuth
+#[non_exhaustive] pub enum ruxiq_serve::tls::TlsError
+pub ruxiq_serve::tls::TlsError::Io
+pub ruxiq_serve::tls::TlsError::Io::path: std::path::PathBuf
+pub ruxiq_serve::tls::TlsError::Io::source: core::io::error::Error
+pub ruxiq_serve::tls::TlsError::Pem
+pub ruxiq_serve::tls::TlsError::Pem::message: alloc::string::String
+pub ruxiq_serve::tls::TlsError::Pem::path: std::path::PathBuf
+pub ruxiq_serve::tls::TlsError::Rustls(alloc::string::String)
+impl core::convert::From<ruxiq_serve::tls::TlsError> for core::io::error::Error
+pub fn core::io::error::Error::from(ruxiq_serve::tls::TlsError) -> Self
+impl core::error::Error for ruxiq_serve::tls::TlsError
+pub fn ruxiq_serve::tls::TlsError::source(&self) -> core::option::Option<&(dyn core::error::Error + 'static)>
+impl core::fmt::Debug for ruxiq_serve::tls::TlsError
+pub fn ruxiq_serve::tls::TlsError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_serve::tls::TlsError
+pub fn ruxiq_serve::tls::TlsError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_serve::tls::TlsError
+impl core::marker::Freeze for ruxiq_serve::tls::TlsError
+impl core::marker::Move for ruxiq_serve::tls::TlsError
+impl core::marker::Send for ruxiq_serve::tls::TlsError
+impl core::marker::Sync for ruxiq_serve::tls::TlsError
+impl core::marker::Unpin for ruxiq_serve::tls::TlsError
+impl core::marker::UnsafeUnpin for ruxiq_serve::tls::TlsError
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_serve::tls::TlsError
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_serve::tls::TlsError
+pub struct ruxiq_serve::tls::TlsConfig
+impl ruxiq_serve::tls::TlsConfig
+pub fn ruxiq_serve::tls::TlsConfig::client_ca(self, impl core::convert::Into<std::path::PathBuf>) -> Self
+pub fn ruxiq_serve::tls::TlsConfig::client_ca_with(self, impl core::convert::Into<std::path::PathBuf>, ruxiq_serve::tls::ClientAuth) -> Self
+pub fn ruxiq_serve::tls::TlsConfig::from_pem_files(impl core::convert::Into<std::path::PathBuf>, impl core::convert::Into<std::path::PathBuf>) -> Self
+pub fn ruxiq_serve::tls::TlsConfig::handshake_timeout(self, core::time::Duration) -> Self
+pub fn ruxiq_serve::tls::TlsConfig::max_handshakes(self, usize) -> Self
+pub fn ruxiq_serve::tls::TlsConfig::reload_interval(self, core::option::Option<core::time::Duration>) -> Self
+pub fn ruxiq_serve::tls::TlsConfig::validate(&self) -> core::result::Result<(), ruxiq_serve::tls::TlsError>
+impl core::clone::Clone for ruxiq_serve::tls::TlsConfig
+pub fn ruxiq_serve::tls::TlsConfig::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_serve::tls::TlsConfig
+pub fn ruxiq_serve::tls::TlsConfig::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_serve::tls::TlsConfig
+impl core::marker::Freeze for ruxiq_serve::tls::TlsConfig
+impl core::marker::Move for ruxiq_serve::tls::TlsConfig
+impl core::marker::Send for ruxiq_serve::tls::TlsConfig
+impl core::marker::Sync for ruxiq_serve::tls::TlsConfig
+impl core::marker::Unpin for ruxiq_serve::tls::TlsConfig
+impl core::marker::UnsafeUnpin for ruxiq_serve::tls::TlsConfig
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_serve::tls::TlsConfig
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_serve::tls::TlsConfig
+pub struct ruxiq_serve::tls::TlsListener
+impl ruxiq_serve::tls::TlsListener
+pub fn ruxiq_serve::tls::TlsListener::into_stream(self) -> impl futures_core::stream::Stream<Item = core::io::error::Result<ruxiq_serve::tls::TlsStream>> + core::marker::Send + 'static
+pub fn ruxiq_serve::tls::TlsListener::new(tokio::net::tcp::listener::TcpListener, &ruxiq_serve::tls::TlsConfig) -> core::result::Result<Self, ruxiq_serve::tls::TlsError>
+pub fn ruxiq_serve::tls::TlsListener::with_alpn(tokio::net::tcp::listener::TcpListener, &ruxiq_serve::tls::TlsConfig, &'static [&'static [u8]]) -> core::result::Result<Self, ruxiq_serve::tls::TlsError>
+impl axum::serve::listener::Listener for ruxiq_serve::tls::TlsListener
+pub type ruxiq_serve::tls::TlsListener::Addr = core::net::socket_addr::SocketAddr
+pub type ruxiq_serve::tls::TlsListener::Io = ruxiq_serve::tls::TlsStream
+pub async fn ruxiq_serve::tls::TlsListener::accept(&mut self) -> (Self::Io, Self::Addr)
+pub fn ruxiq_serve::tls::TlsListener::local_addr(&self) -> core::io::error::Result<Self::Addr>
+impl core::marker::Forget for ruxiq_serve::tls::TlsListener
+impl core::marker::Freeze for ruxiq_serve::tls::TlsListener
+impl core::marker::Move for ruxiq_serve::tls::TlsListener
+impl core::marker::Send for ruxiq_serve::tls::TlsListener
+impl core::marker::Sync for ruxiq_serve::tls::TlsListener
+impl core::marker::Unpin for ruxiq_serve::tls::TlsListener
+impl core::marker::UnsafeUnpin for ruxiq_serve::tls::TlsListener
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_serve::tls::TlsListener
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_serve::tls::TlsListener
+pub struct ruxiq_serve::tls::TlsStream
+impl ruxiq_serve::tls::TlsStream
+pub fn ruxiq_serve::tls::TlsStream::alpn_protocol(&self) -> core::option::Option<&[u8]>
+pub fn ruxiq_serve::tls::TlsStream::peer_addr(&self) -> core::net::socket_addr::SocketAddr
+pub fn ruxiq_serve::tls::TlsStream::peer_certificates(&self) -> core::option::Option<&[rustls_pki_types::CertificateDer<'static>]>
+impl core::fmt::Debug for ruxiq_serve::tls::TlsStream
+pub fn ruxiq_serve::tls::TlsStream::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl tokio::io::async_read::AsyncRead for ruxiq_serve::tls::TlsStream
+pub fn ruxiq_serve::tls::TlsStream::poll_read(core::pin::Pin<&mut Self>, &mut core::task::wake::Context<'_>, &mut tokio::io::read_buf::ReadBuf<'_>) -> core::task::poll::Poll<core::io::error::Result<()>>
+impl tokio::io::async_write::AsyncWrite for ruxiq_serve::tls::TlsStream
+pub fn ruxiq_serve::tls::TlsStream::is_write_vectored(&self) -> bool
+pub fn ruxiq_serve::tls::TlsStream::poll_flush(core::pin::Pin<&mut Self>, &mut core::task::wake::Context<'_>) -> core::task::poll::Poll<core::io::error::Result<()>>
+pub fn ruxiq_serve::tls::TlsStream::poll_shutdown(core::pin::Pin<&mut Self>, &mut core::task::wake::Context<'_>) -> core::task::poll::Poll<core::io::error::Result<()>>
+pub fn ruxiq_serve::tls::TlsStream::poll_write(core::pin::Pin<&mut Self>, &mut core::task::wake::Context<'_>, &[u8]) -> core::task::poll::Poll<core::io::error::Result<usize>>
+pub fn ruxiq_serve::tls::TlsStream::poll_write_vectored(core::pin::Pin<&mut Self>, &mut core::task::wake::Context<'_>, &[core::io::io_slice::IoSlice<'_>]) -> core::task::poll::Poll<core::io::error::Result<usize>>
+impl core::marker::Forget for ruxiq_serve::tls::TlsStream
+impl !core::marker::Freeze for ruxiq_serve::tls::TlsStream
+impl core::marker::Move for ruxiq_serve::tls::TlsStream
+impl core::marker::Send for ruxiq_serve::tls::TlsStream
+impl core::marker::Sync for ruxiq_serve::tls::TlsStream
+impl core::marker::Unpin for ruxiq_serve::tls::TlsStream
+impl core::marker::UnsafeUnpin for ruxiq_serve::tls::TlsStream
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_serve::tls::TlsStream
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_serve::tls::TlsStream
+pub const ruxiq_serve::tls::ALPN_H2: &[&[u8]]
+#[non_exhaustive] pub enum ruxiq_serve::ClientAuth
+pub ruxiq_serve::ClientAuth::Optional
+pub ruxiq_serve::ClientAuth::Required
+impl core::clone::Clone for ruxiq_serve::tls::ClientAuth
+pub fn ruxiq_serve::tls::ClientAuth::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_serve::tls::ClientAuth
+impl core::cmp::PartialEq for ruxiq_serve::tls::ClientAuth
+pub fn ruxiq_serve::tls::ClientAuth::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_serve::tls::ClientAuth
+pub fn ruxiq_serve::tls::ClientAuth::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_serve::tls::ClientAuth
+impl core::marker::StructuralPartialEq for ruxiq_serve::tls::ClientAuth
+impl core::marker::Forget for ruxiq_serve::tls::ClientAuth
+impl core::marker::Freeze for ruxiq_serve::tls::ClientAuth
+impl core::marker::Move for ruxiq_serve::tls::ClientAuth
+impl core::marker::Send for ruxiq_serve::tls::ClientAuth
+impl core::marker::Sync for ruxiq_serve::tls::ClientAuth
+impl core::marker::Unpin for ruxiq_serve::tls::ClientAuth
+impl core::marker::UnsafeUnpin for ruxiq_serve::tls::ClientAuth
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_serve::tls::ClientAuth
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_serve::tls::ClientAuth
+#[non_exhaustive] pub enum ruxiq_serve::TlsError
+pub ruxiq_serve::TlsError::Io
+pub ruxiq_serve::TlsError::Io::path: std::path::PathBuf
+pub ruxiq_serve::TlsError::Io::source: core::io::error::Error
+pub ruxiq_serve::TlsError::Pem
+pub ruxiq_serve::TlsError::Pem::message: alloc::string::String
+pub ruxiq_serve::TlsError::Pem::path: std::path::PathBuf
+pub ruxiq_serve::TlsError::Rustls(alloc::string::String)
+impl core::convert::From<ruxiq_serve::tls::TlsError> for core::io::error::Error
+pub fn core::io::error::Error::from(ruxiq_serve::tls::TlsError) -> Self
+impl core::error::Error for ruxiq_serve::tls::TlsError
+pub fn ruxiq_serve::tls::TlsError::source(&self) -> core::option::Option<&(dyn core::error::Error + 'static)>
+impl core::fmt::Debug for ruxiq_serve::tls::TlsError
+pub fn ruxiq_serve::tls::TlsError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_serve::tls::TlsError
+pub fn ruxiq_serve::tls::TlsError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_serve::tls::TlsError
+impl core::marker::Freeze for ruxiq_serve::tls::TlsError
+impl core::marker::Move for ruxiq_serve::tls::TlsError
+impl core::marker::Send for ruxiq_serve::tls::TlsError
+impl core::marker::Sync for ruxiq_serve::tls::TlsError
+impl core::marker::Unpin for ruxiq_serve::tls::TlsError
+impl core::marker::UnsafeUnpin for ruxiq_serve::tls::TlsError
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_serve::tls::TlsError
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_serve::tls::TlsError
+pub struct ruxiq_serve::ApiKeys
+impl ruxiq_serve::ApiKeys
+pub fn ruxiq_serve::ApiKeys::key(self, impl core::convert::Into<alloc::string::String>, ruxiq_tools::spec::Principal) -> Self
+pub fn ruxiq_serve::ApiKeys::new() -> Self
+impl core::default::Default for ruxiq_serve::ApiKeys
+pub fn ruxiq_serve::ApiKeys::default() -> Self
+impl ruxiq_serve::Authenticator for ruxiq_serve::ApiKeys
+pub fn ruxiq_serve::ApiKeys::authenticate<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 http::header::map::HeaderMap) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::spec::Principal, ruxiq_serve::AuthError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_serve::ApiKeys
+impl core::marker::Freeze for ruxiq_serve::ApiKeys
+impl core::marker::Move for ruxiq_serve::ApiKeys
+impl core::marker::Send for ruxiq_serve::ApiKeys
+impl core::marker::Sync for ruxiq_serve::ApiKeys
+impl core::marker::Unpin for ruxiq_serve::ApiKeys
+impl core::marker::UnsafeUnpin for ruxiq_serve::ApiKeys
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_serve::ApiKeys
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_serve::ApiKeys
+#[non_exhaustive] pub struct ruxiq_serve::AuthError
+pub ruxiq_serve::AuthError::forbidden: bool
+pub ruxiq_serve::AuthError::message: alloc::string::String
+impl ruxiq_serve::AuthError
+pub fn ruxiq_serve::AuthError::forbidden(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_serve::AuthError::unauthorized(impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_serve::AuthError
+pub fn ruxiq_serve::AuthError::clone(&self) -> Self
+impl core::error::Error for ruxiq_serve::AuthError
+impl core::fmt::Debug for ruxiq_serve::AuthError
+pub fn ruxiq_serve::AuthError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_serve::AuthError
+pub fn ruxiq_serve::AuthError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_serve::AuthError
+impl core::marker::Freeze for ruxiq_serve::AuthError
+impl core::marker::Move for ruxiq_serve::AuthError
+impl core::marker::Send for ruxiq_serve::AuthError
+impl core::marker::Sync for ruxiq_serve::AuthError
+impl core::marker::Unpin for ruxiq_serve::AuthError
+impl core::marker::UnsafeUnpin for ruxiq_serve::AuthError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_serve::AuthError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_serve::AuthError
+pub struct ruxiq_serve::NoAuth(pub ruxiq_tools::spec::Principal)
+impl ruxiq_serve::Authenticator for ruxiq_serve::NoAuth
+pub fn ruxiq_serve::NoAuth::authenticate<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 http::header::map::HeaderMap) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::spec::Principal, ruxiq_serve::AuthError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_serve::NoAuth
+impl core::marker::Freeze for ruxiq_serve::NoAuth
+impl core::marker::Move for ruxiq_serve::NoAuth
+impl core::marker::Send for ruxiq_serve::NoAuth
+impl core::marker::Sync for ruxiq_serve::NoAuth
+impl core::marker::Unpin for ruxiq_serve::NoAuth
+impl core::marker::UnsafeUnpin for ruxiq_serve::NoAuth
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_serve::NoAuth
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_serve::NoAuth
+pub struct ruxiq_serve::Server
+impl ruxiq_serve::Server
+pub fn ruxiq_serve::Server::agent(self, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>) -> Self
+pub fn ruxiq_serve::Server::allow_anonymous(self, bool) -> Self
+pub async fn ruxiq_serve::Server::bind(core::net::socket_addr::SocketAddr) -> core::io::error::Result<tokio::net::tcp::listener::TcpListener>
+pub fn ruxiq_serve::Server::body_limit(self, usize) -> Self
+pub fn ruxiq_serve::Server::cancel_on_disconnect(self, bool) -> Self
+pub fn ruxiq_serve::Server::graph(self, impl ruxiq_graph::serving::AnyGraph + 'static) -> Self
+pub fn ruxiq_serve::Server::graph_state_edits(self, bool) -> Self
+pub fn ruxiq_serve::Server::metrics(self, alloc::rcs::arc::Arc<ruxiq_obs::metrics::Metrics>) -> Self
+pub fn ruxiq_serve::Server::mount(self, impl core::convert::Into<alloc::string::String>, axum::routing::Router) -> Self
+pub fn ruxiq_serve::Server::new(alloc::rcs::arc::Arc<dyn ruxiq_serve::Authenticator>) -> Self
+pub fn ruxiq_serve::Server::require_graph_permission(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_serve::Server::require_permission(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_serve::Server::router(self) -> axum::routing::Router
+pub async fn ruxiq_serve::Server::serve(self, tokio::net::tcp::listener::TcpListener) -> core::io::error::Result<()>
+pub async fn ruxiq_serve::Server::serve_on<L>(self, L, impl core::future::future::Future<Output = ()> + core::marker::Send + 'static) -> core::io::error::Result<()> where L: axum::serve::listener::Listener, <L as axum::serve::listener::Listener>::Addr: core::fmt::Debug
+pub async fn ruxiq_serve::Server::serve_tls(self, tokio::net::tcp::listener::TcpListener, &ruxiq_serve::tls::TlsConfig) -> core::io::error::Result<()>
+pub async fn ruxiq_serve::Server::serve_tls_with_shutdown(self, tokio::net::tcp::listener::TcpListener, &ruxiq_serve::tls::TlsConfig, impl core::future::future::Future<Output = ()> + core::marker::Send + 'static) -> core::io::error::Result<()>
+pub async fn ruxiq_serve::Server::serve_with_shutdown(self, tokio::net::tcp::listener::TcpListener, impl core::future::future::Future<Output = ()> + core::marker::Send + 'static) -> core::io::error::Result<()>
+impl core::marker::Forget for ruxiq_serve::Server
+impl core::marker::Freeze for ruxiq_serve::Server
+impl core::marker::Move for ruxiq_serve::Server
+impl core::marker::Send for ruxiq_serve::Server
+impl core::marker::Sync for ruxiq_serve::Server
+impl core::marker::Unpin for ruxiq_serve::Server
+impl core::marker::UnsafeUnpin for ruxiq_serve::Server
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_serve::Server
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_serve::Server
+pub struct ruxiq_serve::TlsConfig
+impl ruxiq_serve::tls::TlsConfig
+pub fn ruxiq_serve::tls::TlsConfig::client_ca(self, impl core::convert::Into<std::path::PathBuf>) -> Self
+pub fn ruxiq_serve::tls::TlsConfig::client_ca_with(self, impl core::convert::Into<std::path::PathBuf>, ruxiq_serve::tls::ClientAuth) -> Self
+pub fn ruxiq_serve::tls::TlsConfig::from_pem_files(impl core::convert::Into<std::path::PathBuf>, impl core::convert::Into<std::path::PathBuf>) -> Self
+pub fn ruxiq_serve::tls::TlsConfig::handshake_timeout(self, core::time::Duration) -> Self
+pub fn ruxiq_serve::tls::TlsConfig::max_handshakes(self, usize) -> Self
+pub fn ruxiq_serve::tls::TlsConfig::reload_interval(self, core::option::Option<core::time::Duration>) -> Self
+pub fn ruxiq_serve::tls::TlsConfig::validate(&self) -> core::result::Result<(), ruxiq_serve::tls::TlsError>
+impl core::clone::Clone for ruxiq_serve::tls::TlsConfig
+pub fn ruxiq_serve::tls::TlsConfig::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_serve::tls::TlsConfig
+pub fn ruxiq_serve::tls::TlsConfig::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_serve::tls::TlsConfig
+impl core::marker::Freeze for ruxiq_serve::tls::TlsConfig
+impl core::marker::Move for ruxiq_serve::tls::TlsConfig
+impl core::marker::Send for ruxiq_serve::tls::TlsConfig
+impl core::marker::Sync for ruxiq_serve::tls::TlsConfig
+impl core::marker::Unpin for ruxiq_serve::tls::TlsConfig
+impl core::marker::UnsafeUnpin for ruxiq_serve::tls::TlsConfig
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_serve::tls::TlsConfig
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_serve::tls::TlsConfig
+pub struct ruxiq_serve::TlsListener
+impl ruxiq_serve::tls::TlsListener
+pub fn ruxiq_serve::tls::TlsListener::into_stream(self) -> impl futures_core::stream::Stream<Item = core::io::error::Result<ruxiq_serve::tls::TlsStream>> + core::marker::Send + 'static
+pub fn ruxiq_serve::tls::TlsListener::new(tokio::net::tcp::listener::TcpListener, &ruxiq_serve::tls::TlsConfig) -> core::result::Result<Self, ruxiq_serve::tls::TlsError>
+pub fn ruxiq_serve::tls::TlsListener::with_alpn(tokio::net::tcp::listener::TcpListener, &ruxiq_serve::tls::TlsConfig, &'static [&'static [u8]]) -> core::result::Result<Self, ruxiq_serve::tls::TlsError>
+impl axum::serve::listener::Listener for ruxiq_serve::tls::TlsListener
+pub type ruxiq_serve::tls::TlsListener::Addr = core::net::socket_addr::SocketAddr
+pub type ruxiq_serve::tls::TlsListener::Io = ruxiq_serve::tls::TlsStream
+pub async fn ruxiq_serve::tls::TlsListener::accept(&mut self) -> (Self::Io, Self::Addr)
+pub fn ruxiq_serve::tls::TlsListener::local_addr(&self) -> core::io::error::Result<Self::Addr>
+impl core::marker::Forget for ruxiq_serve::tls::TlsListener
+impl core::marker::Freeze for ruxiq_serve::tls::TlsListener
+impl core::marker::Move for ruxiq_serve::tls::TlsListener
+impl core::marker::Send for ruxiq_serve::tls::TlsListener
+impl core::marker::Sync for ruxiq_serve::tls::TlsListener
+impl core::marker::Unpin for ruxiq_serve::tls::TlsListener
+impl core::marker::UnsafeUnpin for ruxiq_serve::tls::TlsListener
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_serve::tls::TlsListener
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_serve::tls::TlsListener
+pub struct ruxiq_serve::TlsStream
+impl ruxiq_serve::tls::TlsStream
+pub fn ruxiq_serve::tls::TlsStream::alpn_protocol(&self) -> core::option::Option<&[u8]>
+pub fn ruxiq_serve::tls::TlsStream::peer_addr(&self) -> core::net::socket_addr::SocketAddr
+pub fn ruxiq_serve::tls::TlsStream::peer_certificates(&self) -> core::option::Option<&[rustls_pki_types::CertificateDer<'static>]>
+impl core::fmt::Debug for ruxiq_serve::tls::TlsStream
+pub fn ruxiq_serve::tls::TlsStream::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl tokio::io::async_read::AsyncRead for ruxiq_serve::tls::TlsStream
+pub fn ruxiq_serve::tls::TlsStream::poll_read(core::pin::Pin<&mut Self>, &mut core::task::wake::Context<'_>, &mut tokio::io::read_buf::ReadBuf<'_>) -> core::task::poll::Poll<core::io::error::Result<()>>
+impl tokio::io::async_write::AsyncWrite for ruxiq_serve::tls::TlsStream
+pub fn ruxiq_serve::tls::TlsStream::is_write_vectored(&self) -> bool
+pub fn ruxiq_serve::tls::TlsStream::poll_flush(core::pin::Pin<&mut Self>, &mut core::task::wake::Context<'_>) -> core::task::poll::Poll<core::io::error::Result<()>>
+pub fn ruxiq_serve::tls::TlsStream::poll_shutdown(core::pin::Pin<&mut Self>, &mut core::task::wake::Context<'_>) -> core::task::poll::Poll<core::io::error::Result<()>>
+pub fn ruxiq_serve::tls::TlsStream::poll_write(core::pin::Pin<&mut Self>, &mut core::task::wake::Context<'_>, &[u8]) -> core::task::poll::Poll<core::io::error::Result<usize>>
+pub fn ruxiq_serve::tls::TlsStream::poll_write_vectored(core::pin::Pin<&mut Self>, &mut core::task::wake::Context<'_>, &[core::io::io_slice::IoSlice<'_>]) -> core::task::poll::Poll<core::io::error::Result<usize>>
+impl core::marker::Forget for ruxiq_serve::tls::TlsStream
+impl !core::marker::Freeze for ruxiq_serve::tls::TlsStream
+impl core::marker::Move for ruxiq_serve::tls::TlsStream
+impl core::marker::Send for ruxiq_serve::tls::TlsStream
+impl core::marker::Sync for ruxiq_serve::tls::TlsStream
+impl core::marker::Unpin for ruxiq_serve::tls::TlsStream
+impl core::marker::UnsafeUnpin for ruxiq_serve::tls::TlsStream
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_serve::tls::TlsStream
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_serve::tls::TlsStream
+pub const ruxiq_serve::NO_IDENTITY: &str
+pub trait ruxiq_serve::Authenticator: core::marker::Send + core::marker::Sync
+pub fn ruxiq_serve::Authenticator::authenticate<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 http::header::map::HeaderMap) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::spec::Principal, ruxiq_serve::AuthError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_serve::Authenticator for ruxiq_serve::ApiKeys
+pub fn ruxiq_serve::ApiKeys::authenticate<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 http::header::map::HeaderMap) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::spec::Principal, ruxiq_serve::AuthError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_serve::Authenticator for ruxiq_serve::NoAuth
+pub fn ruxiq_serve::NoAuth::authenticate<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 http::header::map::HeaderMap) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::spec::Principal, ruxiq_serve::AuthError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_serve::has_identity(&ruxiq_tools::spec::Principal) -> bool

@@ -1,0 +1,2200 @@
+pub mod ruxiq_agent
+pub use ruxiq_agent::Principal
+pub mod ruxiq_agent::approval
+#[non_exhaustive] pub enum ruxiq_agent::approval::Decision
+pub ruxiq_agent::approval::Decision::Approve
+pub ruxiq_agent::approval::Decision::ApproveWith
+pub ruxiq_agent::approval::Decision::ApproveWith::arguments: serde_json::value::Value
+pub ruxiq_agent::approval::Decision::Deny
+pub ruxiq_agent::approval::Decision::Deny::reason: alloc::string::String
+impl core::clone::Clone for ruxiq_agent::approval::Decision
+pub fn ruxiq_agent::approval::Decision::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::approval::Decision
+pub fn ruxiq_agent::approval::Decision::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::approval::Decision
+pub fn ruxiq_agent::approval::Decision::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::approval::Decision
+impl serde_core::ser::Serialize for ruxiq_agent::approval::Decision
+pub fn ruxiq_agent::approval::Decision::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::approval::Decision
+pub fn ruxiq_agent::approval::Decision::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::approval::Decision
+impl core::marker::Freeze for ruxiq_agent::approval::Decision
+impl core::marker::Move for ruxiq_agent::approval::Decision
+impl core::marker::Send for ruxiq_agent::approval::Decision
+impl core::marker::Sync for ruxiq_agent::approval::Decision
+impl core::marker::Unpin for ruxiq_agent::approval::Decision
+impl core::marker::UnsafeUnpin for ruxiq_agent::approval::Decision
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::approval::Decision
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::approval::Decision
+#[non_exhaustive] pub enum ruxiq_agent::approval::Verdict
+pub ruxiq_agent::approval::Verdict::Allow
+pub ruxiq_agent::approval::Verdict::Deny(alloc::string::String)
+pub ruxiq_agent::approval::Verdict::RequireApproval(alloc::string::String)
+impl core::clone::Clone for ruxiq_agent::approval::Verdict
+pub fn ruxiq_agent::approval::Verdict::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_agent::approval::Verdict
+impl core::cmp::PartialEq for ruxiq_agent::approval::Verdict
+pub fn ruxiq_agent::approval::Verdict::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::approval::Verdict
+pub fn ruxiq_agent::approval::Verdict::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::approval::Verdict
+impl core::marker::Forget for ruxiq_agent::approval::Verdict
+impl core::marker::Freeze for ruxiq_agent::approval::Verdict
+impl core::marker::Move for ruxiq_agent::approval::Verdict
+impl core::marker::Send for ruxiq_agent::approval::Verdict
+impl core::marker::Sync for ruxiq_agent::approval::Verdict
+impl core::marker::Unpin for ruxiq_agent::approval::Verdict
+impl core::marker::UnsafeUnpin for ruxiq_agent::approval::Verdict
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::approval::Verdict
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::approval::Verdict
+pub struct ruxiq_agent::approval::ApprovalPolicy
+impl ruxiq_agent::approval::ApprovalPolicy
+pub fn ruxiq_agent::approval::ApprovalPolicy::allow(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_agent::approval::ApprovalPolicy::allow_all() -> Self
+pub fn ruxiq_agent::approval::ApprovalPolicy::deny(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_agent::approval::ApprovalPolicy::evaluate(&self, &ruxiq_tools::spec::ToolSpec, &serde_json::value::Value) -> ruxiq_agent::approval::Verdict
+pub fn ruxiq_agent::approval::ApprovalPolicy::new() -> Self
+pub fn ruxiq_agent::approval::ApprovalPolicy::require(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_agent::approval::ApprovalPolicy::require_if(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, impl core::ops::function::Fn(&serde_json::value::Value) -> bool + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_agent::approval::ApprovalPolicy::risk_threshold(self, core::option::Option<ruxiq_tools::spec::Risk>) -> Self
+impl core::clone::Clone for ruxiq_agent::approval::ApprovalPolicy
+pub fn ruxiq_agent::approval::ApprovalPolicy::clone(&self) -> Self
+impl core::default::Default for ruxiq_agent::approval::ApprovalPolicy
+pub fn ruxiq_agent::approval::ApprovalPolicy::default() -> Self
+impl core::marker::Forget for ruxiq_agent::approval::ApprovalPolicy
+impl core::marker::Freeze for ruxiq_agent::approval::ApprovalPolicy
+impl core::marker::Move for ruxiq_agent::approval::ApprovalPolicy
+impl core::marker::Send for ruxiq_agent::approval::ApprovalPolicy
+impl core::marker::Sync for ruxiq_agent::approval::ApprovalPolicy
+impl core::marker::Unpin for ruxiq_agent::approval::ApprovalPolicy
+impl core::marker::UnsafeUnpin for ruxiq_agent::approval::ApprovalPolicy
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::approval::ApprovalPolicy
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_agent::approval::ApprovalPolicy
+pub struct ruxiq_agent::approval::ApprovalRequest
+pub ruxiq_agent::approval::ApprovalRequest::arguments: serde_json::value::Value
+pub ruxiq_agent::approval::ApprovalRequest::call_id: alloc::string::String
+pub ruxiq_agent::approval::ApprovalRequest::reason: alloc::string::String
+pub ruxiq_agent::approval::ApprovalRequest::risk: ruxiq_tools::spec::Risk
+pub ruxiq_agent::approval::ApprovalRequest::tool: alloc::string::String
+impl core::clone::Clone for ruxiq_agent::approval::ApprovalRequest
+pub fn ruxiq_agent::approval::ApprovalRequest::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::approval::ApprovalRequest
+pub fn ruxiq_agent::approval::ApprovalRequest::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::approval::ApprovalRequest
+pub fn ruxiq_agent::approval::ApprovalRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::approval::ApprovalRequest
+impl serde_core::ser::Serialize for ruxiq_agent::approval::ApprovalRequest
+pub fn ruxiq_agent::approval::ApprovalRequest::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::approval::ApprovalRequest
+pub fn ruxiq_agent::approval::ApprovalRequest::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::approval::ApprovalRequest
+impl core::marker::Freeze for ruxiq_agent::approval::ApprovalRequest
+impl core::marker::Move for ruxiq_agent::approval::ApprovalRequest
+impl core::marker::Send for ruxiq_agent::approval::ApprovalRequest
+impl core::marker::Sync for ruxiq_agent::approval::ApprovalRequest
+impl core::marker::Unpin for ruxiq_agent::approval::ApprovalRequest
+impl core::marker::UnsafeUnpin for ruxiq_agent::approval::ApprovalRequest
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::approval::ApprovalRequest
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::approval::ApprovalRequest
+pub struct ruxiq_agent::approval::AutoApprove
+impl ruxiq_agent::approval::Approver for ruxiq_agent::approval::AutoApprove
+pub fn ruxiq_agent::approval::AutoApprove::decide<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::approval::ApprovalRequest) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::approval::Decision> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_agent::approval::AutoApprove
+impl core::marker::Freeze for ruxiq_agent::approval::AutoApprove
+impl core::marker::Move for ruxiq_agent::approval::AutoApprove
+impl core::marker::Send for ruxiq_agent::approval::AutoApprove
+impl core::marker::Sync for ruxiq_agent::approval::AutoApprove
+impl core::marker::Unpin for ruxiq_agent::approval::AutoApprove
+impl core::marker::UnsafeUnpin for ruxiq_agent::approval::AutoApprove
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::approval::AutoApprove
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::approval::AutoApprove
+pub struct ruxiq_agent::approval::AutoDeny(pub alloc::string::String)
+impl ruxiq_agent::approval::Approver for ruxiq_agent::approval::AutoDeny
+pub fn ruxiq_agent::approval::AutoDeny::decide<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::approval::ApprovalRequest) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::approval::Decision> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_agent::approval::AutoDeny
+impl core::marker::Freeze for ruxiq_agent::approval::AutoDeny
+impl core::marker::Move for ruxiq_agent::approval::AutoDeny
+impl core::marker::Send for ruxiq_agent::approval::AutoDeny
+impl core::marker::Sync for ruxiq_agent::approval::AutoDeny
+impl core::marker::Unpin for ruxiq_agent::approval::AutoDeny
+impl core::marker::UnsafeUnpin for ruxiq_agent::approval::AutoDeny
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::approval::AutoDeny
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::approval::AutoDeny
+pub trait ruxiq_agent::approval::Approver: core::marker::Send + core::marker::Sync
+pub fn ruxiq_agent::approval::Approver::decide<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::approval::ApprovalRequest) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::approval::Decision> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_agent::approval::Approver for ruxiq_agent::approval::AutoApprove
+pub fn ruxiq_agent::approval::AutoApprove::decide<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::approval::ApprovalRequest) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::approval::Decision> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_agent::approval::Approver for ruxiq_agent::approval::AutoDeny
+pub fn ruxiq_agent::approval::AutoDeny::decide<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::approval::ApprovalRequest) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::approval::Decision> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub mod ruxiq_agent::config
+#[non_exhaustive] pub struct ruxiq_agent::config::AgentConfig
+pub ruxiq_agent::config::AgentConfig::attachment_policy: ruxiq_models::prompt::attachment::AttachmentPolicy
+pub ruxiq_agent::config::AgentConfig::context_tokens: core::option::Option<usize>
+pub ruxiq_agent::config::AgentConfig::keep_turns: usize
+pub ruxiq_agent::config::AgentConfig::max_calls_per_step: usize
+pub ruxiq_agent::config::AgentConfig::max_consecutive_tool_errors: usize
+pub ruxiq_agent::config::AgentConfig::max_cost: core::option::Option<f64>
+pub ruxiq_agent::config::AgentConfig::max_identical_calls: usize
+pub ruxiq_agent::config::AgentConfig::max_output_tokens: core::option::Option<u32>
+pub ruxiq_agent::config::AgentConfig::max_steps: usize
+pub ruxiq_agent::config::AgentConfig::max_tool_calls: usize
+pub ruxiq_agent::config::AgentConfig::max_tools: usize
+pub ruxiq_agent::config::AgentConfig::max_total_tokens: core::option::Option<u64>
+pub ruxiq_agent::config::AgentConfig::model_retries: u32
+pub ruxiq_agent::config::AgentConfig::model_timeout: core::option::Option<core::time::Duration>
+pub ruxiq_agent::config::AgentConfig::name: alloc::string::String
+pub ruxiq_agent::config::AgentConfig::output_key: core::option::Option<alloc::string::String>
+pub ruxiq_agent::config::AgentConfig::parallel_tools: bool
+pub ruxiq_agent::config::AgentConfig::reserve_tokens: usize
+pub ruxiq_agent::config::AgentConfig::stream: bool
+pub ruxiq_agent::config::AgentConfig::summarize_over: core::option::Option<usize>
+pub ruxiq_agent::config::AgentConfig::system_prompt: alloc::string::String
+pub ruxiq_agent::config::AgentConfig::temperature: core::option::Option<f64>
+pub ruxiq_agent::config::AgentConfig::thinking: core::option::Option<ruxiq_models::prompt::types::Thinking>
+pub ruxiq_agent::config::AgentConfig::tool_concurrency: usize
+impl core::clone::Clone for ruxiq_agent::config::AgentConfig
+pub fn ruxiq_agent::config::AgentConfig::clone(&self) -> Self
+impl core::default::Default for ruxiq_agent::config::AgentConfig
+pub fn ruxiq_agent::config::AgentConfig::default() -> Self
+impl core::fmt::Debug for ruxiq_agent::config::AgentConfig
+pub fn ruxiq_agent::config::AgentConfig::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_agent::config::AgentConfig
+impl core::marker::Freeze for ruxiq_agent::config::AgentConfig
+impl core::marker::Move for ruxiq_agent::config::AgentConfig
+impl core::marker::Send for ruxiq_agent::config::AgentConfig
+impl core::marker::Sync for ruxiq_agent::config::AgentConfig
+impl core::marker::Unpin for ruxiq_agent::config::AgentConfig
+impl core::marker::UnsafeUnpin for ruxiq_agent::config::AgentConfig
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::config::AgentConfig
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::config::AgentConfig
+pub mod ruxiq_agent::context
+pub struct ruxiq_agent::context::ApproxCounter
+impl core::clone::Clone for ruxiq_agent::context::ApproxCounter
+pub fn ruxiq_agent::context::ApproxCounter::clone(&self) -> Self
+impl core::default::Default for ruxiq_agent::context::ApproxCounter
+pub fn ruxiq_agent::context::ApproxCounter::default() -> Self
+impl core::fmt::Debug for ruxiq_agent::context::ApproxCounter
+pub fn ruxiq_agent::context::ApproxCounter::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_agent::context::ApproxCounter
+impl ruxiq_agent::context::TokenCounter for ruxiq_agent::context::ApproxCounter
+pub fn ruxiq_agent::context::ApproxCounter::count(&self, &str) -> usize
+impl core::marker::Forget for ruxiq_agent::context::ApproxCounter
+impl core::marker::Freeze for ruxiq_agent::context::ApproxCounter
+impl core::marker::Move for ruxiq_agent::context::ApproxCounter
+impl core::marker::Send for ruxiq_agent::context::ApproxCounter
+impl core::marker::Sync for ruxiq_agent::context::ApproxCounter
+impl core::marker::Unpin for ruxiq_agent::context::ApproxCounter
+impl core::marker::UnsafeUnpin for ruxiq_agent::context::ApproxCounter
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::context::ApproxCounter
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::context::ApproxCounter
+pub struct ruxiq_agent::context::ContextManager
+impl ruxiq_agent::context::ContextManager
+pub fn ruxiq_agent::context::ContextManager::count_messages(&self, &[ruxiq_models::prompt::types::Message]) -> usize
+pub fn ruxiq_agent::context::ContextManager::fit(&self, &[ruxiq_models::prompt::types::Message], usize) -> alloc::vec::Vec<ruxiq_models::prompt::types::Message>
+pub fn ruxiq_agent::context::ContextManager::fixed_tokens(&self, &str, &[ruxiq_models::tool::types::ToolDefinition]) -> usize
+pub fn ruxiq_agent::context::ContextManager::new(alloc::boxed::Box<dyn ruxiq_agent::context::TokenCounter>) -> Self
+impl core::default::Default for ruxiq_agent::context::ContextManager
+pub fn ruxiq_agent::context::ContextManager::default() -> Self
+impl core::marker::Forget for ruxiq_agent::context::ContextManager
+impl core::marker::Freeze for ruxiq_agent::context::ContextManager
+impl core::marker::Move for ruxiq_agent::context::ContextManager
+impl core::marker::Send for ruxiq_agent::context::ContextManager
+impl core::marker::Sync for ruxiq_agent::context::ContextManager
+impl core::marker::Unpin for ruxiq_agent::context::ContextManager
+impl core::marker::UnsafeUnpin for ruxiq_agent::context::ContextManager
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::context::ContextManager
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_agent::context::ContextManager
+pub trait ruxiq_agent::context::TokenCounter: core::marker::Send + core::marker::Sync
+pub fn ruxiq_agent::context::TokenCounter::count(&self, &str) -> usize
+impl ruxiq_agent::context::TokenCounter for ruxiq_agent::context::ApproxCounter
+pub fn ruxiq_agent::context::ApproxCounter::count(&self, &str) -> usize
+pub mod ruxiq_agent::error
+#[non_exhaustive] pub enum ruxiq_agent::error::AgentError
+pub ruxiq_agent::error::AgentError::Config(alloc::string::String)
+pub ruxiq_agent::error::AgentError::Model(ruxiq_models::error::model_error::ModelError)
+pub ruxiq_agent::error::AgentError::State(alloc::string::String)
+pub ruxiq_agent::error::AgentError::Store(alloc::string::String)
+pub ruxiq_agent::error::AgentError::Tool(ruxiq_tools::error::ToolError)
+impl core::convert::From<ruxiq_models::error::model_error::ModelError> for ruxiq_agent::error::AgentError
+pub fn ruxiq_agent::error::AgentError::from(ruxiq_models::error::model_error::ModelError) -> Self
+impl core::convert::From<ruxiq_tools::error::ToolError> for ruxiq_agent::error::AgentError
+pub fn ruxiq_agent::error::AgentError::from(ruxiq_tools::error::ToolError) -> Self
+impl core::error::Error for ruxiq_agent::error::AgentError
+pub fn ruxiq_agent::error::AgentError::source(&self) -> core::option::Option<&(dyn core::error::Error + 'static)>
+impl core::fmt::Debug for ruxiq_agent::error::AgentError
+pub fn ruxiq_agent::error::AgentError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_agent::error::AgentError
+pub fn ruxiq_agent::error::AgentError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_agent::error::AgentError
+impl core::marker::Freeze for ruxiq_agent::error::AgentError
+impl core::marker::Move for ruxiq_agent::error::AgentError
+impl core::marker::Send for ruxiq_agent::error::AgentError
+impl core::marker::Sync for ruxiq_agent::error::AgentError
+impl core::marker::Unpin for ruxiq_agent::error::AgentError
+impl core::marker::UnsafeUnpin for ruxiq_agent::error::AgentError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::error::AgentError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::error::AgentError
+pub type ruxiq_agent::error::Result<T> = core::result::Result<T, ruxiq_agent::error::AgentError>
+pub mod ruxiq_agent::event
+#[non_exhaustive] pub enum ruxiq_agent::event::AgentEvent
+pub ruxiq_agent::event::AgentEvent::ApprovalDecided
+pub ruxiq_agent::event::AgentEvent::ApprovalDecided::call_id: alloc::string::String
+pub ruxiq_agent::event::AgentEvent::ApprovalDecided::decision: ruxiq_agent::approval::Decision
+pub ruxiq_agent::event::AgentEvent::ApprovalRequired
+pub ruxiq_agent::event::AgentEvent::ApprovalRequired::requests: alloc::vec::Vec<ruxiq_agent::approval::ApprovalRequest>
+pub ruxiq_agent::event::AgentEvent::ModelReplied
+pub ruxiq_agent::event::AgentEvent::ModelReplied::step: usize
+pub ruxiq_agent::event::AgentEvent::ModelReplied::text: alloc::string::String
+pub ruxiq_agent::event::AgentEvent::ModelReplied::tool_calls: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_agent::event::AgentEvent::ModelReplied::usage: ruxiq_models::response::types::TokenUsage
+pub ruxiq_agent::event::AgentEvent::ReasoningDelta
+pub ruxiq_agent::event::AgentEvent::ReasoningDelta::delta: alloc::string::String
+pub ruxiq_agent::event::AgentEvent::ReasoningDelta::step: usize
+pub ruxiq_agent::event::AgentEvent::Recovery
+pub ruxiq_agent::event::AgentEvent::Recovery::action: alloc::string::String
+pub ruxiq_agent::event::AgentEvent::Recovery::call_id: alloc::string::String
+pub ruxiq_agent::event::AgentEvent::Recovery::class: ruxiq_agent::recovery::FailureClass
+pub ruxiq_agent::event::AgentEvent::Recovery::step: usize
+pub ruxiq_agent::event::AgentEvent::Recovery::tool: alloc::string::String
+pub ruxiq_agent::event::AgentEvent::RunFinished
+pub ruxiq_agent::event::AgentEvent::RunFinished::output: core::option::Option<alloc::string::String>
+pub ruxiq_agent::event::AgentEvent::RunFinished::run_id: alloc::string::String
+pub ruxiq_agent::event::AgentEvent::RunFinished::status: ruxiq_agent::state::RunStatus
+pub ruxiq_agent::event::AgentEvent::RunStarted
+pub ruxiq_agent::event::AgentEvent::RunStarted::run_id: alloc::string::String
+pub ruxiq_agent::event::AgentEvent::RunStarted::traceparent: core::option::Option<alloc::string::String>
+pub ruxiq_agent::event::AgentEvent::StepStarted
+pub ruxiq_agent::event::AgentEvent::StepStarted::step: usize
+pub ruxiq_agent::event::AgentEvent::TextDelta
+pub ruxiq_agent::event::AgentEvent::TextDelta::delta: alloc::string::String
+pub ruxiq_agent::event::AgentEvent::TextDelta::step: usize
+pub ruxiq_agent::event::AgentEvent::ToolCallFinished
+pub ruxiq_agent::event::AgentEvent::ToolCallFinished::call_id: alloc::string::String
+pub ruxiq_agent::event::AgentEvent::ToolCallFinished::cost: f64
+pub ruxiq_agent::event::AgentEvent::ToolCallFinished::duration_ms: u64
+pub ruxiq_agent::event::AgentEvent::ToolCallFinished::outcome: ruxiq_agent::state::CallOutcome
+pub ruxiq_agent::event::AgentEvent::ToolCallFinished::step: usize
+pub ruxiq_agent::event::AgentEvent::ToolCallFinished::tool: alloc::string::String
+pub ruxiq_agent::event::AgentEvent::ToolCallStarted
+pub ruxiq_agent::event::AgentEvent::ToolCallStarted::arguments: serde_json::value::Value
+pub ruxiq_agent::event::AgentEvent::ToolCallStarted::call_id: alloc::string::String
+pub ruxiq_agent::event::AgentEvent::ToolCallStarted::step: usize
+pub ruxiq_agent::event::AgentEvent::ToolCallStarted::tool: alloc::string::String
+impl core::clone::Clone for ruxiq_agent::event::AgentEvent
+pub fn ruxiq_agent::event::AgentEvent::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::event::AgentEvent
+pub fn ruxiq_agent::event::AgentEvent::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::event::AgentEvent
+pub fn ruxiq_agent::event::AgentEvent::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::event::AgentEvent
+impl serde_core::ser::Serialize for ruxiq_agent::event::AgentEvent
+pub fn ruxiq_agent::event::AgentEvent::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_agent::event::AgentEvent
+impl core::marker::Freeze for ruxiq_agent::event::AgentEvent
+impl core::marker::Move for ruxiq_agent::event::AgentEvent
+impl core::marker::Send for ruxiq_agent::event::AgentEvent
+impl core::marker::Sync for ruxiq_agent::event::AgentEvent
+impl core::marker::Unpin for ruxiq_agent::event::AgentEvent
+impl core::marker::UnsafeUnpin for ruxiq_agent::event::AgentEvent
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::event::AgentEvent
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::event::AgentEvent
+pub trait ruxiq_agent::event::Observer: core::marker::Send + core::marker::Sync
+pub fn ruxiq_agent::event::Observer::on_event(&self, &str, &ruxiq_agent::event::AgentEvent)
+pub fn ruxiq_agent::event::Observer::on_run_event(&self, &str, &str, &ruxiq_agent::event::AgentEvent)
+pub mod ruxiq_agent::guard
+#[non_exhaustive] pub enum ruxiq_agent::guard::GuardVerdict
+pub ruxiq_agent::guard::GuardVerdict::Allow
+pub ruxiq_agent::guard::GuardVerdict::Block(alloc::string::String)
+pub ruxiq_agent::guard::GuardVerdict::Rewrite(alloc::string::String)
+impl core::clone::Clone for ruxiq_agent::guard::GuardVerdict
+pub fn ruxiq_agent::guard::GuardVerdict::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_agent::guard::GuardVerdict
+impl core::cmp::PartialEq for ruxiq_agent::guard::GuardVerdict
+pub fn ruxiq_agent::guard::GuardVerdict::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::guard::GuardVerdict
+pub fn ruxiq_agent::guard::GuardVerdict::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::guard::GuardVerdict
+impl core::marker::Forget for ruxiq_agent::guard::GuardVerdict
+impl core::marker::Freeze for ruxiq_agent::guard::GuardVerdict
+impl core::marker::Move for ruxiq_agent::guard::GuardVerdict
+impl core::marker::Send for ruxiq_agent::guard::GuardVerdict
+impl core::marker::Sync for ruxiq_agent::guard::GuardVerdict
+impl core::marker::Unpin for ruxiq_agent::guard::GuardVerdict
+impl core::marker::UnsafeUnpin for ruxiq_agent::guard::GuardVerdict
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::guard::GuardVerdict
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::guard::GuardVerdict
+pub struct ruxiq_agent::guard::GuardContext<'a>
+pub ruxiq_agent::guard::GuardContext::agent: &'a str
+pub ruxiq_agent::guard::GuardContext::principal: &'a ruxiq_tools::spec::Principal
+pub ruxiq_agent::guard::GuardContext::run_id: &'a str
+impl<'a> core::clone::Clone for ruxiq_agent::guard::GuardContext<'a>
+pub fn ruxiq_agent::guard::GuardContext<'a>::clone(&self) -> Self
+impl<'a> core::fmt::Debug for ruxiq_agent::guard::GuardContext<'a>
+pub fn ruxiq_agent::guard::GuardContext<'a>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'a> core::marker::Copy for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::marker::Forget for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::marker::Freeze for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::marker::Move for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::marker::Send for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::marker::Sync for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::marker::Unpin for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::marker::UnsafeUnpin for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::panic::unwind_safe::UnwindSafe for ruxiq_agent::guard::GuardContext<'a>
+pub trait ruxiq_agent::guard::Guard: core::marker::Send + core::marker::Sync
+pub fn ruxiq_agent::guard::Guard::check_input<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::guard::GuardContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::guard::GuardVerdict> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::guard::Guard::check_output<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::guard::GuardContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::guard::GuardVerdict> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::guard::Guard::check_tool_call<'life0, 'life1, 'life2, 'life3, 'life4, 'async_trait>(&'life0 self, &'life1 str, &'life2 serde_json::value::Value, &'life3 ruxiq_agent::guard::GuardContext<'life4>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::guard::GuardVerdict> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait
+pub fn ruxiq_agent::guard::Guard::check_tool_output<'life0, 'life1, 'life2, 'life3, 'life4, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, &'life3 ruxiq_agent::guard::GuardContext<'life4>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::guard::GuardVerdict> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait
+pub mod ruxiq_agent::hook
+#[non_exhaustive] pub enum ruxiq_agent::hook::HookAction<T>
+pub ruxiq_agent::hook::HookAction::Abort(alloc::string::String)
+pub ruxiq_agent::hook::HookAction::Continue
+pub ruxiq_agent::hook::HookAction::Replace(T)
+impl<T: core::clone::Clone> core::clone::Clone for ruxiq_agent::hook::HookAction<T>
+pub fn ruxiq_agent::hook::HookAction<T>::clone(&self) -> Self
+impl<T: core::cmp::PartialEq> core::cmp::PartialEq for ruxiq_agent::hook::HookAction<T>
+pub fn ruxiq_agent::hook::HookAction<T>::eq(&self, &Self) -> bool
+impl<T: core::cmp::PartialEq> core::marker::StructuralPartialEq for ruxiq_agent::hook::HookAction<T>
+impl<T: core::fmt::Debug> core::fmt::Debug for ruxiq_agent::hook::HookAction<T>
+pub fn ruxiq_agent::hook::HookAction<T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<T> core::marker::Forget for ruxiq_agent::hook::HookAction<T>
+impl<T> core::marker::Freeze for ruxiq_agent::hook::HookAction<T> where T: core::marker::Freeze
+impl<T> core::marker::Move for ruxiq_agent::hook::HookAction<T>
+impl<T> core::marker::Send for ruxiq_agent::hook::HookAction<T> where T: core::marker::Send
+impl<T> core::marker::Sync for ruxiq_agent::hook::HookAction<T> where T: core::marker::Sync
+impl<T> core::marker::Unpin for ruxiq_agent::hook::HookAction<T> where T: core::marker::Unpin
+impl<T> core::marker::UnsafeUnpin for ruxiq_agent::hook::HookAction<T> where T: core::marker::UnsafeUnpin
+impl<T> core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::hook::HookAction<T> where T: core::panic::unwind_safe::RefUnwindSafe
+impl<T> core::panic::unwind_safe::UnwindSafe for ruxiq_agent::hook::HookAction<T> where T: core::panic::unwind_safe::UnwindSafe
+pub struct ruxiq_agent::hook::FnHook
+impl ruxiq_agent::hook::FnHook
+pub fn ruxiq_agent::hook::FnHook::after_agent(self, impl core::ops::function::Fn(&str, &ruxiq_agent::hook::HookContext<'_>) -> ruxiq_agent::hook::HookAction<alloc::string::String> + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_agent::hook::FnHook::after_model(self, impl core::ops::function::Fn(&ruxiq_agent::hook::ModelResponse, &ruxiq_agent::hook::HookContext<'_>) -> ruxiq_agent::hook::HookAction<ruxiq_agent::hook::ModelResponse> + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_agent::hook::FnHook::after_tool(self, impl core::ops::function::Fn(&str, &serde_json::value::Value, &ruxiq_agent::state::CallOutcome, &ruxiq_agent::hook::HookContext<'_>) -> ruxiq_agent::hook::HookAction<alloc::string::String> + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_agent::hook::FnHook::before_agent(self, impl core::ops::function::Fn(&mut alloc::string::String, &ruxiq_agent::hook::HookContext<'_>) -> ruxiq_agent::hook::HookAction<alloc::string::String> + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_agent::hook::FnHook::before_model(self, impl core::ops::function::Fn(&mut ruxiq_agent::hook::ModelRequest, &ruxiq_agent::hook::HookContext<'_>) -> ruxiq_agent::hook::HookAction<ruxiq_agent::hook::ModelResponse> + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_agent::hook::FnHook::before_tool(self, impl core::ops::function::Fn(&str, &mut serde_json::value::Value, &ruxiq_agent::hook::HookContext<'_>) -> ruxiq_agent::hook::HookAction<alloc::string::String> + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_agent::hook::FnHook::new() -> Self
+impl core::default::Default for ruxiq_agent::hook::FnHook
+pub fn ruxiq_agent::hook::FnHook::default() -> Self
+impl ruxiq_agent::hook::Hook for ruxiq_agent::hook::FnHook
+pub fn ruxiq_agent::hook::FnHook::after_agent<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::after_model<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::hook::ModelResponse, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<ruxiq_agent::hook::ModelResponse>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::after_tool<'life0, 'life1, 'life2, 'life3, 'life4, 'life5, 'async_trait>(&'life0 self, &'life1 str, &'life2 serde_json::value::Value, &'life3 ruxiq_agent::state::CallOutcome, &'life4 ruxiq_agent::hook::HookContext<'life5>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait, 'life5: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::before_agent<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 mut alloc::string::String, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::before_model<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 mut ruxiq_agent::hook::ModelRequest, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<ruxiq_agent::hook::ModelResponse>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::before_tool<'life0, 'life1, 'life2, 'life3, 'life4, 'async_trait>(&'life0 self, &'life1 str, &'life2 mut serde_json::value::Value, &'life3 ruxiq_agent::hook::HookContext<'life4>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait
+impl core::marker::Forget for ruxiq_agent::hook::FnHook
+impl core::marker::Freeze for ruxiq_agent::hook::FnHook
+impl core::marker::Move for ruxiq_agent::hook::FnHook
+impl core::marker::Send for ruxiq_agent::hook::FnHook
+impl core::marker::Sync for ruxiq_agent::hook::FnHook
+impl core::marker::Unpin for ruxiq_agent::hook::FnHook
+impl core::marker::UnsafeUnpin for ruxiq_agent::hook::FnHook
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::hook::FnHook
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_agent::hook::FnHook
+#[non_exhaustive] pub struct ruxiq_agent::hook::HookContext<'a>
+pub ruxiq_agent::hook::HookContext::agent: &'a str
+pub ruxiq_agent::hook::HookContext::extensions: &'a ruxiq_tools::spec::Extensions
+pub ruxiq_agent::hook::HookContext::metadata: &'a serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub ruxiq_agent::hook::HookContext::principal: &'a ruxiq_tools::spec::Principal
+pub ruxiq_agent::hook::HookContext::run_id: &'a str
+pub ruxiq_agent::hook::HookContext::step: core::option::Option<usize>
+impl<'a> ruxiq_agent::hook::HookContext<'a>
+pub fn ruxiq_agent::hook::HookContext<'a>::new(&'a str, &'a str, &'a ruxiq_tools::spec::Principal, &'a serde_json::map::Map<alloc::string::String, serde_json::value::Value>, &'a ruxiq_tools::spec::Extensions) -> Self
+pub fn ruxiq_agent::hook::HookContext<'a>::with_step(self, usize) -> Self
+impl<'a> core::clone::Clone for ruxiq_agent::hook::HookContext<'a>
+pub fn ruxiq_agent::hook::HookContext<'a>::clone(&self) -> Self
+impl<'a> core::fmt::Debug for ruxiq_agent::hook::HookContext<'a>
+pub fn ruxiq_agent::hook::HookContext<'a>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'a> core::marker::Copy for ruxiq_agent::hook::HookContext<'a>
+impl<'a> core::marker::Forget for ruxiq_agent::hook::HookContext<'a>
+impl<'a> core::marker::Freeze for ruxiq_agent::hook::HookContext<'a>
+impl<'a> core::marker::Move for ruxiq_agent::hook::HookContext<'a>
+impl<'a> core::marker::Send for ruxiq_agent::hook::HookContext<'a>
+impl<'a> core::marker::Sync for ruxiq_agent::hook::HookContext<'a>
+impl<'a> core::marker::Unpin for ruxiq_agent::hook::HookContext<'a>
+impl<'a> core::marker::UnsafeUnpin for ruxiq_agent::hook::HookContext<'a>
+impl<'a> !core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::hook::HookContext<'a>
+impl<'a> !core::panic::unwind_safe::UnwindSafe for ruxiq_agent::hook::HookContext<'a>
+#[non_exhaustive] pub struct ruxiq_agent::hook::ModelRequest
+pub ruxiq_agent::hook::ModelRequest::messages: alloc::vec::Vec<ruxiq_models::prompt::types::Message>
+pub ruxiq_agent::hook::ModelRequest::system: alloc::string::String
+pub ruxiq_agent::hook::ModelRequest::tools: alloc::vec::Vec<ruxiq_models::tool::types::ToolDefinition>
+impl ruxiq_agent::hook::ModelRequest
+pub fn ruxiq_agent::hook::ModelRequest::new(impl core::convert::Into<alloc::string::String>, alloc::vec::Vec<ruxiq_models::prompt::types::Message>, alloc::vec::Vec<ruxiq_models::tool::types::ToolDefinition>) -> Self
+impl core::clone::Clone for ruxiq_agent::hook::ModelRequest
+pub fn ruxiq_agent::hook::ModelRequest::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::hook::ModelRequest
+pub fn ruxiq_agent::hook::ModelRequest::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::hook::ModelRequest
+pub fn ruxiq_agent::hook::ModelRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::hook::ModelRequest
+impl core::marker::Forget for ruxiq_agent::hook::ModelRequest
+impl core::marker::Freeze for ruxiq_agent::hook::ModelRequest
+impl core::marker::Move for ruxiq_agent::hook::ModelRequest
+impl core::marker::Send for ruxiq_agent::hook::ModelRequest
+impl core::marker::Sync for ruxiq_agent::hook::ModelRequest
+impl core::marker::Unpin for ruxiq_agent::hook::ModelRequest
+impl core::marker::UnsafeUnpin for ruxiq_agent::hook::ModelRequest
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::hook::ModelRequest
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::hook::ModelRequest
+#[non_exhaustive] pub struct ruxiq_agent::hook::ModelResponse
+pub ruxiq_agent::hook::ModelResponse::text: alloc::string::String
+pub ruxiq_agent::hook::ModelResponse::tool_calls: alloc::vec::Vec<ruxiq_models::tool::types::ToolCall>
+pub ruxiq_agent::hook::ModelResponse::usage: ruxiq_models::response::types::TokenUsage
+impl ruxiq_agent::hook::ModelResponse
+pub fn ruxiq_agent::hook::ModelResponse::text(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_agent::hook::ModelResponse::tool_calls(impl core::convert::Into<alloc::string::String>, alloc::vec::Vec<ruxiq_models::tool::types::ToolCall>) -> Self
+pub fn ruxiq_agent::hook::ModelResponse::with_usage(self, ruxiq_models::response::types::TokenUsage) -> Self
+impl core::clone::Clone for ruxiq_agent::hook::ModelResponse
+pub fn ruxiq_agent::hook::ModelResponse::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::hook::ModelResponse
+pub fn ruxiq_agent::hook::ModelResponse::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_agent::hook::ModelResponse
+pub fn ruxiq_agent::hook::ModelResponse::default() -> Self
+impl core::fmt::Debug for ruxiq_agent::hook::ModelResponse
+pub fn ruxiq_agent::hook::ModelResponse::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::hook::ModelResponse
+impl core::marker::Forget for ruxiq_agent::hook::ModelResponse
+impl core::marker::Freeze for ruxiq_agent::hook::ModelResponse
+impl core::marker::Move for ruxiq_agent::hook::ModelResponse
+impl core::marker::Send for ruxiq_agent::hook::ModelResponse
+impl core::marker::Sync for ruxiq_agent::hook::ModelResponse
+impl core::marker::Unpin for ruxiq_agent::hook::ModelResponse
+impl core::marker::UnsafeUnpin for ruxiq_agent::hook::ModelResponse
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::hook::ModelResponse
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::hook::ModelResponse
+pub trait ruxiq_agent::hook::Hook: core::marker::Send + core::marker::Sync
+pub fn ruxiq_agent::hook::Hook::after_agent<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::Hook::after_model<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::hook::ModelResponse, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<ruxiq_agent::hook::ModelResponse>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::Hook::after_tool<'life0, 'life1, 'life2, 'life3, 'life4, 'life5, 'async_trait>(&'life0 self, &'life1 str, &'life2 serde_json::value::Value, &'life3 ruxiq_agent::state::CallOutcome, &'life4 ruxiq_agent::hook::HookContext<'life5>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait, 'life5: 'async_trait
+pub fn ruxiq_agent::hook::Hook::before_agent<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 mut alloc::string::String, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::Hook::before_model<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 mut ruxiq_agent::hook::ModelRequest, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<ruxiq_agent::hook::ModelResponse>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::Hook::before_tool<'life0, 'life1, 'life2, 'life3, 'life4, 'async_trait>(&'life0 self, &'life1 str, &'life2 mut serde_json::value::Value, &'life3 ruxiq_agent::hook::HookContext<'life4>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait
+impl ruxiq_agent::hook::Hook for ruxiq_agent::hook::FnHook
+pub fn ruxiq_agent::hook::FnHook::after_agent<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::after_model<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::hook::ModelResponse, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<ruxiq_agent::hook::ModelResponse>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::after_tool<'life0, 'life1, 'life2, 'life3, 'life4, 'life5, 'async_trait>(&'life0 self, &'life1 str, &'life2 serde_json::value::Value, &'life3 ruxiq_agent::state::CallOutcome, &'life4 ruxiq_agent::hook::HookContext<'life5>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait, 'life5: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::before_agent<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 mut alloc::string::String, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::before_model<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 mut ruxiq_agent::hook::ModelRequest, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<ruxiq_agent::hook::ModelResponse>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::before_tool<'life0, 'life1, 'life2, 'life3, 'life4, 'async_trait>(&'life0 self, &'life1 str, &'life2 mut serde_json::value::Value, &'life3 ruxiq_agent::hook::HookContext<'life4>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait
+pub mod ruxiq_agent::provider
+pub struct ruxiq_agent::provider::MemoryContext
+impl ruxiq_agent::MemoryContext
+pub fn ruxiq_agent::MemoryContext::limit(self, usize) -> Self
+pub fn ruxiq_agent::MemoryContext::new(alloc::rcs::arc::Arc<ruxiq_memory::manager::MemoryManager>, impl core::convert::Into<alloc::string::String>) -> Self
+impl ruxiq_agent::provider::ContextProvider for ruxiq_agent::MemoryContext
+pub fn ruxiq_agent::MemoryContext::provide<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_tools::spec::Principal, &'life3 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<alloc::string::String>, alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+impl core::marker::Forget for ruxiq_agent::MemoryContext
+impl core::marker::Freeze for ruxiq_agent::MemoryContext
+impl core::marker::Move for ruxiq_agent::MemoryContext
+impl core::marker::Send for ruxiq_agent::MemoryContext
+impl core::marker::Sync for ruxiq_agent::MemoryContext
+impl core::marker::Unpin for ruxiq_agent::MemoryContext
+impl core::marker::UnsafeUnpin for ruxiq_agent::MemoryContext
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::MemoryContext
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_agent::MemoryContext
+pub trait ruxiq_agent::provider::ContextProvider: core::marker::Send + core::marker::Sync
+pub fn ruxiq_agent::provider::ContextProvider::provide<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_tools::spec::Principal, &'life3 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<alloc::string::String>, alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+impl ruxiq_agent::provider::ContextProvider for ruxiq_agent::MemoryContext
+pub fn ruxiq_agent::MemoryContext::provide<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_tools::spec::Principal, &'life3 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<alloc::string::String>, alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub mod ruxiq_agent::recovery
+#[non_exhaustive] pub enum ruxiq_agent::recovery::Escalation
+pub ruxiq_agent::recovery::Escalation::Abort(alloc::string::String)
+pub ruxiq_agent::recovery::Escalation::Continue
+pub ruxiq_agent::recovery::Escalation::Substitute(alloc::string::String)
+impl core::clone::Clone for ruxiq_agent::recovery::Escalation
+pub fn ruxiq_agent::recovery::Escalation::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::recovery::Escalation
+pub fn ruxiq_agent::recovery::Escalation::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::recovery::Escalation
+pub fn ruxiq_agent::recovery::Escalation::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::recovery::Escalation
+impl core::marker::Forget for ruxiq_agent::recovery::Escalation
+impl core::marker::Freeze for ruxiq_agent::recovery::Escalation
+impl core::marker::Move for ruxiq_agent::recovery::Escalation
+impl core::marker::Send for ruxiq_agent::recovery::Escalation
+impl core::marker::Sync for ruxiq_agent::recovery::Escalation
+impl core::marker::Unpin for ruxiq_agent::recovery::Escalation
+impl core::marker::UnsafeUnpin for ruxiq_agent::recovery::Escalation
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::recovery::Escalation
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::recovery::Escalation
+#[non_exhaustive] pub enum ruxiq_agent::recovery::FailureClass
+pub ruxiq_agent::recovery::FailureClass::Auth
+pub ruxiq_agent::recovery::FailureClass::Cancelled
+pub ruxiq_agent::recovery::FailureClass::InvalidInput
+pub ruxiq_agent::recovery::FailureClass::Permanent
+pub ruxiq_agent::recovery::FailureClass::RateLimited
+pub ruxiq_agent::recovery::FailureClass::Timeout
+pub ruxiq_agent::recovery::FailureClass::Transient
+pub ruxiq_agent::recovery::FailureClass::Unavailable
+impl core::clone::Clone for ruxiq_agent::recovery::FailureClass
+pub fn ruxiq_agent::recovery::FailureClass::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_agent::recovery::FailureClass
+impl core::cmp::PartialEq for ruxiq_agent::recovery::FailureClass
+pub fn ruxiq_agent::recovery::FailureClass::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::recovery::FailureClass
+pub fn ruxiq_agent::recovery::FailureClass::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_agent::recovery::FailureClass
+pub fn ruxiq_agent::recovery::FailureClass::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for ruxiq_agent::recovery::FailureClass
+impl core::marker::StructuralPartialEq for ruxiq_agent::recovery::FailureClass
+impl serde_core::ser::Serialize for ruxiq_agent::recovery::FailureClass
+pub fn ruxiq_agent::recovery::FailureClass::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_agent::recovery::FailureClass
+impl core::marker::Freeze for ruxiq_agent::recovery::FailureClass
+impl core::marker::Move for ruxiq_agent::recovery::FailureClass
+impl core::marker::Send for ruxiq_agent::recovery::FailureClass
+impl core::marker::Sync for ruxiq_agent::recovery::FailureClass
+impl core::marker::Unpin for ruxiq_agent::recovery::FailureClass
+impl core::marker::UnsafeUnpin for ruxiq_agent::recovery::FailureClass
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::recovery::FailureClass
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::recovery::FailureClass
+pub struct ruxiq_agent::recovery::EscalationInfo
+pub ruxiq_agent::recovery::EscalationInfo::arguments: serde_json::value::Value
+pub ruxiq_agent::recovery::EscalationInfo::attempted: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_agent::recovery::EscalationInfo::class: ruxiq_agent::recovery::FailureClass
+pub ruxiq_agent::recovery::EscalationInfo::error: alloc::string::String
+pub ruxiq_agent::recovery::EscalationInfo::principal: ruxiq_tools::spec::Principal
+pub ruxiq_agent::recovery::EscalationInfo::tool: alloc::string::String
+impl core::clone::Clone for ruxiq_agent::recovery::EscalationInfo
+pub fn ruxiq_agent::recovery::EscalationInfo::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_agent::recovery::EscalationInfo
+pub fn ruxiq_agent::recovery::EscalationInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_agent::recovery::EscalationInfo
+impl core::marker::Freeze for ruxiq_agent::recovery::EscalationInfo
+impl core::marker::Move for ruxiq_agent::recovery::EscalationInfo
+impl core::marker::Send for ruxiq_agent::recovery::EscalationInfo
+impl core::marker::Sync for ruxiq_agent::recovery::EscalationInfo
+impl core::marker::Unpin for ruxiq_agent::recovery::EscalationInfo
+impl core::marker::UnsafeUnpin for ruxiq_agent::recovery::EscalationInfo
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::recovery::EscalationInfo
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::recovery::EscalationInfo
+pub struct ruxiq_agent::recovery::RecoveryPolicy
+impl ruxiq_agent::recovery::RecoveryPolicy
+pub fn ruxiq_agent::recovery::RecoveryPolicy::alternate(self, impl core::convert::Into<alloc::string::String>, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
+pub fn ruxiq_agent::recovery::RecoveryPolicy::escalate_on(self, impl core::iter::traits::collect::IntoIterator<Item = ruxiq_agent::recovery::FailureClass>) -> Self
+pub fn ruxiq_agent::recovery::RecoveryPolicy::escalate_to(self, alloc::rcs::arc::Arc<dyn ruxiq_agent::recovery::Escalator>) -> Self
+pub fn ruxiq_agent::recovery::RecoveryPolicy::max_rate_limit_wait(self, core::time::Duration) -> Self
+pub fn ruxiq_agent::recovery::RecoveryPolicy::new() -> Self
+pub fn ruxiq_agent::recovery::RecoveryPolicy::refresh_auth(self, alloc::rcs::arc::Arc<dyn ruxiq_agent::recovery::AuthRefresher>) -> Self
+pub fn ruxiq_agent::recovery::RecoveryPolicy::repair_arguments(self) -> Self
+impl core::clone::Clone for ruxiq_agent::recovery::RecoveryPolicy
+pub fn ruxiq_agent::recovery::RecoveryPolicy::clone(&self) -> Self
+impl core::default::Default for ruxiq_agent::recovery::RecoveryPolicy
+pub fn ruxiq_agent::recovery::RecoveryPolicy::default() -> Self
+impl core::marker::Forget for ruxiq_agent::recovery::RecoveryPolicy
+impl core::marker::Freeze for ruxiq_agent::recovery::RecoveryPolicy
+impl core::marker::Move for ruxiq_agent::recovery::RecoveryPolicy
+impl core::marker::Send for ruxiq_agent::recovery::RecoveryPolicy
+impl core::marker::Sync for ruxiq_agent::recovery::RecoveryPolicy
+impl core::marker::Unpin for ruxiq_agent::recovery::RecoveryPolicy
+impl core::marker::UnsafeUnpin for ruxiq_agent::recovery::RecoveryPolicy
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::recovery::RecoveryPolicy
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_agent::recovery::RecoveryPolicy
+pub trait ruxiq_agent::recovery::AuthRefresher: core::marker::Send + core::marker::Sync
+pub fn ruxiq_agent::recovery::AuthRefresher::refresh<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_tools::spec::Principal) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = bool> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub trait ruxiq_agent::recovery::Escalator: core::marker::Send + core::marker::Sync
+pub fn ruxiq_agent::recovery::Escalator::escalate<'life0, 'async_trait>(&'life0 self, ruxiq_agent::recovery::EscalationInfo) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::recovery::Escalation> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_agent::recovery::classify(&ruxiq_tools::error::ToolError) -> ruxiq_agent::recovery::FailureClass
+pub mod ruxiq_agent::state
+#[non_exhaustive] pub enum ruxiq_agent::state::CallOutcome
+pub ruxiq_agent::state::CallOutcome::Denied
+pub ruxiq_agent::state::CallOutcome::Denied::reason: alloc::string::String
+pub ruxiq_agent::state::CallOutcome::Error
+pub ruxiq_agent::state::CallOutcome::Error::message: alloc::string::String
+pub ruxiq_agent::state::CallOutcome::Ok
+pub ruxiq_agent::state::CallOutcome::Ok::output: alloc::string::String
+pub ruxiq_agent::state::CallOutcome::Pending
+pub ruxiq_agent::state::CallOutcome::Skipped
+pub ruxiq_agent::state::CallOutcome::Skipped::reason: alloc::string::String
+impl ruxiq_agent::state::CallOutcome
+pub fn ruxiq_agent::state::CallOutcome::is_failure(&self) -> bool
+impl core::clone::Clone for ruxiq_agent::state::CallOutcome
+pub fn ruxiq_agent::state::CallOutcome::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::state::CallOutcome
+pub fn ruxiq_agent::state::CallOutcome::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::CallOutcome
+pub fn ruxiq_agent::state::CallOutcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::CallOutcome
+impl serde_core::ser::Serialize for ruxiq_agent::state::CallOutcome
+pub fn ruxiq_agent::state::CallOutcome::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::CallOutcome
+pub fn ruxiq_agent::state::CallOutcome::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::CallOutcome
+impl core::marker::Freeze for ruxiq_agent::state::CallOutcome
+impl core::marker::Move for ruxiq_agent::state::CallOutcome
+impl core::marker::Send for ruxiq_agent::state::CallOutcome
+impl core::marker::Sync for ruxiq_agent::state::CallOutcome
+impl core::marker::Unpin for ruxiq_agent::state::CallOutcome
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::CallOutcome
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::CallOutcome
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::CallOutcome
+pub enum ruxiq_agent::state::Disposition
+pub ruxiq_agent::state::Disposition::ApprovedWith
+pub ruxiq_agent::state::Disposition::ApprovedWith::arguments: serde_json::value::Value
+pub ruxiq_agent::state::Disposition::Denied
+pub ruxiq_agent::state::Disposition::Denied::reason: alloc::string::String
+pub ruxiq_agent::state::Disposition::NeedsApproval
+pub ruxiq_agent::state::Disposition::NeedsApproval::reason: alloc::string::String
+pub ruxiq_agent::state::Disposition::Ready
+pub ruxiq_agent::state::Disposition::Skipped
+pub ruxiq_agent::state::Disposition::Skipped::reason: alloc::string::String
+impl core::clone::Clone for ruxiq_agent::state::Disposition
+pub fn ruxiq_agent::state::Disposition::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::state::Disposition
+pub fn ruxiq_agent::state::Disposition::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::Disposition
+pub fn ruxiq_agent::state::Disposition::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::Disposition
+impl serde_core::ser::Serialize for ruxiq_agent::state::Disposition
+pub fn ruxiq_agent::state::Disposition::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::Disposition
+pub fn ruxiq_agent::state::Disposition::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::Disposition
+impl core::marker::Freeze for ruxiq_agent::state::Disposition
+impl core::marker::Move for ruxiq_agent::state::Disposition
+impl core::marker::Send for ruxiq_agent::state::Disposition
+impl core::marker::Sync for ruxiq_agent::state::Disposition
+impl core::marker::Unpin for ruxiq_agent::state::Disposition
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::Disposition
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::Disposition
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::Disposition
+#[non_exhaustive] pub enum ruxiq_agent::state::Limit
+pub ruxiq_agent::state::Limit::Cost
+pub ruxiq_agent::state::Limit::Steps
+pub ruxiq_agent::state::Limit::Tokens
+pub ruxiq_agent::state::Limit::ToolCalls
+impl core::clone::Clone for ruxiq_agent::state::Limit
+pub fn ruxiq_agent::state::Limit::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_agent::state::Limit
+impl core::cmp::PartialEq for ruxiq_agent::state::Limit
+pub fn ruxiq_agent::state::Limit::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::Limit
+pub fn ruxiq_agent::state::Limit::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_agent::state::Limit
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::Limit
+impl serde_core::ser::Serialize for ruxiq_agent::state::Limit
+pub fn ruxiq_agent::state::Limit::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::Limit
+pub fn ruxiq_agent::state::Limit::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::Limit
+impl core::marker::Freeze for ruxiq_agent::state::Limit
+impl core::marker::Move for ruxiq_agent::state::Limit
+impl core::marker::Send for ruxiq_agent::state::Limit
+impl core::marker::Sync for ruxiq_agent::state::Limit
+impl core::marker::Unpin for ruxiq_agent::state::Limit
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::Limit
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::Limit
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::Limit
+#[non_exhaustive] pub enum ruxiq_agent::state::RunStatus
+pub ruxiq_agent::state::RunStatus::Cancelled
+pub ruxiq_agent::state::RunStatus::Completed
+pub ruxiq_agent::state::RunStatus::Failed
+pub ruxiq_agent::state::RunStatus::Failed::reason: alloc::string::String
+pub ruxiq_agent::state::RunStatus::LimitReached
+pub ruxiq_agent::state::RunStatus::LimitReached::limit: ruxiq_agent::state::Limit
+pub ruxiq_agent::state::RunStatus::Paused
+pub ruxiq_agent::state::RunStatus::Running
+pub ruxiq_agent::state::RunStatus::WaitingApproval
+impl ruxiq_agent::state::RunStatus
+pub fn ruxiq_agent::state::RunStatus::as_str(&self) -> &'static str
+pub fn ruxiq_agent::state::RunStatus::is_finished(&self) -> bool
+impl core::clone::Clone for ruxiq_agent::state::RunStatus
+pub fn ruxiq_agent::state::RunStatus::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_agent::state::RunStatus
+impl core::cmp::PartialEq for ruxiq_agent::state::RunStatus
+pub fn ruxiq_agent::state::RunStatus::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::RunStatus
+pub fn ruxiq_agent::state::RunStatus::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::RunStatus
+impl serde_core::ser::Serialize for ruxiq_agent::state::RunStatus
+pub fn ruxiq_agent::state::RunStatus::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::RunStatus
+pub fn ruxiq_agent::state::RunStatus::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::RunStatus
+impl core::marker::Freeze for ruxiq_agent::state::RunStatus
+impl core::marker::Move for ruxiq_agent::state::RunStatus
+impl core::marker::Send for ruxiq_agent::state::RunStatus
+impl core::marker::Sync for ruxiq_agent::state::RunStatus
+impl core::marker::Unpin for ruxiq_agent::state::RunStatus
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::RunStatus
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::RunStatus
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::RunStatus
+pub struct ruxiq_agent::state::CallRecord
+pub ruxiq_agent::state::CallRecord::arguments: serde_json::value::Value
+pub ruxiq_agent::state::CallRecord::attempts: u32
+pub ruxiq_agent::state::CallRecord::duration_ms: u64
+pub ruxiq_agent::state::CallRecord::id: alloc::string::String
+pub ruxiq_agent::state::CallRecord::name: alloc::string::String
+pub ruxiq_agent::state::CallRecord::outcome: ruxiq_agent::state::CallOutcome
+impl core::clone::Clone for ruxiq_agent::state::CallRecord
+pub fn ruxiq_agent::state::CallRecord::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::state::CallRecord
+pub fn ruxiq_agent::state::CallRecord::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::CallRecord
+pub fn ruxiq_agent::state::CallRecord::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::CallRecord
+impl serde_core::ser::Serialize for ruxiq_agent::state::CallRecord
+pub fn ruxiq_agent::state::CallRecord::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::CallRecord
+pub fn ruxiq_agent::state::CallRecord::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::CallRecord
+impl core::marker::Freeze for ruxiq_agent::state::CallRecord
+impl core::marker::Move for ruxiq_agent::state::CallRecord
+impl core::marker::Send for ruxiq_agent::state::CallRecord
+impl core::marker::Sync for ruxiq_agent::state::CallRecord
+impl core::marker::Unpin for ruxiq_agent::state::CallRecord
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::CallRecord
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::CallRecord
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::CallRecord
+pub struct ruxiq_agent::state::InFlight
+pub ruxiq_agent::state::InFlight::calls: alloc::vec::Vec<ruxiq_agent::state::PlannedCall>
+pub ruxiq_agent::state::InFlight::step: usize
+impl core::clone::Clone for ruxiq_agent::state::InFlight
+pub fn ruxiq_agent::state::InFlight::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::state::InFlight
+pub fn ruxiq_agent::state::InFlight::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::InFlight
+pub fn ruxiq_agent::state::InFlight::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::InFlight
+impl serde_core::ser::Serialize for ruxiq_agent::state::InFlight
+pub fn ruxiq_agent::state::InFlight::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::InFlight
+pub fn ruxiq_agent::state::InFlight::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::InFlight
+impl core::marker::Freeze for ruxiq_agent::state::InFlight
+impl core::marker::Move for ruxiq_agent::state::InFlight
+impl core::marker::Send for ruxiq_agent::state::InFlight
+impl core::marker::Sync for ruxiq_agent::state::InFlight
+impl core::marker::Unpin for ruxiq_agent::state::InFlight
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::InFlight
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::InFlight
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::InFlight
+pub struct ruxiq_agent::state::PendingTool
+pub ruxiq_agent::state::PendingTool::arguments: serde_json::value::Value
+pub ruxiq_agent::state::PendingTool::call_id: alloc::string::String
+pub ruxiq_agent::state::PendingTool::interim: alloc::string::String
+pub ruxiq_agent::state::PendingTool::started_ms: u64
+pub ruxiq_agent::state::PendingTool::tool: alloc::string::String
+impl core::clone::Clone for ruxiq_agent::state::PendingTool
+pub fn ruxiq_agent::state::PendingTool::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::state::PendingTool
+pub fn ruxiq_agent::state::PendingTool::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::PendingTool
+pub fn ruxiq_agent::state::PendingTool::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::PendingTool
+impl serde_core::ser::Serialize for ruxiq_agent::state::PendingTool
+pub fn ruxiq_agent::state::PendingTool::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::PendingTool
+pub fn ruxiq_agent::state::PendingTool::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::PendingTool
+impl core::marker::Freeze for ruxiq_agent::state::PendingTool
+impl core::marker::Move for ruxiq_agent::state::PendingTool
+impl core::marker::Send for ruxiq_agent::state::PendingTool
+impl core::marker::Sync for ruxiq_agent::state::PendingTool
+impl core::marker::Unpin for ruxiq_agent::state::PendingTool
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::PendingTool
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::PendingTool
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::PendingTool
+pub struct ruxiq_agent::state::PlannedCall
+pub ruxiq_agent::state::PlannedCall::call: ruxiq_models::tool::types::ToolCall
+pub ruxiq_agent::state::PlannedCall::disposition: ruxiq_agent::state::Disposition
+impl core::clone::Clone for ruxiq_agent::state::PlannedCall
+pub fn ruxiq_agent::state::PlannedCall::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::state::PlannedCall
+pub fn ruxiq_agent::state::PlannedCall::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::PlannedCall
+pub fn ruxiq_agent::state::PlannedCall::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::PlannedCall
+impl serde_core::ser::Serialize for ruxiq_agent::state::PlannedCall
+pub fn ruxiq_agent::state::PlannedCall::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::PlannedCall
+pub fn ruxiq_agent::state::PlannedCall::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::PlannedCall
+impl core::marker::Freeze for ruxiq_agent::state::PlannedCall
+impl core::marker::Move for ruxiq_agent::state::PlannedCall
+impl core::marker::Send for ruxiq_agent::state::PlannedCall
+impl core::marker::Sync for ruxiq_agent::state::PlannedCall
+impl core::marker::Unpin for ruxiq_agent::state::PlannedCall
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::PlannedCall
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::PlannedCall
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::PlannedCall
+pub struct ruxiq_agent::state::RunOwner
+pub ruxiq_agent::state::RunOwner::subject: core::option::Option<alloc::string::String>
+pub ruxiq_agent::state::RunOwner::tenant: core::option::Option<alloc::string::String>
+impl ruxiq_agent::state::RunOwner
+pub fn ruxiq_agent::state::RunOwner::of(&ruxiq_tools::spec::Principal) -> core::option::Option<Self>
+pub fn ruxiq_agent::state::RunOwner::permits(&self, &ruxiq_tools::spec::Principal) -> bool
+impl core::clone::Clone for ruxiq_agent::state::RunOwner
+pub fn ruxiq_agent::state::RunOwner::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_agent::state::RunOwner
+impl core::cmp::PartialEq for ruxiq_agent::state::RunOwner
+pub fn ruxiq_agent::state::RunOwner::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::RunOwner
+pub fn ruxiq_agent::state::RunOwner::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::RunOwner
+impl serde_core::ser::Serialize for ruxiq_agent::state::RunOwner
+pub fn ruxiq_agent::state::RunOwner::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::RunOwner
+pub fn ruxiq_agent::state::RunOwner::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::RunOwner
+impl core::marker::Freeze for ruxiq_agent::state::RunOwner
+impl core::marker::Move for ruxiq_agent::state::RunOwner
+impl core::marker::Send for ruxiq_agent::state::RunOwner
+impl core::marker::Sync for ruxiq_agent::state::RunOwner
+impl core::marker::Unpin for ruxiq_agent::state::RunOwner
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::RunOwner
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::RunOwner
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::RunOwner
+pub struct ruxiq_agent::state::RunState
+pub ruxiq_agent::state::RunState::active_tools: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_agent::state::RunState::call_counts: std::collections::hash::map::HashMap<alloc::string::String, usize>
+pub ruxiq_agent::state::RunState::consecutive_failed_steps: usize
+pub ruxiq_agent::state::RunState::cost: f64
+pub ruxiq_agent::state::RunState::empty_replies: usize
+pub ruxiq_agent::state::RunState::in_flight: core::option::Option<ruxiq_agent::state::InFlight>
+pub ruxiq_agent::state::RunState::messages: alloc::vec::Vec<ruxiq_models::prompt::types::Message>
+pub ruxiq_agent::state::RunState::next_call_seq: usize
+pub ruxiq_agent::state::RunState::output: core::option::Option<alloc::string::String>
+pub ruxiq_agent::state::RunState::owner: core::option::Option<ruxiq_agent::state::RunOwner>
+pub ruxiq_agent::state::RunState::pending_tools: alloc::vec::Vec<ruxiq_agent::state::PendingTool>
+pub ruxiq_agent::state::RunState::recalled: core::option::Option<alloc::string::String>
+pub ruxiq_agent::state::RunState::run_id: alloc::string::String
+pub ruxiq_agent::state::RunState::status: ruxiq_agent::state::RunStatus
+pub ruxiq_agent::state::RunState::steps: alloc::vec::Vec<ruxiq_agent::state::StepRecord>
+pub ruxiq_agent::state::RunState::summary: core::option::Option<ruxiq_agent::state::Summary>
+pub ruxiq_agent::state::RunState::tool_calls: usize
+pub ruxiq_agent::state::RunState::turn_start: usize
+pub ruxiq_agent::state::RunState::usage: ruxiq_models::response::types::TokenUsage
+impl ruxiq_agent::state::RunState
+pub fn ruxiq_agent::state::RunState::accessible_by(&self, &ruxiq_tools::spec::Principal) -> bool
+pub fn ruxiq_agent::state::RunState::awaiting_approval(&self) -> alloc::vec::Vec<&ruxiq_agent::state::PlannedCall>
+pub fn ruxiq_agent::state::RunState::fork_at(&self, usize, impl core::convert::Into<alloc::string::String>) -> core::result::Result<ruxiq_agent::state::RunState, ruxiq_agent::error::AgentError>
+pub fn ruxiq_agent::state::RunState::new(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_agent::state::RunState::rollback_to(&mut self, usize) -> core::result::Result<(), ruxiq_agent::error::AgentError>
+pub fn ruxiq_agent::state::RunState::state_at(&self, usize) -> core::result::Result<ruxiq_agent::state::RunState, ruxiq_agent::error::AgentError>
+pub fn ruxiq_agent::state::RunState::timeline(&self) -> alloc::vec::Vec<ruxiq_agent::state::TimelineEntry>
+impl core::clone::Clone for ruxiq_agent::state::RunState
+pub fn ruxiq_agent::state::RunState::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::state::RunState
+pub fn ruxiq_agent::state::RunState::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::RunState
+pub fn ruxiq_agent::state::RunState::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::RunState
+impl serde_core::ser::Serialize for ruxiq_agent::state::RunState
+pub fn ruxiq_agent::state::RunState::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::RunState
+pub fn ruxiq_agent::state::RunState::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::RunState
+impl core::marker::Freeze for ruxiq_agent::state::RunState
+impl core::marker::Move for ruxiq_agent::state::RunState
+impl core::marker::Send for ruxiq_agent::state::RunState
+impl core::marker::Sync for ruxiq_agent::state::RunState
+impl core::marker::Unpin for ruxiq_agent::state::RunState
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::RunState
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::RunState
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::RunState
+pub struct ruxiq_agent::state::StepRecord
+pub ruxiq_agent::state::StepRecord::calls: alloc::vec::Vec<ruxiq_agent::state::CallRecord>
+pub ruxiq_agent::state::StepRecord::index: usize
+pub ruxiq_agent::state::StepRecord::messages_before: usize
+pub ruxiq_agent::state::StepRecord::text: alloc::string::String
+pub ruxiq_agent::state::StepRecord::usage: ruxiq_models::response::types::TokenUsage
+impl core::clone::Clone for ruxiq_agent::state::StepRecord
+pub fn ruxiq_agent::state::StepRecord::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::state::StepRecord
+pub fn ruxiq_agent::state::StepRecord::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::StepRecord
+pub fn ruxiq_agent::state::StepRecord::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::StepRecord
+impl serde_core::ser::Serialize for ruxiq_agent::state::StepRecord
+pub fn ruxiq_agent::state::StepRecord::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::StepRecord
+pub fn ruxiq_agent::state::StepRecord::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::StepRecord
+impl core::marker::Freeze for ruxiq_agent::state::StepRecord
+impl core::marker::Move for ruxiq_agent::state::StepRecord
+impl core::marker::Send for ruxiq_agent::state::StepRecord
+impl core::marker::Sync for ruxiq_agent::state::StepRecord
+impl core::marker::Unpin for ruxiq_agent::state::StepRecord
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::StepRecord
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::StepRecord
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::StepRecord
+pub struct ruxiq_agent::state::Summary
+pub ruxiq_agent::state::Summary::covers: usize
+pub ruxiq_agent::state::Summary::text: alloc::string::String
+impl core::clone::Clone for ruxiq_agent::state::Summary
+pub fn ruxiq_agent::state::Summary::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::state::Summary
+pub fn ruxiq_agent::state::Summary::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::Summary
+pub fn ruxiq_agent::state::Summary::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::Summary
+impl serde_core::ser::Serialize for ruxiq_agent::state::Summary
+pub fn ruxiq_agent::state::Summary::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::Summary
+pub fn ruxiq_agent::state::Summary::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::Summary
+impl core::marker::Freeze for ruxiq_agent::state::Summary
+impl core::marker::Move for ruxiq_agent::state::Summary
+impl core::marker::Send for ruxiq_agent::state::Summary
+impl core::marker::Sync for ruxiq_agent::state::Summary
+impl core::marker::Unpin for ruxiq_agent::state::Summary
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::Summary
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::Summary
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::Summary
+pub struct ruxiq_agent::state::TimelineEntry
+pub ruxiq_agent::state::TimelineEntry::calls: alloc::vec::Vec<(alloc::string::String, alloc::string::String)>
+pub ruxiq_agent::state::TimelineEntry::step: usize
+pub ruxiq_agent::state::TimelineEntry::text: alloc::string::String
+pub ruxiq_agent::state::TimelineEntry::tokens: u64
+impl core::clone::Clone for ruxiq_agent::state::TimelineEntry
+pub fn ruxiq_agent::state::TimelineEntry::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_agent::state::TimelineEntry
+impl core::cmp::PartialEq for ruxiq_agent::state::TimelineEntry
+pub fn ruxiq_agent::state::TimelineEntry::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::TimelineEntry
+pub fn ruxiq_agent::state::TimelineEntry::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::TimelineEntry
+impl serde_core::ser::Serialize for ruxiq_agent::state::TimelineEntry
+pub fn ruxiq_agent::state::TimelineEntry::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::TimelineEntry
+pub fn ruxiq_agent::state::TimelineEntry::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::TimelineEntry
+impl core::marker::Freeze for ruxiq_agent::state::TimelineEntry
+impl core::marker::Move for ruxiq_agent::state::TimelineEntry
+impl core::marker::Send for ruxiq_agent::state::TimelineEntry
+impl core::marker::Sync for ruxiq_agent::state::TimelineEntry
+impl core::marker::Unpin for ruxiq_agent::state::TimelineEntry
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::TimelineEntry
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::TimelineEntry
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::TimelineEntry
+#[non_exhaustive] pub enum ruxiq_agent::AgentError
+pub ruxiq_agent::AgentError::Config(alloc::string::String)
+pub ruxiq_agent::AgentError::Model(ruxiq_models::error::model_error::ModelError)
+pub ruxiq_agent::AgentError::State(alloc::string::String)
+pub ruxiq_agent::AgentError::Store(alloc::string::String)
+pub ruxiq_agent::AgentError::Tool(ruxiq_tools::error::ToolError)
+impl core::convert::From<ruxiq_models::error::model_error::ModelError> for ruxiq_agent::error::AgentError
+pub fn ruxiq_agent::error::AgentError::from(ruxiq_models::error::model_error::ModelError) -> Self
+impl core::convert::From<ruxiq_tools::error::ToolError> for ruxiq_agent::error::AgentError
+pub fn ruxiq_agent::error::AgentError::from(ruxiq_tools::error::ToolError) -> Self
+impl core::error::Error for ruxiq_agent::error::AgentError
+pub fn ruxiq_agent::error::AgentError::source(&self) -> core::option::Option<&(dyn core::error::Error + 'static)>
+impl core::fmt::Debug for ruxiq_agent::error::AgentError
+pub fn ruxiq_agent::error::AgentError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_agent::error::AgentError
+pub fn ruxiq_agent::error::AgentError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_agent::error::AgentError
+impl core::marker::Freeze for ruxiq_agent::error::AgentError
+impl core::marker::Move for ruxiq_agent::error::AgentError
+impl core::marker::Send for ruxiq_agent::error::AgentError
+impl core::marker::Sync for ruxiq_agent::error::AgentError
+impl core::marker::Unpin for ruxiq_agent::error::AgentError
+impl core::marker::UnsafeUnpin for ruxiq_agent::error::AgentError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::error::AgentError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::error::AgentError
+#[non_exhaustive] pub enum ruxiq_agent::AgentEvent
+pub ruxiq_agent::AgentEvent::ApprovalDecided
+pub ruxiq_agent::AgentEvent::ApprovalDecided::call_id: alloc::string::String
+pub ruxiq_agent::AgentEvent::ApprovalDecided::decision: ruxiq_agent::approval::Decision
+pub ruxiq_agent::AgentEvent::ApprovalRequired
+pub ruxiq_agent::AgentEvent::ApprovalRequired::requests: alloc::vec::Vec<ruxiq_agent::approval::ApprovalRequest>
+pub ruxiq_agent::AgentEvent::ModelReplied
+pub ruxiq_agent::AgentEvent::ModelReplied::step: usize
+pub ruxiq_agent::AgentEvent::ModelReplied::text: alloc::string::String
+pub ruxiq_agent::AgentEvent::ModelReplied::tool_calls: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_agent::AgentEvent::ModelReplied::usage: ruxiq_models::response::types::TokenUsage
+pub ruxiq_agent::AgentEvent::ReasoningDelta
+pub ruxiq_agent::AgentEvent::ReasoningDelta::delta: alloc::string::String
+pub ruxiq_agent::AgentEvent::ReasoningDelta::step: usize
+pub ruxiq_agent::AgentEvent::Recovery
+pub ruxiq_agent::AgentEvent::Recovery::action: alloc::string::String
+pub ruxiq_agent::AgentEvent::Recovery::call_id: alloc::string::String
+pub ruxiq_agent::AgentEvent::Recovery::class: ruxiq_agent::recovery::FailureClass
+pub ruxiq_agent::AgentEvent::Recovery::step: usize
+pub ruxiq_agent::AgentEvent::Recovery::tool: alloc::string::String
+pub ruxiq_agent::AgentEvent::RunFinished
+pub ruxiq_agent::AgentEvent::RunFinished::output: core::option::Option<alloc::string::String>
+pub ruxiq_agent::AgentEvent::RunFinished::run_id: alloc::string::String
+pub ruxiq_agent::AgentEvent::RunFinished::status: ruxiq_agent::state::RunStatus
+pub ruxiq_agent::AgentEvent::RunStarted
+pub ruxiq_agent::AgentEvent::RunStarted::run_id: alloc::string::String
+pub ruxiq_agent::AgentEvent::RunStarted::traceparent: core::option::Option<alloc::string::String>
+pub ruxiq_agent::AgentEvent::StepStarted
+pub ruxiq_agent::AgentEvent::StepStarted::step: usize
+pub ruxiq_agent::AgentEvent::TextDelta
+pub ruxiq_agent::AgentEvent::TextDelta::delta: alloc::string::String
+pub ruxiq_agent::AgentEvent::TextDelta::step: usize
+pub ruxiq_agent::AgentEvent::ToolCallFinished
+pub ruxiq_agent::AgentEvent::ToolCallFinished::call_id: alloc::string::String
+pub ruxiq_agent::AgentEvent::ToolCallFinished::cost: f64
+pub ruxiq_agent::AgentEvent::ToolCallFinished::duration_ms: u64
+pub ruxiq_agent::AgentEvent::ToolCallFinished::outcome: ruxiq_agent::state::CallOutcome
+pub ruxiq_agent::AgentEvent::ToolCallFinished::step: usize
+pub ruxiq_agent::AgentEvent::ToolCallFinished::tool: alloc::string::String
+pub ruxiq_agent::AgentEvent::ToolCallStarted
+pub ruxiq_agent::AgentEvent::ToolCallStarted::arguments: serde_json::value::Value
+pub ruxiq_agent::AgentEvent::ToolCallStarted::call_id: alloc::string::String
+pub ruxiq_agent::AgentEvent::ToolCallStarted::step: usize
+pub ruxiq_agent::AgentEvent::ToolCallStarted::tool: alloc::string::String
+impl core::clone::Clone for ruxiq_agent::event::AgentEvent
+pub fn ruxiq_agent::event::AgentEvent::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::event::AgentEvent
+pub fn ruxiq_agent::event::AgentEvent::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::event::AgentEvent
+pub fn ruxiq_agent::event::AgentEvent::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::event::AgentEvent
+impl serde_core::ser::Serialize for ruxiq_agent::event::AgentEvent
+pub fn ruxiq_agent::event::AgentEvent::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_agent::event::AgentEvent
+impl core::marker::Freeze for ruxiq_agent::event::AgentEvent
+impl core::marker::Move for ruxiq_agent::event::AgentEvent
+impl core::marker::Send for ruxiq_agent::event::AgentEvent
+impl core::marker::Sync for ruxiq_agent::event::AgentEvent
+impl core::marker::Unpin for ruxiq_agent::event::AgentEvent
+impl core::marker::UnsafeUnpin for ruxiq_agent::event::AgentEvent
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::event::AgentEvent
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::event::AgentEvent
+#[non_exhaustive] pub enum ruxiq_agent::CallOutcome
+pub ruxiq_agent::CallOutcome::Denied
+pub ruxiq_agent::CallOutcome::Denied::reason: alloc::string::String
+pub ruxiq_agent::CallOutcome::Error
+pub ruxiq_agent::CallOutcome::Error::message: alloc::string::String
+pub ruxiq_agent::CallOutcome::Ok
+pub ruxiq_agent::CallOutcome::Ok::output: alloc::string::String
+pub ruxiq_agent::CallOutcome::Pending
+pub ruxiq_agent::CallOutcome::Skipped
+pub ruxiq_agent::CallOutcome::Skipped::reason: alloc::string::String
+impl ruxiq_agent::state::CallOutcome
+pub fn ruxiq_agent::state::CallOutcome::is_failure(&self) -> bool
+impl core::clone::Clone for ruxiq_agent::state::CallOutcome
+pub fn ruxiq_agent::state::CallOutcome::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::state::CallOutcome
+pub fn ruxiq_agent::state::CallOutcome::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::CallOutcome
+pub fn ruxiq_agent::state::CallOutcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::CallOutcome
+impl serde_core::ser::Serialize for ruxiq_agent::state::CallOutcome
+pub fn ruxiq_agent::state::CallOutcome::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::CallOutcome
+pub fn ruxiq_agent::state::CallOutcome::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::CallOutcome
+impl core::marker::Freeze for ruxiq_agent::state::CallOutcome
+impl core::marker::Move for ruxiq_agent::state::CallOutcome
+impl core::marker::Send for ruxiq_agent::state::CallOutcome
+impl core::marker::Sync for ruxiq_agent::state::CallOutcome
+impl core::marker::Unpin for ruxiq_agent::state::CallOutcome
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::CallOutcome
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::CallOutcome
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::CallOutcome
+#[non_exhaustive] pub enum ruxiq_agent::Decision
+pub ruxiq_agent::Decision::Approve
+pub ruxiq_agent::Decision::ApproveWith
+pub ruxiq_agent::Decision::ApproveWith::arguments: serde_json::value::Value
+pub ruxiq_agent::Decision::Deny
+pub ruxiq_agent::Decision::Deny::reason: alloc::string::String
+impl core::clone::Clone for ruxiq_agent::approval::Decision
+pub fn ruxiq_agent::approval::Decision::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::approval::Decision
+pub fn ruxiq_agent::approval::Decision::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::approval::Decision
+pub fn ruxiq_agent::approval::Decision::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::approval::Decision
+impl serde_core::ser::Serialize for ruxiq_agent::approval::Decision
+pub fn ruxiq_agent::approval::Decision::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::approval::Decision
+pub fn ruxiq_agent::approval::Decision::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::approval::Decision
+impl core::marker::Freeze for ruxiq_agent::approval::Decision
+impl core::marker::Move for ruxiq_agent::approval::Decision
+impl core::marker::Send for ruxiq_agent::approval::Decision
+impl core::marker::Sync for ruxiq_agent::approval::Decision
+impl core::marker::Unpin for ruxiq_agent::approval::Decision
+impl core::marker::UnsafeUnpin for ruxiq_agent::approval::Decision
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::approval::Decision
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::approval::Decision
+#[non_exhaustive] pub enum ruxiq_agent::Escalation
+pub ruxiq_agent::Escalation::Abort(alloc::string::String)
+pub ruxiq_agent::Escalation::Continue
+pub ruxiq_agent::Escalation::Substitute(alloc::string::String)
+impl core::clone::Clone for ruxiq_agent::recovery::Escalation
+pub fn ruxiq_agent::recovery::Escalation::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::recovery::Escalation
+pub fn ruxiq_agent::recovery::Escalation::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::recovery::Escalation
+pub fn ruxiq_agent::recovery::Escalation::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::recovery::Escalation
+impl core::marker::Forget for ruxiq_agent::recovery::Escalation
+impl core::marker::Freeze for ruxiq_agent::recovery::Escalation
+impl core::marker::Move for ruxiq_agent::recovery::Escalation
+impl core::marker::Send for ruxiq_agent::recovery::Escalation
+impl core::marker::Sync for ruxiq_agent::recovery::Escalation
+impl core::marker::Unpin for ruxiq_agent::recovery::Escalation
+impl core::marker::UnsafeUnpin for ruxiq_agent::recovery::Escalation
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::recovery::Escalation
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::recovery::Escalation
+#[non_exhaustive] pub enum ruxiq_agent::FailureClass
+pub ruxiq_agent::FailureClass::Auth
+pub ruxiq_agent::FailureClass::Cancelled
+pub ruxiq_agent::FailureClass::InvalidInput
+pub ruxiq_agent::FailureClass::Permanent
+pub ruxiq_agent::FailureClass::RateLimited
+pub ruxiq_agent::FailureClass::Timeout
+pub ruxiq_agent::FailureClass::Transient
+pub ruxiq_agent::FailureClass::Unavailable
+impl core::clone::Clone for ruxiq_agent::recovery::FailureClass
+pub fn ruxiq_agent::recovery::FailureClass::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_agent::recovery::FailureClass
+impl core::cmp::PartialEq for ruxiq_agent::recovery::FailureClass
+pub fn ruxiq_agent::recovery::FailureClass::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::recovery::FailureClass
+pub fn ruxiq_agent::recovery::FailureClass::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_agent::recovery::FailureClass
+pub fn ruxiq_agent::recovery::FailureClass::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for ruxiq_agent::recovery::FailureClass
+impl core::marker::StructuralPartialEq for ruxiq_agent::recovery::FailureClass
+impl serde_core::ser::Serialize for ruxiq_agent::recovery::FailureClass
+pub fn ruxiq_agent::recovery::FailureClass::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_agent::recovery::FailureClass
+impl core::marker::Freeze for ruxiq_agent::recovery::FailureClass
+impl core::marker::Move for ruxiq_agent::recovery::FailureClass
+impl core::marker::Send for ruxiq_agent::recovery::FailureClass
+impl core::marker::Sync for ruxiq_agent::recovery::FailureClass
+impl core::marker::Unpin for ruxiq_agent::recovery::FailureClass
+impl core::marker::UnsafeUnpin for ruxiq_agent::recovery::FailureClass
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::recovery::FailureClass
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::recovery::FailureClass
+#[non_exhaustive] pub enum ruxiq_agent::GuardVerdict
+pub ruxiq_agent::GuardVerdict::Allow
+pub ruxiq_agent::GuardVerdict::Block(alloc::string::String)
+pub ruxiq_agent::GuardVerdict::Rewrite(alloc::string::String)
+impl core::clone::Clone for ruxiq_agent::guard::GuardVerdict
+pub fn ruxiq_agent::guard::GuardVerdict::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_agent::guard::GuardVerdict
+impl core::cmp::PartialEq for ruxiq_agent::guard::GuardVerdict
+pub fn ruxiq_agent::guard::GuardVerdict::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::guard::GuardVerdict
+pub fn ruxiq_agent::guard::GuardVerdict::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::guard::GuardVerdict
+impl core::marker::Forget for ruxiq_agent::guard::GuardVerdict
+impl core::marker::Freeze for ruxiq_agent::guard::GuardVerdict
+impl core::marker::Move for ruxiq_agent::guard::GuardVerdict
+impl core::marker::Send for ruxiq_agent::guard::GuardVerdict
+impl core::marker::Sync for ruxiq_agent::guard::GuardVerdict
+impl core::marker::Unpin for ruxiq_agent::guard::GuardVerdict
+impl core::marker::UnsafeUnpin for ruxiq_agent::guard::GuardVerdict
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::guard::GuardVerdict
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::guard::GuardVerdict
+#[non_exhaustive] pub enum ruxiq_agent::HookAction<T>
+pub ruxiq_agent::HookAction::Abort(alloc::string::String)
+pub ruxiq_agent::HookAction::Continue
+pub ruxiq_agent::HookAction::Replace(T)
+impl<T: core::clone::Clone> core::clone::Clone for ruxiq_agent::hook::HookAction<T>
+pub fn ruxiq_agent::hook::HookAction<T>::clone(&self) -> Self
+impl<T: core::cmp::PartialEq> core::cmp::PartialEq for ruxiq_agent::hook::HookAction<T>
+pub fn ruxiq_agent::hook::HookAction<T>::eq(&self, &Self) -> bool
+impl<T: core::cmp::PartialEq> core::marker::StructuralPartialEq for ruxiq_agent::hook::HookAction<T>
+impl<T: core::fmt::Debug> core::fmt::Debug for ruxiq_agent::hook::HookAction<T>
+pub fn ruxiq_agent::hook::HookAction<T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<T> core::marker::Forget for ruxiq_agent::hook::HookAction<T>
+impl<T> core::marker::Freeze for ruxiq_agent::hook::HookAction<T> where T: core::marker::Freeze
+impl<T> core::marker::Move for ruxiq_agent::hook::HookAction<T>
+impl<T> core::marker::Send for ruxiq_agent::hook::HookAction<T> where T: core::marker::Send
+impl<T> core::marker::Sync for ruxiq_agent::hook::HookAction<T> where T: core::marker::Sync
+impl<T> core::marker::Unpin for ruxiq_agent::hook::HookAction<T> where T: core::marker::Unpin
+impl<T> core::marker::UnsafeUnpin for ruxiq_agent::hook::HookAction<T> where T: core::marker::UnsafeUnpin
+impl<T> core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::hook::HookAction<T> where T: core::panic::unwind_safe::RefUnwindSafe
+impl<T> core::panic::unwind_safe::UnwindSafe for ruxiq_agent::hook::HookAction<T> where T: core::panic::unwind_safe::UnwindSafe
+#[non_exhaustive] pub enum ruxiq_agent::Limit
+pub ruxiq_agent::Limit::Cost
+pub ruxiq_agent::Limit::Steps
+pub ruxiq_agent::Limit::Tokens
+pub ruxiq_agent::Limit::ToolCalls
+impl core::clone::Clone for ruxiq_agent::state::Limit
+pub fn ruxiq_agent::state::Limit::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_agent::state::Limit
+impl core::cmp::PartialEq for ruxiq_agent::state::Limit
+pub fn ruxiq_agent::state::Limit::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::Limit
+pub fn ruxiq_agent::state::Limit::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_agent::state::Limit
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::Limit
+impl serde_core::ser::Serialize for ruxiq_agent::state::Limit
+pub fn ruxiq_agent::state::Limit::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::Limit
+pub fn ruxiq_agent::state::Limit::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::Limit
+impl core::marker::Freeze for ruxiq_agent::state::Limit
+impl core::marker::Move for ruxiq_agent::state::Limit
+impl core::marker::Send for ruxiq_agent::state::Limit
+impl core::marker::Sync for ruxiq_agent::state::Limit
+impl core::marker::Unpin for ruxiq_agent::state::Limit
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::Limit
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::Limit
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::Limit
+pub enum ruxiq_agent::Placeholder
+pub ruxiq_agent::Placeholder::Artifact
+pub ruxiq_agent::Placeholder::Artifact::name: alloc::string::String
+pub ruxiq_agent::Placeholder::Artifact::optional: bool
+pub ruxiq_agent::Placeholder::State
+pub ruxiq_agent::Placeholder::State::key: alloc::string::String
+pub ruxiq_agent::Placeholder::State::optional: bool
+impl core::clone::Clone for ruxiq_agent::Placeholder
+pub fn ruxiq_agent::Placeholder::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_agent::Placeholder
+impl core::cmp::PartialEq for ruxiq_agent::Placeholder
+pub fn ruxiq_agent::Placeholder::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::Placeholder
+pub fn ruxiq_agent::Placeholder::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::Placeholder
+impl core::marker::Forget for ruxiq_agent::Placeholder
+impl core::marker::Freeze for ruxiq_agent::Placeholder
+impl core::marker::Move for ruxiq_agent::Placeholder
+impl core::marker::Send for ruxiq_agent::Placeholder
+impl core::marker::Sync for ruxiq_agent::Placeholder
+impl core::marker::Unpin for ruxiq_agent::Placeholder
+impl core::marker::UnsafeUnpin for ruxiq_agent::Placeholder
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::Placeholder
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::Placeholder
+#[non_exhaustive] pub enum ruxiq_agent::RunStatus
+pub ruxiq_agent::RunStatus::Cancelled
+pub ruxiq_agent::RunStatus::Completed
+pub ruxiq_agent::RunStatus::Failed
+pub ruxiq_agent::RunStatus::Failed::reason: alloc::string::String
+pub ruxiq_agent::RunStatus::LimitReached
+pub ruxiq_agent::RunStatus::LimitReached::limit: ruxiq_agent::state::Limit
+pub ruxiq_agent::RunStatus::Paused
+pub ruxiq_agent::RunStatus::Running
+pub ruxiq_agent::RunStatus::WaitingApproval
+impl ruxiq_agent::state::RunStatus
+pub fn ruxiq_agent::state::RunStatus::as_str(&self) -> &'static str
+pub fn ruxiq_agent::state::RunStatus::is_finished(&self) -> bool
+impl core::clone::Clone for ruxiq_agent::state::RunStatus
+pub fn ruxiq_agent::state::RunStatus::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_agent::state::RunStatus
+impl core::cmp::PartialEq for ruxiq_agent::state::RunStatus
+pub fn ruxiq_agent::state::RunStatus::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::RunStatus
+pub fn ruxiq_agent::state::RunStatus::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::RunStatus
+impl serde_core::ser::Serialize for ruxiq_agent::state::RunStatus
+pub fn ruxiq_agent::state::RunStatus::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::RunStatus
+pub fn ruxiq_agent::state::RunStatus::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::RunStatus
+impl core::marker::Freeze for ruxiq_agent::state::RunStatus
+impl core::marker::Move for ruxiq_agent::state::RunStatus
+impl core::marker::Send for ruxiq_agent::state::RunStatus
+impl core::marker::Sync for ruxiq_agent::state::RunStatus
+impl core::marker::Unpin for ruxiq_agent::state::RunStatus
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::RunStatus
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::RunStatus
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::RunStatus
+pub enum ruxiq_agent::StepOutcome
+pub ruxiq_agent::StepOutcome::Continue
+pub ruxiq_agent::StepOutcome::Stopped
+impl core::clone::Clone for ruxiq_agent::StepOutcome
+pub fn ruxiq_agent::StepOutcome::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_agent::StepOutcome
+impl core::cmp::PartialEq for ruxiq_agent::StepOutcome
+pub fn ruxiq_agent::StepOutcome::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::StepOutcome
+pub fn ruxiq_agent::StepOutcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_agent::StepOutcome
+impl core::marker::StructuralPartialEq for ruxiq_agent::StepOutcome
+impl core::marker::Forget for ruxiq_agent::StepOutcome
+impl core::marker::Freeze for ruxiq_agent::StepOutcome
+impl core::marker::Move for ruxiq_agent::StepOutcome
+impl core::marker::Send for ruxiq_agent::StepOutcome
+impl core::marker::Sync for ruxiq_agent::StepOutcome
+impl core::marker::Unpin for ruxiq_agent::StepOutcome
+impl core::marker::UnsafeUnpin for ruxiq_agent::StepOutcome
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::StepOutcome
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::StepOutcome
+#[non_exhaustive] pub enum ruxiq_agent::Verdict
+pub ruxiq_agent::Verdict::Allow
+pub ruxiq_agent::Verdict::Deny(alloc::string::String)
+pub ruxiq_agent::Verdict::RequireApproval(alloc::string::String)
+impl core::clone::Clone for ruxiq_agent::approval::Verdict
+pub fn ruxiq_agent::approval::Verdict::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_agent::approval::Verdict
+impl core::cmp::PartialEq for ruxiq_agent::approval::Verdict
+pub fn ruxiq_agent::approval::Verdict::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::approval::Verdict
+pub fn ruxiq_agent::approval::Verdict::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::approval::Verdict
+impl core::marker::Forget for ruxiq_agent::approval::Verdict
+impl core::marker::Freeze for ruxiq_agent::approval::Verdict
+impl core::marker::Move for ruxiq_agent::approval::Verdict
+impl core::marker::Send for ruxiq_agent::approval::Verdict
+impl core::marker::Sync for ruxiq_agent::approval::Verdict
+impl core::marker::Unpin for ruxiq_agent::approval::Verdict
+impl core::marker::UnsafeUnpin for ruxiq_agent::approval::Verdict
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::approval::Verdict
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::approval::Verdict
+pub struct ruxiq_agent::Agent
+impl ruxiq_agent::Agent
+pub fn ruxiq_agent::Agent::builder(alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>) -> ruxiq_agent::AgentBuilder
+pub async fn ruxiq_agent::Agent::complete_tool(&self, ruxiq_agent::state::RunState, &str, impl core::convert::Into<alloc::string::String>, ruxiq_agent::RunOptions) -> ruxiq_agent::error::Result<ruxiq_agent::RunReport>
+pub fn ruxiq_agent::Agent::config(&self) -> &ruxiq_agent::config::AgentConfig
+pub async fn ruxiq_agent::Agent::continue_run(&self, ruxiq_agent::state::RunState, ruxiq_agent::RunOptions) -> ruxiq_agent::error::Result<ruxiq_agent::RunReport>
+pub fn ruxiq_agent::Agent::llm(&self) -> &alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>
+pub async fn ruxiq_agent::Agent::load_run(&self, &str) -> ruxiq_agent::error::Result<core::option::Option<ruxiq_agent::state::RunState>>
+pub fn ruxiq_agent::Agent::name(&self) -> &str
+pub async fn ruxiq_agent::Agent::replay_from(&self, &ruxiq_agent::state::RunState, usize, ruxiq_agent::RunOptions) -> ruxiq_agent::error::Result<ruxiq_agent::RunReport>
+pub async fn ruxiq_agent::Agent::reply(&self, ruxiq_agent::state::RunState, impl core::convert::Into<alloc::string::String>, ruxiq_agent::RunOptions) -> ruxiq_agent::error::Result<ruxiq_agent::RunReport>
+pub async fn ruxiq_agent::Agent::request_cancel(&self, &str) -> ruxiq_agent::error::Result<bool>
+pub async fn ruxiq_agent::Agent::resume(&self, ruxiq_agent::state::RunState, alloc::vec::Vec<(alloc::string::String, ruxiq_agent::approval::Decision)>, ruxiq_agent::RunOptions) -> ruxiq_agent::error::Result<ruxiq_agent::RunReport>
+pub async fn ruxiq_agent::Agent::run(&self, impl core::convert::Into<alloc::string::String>) -> ruxiq_agent::error::Result<ruxiq_agent::RunReport>
+pub async fn ruxiq_agent::Agent::run_with(&self, impl core::convert::Into<alloc::string::String>, ruxiq_agent::RunOptions) -> ruxiq_agent::error::Result<ruxiq_agent::RunReport>
+pub async fn ruxiq_agent::Agent::runs_awaiting_approval(&self) -> ruxiq_agent::error::Result<alloc::vec::Vec<ruxiq_agent::state::RunState>>
+pub fn ruxiq_agent::Agent::start(&self, impl core::convert::Into<alloc::string::String>) -> ruxiq_agent::state::RunState
+pub async fn ruxiq_agent::Agent::step(&self, &mut ruxiq_agent::state::RunState, &ruxiq_agent::RunOptions) -> ruxiq_agent::error::Result<ruxiq_agent::StepOutcome>
+pub fn ruxiq_agent::Agent::stream(&alloc::rcs::arc::Arc<Self>, impl core::convert::Into<alloc::string::String>, ruxiq_agent::RunOptions) -> ruxiq_agent::RunStream
+pub fn ruxiq_agent::Agent::stream_reply(&alloc::rcs::arc::Arc<Self>, ruxiq_agent::state::RunState, impl core::convert::Into<alloc::string::String>, ruxiq_agent::RunOptions) -> ruxiq_agent::RunStream
+pub fn ruxiq_agent::Agent::stream_resume(&alloc::rcs::arc::Arc<Self>, ruxiq_agent::state::RunState, alloc::vec::Vec<(alloc::string::String, ruxiq_agent::approval::Decision)>, ruxiq_agent::RunOptions) -> ruxiq_agent::RunStream
+pub fn ruxiq_agent::Agent::tools(&self) -> &ruxiq_tools::registry::ToolRegistry
+impl ruxiq_agent::Agent
+pub async fn ruxiq_agent::Agent::compact(&self, &mut ruxiq_agent::state::RunState, usize) -> ruxiq_agent::error::Result<bool>
+impl ruxiq_agent::Agent
+pub fn ruxiq_agent::Agent::on_events<E: core::marker::Send + 'static>(&alloc::rcs::arc::Arc<Self>, tokio::sync::mpsc::bounded::Receiver<E>, impl core::ops::function::Fn(E) -> core::option::Option<alloc::string::String> + core::marker::Send + core::marker::Sync + 'static, usize, impl core::ops::function::Fn(ruxiq_agent::error::Result<ruxiq_agent::RunReport>) + core::marker::Send + core::marker::Sync + 'static) -> ruxiq_agent::JobHandle
+pub async fn ruxiq_agent::Agent::run_batch(&self, alloc::vec::Vec<alloc::string::String>, usize, ruxiq_agent::RunOptions) -> alloc::vec::Vec<ruxiq_agent::error::Result<ruxiq_agent::RunReport>>
+pub fn ruxiq_agent::Agent::schedule(&alloc::rcs::arc::Arc<Self>, ruxiq_agent::Schedule, impl core::ops::function::Fn(usize) -> alloc::string::String + core::marker::Send + core::marker::Sync + 'static, impl core::ops::function::Fn(ruxiq_agent::error::Result<ruxiq_agent::RunReport>) + core::marker::Send + core::marker::Sync + 'static) -> ruxiq_agent::JobHandle
+pub fn ruxiq_agent::Agent::spawn(&alloc::rcs::arc::Arc<Self>, impl core::convert::Into<alloc::string::String>, ruxiq_agent::RunOptions) -> ruxiq_agent::RunHandle
+impl ruxiq_agent::Agent
+pub async fn ruxiq_agent::Agent::plan(&self, &str) -> ruxiq_agent::error::Result<alloc::vec::Vec<alloc::string::String>>
+pub async fn ruxiq_agent::Agent::run_plan(&self, impl core::convert::Into<alloc::string::String>, ruxiq_agent::RunOptions) -> ruxiq_agent::error::Result<ruxiq_agent::PlanReport>
+pub async fn ruxiq_agent::Agent::run_reflective(&self, impl core::convert::Into<alloc::string::String>, ruxiq_agent::RunOptions, usize) -> ruxiq_agent::error::Result<ruxiq_agent::RunReport>
+pub async fn ruxiq_agent::Agent::run_typed<T>(&self, impl core::convert::Into<alloc::string::String>, ruxiq_agent::RunOptions, usize) -> ruxiq_agent::error::Result<ruxiq_agent::TypedReport<T>> where T: serde_core::de::DeserializeOwned + schemars::JsonSchema
+impl core::marker::Forget for ruxiq_agent::Agent
+impl core::marker::Freeze for ruxiq_agent::Agent
+impl core::marker::Move for ruxiq_agent::Agent
+impl core::marker::Send for ruxiq_agent::Agent
+impl core::marker::Sync for ruxiq_agent::Agent
+impl core::marker::Unpin for ruxiq_agent::Agent
+impl core::marker::UnsafeUnpin for ruxiq_agent::Agent
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::Agent
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_agent::Agent
+pub struct ruxiq_agent::AgentBuilder
+impl ruxiq_agent::AgentBuilder
+pub fn ruxiq_agent::AgentBuilder::approval_policy(self, ruxiq_agent::approval::ApprovalPolicy) -> Self
+pub fn ruxiq_agent::AgentBuilder::approver(self, alloc::rcs::arc::Arc<dyn ruxiq_agent::approval::Approver>) -> Self
+pub fn ruxiq_agent::AgentBuilder::attachment_policy(self, ruxiq_models::prompt::attachment::AttachmentPolicy) -> Self
+pub fn ruxiq_agent::AgentBuilder::build(self) -> ruxiq_agent::error::Result<ruxiq_agent::Agent>
+pub fn ruxiq_agent::AgentBuilder::config(self, ruxiq_agent::config::AgentConfig) -> Self
+pub fn ruxiq_agent::AgentBuilder::configure(self, impl core::ops::function::FnOnce(&mut ruxiq_agent::config::AgentConfig)) -> Self
+pub fn ruxiq_agent::AgentBuilder::context_provider(self, alloc::rcs::arc::Arc<dyn ruxiq_agent::provider::ContextProvider>) -> Self
+pub fn ruxiq_agent::AgentBuilder::context_tokens(self, usize) -> Self
+pub fn ruxiq_agent::AgentBuilder::guard(self, alloc::rcs::arc::Arc<dyn ruxiq_agent::guard::Guard>) -> Self
+pub fn ruxiq_agent::AgentBuilder::hook(self, alloc::rcs::arc::Arc<dyn ruxiq_agent::hook::Hook>) -> Self
+pub fn ruxiq_agent::AgentBuilder::limits(self, alloc::rcs::arc::Arc<dyn ruxiq_tools::limit::RateLimitBackend>) -> Self
+pub fn ruxiq_agent::AgentBuilder::max_cost(self, f64) -> Self
+pub fn ruxiq_agent::AgentBuilder::max_steps(self, usize) -> Self
+pub fn ruxiq_agent::AgentBuilder::max_total_tokens(self, u64) -> Self
+pub fn ruxiq_agent::AgentBuilder::model_rate_limit(self, impl core::convert::Into<alloc::string::String>, f64, u32) -> Self
+pub fn ruxiq_agent::AgentBuilder::name(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_agent::AgentBuilder::observer(self, alloc::rcs::arc::Arc<dyn ruxiq_agent::event::Observer>) -> Self
+pub fn ruxiq_agent::AgentBuilder::output_key(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_agent::AgentBuilder::principal(self, ruxiq_tools::spec::Principal) -> Self
+pub fn ruxiq_agent::AgentBuilder::recovery(self, ruxiq_agent::recovery::RecoveryPolicy) -> Self
+pub fn ruxiq_agent::AgentBuilder::registry(self, ruxiq_tools::registry::ToolRegistry) -> Self
+pub fn ruxiq_agent::AgentBuilder::run_store(self, alloc::rcs::arc::Arc<dyn ruxiq_agent::RunStore>) -> Self
+pub fn ruxiq_agent::AgentBuilder::stream(self, bool) -> Self
+pub fn ruxiq_agent::AgentBuilder::summarize_over(self, usize) -> Self
+pub fn ruxiq_agent::AgentBuilder::system_prompt(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_agent::AgentBuilder::temperature(self, f64) -> Self
+pub fn ruxiq_agent::AgentBuilder::thinking(self, ruxiq_models::prompt::types::Thinking) -> Self
+pub fn ruxiq_agent::AgentBuilder::token_counter(self, alloc::boxed::Box<dyn ruxiq_agent::context::TokenCounter>) -> Self
+pub fn ruxiq_agent::AgentBuilder::tool(self, alloc::rcs::arc::Arc<dyn ruxiq_tools::tool::Tool>) -> Self
+pub fn ruxiq_agent::AgentBuilder::tool_selector(self, alloc::rcs::arc::Arc<dyn ruxiq_tools::select::ToolSelector>, usize) -> Self
+pub fn ruxiq_agent::AgentBuilder::tools(self, impl core::iter::traits::collect::IntoIterator<Item = alloc::rcs::arc::Arc<dyn ruxiq_tools::tool::Tool>>) -> Self
+impl core::marker::Forget for ruxiq_agent::AgentBuilder
+impl core::marker::Freeze for ruxiq_agent::AgentBuilder
+impl core::marker::Move for ruxiq_agent::AgentBuilder
+impl core::marker::Send for ruxiq_agent::AgentBuilder
+impl core::marker::Sync for ruxiq_agent::AgentBuilder
+impl core::marker::Unpin for ruxiq_agent::AgentBuilder
+impl core::marker::UnsafeUnpin for ruxiq_agent::AgentBuilder
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::AgentBuilder
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_agent::AgentBuilder
+#[non_exhaustive] pub struct ruxiq_agent::AgentConfig
+pub ruxiq_agent::AgentConfig::attachment_policy: ruxiq_models::prompt::attachment::AttachmentPolicy
+pub ruxiq_agent::AgentConfig::context_tokens: core::option::Option<usize>
+pub ruxiq_agent::AgentConfig::keep_turns: usize
+pub ruxiq_agent::AgentConfig::max_calls_per_step: usize
+pub ruxiq_agent::AgentConfig::max_consecutive_tool_errors: usize
+pub ruxiq_agent::AgentConfig::max_cost: core::option::Option<f64>
+pub ruxiq_agent::AgentConfig::max_identical_calls: usize
+pub ruxiq_agent::AgentConfig::max_output_tokens: core::option::Option<u32>
+pub ruxiq_agent::AgentConfig::max_steps: usize
+pub ruxiq_agent::AgentConfig::max_tool_calls: usize
+pub ruxiq_agent::AgentConfig::max_tools: usize
+pub ruxiq_agent::AgentConfig::max_total_tokens: core::option::Option<u64>
+pub ruxiq_agent::AgentConfig::model_retries: u32
+pub ruxiq_agent::AgentConfig::model_timeout: core::option::Option<core::time::Duration>
+pub ruxiq_agent::AgentConfig::name: alloc::string::String
+pub ruxiq_agent::AgentConfig::output_key: core::option::Option<alloc::string::String>
+pub ruxiq_agent::AgentConfig::parallel_tools: bool
+pub ruxiq_agent::AgentConfig::reserve_tokens: usize
+pub ruxiq_agent::AgentConfig::stream: bool
+pub ruxiq_agent::AgentConfig::summarize_over: core::option::Option<usize>
+pub ruxiq_agent::AgentConfig::system_prompt: alloc::string::String
+pub ruxiq_agent::AgentConfig::temperature: core::option::Option<f64>
+pub ruxiq_agent::AgentConfig::thinking: core::option::Option<ruxiq_models::prompt::types::Thinking>
+pub ruxiq_agent::AgentConfig::tool_concurrency: usize
+impl core::clone::Clone for ruxiq_agent::config::AgentConfig
+pub fn ruxiq_agent::config::AgentConfig::clone(&self) -> Self
+impl core::default::Default for ruxiq_agent::config::AgentConfig
+pub fn ruxiq_agent::config::AgentConfig::default() -> Self
+impl core::fmt::Debug for ruxiq_agent::config::AgentConfig
+pub fn ruxiq_agent::config::AgentConfig::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_agent::config::AgentConfig
+impl core::marker::Freeze for ruxiq_agent::config::AgentConfig
+impl core::marker::Move for ruxiq_agent::config::AgentConfig
+impl core::marker::Send for ruxiq_agent::config::AgentConfig
+impl core::marker::Sync for ruxiq_agent::config::AgentConfig
+impl core::marker::Unpin for ruxiq_agent::config::AgentConfig
+impl core::marker::UnsafeUnpin for ruxiq_agent::config::AgentConfig
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::config::AgentConfig
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::config::AgentConfig
+pub struct ruxiq_agent::ApprovalPolicy
+impl ruxiq_agent::approval::ApprovalPolicy
+pub fn ruxiq_agent::approval::ApprovalPolicy::allow(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_agent::approval::ApprovalPolicy::allow_all() -> Self
+pub fn ruxiq_agent::approval::ApprovalPolicy::deny(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_agent::approval::ApprovalPolicy::evaluate(&self, &ruxiq_tools::spec::ToolSpec, &serde_json::value::Value) -> ruxiq_agent::approval::Verdict
+pub fn ruxiq_agent::approval::ApprovalPolicy::new() -> Self
+pub fn ruxiq_agent::approval::ApprovalPolicy::require(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_agent::approval::ApprovalPolicy::require_if(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, impl core::ops::function::Fn(&serde_json::value::Value) -> bool + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_agent::approval::ApprovalPolicy::risk_threshold(self, core::option::Option<ruxiq_tools::spec::Risk>) -> Self
+impl core::clone::Clone for ruxiq_agent::approval::ApprovalPolicy
+pub fn ruxiq_agent::approval::ApprovalPolicy::clone(&self) -> Self
+impl core::default::Default for ruxiq_agent::approval::ApprovalPolicy
+pub fn ruxiq_agent::approval::ApprovalPolicy::default() -> Self
+impl core::marker::Forget for ruxiq_agent::approval::ApprovalPolicy
+impl core::marker::Freeze for ruxiq_agent::approval::ApprovalPolicy
+impl core::marker::Move for ruxiq_agent::approval::ApprovalPolicy
+impl core::marker::Send for ruxiq_agent::approval::ApprovalPolicy
+impl core::marker::Sync for ruxiq_agent::approval::ApprovalPolicy
+impl core::marker::Unpin for ruxiq_agent::approval::ApprovalPolicy
+impl core::marker::UnsafeUnpin for ruxiq_agent::approval::ApprovalPolicy
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::approval::ApprovalPolicy
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_agent::approval::ApprovalPolicy
+pub struct ruxiq_agent::ApprovalRequest
+pub ruxiq_agent::ApprovalRequest::arguments: serde_json::value::Value
+pub ruxiq_agent::ApprovalRequest::call_id: alloc::string::String
+pub ruxiq_agent::ApprovalRequest::reason: alloc::string::String
+pub ruxiq_agent::ApprovalRequest::risk: ruxiq_tools::spec::Risk
+pub ruxiq_agent::ApprovalRequest::tool: alloc::string::String
+impl core::clone::Clone for ruxiq_agent::approval::ApprovalRequest
+pub fn ruxiq_agent::approval::ApprovalRequest::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::approval::ApprovalRequest
+pub fn ruxiq_agent::approval::ApprovalRequest::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::approval::ApprovalRequest
+pub fn ruxiq_agent::approval::ApprovalRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::approval::ApprovalRequest
+impl serde_core::ser::Serialize for ruxiq_agent::approval::ApprovalRequest
+pub fn ruxiq_agent::approval::ApprovalRequest::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::approval::ApprovalRequest
+pub fn ruxiq_agent::approval::ApprovalRequest::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::approval::ApprovalRequest
+impl core::marker::Freeze for ruxiq_agent::approval::ApprovalRequest
+impl core::marker::Move for ruxiq_agent::approval::ApprovalRequest
+impl core::marker::Send for ruxiq_agent::approval::ApprovalRequest
+impl core::marker::Sync for ruxiq_agent::approval::ApprovalRequest
+impl core::marker::Unpin for ruxiq_agent::approval::ApprovalRequest
+impl core::marker::UnsafeUnpin for ruxiq_agent::approval::ApprovalRequest
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::approval::ApprovalRequest
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::approval::ApprovalRequest
+pub struct ruxiq_agent::ApproxCounter
+impl core::clone::Clone for ruxiq_agent::context::ApproxCounter
+pub fn ruxiq_agent::context::ApproxCounter::clone(&self) -> Self
+impl core::default::Default for ruxiq_agent::context::ApproxCounter
+pub fn ruxiq_agent::context::ApproxCounter::default() -> Self
+impl core::fmt::Debug for ruxiq_agent::context::ApproxCounter
+pub fn ruxiq_agent::context::ApproxCounter::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_agent::context::ApproxCounter
+impl ruxiq_agent::context::TokenCounter for ruxiq_agent::context::ApproxCounter
+pub fn ruxiq_agent::context::ApproxCounter::count(&self, &str) -> usize
+impl core::marker::Forget for ruxiq_agent::context::ApproxCounter
+impl core::marker::Freeze for ruxiq_agent::context::ApproxCounter
+impl core::marker::Move for ruxiq_agent::context::ApproxCounter
+impl core::marker::Send for ruxiq_agent::context::ApproxCounter
+impl core::marker::Sync for ruxiq_agent::context::ApproxCounter
+impl core::marker::Unpin for ruxiq_agent::context::ApproxCounter
+impl core::marker::UnsafeUnpin for ruxiq_agent::context::ApproxCounter
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::context::ApproxCounter
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::context::ApproxCounter
+pub struct ruxiq_agent::AutoApprove
+impl ruxiq_agent::approval::Approver for ruxiq_agent::approval::AutoApprove
+pub fn ruxiq_agent::approval::AutoApprove::decide<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::approval::ApprovalRequest) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::approval::Decision> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_agent::approval::AutoApprove
+impl core::marker::Freeze for ruxiq_agent::approval::AutoApprove
+impl core::marker::Move for ruxiq_agent::approval::AutoApprove
+impl core::marker::Send for ruxiq_agent::approval::AutoApprove
+impl core::marker::Sync for ruxiq_agent::approval::AutoApprove
+impl core::marker::Unpin for ruxiq_agent::approval::AutoApprove
+impl core::marker::UnsafeUnpin for ruxiq_agent::approval::AutoApprove
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::approval::AutoApprove
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::approval::AutoApprove
+pub struct ruxiq_agent::AutoDeny(pub alloc::string::String)
+impl ruxiq_agent::approval::Approver for ruxiq_agent::approval::AutoDeny
+pub fn ruxiq_agent::approval::AutoDeny::decide<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::approval::ApprovalRequest) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::approval::Decision> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_agent::approval::AutoDeny
+impl core::marker::Freeze for ruxiq_agent::approval::AutoDeny
+impl core::marker::Move for ruxiq_agent::approval::AutoDeny
+impl core::marker::Send for ruxiq_agent::approval::AutoDeny
+impl core::marker::Sync for ruxiq_agent::approval::AutoDeny
+impl core::marker::Unpin for ruxiq_agent::approval::AutoDeny
+impl core::marker::UnsafeUnpin for ruxiq_agent::approval::AutoDeny
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::approval::AutoDeny
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::approval::AutoDeny
+pub struct ruxiq_agent::ContextManager
+impl ruxiq_agent::context::ContextManager
+pub fn ruxiq_agent::context::ContextManager::count_messages(&self, &[ruxiq_models::prompt::types::Message]) -> usize
+pub fn ruxiq_agent::context::ContextManager::fit(&self, &[ruxiq_models::prompt::types::Message], usize) -> alloc::vec::Vec<ruxiq_models::prompt::types::Message>
+pub fn ruxiq_agent::context::ContextManager::fixed_tokens(&self, &str, &[ruxiq_models::tool::types::ToolDefinition]) -> usize
+pub fn ruxiq_agent::context::ContextManager::new(alloc::boxed::Box<dyn ruxiq_agent::context::TokenCounter>) -> Self
+impl core::default::Default for ruxiq_agent::context::ContextManager
+pub fn ruxiq_agent::context::ContextManager::default() -> Self
+impl core::marker::Forget for ruxiq_agent::context::ContextManager
+impl core::marker::Freeze for ruxiq_agent::context::ContextManager
+impl core::marker::Move for ruxiq_agent::context::ContextManager
+impl core::marker::Send for ruxiq_agent::context::ContextManager
+impl core::marker::Sync for ruxiq_agent::context::ContextManager
+impl core::marker::Unpin for ruxiq_agent::context::ContextManager
+impl core::marker::UnsafeUnpin for ruxiq_agent::context::ContextManager
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::context::ContextManager
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_agent::context::ContextManager
+pub struct ruxiq_agent::EscalationInfo
+pub ruxiq_agent::EscalationInfo::arguments: serde_json::value::Value
+pub ruxiq_agent::EscalationInfo::attempted: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_agent::EscalationInfo::class: ruxiq_agent::recovery::FailureClass
+pub ruxiq_agent::EscalationInfo::error: alloc::string::String
+pub ruxiq_agent::EscalationInfo::principal: ruxiq_tools::spec::Principal
+pub ruxiq_agent::EscalationInfo::tool: alloc::string::String
+impl core::clone::Clone for ruxiq_agent::recovery::EscalationInfo
+pub fn ruxiq_agent::recovery::EscalationInfo::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_agent::recovery::EscalationInfo
+pub fn ruxiq_agent::recovery::EscalationInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_agent::recovery::EscalationInfo
+impl core::marker::Freeze for ruxiq_agent::recovery::EscalationInfo
+impl core::marker::Move for ruxiq_agent::recovery::EscalationInfo
+impl core::marker::Send for ruxiq_agent::recovery::EscalationInfo
+impl core::marker::Sync for ruxiq_agent::recovery::EscalationInfo
+impl core::marker::Unpin for ruxiq_agent::recovery::EscalationInfo
+impl core::marker::UnsafeUnpin for ruxiq_agent::recovery::EscalationInfo
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::recovery::EscalationInfo
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::recovery::EscalationInfo
+pub struct ruxiq_agent::FileRunStore
+impl ruxiq_agent::FileRunStore
+pub async fn ruxiq_agent::FileRunStore::open(impl core::convert::Into<std::path::PathBuf>) -> ruxiq_agent::error::Result<Self>
+impl ruxiq_agent::RunStore for ruxiq_agent::FileRunStore
+pub fn ruxiq_agent::FileRunStore::delete<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::FileRunStore::list<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_agent::FileRunStore::load<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<core::option::Option<ruxiq_agent::state::RunState>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::FileRunStore::request_cancel<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::FileRunStore::save<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::state::RunState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::FileRunStore::take_cancel_request<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_agent::FileRunStore
+impl core::marker::Freeze for ruxiq_agent::FileRunStore
+impl core::marker::Move for ruxiq_agent::FileRunStore
+impl core::marker::Send for ruxiq_agent::FileRunStore
+impl core::marker::Sync for ruxiq_agent::FileRunStore
+impl core::marker::Unpin for ruxiq_agent::FileRunStore
+impl core::marker::UnsafeUnpin for ruxiq_agent::FileRunStore
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::FileRunStore
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::FileRunStore
+pub struct ruxiq_agent::FnHook
+impl ruxiq_agent::hook::FnHook
+pub fn ruxiq_agent::hook::FnHook::after_agent(self, impl core::ops::function::Fn(&str, &ruxiq_agent::hook::HookContext<'_>) -> ruxiq_agent::hook::HookAction<alloc::string::String> + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_agent::hook::FnHook::after_model(self, impl core::ops::function::Fn(&ruxiq_agent::hook::ModelResponse, &ruxiq_agent::hook::HookContext<'_>) -> ruxiq_agent::hook::HookAction<ruxiq_agent::hook::ModelResponse> + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_agent::hook::FnHook::after_tool(self, impl core::ops::function::Fn(&str, &serde_json::value::Value, &ruxiq_agent::state::CallOutcome, &ruxiq_agent::hook::HookContext<'_>) -> ruxiq_agent::hook::HookAction<alloc::string::String> + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_agent::hook::FnHook::before_agent(self, impl core::ops::function::Fn(&mut alloc::string::String, &ruxiq_agent::hook::HookContext<'_>) -> ruxiq_agent::hook::HookAction<alloc::string::String> + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_agent::hook::FnHook::before_model(self, impl core::ops::function::Fn(&mut ruxiq_agent::hook::ModelRequest, &ruxiq_agent::hook::HookContext<'_>) -> ruxiq_agent::hook::HookAction<ruxiq_agent::hook::ModelResponse> + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_agent::hook::FnHook::before_tool(self, impl core::ops::function::Fn(&str, &mut serde_json::value::Value, &ruxiq_agent::hook::HookContext<'_>) -> ruxiq_agent::hook::HookAction<alloc::string::String> + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_agent::hook::FnHook::new() -> Self
+impl core::default::Default for ruxiq_agent::hook::FnHook
+pub fn ruxiq_agent::hook::FnHook::default() -> Self
+impl ruxiq_agent::hook::Hook for ruxiq_agent::hook::FnHook
+pub fn ruxiq_agent::hook::FnHook::after_agent<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::after_model<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::hook::ModelResponse, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<ruxiq_agent::hook::ModelResponse>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::after_tool<'life0, 'life1, 'life2, 'life3, 'life4, 'life5, 'async_trait>(&'life0 self, &'life1 str, &'life2 serde_json::value::Value, &'life3 ruxiq_agent::state::CallOutcome, &'life4 ruxiq_agent::hook::HookContext<'life5>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait, 'life5: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::before_agent<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 mut alloc::string::String, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::before_model<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 mut ruxiq_agent::hook::ModelRequest, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<ruxiq_agent::hook::ModelResponse>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::before_tool<'life0, 'life1, 'life2, 'life3, 'life4, 'async_trait>(&'life0 self, &'life1 str, &'life2 mut serde_json::value::Value, &'life3 ruxiq_agent::hook::HookContext<'life4>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait
+impl core::marker::Forget for ruxiq_agent::hook::FnHook
+impl core::marker::Freeze for ruxiq_agent::hook::FnHook
+impl core::marker::Move for ruxiq_agent::hook::FnHook
+impl core::marker::Send for ruxiq_agent::hook::FnHook
+impl core::marker::Sync for ruxiq_agent::hook::FnHook
+impl core::marker::Unpin for ruxiq_agent::hook::FnHook
+impl core::marker::UnsafeUnpin for ruxiq_agent::hook::FnHook
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::hook::FnHook
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_agent::hook::FnHook
+pub struct ruxiq_agent::GuardContext<'a>
+pub ruxiq_agent::GuardContext::agent: &'a str
+pub ruxiq_agent::GuardContext::principal: &'a ruxiq_tools::spec::Principal
+pub ruxiq_agent::GuardContext::run_id: &'a str
+impl<'a> core::clone::Clone for ruxiq_agent::guard::GuardContext<'a>
+pub fn ruxiq_agent::guard::GuardContext<'a>::clone(&self) -> Self
+impl<'a> core::fmt::Debug for ruxiq_agent::guard::GuardContext<'a>
+pub fn ruxiq_agent::guard::GuardContext<'a>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'a> core::marker::Copy for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::marker::Forget for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::marker::Freeze for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::marker::Move for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::marker::Send for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::marker::Sync for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::marker::Unpin for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::marker::UnsafeUnpin for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::guard::GuardContext<'a>
+impl<'a> core::panic::unwind_safe::UnwindSafe for ruxiq_agent::guard::GuardContext<'a>
+#[non_exhaustive] pub struct ruxiq_agent::HookContext<'a>
+pub ruxiq_agent::HookContext::agent: &'a str
+pub ruxiq_agent::HookContext::extensions: &'a ruxiq_tools::spec::Extensions
+pub ruxiq_agent::HookContext::metadata: &'a serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub ruxiq_agent::HookContext::principal: &'a ruxiq_tools::spec::Principal
+pub ruxiq_agent::HookContext::run_id: &'a str
+pub ruxiq_agent::HookContext::step: core::option::Option<usize>
+impl<'a> ruxiq_agent::hook::HookContext<'a>
+pub fn ruxiq_agent::hook::HookContext<'a>::new(&'a str, &'a str, &'a ruxiq_tools::spec::Principal, &'a serde_json::map::Map<alloc::string::String, serde_json::value::Value>, &'a ruxiq_tools::spec::Extensions) -> Self
+pub fn ruxiq_agent::hook::HookContext<'a>::with_step(self, usize) -> Self
+impl<'a> core::clone::Clone for ruxiq_agent::hook::HookContext<'a>
+pub fn ruxiq_agent::hook::HookContext<'a>::clone(&self) -> Self
+impl<'a> core::fmt::Debug for ruxiq_agent::hook::HookContext<'a>
+pub fn ruxiq_agent::hook::HookContext<'a>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<'a> core::marker::Copy for ruxiq_agent::hook::HookContext<'a>
+impl<'a> core::marker::Forget for ruxiq_agent::hook::HookContext<'a>
+impl<'a> core::marker::Freeze for ruxiq_agent::hook::HookContext<'a>
+impl<'a> core::marker::Move for ruxiq_agent::hook::HookContext<'a>
+impl<'a> core::marker::Send for ruxiq_agent::hook::HookContext<'a>
+impl<'a> core::marker::Sync for ruxiq_agent::hook::HookContext<'a>
+impl<'a> core::marker::Unpin for ruxiq_agent::hook::HookContext<'a>
+impl<'a> core::marker::UnsafeUnpin for ruxiq_agent::hook::HookContext<'a>
+impl<'a> !core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::hook::HookContext<'a>
+impl<'a> !core::panic::unwind_safe::UnwindSafe for ruxiq_agent::hook::HookContext<'a>
+pub struct ruxiq_agent::InMemoryRunStore(_, _)
+impl ruxiq_agent::InMemoryRunStore
+pub fn ruxiq_agent::InMemoryRunStore::new() -> Self
+impl core::default::Default for ruxiq_agent::InMemoryRunStore
+pub fn ruxiq_agent::InMemoryRunStore::default() -> Self
+impl ruxiq_agent::RunStore for ruxiq_agent::InMemoryRunStore
+pub fn ruxiq_agent::InMemoryRunStore::delete<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::InMemoryRunStore::list<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_agent::InMemoryRunStore::load<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<core::option::Option<ruxiq_agent::state::RunState>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::InMemoryRunStore::request_cancel<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::InMemoryRunStore::save<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::state::RunState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::InMemoryRunStore::take_cancel_request<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_agent::InMemoryRunStore
+impl !core::marker::Freeze for ruxiq_agent::InMemoryRunStore
+impl core::marker::Move for ruxiq_agent::InMemoryRunStore
+impl core::marker::Send for ruxiq_agent::InMemoryRunStore
+impl core::marker::Sync for ruxiq_agent::InMemoryRunStore
+impl core::marker::Unpin for ruxiq_agent::InMemoryRunStore
+impl core::marker::UnsafeUnpin for ruxiq_agent::InMemoryRunStore
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::InMemoryRunStore
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::InMemoryRunStore
+#[non_exhaustive] pub struct ruxiq_agent::InstructionVars
+pub ruxiq_agent::InstructionVars::artifacts: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>
+pub ruxiq_agent::InstructionVars::state: serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+impl ruxiq_agent::InstructionVars
+pub fn ruxiq_agent::InstructionVars::artifact(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_agent::InstructionVars::new() -> Self
+pub fn ruxiq_agent::InstructionVars::set(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<serde_json::value::Value>) -> Self
+pub fn ruxiq_agent::InstructionVars::with_state(self, serde_json::map::Map<alloc::string::String, serde_json::value::Value>) -> Self
+impl core::clone::Clone for ruxiq_agent::InstructionVars
+pub fn ruxiq_agent::InstructionVars::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::InstructionVars
+pub fn ruxiq_agent::InstructionVars::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_agent::InstructionVars
+pub fn ruxiq_agent::InstructionVars::default() -> Self
+impl core::fmt::Debug for ruxiq_agent::InstructionVars
+pub fn ruxiq_agent::InstructionVars::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::InstructionVars
+impl core::marker::Forget for ruxiq_agent::InstructionVars
+impl core::marker::Freeze for ruxiq_agent::InstructionVars
+impl core::marker::Move for ruxiq_agent::InstructionVars
+impl core::marker::Send for ruxiq_agent::InstructionVars
+impl core::marker::Sync for ruxiq_agent::InstructionVars
+impl core::marker::Unpin for ruxiq_agent::InstructionVars
+impl core::marker::UnsafeUnpin for ruxiq_agent::InstructionVars
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::InstructionVars
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::InstructionVars
+pub struct ruxiq_agent::JobHandle
+impl ruxiq_agent::JobHandle
+pub async fn ruxiq_agent::JobHandle::join(self) -> usize
+pub fn ruxiq_agent::JobHandle::stop(&self)
+impl core::marker::Forget for ruxiq_agent::JobHandle
+impl core::marker::Freeze for ruxiq_agent::JobHandle
+impl core::marker::Move for ruxiq_agent::JobHandle
+impl core::marker::Send for ruxiq_agent::JobHandle
+impl core::marker::Sync for ruxiq_agent::JobHandle
+impl core::marker::Unpin for ruxiq_agent::JobHandle
+impl core::marker::UnsafeUnpin for ruxiq_agent::JobHandle
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::JobHandle
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::JobHandle
+pub struct ruxiq_agent::MemoryContext
+impl ruxiq_agent::MemoryContext
+pub fn ruxiq_agent::MemoryContext::limit(self, usize) -> Self
+pub fn ruxiq_agent::MemoryContext::new(alloc::rcs::arc::Arc<ruxiq_memory::manager::MemoryManager>, impl core::convert::Into<alloc::string::String>) -> Self
+impl ruxiq_agent::provider::ContextProvider for ruxiq_agent::MemoryContext
+pub fn ruxiq_agent::MemoryContext::provide<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_tools::spec::Principal, &'life3 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<alloc::string::String>, alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+impl core::marker::Forget for ruxiq_agent::MemoryContext
+impl core::marker::Freeze for ruxiq_agent::MemoryContext
+impl core::marker::Move for ruxiq_agent::MemoryContext
+impl core::marker::Send for ruxiq_agent::MemoryContext
+impl core::marker::Sync for ruxiq_agent::MemoryContext
+impl core::marker::Unpin for ruxiq_agent::MemoryContext
+impl core::marker::UnsafeUnpin for ruxiq_agent::MemoryContext
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::MemoryContext
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_agent::MemoryContext
+#[non_exhaustive] pub struct ruxiq_agent::ModelRequest
+pub ruxiq_agent::ModelRequest::messages: alloc::vec::Vec<ruxiq_models::prompt::types::Message>
+pub ruxiq_agent::ModelRequest::system: alloc::string::String
+pub ruxiq_agent::ModelRequest::tools: alloc::vec::Vec<ruxiq_models::tool::types::ToolDefinition>
+impl ruxiq_agent::hook::ModelRequest
+pub fn ruxiq_agent::hook::ModelRequest::new(impl core::convert::Into<alloc::string::String>, alloc::vec::Vec<ruxiq_models::prompt::types::Message>, alloc::vec::Vec<ruxiq_models::tool::types::ToolDefinition>) -> Self
+impl core::clone::Clone for ruxiq_agent::hook::ModelRequest
+pub fn ruxiq_agent::hook::ModelRequest::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::hook::ModelRequest
+pub fn ruxiq_agent::hook::ModelRequest::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::hook::ModelRequest
+pub fn ruxiq_agent::hook::ModelRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::hook::ModelRequest
+impl core::marker::Forget for ruxiq_agent::hook::ModelRequest
+impl core::marker::Freeze for ruxiq_agent::hook::ModelRequest
+impl core::marker::Move for ruxiq_agent::hook::ModelRequest
+impl core::marker::Send for ruxiq_agent::hook::ModelRequest
+impl core::marker::Sync for ruxiq_agent::hook::ModelRequest
+impl core::marker::Unpin for ruxiq_agent::hook::ModelRequest
+impl core::marker::UnsafeUnpin for ruxiq_agent::hook::ModelRequest
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::hook::ModelRequest
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::hook::ModelRequest
+#[non_exhaustive] pub struct ruxiq_agent::ModelResponse
+pub ruxiq_agent::ModelResponse::text: alloc::string::String
+pub ruxiq_agent::ModelResponse::tool_calls: alloc::vec::Vec<ruxiq_models::tool::types::ToolCall>
+pub ruxiq_agent::ModelResponse::usage: ruxiq_models::response::types::TokenUsage
+impl ruxiq_agent::hook::ModelResponse
+pub fn ruxiq_agent::hook::ModelResponse::text(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_agent::hook::ModelResponse::tool_calls(impl core::convert::Into<alloc::string::String>, alloc::vec::Vec<ruxiq_models::tool::types::ToolCall>) -> Self
+pub fn ruxiq_agent::hook::ModelResponse::with_usage(self, ruxiq_models::response::types::TokenUsage) -> Self
+impl core::clone::Clone for ruxiq_agent::hook::ModelResponse
+pub fn ruxiq_agent::hook::ModelResponse::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::hook::ModelResponse
+pub fn ruxiq_agent::hook::ModelResponse::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_agent::hook::ModelResponse
+pub fn ruxiq_agent::hook::ModelResponse::default() -> Self
+impl core::fmt::Debug for ruxiq_agent::hook::ModelResponse
+pub fn ruxiq_agent::hook::ModelResponse::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::hook::ModelResponse
+impl core::marker::Forget for ruxiq_agent::hook::ModelResponse
+impl core::marker::Freeze for ruxiq_agent::hook::ModelResponse
+impl core::marker::Move for ruxiq_agent::hook::ModelResponse
+impl core::marker::Send for ruxiq_agent::hook::ModelResponse
+impl core::marker::Sync for ruxiq_agent::hook::ModelResponse
+impl core::marker::Unpin for ruxiq_agent::hook::ModelResponse
+impl core::marker::UnsafeUnpin for ruxiq_agent::hook::ModelResponse
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::hook::ModelResponse
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::hook::ModelResponse
+pub struct ruxiq_agent::PendingTool
+pub ruxiq_agent::PendingTool::arguments: serde_json::value::Value
+pub ruxiq_agent::PendingTool::call_id: alloc::string::String
+pub ruxiq_agent::PendingTool::interim: alloc::string::String
+pub ruxiq_agent::PendingTool::started_ms: u64
+pub ruxiq_agent::PendingTool::tool: alloc::string::String
+impl core::clone::Clone for ruxiq_agent::state::PendingTool
+pub fn ruxiq_agent::state::PendingTool::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::state::PendingTool
+pub fn ruxiq_agent::state::PendingTool::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::PendingTool
+pub fn ruxiq_agent::state::PendingTool::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::PendingTool
+impl serde_core::ser::Serialize for ruxiq_agent::state::PendingTool
+pub fn ruxiq_agent::state::PendingTool::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::PendingTool
+pub fn ruxiq_agent::state::PendingTool::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::PendingTool
+impl core::marker::Freeze for ruxiq_agent::state::PendingTool
+impl core::marker::Move for ruxiq_agent::state::PendingTool
+impl core::marker::Send for ruxiq_agent::state::PendingTool
+impl core::marker::Sync for ruxiq_agent::state::PendingTool
+impl core::marker::Unpin for ruxiq_agent::state::PendingTool
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::PendingTool
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::PendingTool
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::PendingTool
+pub struct ruxiq_agent::PlanReport
+pub ruxiq_agent::PlanReport::completed_steps: usize
+pub ruxiq_agent::PlanReport::plan: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_agent::PlanReport::report: ruxiq_agent::RunReport
+impl core::clone::Clone for ruxiq_agent::PlanReport
+pub fn ruxiq_agent::PlanReport::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_agent::PlanReport
+pub fn ruxiq_agent::PlanReport::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_agent::PlanReport
+impl core::marker::Freeze for ruxiq_agent::PlanReport
+impl core::marker::Move for ruxiq_agent::PlanReport
+impl core::marker::Send for ruxiq_agent::PlanReport
+impl core::marker::Sync for ruxiq_agent::PlanReport
+impl core::marker::Unpin for ruxiq_agent::PlanReport
+impl core::marker::UnsafeUnpin for ruxiq_agent::PlanReport
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::PlanReport
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::PlanReport
+pub struct ruxiq_agent::RecoveryPolicy
+impl ruxiq_agent::recovery::RecoveryPolicy
+pub fn ruxiq_agent::recovery::RecoveryPolicy::alternate(self, impl core::convert::Into<alloc::string::String>, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
+pub fn ruxiq_agent::recovery::RecoveryPolicy::escalate_on(self, impl core::iter::traits::collect::IntoIterator<Item = ruxiq_agent::recovery::FailureClass>) -> Self
+pub fn ruxiq_agent::recovery::RecoveryPolicy::escalate_to(self, alloc::rcs::arc::Arc<dyn ruxiq_agent::recovery::Escalator>) -> Self
+pub fn ruxiq_agent::recovery::RecoveryPolicy::max_rate_limit_wait(self, core::time::Duration) -> Self
+pub fn ruxiq_agent::recovery::RecoveryPolicy::new() -> Self
+pub fn ruxiq_agent::recovery::RecoveryPolicy::refresh_auth(self, alloc::rcs::arc::Arc<dyn ruxiq_agent::recovery::AuthRefresher>) -> Self
+pub fn ruxiq_agent::recovery::RecoveryPolicy::repair_arguments(self) -> Self
+impl core::clone::Clone for ruxiq_agent::recovery::RecoveryPolicy
+pub fn ruxiq_agent::recovery::RecoveryPolicy::clone(&self) -> Self
+impl core::default::Default for ruxiq_agent::recovery::RecoveryPolicy
+pub fn ruxiq_agent::recovery::RecoveryPolicy::default() -> Self
+impl core::marker::Forget for ruxiq_agent::recovery::RecoveryPolicy
+impl core::marker::Freeze for ruxiq_agent::recovery::RecoveryPolicy
+impl core::marker::Move for ruxiq_agent::recovery::RecoveryPolicy
+impl core::marker::Send for ruxiq_agent::recovery::RecoveryPolicy
+impl core::marker::Sync for ruxiq_agent::recovery::RecoveryPolicy
+impl core::marker::Unpin for ruxiq_agent::recovery::RecoveryPolicy
+impl core::marker::UnsafeUnpin for ruxiq_agent::recovery::RecoveryPolicy
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::recovery::RecoveryPolicy
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_agent::recovery::RecoveryPolicy
+pub struct ruxiq_agent::RunControl
+impl ruxiq_agent::RunControl
+pub fn ruxiq_agent::RunControl::cancel(&self)
+pub fn ruxiq_agent::RunControl::is_cancelled(&self) -> bool
+pub fn ruxiq_agent::RunControl::is_paused(&self) -> bool
+pub fn ruxiq_agent::RunControl::new() -> Self
+pub fn ruxiq_agent::RunControl::pause(&self)
+pub fn ruxiq_agent::RunControl::unpause(&self)
+impl core::clone::Clone for ruxiq_agent::RunControl
+pub fn ruxiq_agent::RunControl::clone(&self) -> Self
+impl core::default::Default for ruxiq_agent::RunControl
+pub fn ruxiq_agent::RunControl::default() -> Self
+impl core::fmt::Debug for ruxiq_agent::RunControl
+pub fn ruxiq_agent::RunControl::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_agent::RunControl
+impl core::marker::Freeze for ruxiq_agent::RunControl
+impl core::marker::Move for ruxiq_agent::RunControl
+impl core::marker::Send for ruxiq_agent::RunControl
+impl core::marker::Sync for ruxiq_agent::RunControl
+impl core::marker::Unpin for ruxiq_agent::RunControl
+impl core::marker::UnsafeUnpin for ruxiq_agent::RunControl
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::RunControl
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::RunControl
+pub struct ruxiq_agent::RunHandle
+impl ruxiq_agent::RunHandle
+pub fn ruxiq_agent::RunHandle::cancel(&self)
+pub fn ruxiq_agent::RunHandle::control(&self) -> &ruxiq_agent::RunControl
+pub fn ruxiq_agent::RunHandle::is_finished(&self) -> bool
+pub fn ruxiq_agent::RunHandle::pause(&self)
+pub async fn ruxiq_agent::RunHandle::wait(self) -> ruxiq_agent::error::Result<ruxiq_agent::RunReport>
+impl core::marker::Forget for ruxiq_agent::RunHandle
+impl core::marker::Freeze for ruxiq_agent::RunHandle
+impl core::marker::Move for ruxiq_agent::RunHandle
+impl core::marker::Send for ruxiq_agent::RunHandle
+impl core::marker::Sync for ruxiq_agent::RunHandle
+impl core::marker::Unpin for ruxiq_agent::RunHandle
+impl core::marker::UnsafeUnpin for ruxiq_agent::RunHandle
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::RunHandle
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::RunHandle
+#[non_exhaustive] pub struct ruxiq_agent::RunOptions
+pub ruxiq_agent::RunOptions::attachments: alloc::vec::Vec<ruxiq_models::prompt::attachment::Attachment>
+pub ruxiq_agent::RunOptions::control: ruxiq_agent::RunControl
+pub ruxiq_agent::RunOptions::extensions: ruxiq_tools::spec::Extensions
+pub ruxiq_agent::RunOptions::metadata: serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub ruxiq_agent::RunOptions::principal: core::option::Option<ruxiq_tools::spec::Principal>
+pub ruxiq_agent::RunOptions::vars: core::option::Option<ruxiq_agent::InstructionVars>
+impl ruxiq_agent::RunOptions
+pub fn ruxiq_agent::RunOptions::attach(self, ruxiq_models::prompt::attachment::Attachment) -> Self
+pub fn ruxiq_agent::RunOptions::control(self, ruxiq_agent::RunControl) -> Self
+pub fn ruxiq_agent::RunOptions::extension<T: core::marker::Send + core::marker::Sync + 'static>(self, T) -> Self
+pub fn ruxiq_agent::RunOptions::metadata(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<serde_json::value::Value>) -> Self
+pub fn ruxiq_agent::RunOptions::new() -> Self
+pub fn ruxiq_agent::RunOptions::principal(self, ruxiq_tools::spec::Principal) -> Self
+pub fn ruxiq_agent::RunOptions::vars(self, ruxiq_agent::InstructionVars) -> Self
+impl core::clone::Clone for ruxiq_agent::RunOptions
+pub fn ruxiq_agent::RunOptions::clone(&self) -> Self
+impl core::default::Default for ruxiq_agent::RunOptions
+pub fn ruxiq_agent::RunOptions::default() -> Self
+impl core::marker::Forget for ruxiq_agent::RunOptions
+impl core::marker::Freeze for ruxiq_agent::RunOptions
+impl core::marker::Move for ruxiq_agent::RunOptions
+impl core::marker::Send for ruxiq_agent::RunOptions
+impl core::marker::Sync for ruxiq_agent::RunOptions
+impl core::marker::Unpin for ruxiq_agent::RunOptions
+impl core::marker::UnsafeUnpin for ruxiq_agent::RunOptions
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::RunOptions
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_agent::RunOptions
+pub struct ruxiq_agent::RunOwner
+pub ruxiq_agent::RunOwner::subject: core::option::Option<alloc::string::String>
+pub ruxiq_agent::RunOwner::tenant: core::option::Option<alloc::string::String>
+impl ruxiq_agent::state::RunOwner
+pub fn ruxiq_agent::state::RunOwner::of(&ruxiq_tools::spec::Principal) -> core::option::Option<Self>
+pub fn ruxiq_agent::state::RunOwner::permits(&self, &ruxiq_tools::spec::Principal) -> bool
+impl core::clone::Clone for ruxiq_agent::state::RunOwner
+pub fn ruxiq_agent::state::RunOwner::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_agent::state::RunOwner
+impl core::cmp::PartialEq for ruxiq_agent::state::RunOwner
+pub fn ruxiq_agent::state::RunOwner::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::RunOwner
+pub fn ruxiq_agent::state::RunOwner::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::RunOwner
+impl serde_core::ser::Serialize for ruxiq_agent::state::RunOwner
+pub fn ruxiq_agent::state::RunOwner::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::RunOwner
+pub fn ruxiq_agent::state::RunOwner::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::RunOwner
+impl core::marker::Freeze for ruxiq_agent::state::RunOwner
+impl core::marker::Move for ruxiq_agent::state::RunOwner
+impl core::marker::Send for ruxiq_agent::state::RunOwner
+impl core::marker::Sync for ruxiq_agent::state::RunOwner
+impl core::marker::Unpin for ruxiq_agent::state::RunOwner
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::RunOwner
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::RunOwner
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::RunOwner
+pub struct ruxiq_agent::RunReport
+pub ruxiq_agent::RunReport::output: core::option::Option<alloc::string::String>
+pub ruxiq_agent::RunReport::pending_approvals: alloc::vec::Vec<ruxiq_agent::approval::ApprovalRequest>
+pub ruxiq_agent::RunReport::run_id: alloc::string::String
+pub ruxiq_agent::RunReport::state: ruxiq_agent::state::RunState
+pub ruxiq_agent::RunReport::status: ruxiq_agent::state::RunStatus
+pub ruxiq_agent::RunReport::steps: usize
+pub ruxiq_agent::RunReport::usage: ruxiq_models::response::types::TokenUsage
+impl ruxiq_agent::RunReport
+pub fn ruxiq_agent::RunReport::is_completed(&self) -> bool
+pub fn ruxiq_agent::RunReport::pending_tools(&self) -> &[ruxiq_agent::state::PendingTool]
+pub fn ruxiq_agent::RunReport::text(&self) -> core::option::Option<&str>
+impl core::clone::Clone for ruxiq_agent::RunReport
+pub fn ruxiq_agent::RunReport::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_agent::RunReport
+pub fn ruxiq_agent::RunReport::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_agent::RunReport
+impl core::marker::Freeze for ruxiq_agent::RunReport
+impl core::marker::Move for ruxiq_agent::RunReport
+impl core::marker::Send for ruxiq_agent::RunReport
+impl core::marker::Sync for ruxiq_agent::RunReport
+impl core::marker::Unpin for ruxiq_agent::RunReport
+impl core::marker::UnsafeUnpin for ruxiq_agent::RunReport
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::RunReport
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::RunReport
+pub struct ruxiq_agent::RunState
+pub ruxiq_agent::RunState::active_tools: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_agent::RunState::call_counts: std::collections::hash::map::HashMap<alloc::string::String, usize>
+pub ruxiq_agent::RunState::consecutive_failed_steps: usize
+pub ruxiq_agent::RunState::cost: f64
+pub ruxiq_agent::RunState::empty_replies: usize
+pub ruxiq_agent::RunState::in_flight: core::option::Option<ruxiq_agent::state::InFlight>
+pub ruxiq_agent::RunState::messages: alloc::vec::Vec<ruxiq_models::prompt::types::Message>
+pub ruxiq_agent::RunState::next_call_seq: usize
+pub ruxiq_agent::RunState::output: core::option::Option<alloc::string::String>
+pub ruxiq_agent::RunState::owner: core::option::Option<ruxiq_agent::state::RunOwner>
+pub ruxiq_agent::RunState::pending_tools: alloc::vec::Vec<ruxiq_agent::state::PendingTool>
+pub ruxiq_agent::RunState::recalled: core::option::Option<alloc::string::String>
+pub ruxiq_agent::RunState::run_id: alloc::string::String
+pub ruxiq_agent::RunState::status: ruxiq_agent::state::RunStatus
+pub ruxiq_agent::RunState::steps: alloc::vec::Vec<ruxiq_agent::state::StepRecord>
+pub ruxiq_agent::RunState::summary: core::option::Option<ruxiq_agent::state::Summary>
+pub ruxiq_agent::RunState::tool_calls: usize
+pub ruxiq_agent::RunState::turn_start: usize
+pub ruxiq_agent::RunState::usage: ruxiq_models::response::types::TokenUsage
+impl ruxiq_agent::state::RunState
+pub fn ruxiq_agent::state::RunState::accessible_by(&self, &ruxiq_tools::spec::Principal) -> bool
+pub fn ruxiq_agent::state::RunState::awaiting_approval(&self) -> alloc::vec::Vec<&ruxiq_agent::state::PlannedCall>
+pub fn ruxiq_agent::state::RunState::fork_at(&self, usize, impl core::convert::Into<alloc::string::String>) -> core::result::Result<ruxiq_agent::state::RunState, ruxiq_agent::error::AgentError>
+pub fn ruxiq_agent::state::RunState::new(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_agent::state::RunState::rollback_to(&mut self, usize) -> core::result::Result<(), ruxiq_agent::error::AgentError>
+pub fn ruxiq_agent::state::RunState::state_at(&self, usize) -> core::result::Result<ruxiq_agent::state::RunState, ruxiq_agent::error::AgentError>
+pub fn ruxiq_agent::state::RunState::timeline(&self) -> alloc::vec::Vec<ruxiq_agent::state::TimelineEntry>
+impl core::clone::Clone for ruxiq_agent::state::RunState
+pub fn ruxiq_agent::state::RunState::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::state::RunState
+pub fn ruxiq_agent::state::RunState::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::RunState
+pub fn ruxiq_agent::state::RunState::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::RunState
+impl serde_core::ser::Serialize for ruxiq_agent::state::RunState
+pub fn ruxiq_agent::state::RunState::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::RunState
+pub fn ruxiq_agent::state::RunState::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::RunState
+impl core::marker::Freeze for ruxiq_agent::state::RunState
+impl core::marker::Move for ruxiq_agent::state::RunState
+impl core::marker::Send for ruxiq_agent::state::RunState
+impl core::marker::Sync for ruxiq_agent::state::RunState
+impl core::marker::Unpin for ruxiq_agent::state::RunState
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::RunState
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::RunState
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::RunState
+pub struct ruxiq_agent::RunStream
+impl ruxiq_agent::RunStream
+pub async fn ruxiq_agent::RunStream::finish(self) -> ruxiq_agent::error::Result<ruxiq_agent::RunReport>
+impl futures_core::stream::Stream for ruxiq_agent::RunStream
+pub type ruxiq_agent::RunStream::Item = ruxiq_agent::event::AgentEvent
+pub fn ruxiq_agent::RunStream::poll_next(core::pin::Pin<&mut Self>, &mut core::task::wake::Context<'_>) -> core::task::poll::Poll<core::option::Option<ruxiq_agent::event::AgentEvent>>
+impl core::marker::Forget for ruxiq_agent::RunStream
+impl core::marker::Freeze for ruxiq_agent::RunStream
+impl core::marker::Move for ruxiq_agent::RunStream
+impl core::marker::Send for ruxiq_agent::RunStream
+impl core::marker::Sync for ruxiq_agent::RunStream
+impl core::marker::Unpin for ruxiq_agent::RunStream
+impl core::marker::UnsafeUnpin for ruxiq_agent::RunStream
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::RunStream
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::RunStream
+pub struct ruxiq_agent::Schedule
+impl ruxiq_agent::Schedule
+pub fn ruxiq_agent::Schedule::every(core::time::Duration) -> Self
+pub fn ruxiq_agent::Schedule::max_runs(self, usize) -> Self
+pub fn ruxiq_agent::Schedule::once_after(core::time::Duration) -> Self
+pub fn ruxiq_agent::Schedule::starting_after(self, core::time::Duration) -> Self
+impl core::clone::Clone for ruxiq_agent::Schedule
+pub fn ruxiq_agent::Schedule::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_agent::Schedule
+pub fn ruxiq_agent::Schedule::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_agent::Schedule
+impl core::marker::Freeze for ruxiq_agent::Schedule
+impl core::marker::Move for ruxiq_agent::Schedule
+impl core::marker::Send for ruxiq_agent::Schedule
+impl core::marker::Sync for ruxiq_agent::Schedule
+impl core::marker::Unpin for ruxiq_agent::Schedule
+impl core::marker::UnsafeUnpin for ruxiq_agent::Schedule
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::Schedule
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::Schedule
+pub struct ruxiq_agent::Summary
+pub ruxiq_agent::Summary::covers: usize
+pub ruxiq_agent::Summary::text: alloc::string::String
+impl core::clone::Clone for ruxiq_agent::state::Summary
+pub fn ruxiq_agent::state::Summary::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_agent::state::Summary
+pub fn ruxiq_agent::state::Summary::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::Summary
+pub fn ruxiq_agent::state::Summary::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::Summary
+impl serde_core::ser::Serialize for ruxiq_agent::state::Summary
+pub fn ruxiq_agent::state::Summary::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::Summary
+pub fn ruxiq_agent::state::Summary::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::Summary
+impl core::marker::Freeze for ruxiq_agent::state::Summary
+impl core::marker::Move for ruxiq_agent::state::Summary
+impl core::marker::Send for ruxiq_agent::state::Summary
+impl core::marker::Sync for ruxiq_agent::state::Summary
+impl core::marker::Unpin for ruxiq_agent::state::Summary
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::Summary
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::Summary
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::Summary
+pub struct ruxiq_agent::TimelineEntry
+pub ruxiq_agent::TimelineEntry::calls: alloc::vec::Vec<(alloc::string::String, alloc::string::String)>
+pub ruxiq_agent::TimelineEntry::step: usize
+pub ruxiq_agent::TimelineEntry::text: alloc::string::String
+pub ruxiq_agent::TimelineEntry::tokens: u64
+impl core::clone::Clone for ruxiq_agent::state::TimelineEntry
+pub fn ruxiq_agent::state::TimelineEntry::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_agent::state::TimelineEntry
+impl core::cmp::PartialEq for ruxiq_agent::state::TimelineEntry
+pub fn ruxiq_agent::state::TimelineEntry::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_agent::state::TimelineEntry
+pub fn ruxiq_agent::state::TimelineEntry::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_agent::state::TimelineEntry
+impl serde_core::ser::Serialize for ruxiq_agent::state::TimelineEntry
+pub fn ruxiq_agent::state::TimelineEntry::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_agent::state::TimelineEntry
+pub fn ruxiq_agent::state::TimelineEntry::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_agent::state::TimelineEntry
+impl core::marker::Freeze for ruxiq_agent::state::TimelineEntry
+impl core::marker::Move for ruxiq_agent::state::TimelineEntry
+impl core::marker::Send for ruxiq_agent::state::TimelineEntry
+impl core::marker::Sync for ruxiq_agent::state::TimelineEntry
+impl core::marker::Unpin for ruxiq_agent::state::TimelineEntry
+impl core::marker::UnsafeUnpin for ruxiq_agent::state::TimelineEntry
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::state::TimelineEntry
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_agent::state::TimelineEntry
+pub struct ruxiq_agent::TypedReport<T>
+pub ruxiq_agent::TypedReport::report: ruxiq_agent::RunReport
+pub ruxiq_agent::TypedReport::value: T
+impl<T: core::clone::Clone> core::clone::Clone for ruxiq_agent::TypedReport<T>
+pub fn ruxiq_agent::TypedReport<T>::clone(&self) -> Self
+impl<T: core::fmt::Debug> core::fmt::Debug for ruxiq_agent::TypedReport<T>
+pub fn ruxiq_agent::TypedReport<T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<T> core::marker::Forget for ruxiq_agent::TypedReport<T>
+impl<T> core::marker::Freeze for ruxiq_agent::TypedReport<T> where T: core::marker::Freeze
+impl<T> core::marker::Move for ruxiq_agent::TypedReport<T>
+impl<T> core::marker::Send for ruxiq_agent::TypedReport<T> where T: core::marker::Send
+impl<T> core::marker::Sync for ruxiq_agent::TypedReport<T> where T: core::marker::Sync
+impl<T> core::marker::Unpin for ruxiq_agent::TypedReport<T> where T: core::marker::Unpin
+impl<T> core::marker::UnsafeUnpin for ruxiq_agent::TypedReport<T> where T: core::marker::UnsafeUnpin
+impl<T> core::panic::unwind_safe::RefUnwindSafe for ruxiq_agent::TypedReport<T> where T: core::panic::unwind_safe::RefUnwindSafe
+impl<T> core::panic::unwind_safe::UnwindSafe for ruxiq_agent::TypedReport<T> where T: core::panic::unwind_safe::UnwindSafe
+pub trait ruxiq_agent::Approver: core::marker::Send + core::marker::Sync
+pub fn ruxiq_agent::Approver::decide<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::approval::ApprovalRequest) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::approval::Decision> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_agent::approval::Approver for ruxiq_agent::approval::AutoApprove
+pub fn ruxiq_agent::approval::AutoApprove::decide<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::approval::ApprovalRequest) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::approval::Decision> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_agent::approval::Approver for ruxiq_agent::approval::AutoDeny
+pub fn ruxiq_agent::approval::AutoDeny::decide<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::approval::ApprovalRequest) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::approval::Decision> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub trait ruxiq_agent::AuthRefresher: core::marker::Send + core::marker::Sync
+pub fn ruxiq_agent::AuthRefresher::refresh<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_tools::spec::Principal) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = bool> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub trait ruxiq_agent::ContextProvider: core::marker::Send + core::marker::Sync
+pub fn ruxiq_agent::ContextProvider::provide<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_tools::spec::Principal, &'life3 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<alloc::string::String>, alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+impl ruxiq_agent::provider::ContextProvider for ruxiq_agent::MemoryContext
+pub fn ruxiq_agent::MemoryContext::provide<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_tools::spec::Principal, &'life3 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<alloc::string::String>, alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub trait ruxiq_agent::Escalator: core::marker::Send + core::marker::Sync
+pub fn ruxiq_agent::Escalator::escalate<'life0, 'async_trait>(&'life0 self, ruxiq_agent::recovery::EscalationInfo) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::recovery::Escalation> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub trait ruxiq_agent::Guard: core::marker::Send + core::marker::Sync
+pub fn ruxiq_agent::Guard::check_input<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::guard::GuardContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::guard::GuardVerdict> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::Guard::check_output<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::guard::GuardContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::guard::GuardVerdict> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::Guard::check_tool_call<'life0, 'life1, 'life2, 'life3, 'life4, 'async_trait>(&'life0 self, &'life1 str, &'life2 serde_json::value::Value, &'life3 ruxiq_agent::guard::GuardContext<'life4>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::guard::GuardVerdict> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait
+pub fn ruxiq_agent::Guard::check_tool_output<'life0, 'life1, 'life2, 'life3, 'life4, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, &'life3 ruxiq_agent::guard::GuardContext<'life4>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::guard::GuardVerdict> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait
+pub trait ruxiq_agent::Hook: core::marker::Send + core::marker::Sync
+pub fn ruxiq_agent::Hook::after_agent<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::Hook::after_model<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::hook::ModelResponse, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<ruxiq_agent::hook::ModelResponse>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::Hook::after_tool<'life0, 'life1, 'life2, 'life3, 'life4, 'life5, 'async_trait>(&'life0 self, &'life1 str, &'life2 serde_json::value::Value, &'life3 ruxiq_agent::state::CallOutcome, &'life4 ruxiq_agent::hook::HookContext<'life5>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait, 'life5: 'async_trait
+pub fn ruxiq_agent::Hook::before_agent<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 mut alloc::string::String, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::Hook::before_model<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 mut ruxiq_agent::hook::ModelRequest, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<ruxiq_agent::hook::ModelResponse>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::Hook::before_tool<'life0, 'life1, 'life2, 'life3, 'life4, 'async_trait>(&'life0 self, &'life1 str, &'life2 mut serde_json::value::Value, &'life3 ruxiq_agent::hook::HookContext<'life4>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait
+impl ruxiq_agent::hook::Hook for ruxiq_agent::hook::FnHook
+pub fn ruxiq_agent::hook::FnHook::after_agent<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::after_model<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::hook::ModelResponse, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<ruxiq_agent::hook::ModelResponse>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::after_tool<'life0, 'life1, 'life2, 'life3, 'life4, 'life5, 'async_trait>(&'life0 self, &'life1 str, &'life2 serde_json::value::Value, &'life3 ruxiq_agent::state::CallOutcome, &'life4 ruxiq_agent::hook::HookContext<'life5>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait, 'life5: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::before_agent<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 mut alloc::string::String, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::before_model<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 mut ruxiq_agent::hook::ModelRequest, &'life2 ruxiq_agent::hook::HookContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<ruxiq_agent::hook::ModelResponse>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_agent::hook::FnHook::before_tool<'life0, 'life1, 'life2, 'life3, 'life4, 'async_trait>(&'life0 self, &'life1 str, &'life2 mut serde_json::value::Value, &'life3 ruxiq_agent::hook::HookContext<'life4>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::hook::HookAction<alloc::string::String>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait
+pub trait ruxiq_agent::Observer: core::marker::Send + core::marker::Sync
+pub fn ruxiq_agent::Observer::on_event(&self, &str, &ruxiq_agent::event::AgentEvent)
+pub fn ruxiq_agent::Observer::on_run_event(&self, &str, &str, &ruxiq_agent::event::AgentEvent)
+pub trait ruxiq_agent::RunStore: core::marker::Send + core::marker::Sync
+pub fn ruxiq_agent::RunStore::delete<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::RunStore::list<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_agent::RunStore::load<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<core::option::Option<ruxiq_agent::state::RunState>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::RunStore::request_cancel<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::RunStore::save<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::state::RunState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::RunStore::take_cancel_request<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_agent::RunStore for ruxiq_agent::FileRunStore
+pub fn ruxiq_agent::FileRunStore::delete<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::FileRunStore::list<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_agent::FileRunStore::load<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<core::option::Option<ruxiq_agent::state::RunState>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::FileRunStore::request_cancel<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::FileRunStore::save<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::state::RunState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::FileRunStore::take_cancel_request<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_agent::RunStore for ruxiq_agent::InMemoryRunStore
+pub fn ruxiq_agent::InMemoryRunStore::delete<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::InMemoryRunStore::list<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_agent::InMemoryRunStore::load<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<core::option::Option<ruxiq_agent::state::RunState>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::InMemoryRunStore::request_cancel<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::InMemoryRunStore::save<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_agent::state::RunState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_agent::InMemoryRunStore::take_cancel_request<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::error::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub trait ruxiq_agent::TokenCounter: core::marker::Send + core::marker::Sync
+pub fn ruxiq_agent::TokenCounter::count(&self, &str) -> usize
+impl ruxiq_agent::context::TokenCounter for ruxiq_agent::context::ApproxCounter
+pub fn ruxiq_agent::context::ApproxCounter::count(&self, &str) -> usize
+pub fn ruxiq_agent::classify(&ruxiq_tools::error::ToolError) -> ruxiq_agent::recovery::FailureClass
+pub fn ruxiq_agent::placeholders(&str) -> alloc::vec::Vec<ruxiq_agent::Placeholder>
+pub fn ruxiq_agent::render_instructions(&str, &ruxiq_agent::InstructionVars) -> core::result::Result<alloc::string::String, alloc::string::String>
+pub type ruxiq_agent::Result<T> = core::result::Result<T, ruxiq_agent::error::AgentError>

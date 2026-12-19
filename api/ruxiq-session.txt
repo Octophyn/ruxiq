@@ -1,0 +1,596 @@
+pub mod ruxiq_session
+pub use ruxiq_session::object_store
+#[non_exhaustive] pub enum ruxiq_session::EventKind
+pub ruxiq_session::EventKind::Artifact
+pub ruxiq_session::EventKind::Custom
+pub ruxiq_session::EventKind::Message
+pub ruxiq_session::EventKind::StateChange
+pub ruxiq_session::EventKind::ToolCall
+impl core::clone::Clone for ruxiq_session::EventKind
+pub fn ruxiq_session::EventKind::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_session::EventKind
+impl core::cmp::PartialEq for ruxiq_session::EventKind
+pub fn ruxiq_session::EventKind::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_session::EventKind
+pub fn ruxiq_session::EventKind::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_session::EventKind
+impl core::marker::StructuralPartialEq for ruxiq_session::EventKind
+impl serde_core::ser::Serialize for ruxiq_session::EventKind
+pub fn ruxiq_session::EventKind::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_session::EventKind
+pub fn ruxiq_session::EventKind::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_session::EventKind
+impl core::marker::Freeze for ruxiq_session::EventKind
+impl core::marker::Move for ruxiq_session::EventKind
+impl core::marker::Send for ruxiq_session::EventKind
+impl core::marker::Sync for ruxiq_session::EventKind
+impl core::marker::Unpin for ruxiq_session::EventKind
+impl core::marker::UnsafeUnpin for ruxiq_session::EventKind
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::EventKind
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_session::EventKind
+#[non_exhaustive] pub enum ruxiq_session::SessionError
+pub ruxiq_session::SessionError::Agent(ruxiq_agent::error::AgentError)
+pub ruxiq_session::SessionError::Conflict
+pub ruxiq_session::SessionError::Conflict::actual: u64
+pub ruxiq_session::SessionError::Conflict::expected: u64
+pub ruxiq_session::SessionError::Conflict::id: alloc::string::String
+pub ruxiq_session::SessionError::Denied(alloc::string::String)
+pub ruxiq_session::SessionError::Exists(alloc::string::String)
+pub ruxiq_session::SessionError::Invalid(alloc::string::String)
+pub ruxiq_session::SessionError::NotFound(alloc::string::String)
+pub ruxiq_session::SessionError::Rejected(alloc::string::String)
+pub ruxiq_session::SessionError::Store(alloc::string::String)
+impl core::convert::From<ruxiq_agent::error::AgentError> for ruxiq_session::SessionError
+pub fn ruxiq_session::SessionError::from(ruxiq_agent::error::AgentError) -> Self
+impl core::error::Error for ruxiq_session::SessionError
+pub fn ruxiq_session::SessionError::source(&self) -> core::option::Option<&(dyn core::error::Error + 'static)>
+impl core::fmt::Debug for ruxiq_session::SessionError
+pub fn ruxiq_session::SessionError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_session::SessionError
+pub fn ruxiq_session::SessionError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_session::SessionError
+impl core::marker::Freeze for ruxiq_session::SessionError
+impl core::marker::Move for ruxiq_session::SessionError
+impl core::marker::Send for ruxiq_session::SessionError
+impl core::marker::Sync for ruxiq_session::SessionError
+impl core::marker::Unpin for ruxiq_session::SessionError
+impl core::marker::UnsafeUnpin for ruxiq_session::SessionError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::SessionError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_session::SessionError
+#[non_exhaustive] pub struct ruxiq_session::Artifact
+pub ruxiq_session::Artifact::data: alloc::vec::Vec<u8>
+pub ruxiq_session::Artifact::mime_type: alloc::string::String
+impl ruxiq_session::Artifact
+pub fn ruxiq_session::Artifact::as_text(&self) -> core::option::Option<&str>
+pub fn ruxiq_session::Artifact::is_textual(&self) -> bool
+pub fn ruxiq_session::Artifact::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::vec::Vec<u8>>) -> Self
+pub fn ruxiq_session::Artifact::text(impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_session::Artifact
+pub fn ruxiq_session::Artifact::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_session::Artifact
+impl core::cmp::PartialEq for ruxiq_session::Artifact
+pub fn ruxiq_session::Artifact::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_session::Artifact
+pub fn ruxiq_session::Artifact::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_session::Artifact
+impl serde_core::ser::Serialize for ruxiq_session::Artifact
+pub fn ruxiq_session::Artifact::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_session::Artifact
+pub fn ruxiq_session::Artifact::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_session::Artifact
+impl core::marker::Freeze for ruxiq_session::Artifact
+impl core::marker::Move for ruxiq_session::Artifact
+impl core::marker::Send for ruxiq_session::Artifact
+impl core::marker::Sync for ruxiq_session::Artifact
+impl core::marker::Unpin for ruxiq_session::Artifact
+impl core::marker::UnsafeUnpin for ruxiq_session::Artifact
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::Artifact
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_session::Artifact
+#[non_exhaustive] pub struct ruxiq_session::ArtifactInfo
+pub ruxiq_session::ArtifactInfo::created_ms: u64
+pub ruxiq_session::ArtifactInfo::mime_type: alloc::string::String
+pub ruxiq_session::ArtifactInfo::name: alloc::string::String
+pub ruxiq_session::ArtifactInfo::size: u64
+pub ruxiq_session::ArtifactInfo::version: u64
+impl ruxiq_session::ArtifactInfo
+pub fn ruxiq_session::ArtifactInfo::new(impl core::convert::Into<alloc::string::String>, u64, impl core::convert::Into<alloc::string::String>, u64, u64) -> Self
+impl core::clone::Clone for ruxiq_session::ArtifactInfo
+pub fn ruxiq_session::ArtifactInfo::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_session::ArtifactInfo
+impl core::cmp::PartialEq for ruxiq_session::ArtifactInfo
+pub fn ruxiq_session::ArtifactInfo::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_session::ArtifactInfo
+pub fn ruxiq_session::ArtifactInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_session::ArtifactInfo
+impl serde_core::ser::Serialize for ruxiq_session::ArtifactInfo
+pub fn ruxiq_session::ArtifactInfo::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_session::ArtifactInfo
+pub fn ruxiq_session::ArtifactInfo::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_session::ArtifactInfo
+impl core::marker::Freeze for ruxiq_session::ArtifactInfo
+impl core::marker::Move for ruxiq_session::ArtifactInfo
+impl core::marker::Send for ruxiq_session::ArtifactInfo
+impl core::marker::Sync for ruxiq_session::ArtifactInfo
+impl core::marker::Unpin for ruxiq_session::ArtifactInfo
+impl core::marker::UnsafeUnpin for ruxiq_session::ArtifactInfo
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::ArtifactInfo
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_session::ArtifactInfo
+#[non_exhaustive] pub struct ruxiq_session::Commit
+pub ruxiq_session::Commit::events: alloc::vec::Vec<ruxiq_session::SessionEvent>
+pub ruxiq_session::Commit::expected_version: u64
+pub ruxiq_session::Commit::run: core::option::Option<ruxiq_agent::state::RunState>
+pub ruxiq_session::Commit::state_delta: serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+impl ruxiq_session::Commit
+pub fn ruxiq_session::Commit::event(self, ruxiq_session::SessionEvent) -> Self
+pub fn ruxiq_session::Commit::new(u64) -> Self
+pub fn ruxiq_session::Commit::run(self, ruxiq_agent::state::RunState) -> Self
+pub fn ruxiq_session::Commit::set(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<serde_json::value::Value>) -> Self
+impl core::clone::Clone for ruxiq_session::Commit
+pub fn ruxiq_session::Commit::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_session::Commit
+pub fn ruxiq_session::Commit::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_session::Commit
+pub fn ruxiq_session::Commit::default() -> Self
+impl core::fmt::Debug for ruxiq_session::Commit
+pub fn ruxiq_session::Commit::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_session::Commit
+impl core::marker::Forget for ruxiq_session::Commit
+impl core::marker::Freeze for ruxiq_session::Commit
+impl core::marker::Move for ruxiq_session::Commit
+impl core::marker::Send for ruxiq_session::Commit
+impl core::marker::Sync for ruxiq_session::Commit
+impl core::marker::Unpin for ruxiq_session::Commit
+impl core::marker::UnsafeUnpin for ruxiq_session::Commit
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::Commit
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_session::Commit
+pub struct ruxiq_session::FsArtifacts
+impl ruxiq_session::FsArtifacts
+pub fn ruxiq_session::FsArtifacts::new(impl core::convert::Into<std::path::PathBuf>) -> Self
+impl ruxiq_session::ArtifactStore for ruxiq_session::FsArtifacts
+pub fn ruxiq_session::FsArtifacts::delete<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::FsArtifacts::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::FsArtifacts::load<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, core::option::Option<u64>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<core::option::Option<(ruxiq_session::ArtifactInfo, ruxiq_session::Artifact)>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::FsArtifacts::save<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, &'life3 ruxiq_session::Artifact) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<ruxiq_session::ArtifactInfo>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_session::FsArtifacts::versions<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<ruxiq_session::ArtifactInfo>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_session::FsArtifacts
+impl core::marker::Freeze for ruxiq_session::FsArtifacts
+impl core::marker::Move for ruxiq_session::FsArtifacts
+impl core::marker::Send for ruxiq_session::FsArtifacts
+impl core::marker::Sync for ruxiq_session::FsArtifacts
+impl core::marker::Unpin for ruxiq_session::FsArtifacts
+impl core::marker::UnsafeUnpin for ruxiq_session::FsArtifacts
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::FsArtifacts
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_session::FsArtifacts
+pub struct ruxiq_session::InMemoryArtifacts
+impl ruxiq_session::InMemoryArtifacts
+pub fn ruxiq_session::InMemoryArtifacts::new() -> Self
+impl core::default::Default for ruxiq_session::InMemoryArtifacts
+pub fn ruxiq_session::InMemoryArtifacts::default() -> Self
+impl ruxiq_session::ArtifactStore for ruxiq_session::InMemoryArtifacts
+pub fn ruxiq_session::InMemoryArtifacts::delete<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::InMemoryArtifacts::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::InMemoryArtifacts::load<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, core::option::Option<u64>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<core::option::Option<(ruxiq_session::ArtifactInfo, ruxiq_session::Artifact)>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::InMemoryArtifacts::save<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, &'life3 ruxiq_session::Artifact) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<ruxiq_session::ArtifactInfo>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_session::InMemoryArtifacts::versions<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<ruxiq_session::ArtifactInfo>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_session::InMemoryArtifacts
+impl !core::marker::Freeze for ruxiq_session::InMemoryArtifacts
+impl core::marker::Move for ruxiq_session::InMemoryArtifacts
+impl core::marker::Send for ruxiq_session::InMemoryArtifacts
+impl core::marker::Sync for ruxiq_session::InMemoryArtifacts
+impl core::marker::Unpin for ruxiq_session::InMemoryArtifacts
+impl core::marker::UnsafeUnpin for ruxiq_session::InMemoryArtifacts
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::InMemoryArtifacts
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_session::InMemoryArtifacts
+pub struct ruxiq_session::InMemorySessions
+impl ruxiq_session::InMemorySessions
+pub fn ruxiq_session::InMemorySessions::new() -> Self
+impl core::default::Default for ruxiq_session::InMemorySessions
+pub fn ruxiq_session::InMemorySessions::default() -> Self
+impl ruxiq_session::SessionStore for ruxiq_session::InMemorySessions
+pub fn ruxiq_session::InMemorySessions::commit<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey, ruxiq_session::Commit) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<u64>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::InMemorySessions::create<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey, serde_json::map::Map<alloc::string::String, serde_json::value::Value>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<ruxiq_session::Session>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::InMemorySessions::delete<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::InMemorySessions::get<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey, core::option::Option<usize>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<core::option::Option<ruxiq_session::Session>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::InMemorySessions::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionOwner) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<ruxiq_session::SessionInfo>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_session::InMemorySessions
+impl !core::marker::Freeze for ruxiq_session::InMemorySessions
+impl core::marker::Move for ruxiq_session::InMemorySessions
+impl core::marker::Send for ruxiq_session::InMemorySessions
+impl core::marker::Sync for ruxiq_session::InMemorySessions
+impl core::marker::Unpin for ruxiq_session::InMemorySessions
+impl core::marker::UnsafeUnpin for ruxiq_session::InMemorySessions
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::InMemorySessions
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_session::InMemorySessions
+pub struct ruxiq_session::LimitedArtifacts
+impl ruxiq_session::LimitedArtifacts
+pub fn ruxiq_session::LimitedArtifacts::allow<I, S>(self, I) -> Self where I: core::iter::traits::collect::IntoIterator<Item = S>, S: core::convert::Into<alloc::string::String>
+pub fn ruxiq_session::LimitedArtifacts::max_bytes(self, u64) -> Self
+pub fn ruxiq_session::LimitedArtifacts::new(alloc::rcs::arc::Arc<dyn ruxiq_session::ArtifactStore>) -> Self
+impl ruxiq_session::ArtifactStore for ruxiq_session::LimitedArtifacts
+pub fn ruxiq_session::LimitedArtifacts::delete<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::LimitedArtifacts::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::LimitedArtifacts::load<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, core::option::Option<u64>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<core::option::Option<(ruxiq_session::ArtifactInfo, ruxiq_session::Artifact)>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::LimitedArtifacts::save<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, &'life3 ruxiq_session::Artifact) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<ruxiq_session::ArtifactInfo>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_session::LimitedArtifacts::versions<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<ruxiq_session::ArtifactInfo>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_session::LimitedArtifacts
+impl core::marker::Freeze for ruxiq_session::LimitedArtifacts
+impl core::marker::Move for ruxiq_session::LimitedArtifacts
+impl core::marker::Send for ruxiq_session::LimitedArtifacts
+impl core::marker::Sync for ruxiq_session::LimitedArtifacts
+impl core::marker::Unpin for ruxiq_session::LimitedArtifacts
+impl core::marker::UnsafeUnpin for ruxiq_session::LimitedArtifacts
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::LimitedArtifacts
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_session::LimitedArtifacts
+pub struct ruxiq_session::ObjectStoreArtifacts
+impl ruxiq_session::ObjectStoreArtifacts
+pub fn ruxiq_session::ObjectStoreArtifacts::new(alloc::rcs::arc::Arc<dyn object_store::ObjectStore>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_session::ObjectStoreArtifacts::s3(impl core::convert::Into<alloc::string::String>) -> ruxiq_session::S3Artifacts
+impl ruxiq_session::ArtifactStore for ruxiq_session::ObjectStoreArtifacts
+pub fn ruxiq_session::ObjectStoreArtifacts::delete<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::ObjectStoreArtifacts::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::ObjectStoreArtifacts::load<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, core::option::Option<u64>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<core::option::Option<(ruxiq_session::ArtifactInfo, ruxiq_session::Artifact)>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::ObjectStoreArtifacts::save<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, &'life3 ruxiq_session::Artifact) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<ruxiq_session::ArtifactInfo>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_session::ObjectStoreArtifacts::versions<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<ruxiq_session::ArtifactInfo>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_session::ObjectStoreArtifacts
+impl core::marker::Freeze for ruxiq_session::ObjectStoreArtifacts
+impl core::marker::Move for ruxiq_session::ObjectStoreArtifacts
+impl core::marker::Send for ruxiq_session::ObjectStoreArtifacts
+impl core::marker::Sync for ruxiq_session::ObjectStoreArtifacts
+impl core::marker::Unpin for ruxiq_session::ObjectStoreArtifacts
+impl core::marker::UnsafeUnpin for ruxiq_session::ObjectStoreArtifacts
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::ObjectStoreArtifacts
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_session::ObjectStoreArtifacts
+pub struct ruxiq_session::Runner
+impl ruxiq_session::Runner
+pub fn ruxiq_session::Runner::agent(&self) -> &alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>
+pub fn ruxiq_session::Runner::app(&self) -> &str
+pub fn ruxiq_session::Runner::artifact_store(&self) -> core::option::Option<&alloc::rcs::arc::Arc<dyn ruxiq_session::ArtifactStore>>
+pub fn ruxiq_session::Runner::artifacts(self, alloc::rcs::arc::Arc<dyn ruxiq_session::ArtifactStore>) -> Self
+pub fn ruxiq_session::Runner::auto_create(self, bool) -> Self
+pub async fn ruxiq_session::Runner::complete_tool(&self, &str, &str, &str, impl core::convert::Into<alloc::string::String>, ruxiq_agent::agent::RunOptions) -> ruxiq_session::Result<ruxiq_session::Turn>
+pub fn ruxiq_session::Runner::key(&self, &str, &str, &ruxiq_agent::agent::RunOptions) -> ruxiq_session::SessionKey
+pub fn ruxiq_session::Runner::new(impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>, alloc::rcs::arc::Arc<dyn ruxiq_session::SessionStore>) -> Self
+pub async fn ruxiq_session::Runner::resume(&self, &str, &str, alloc::vec::Vec<(alloc::string::String, ruxiq_agent::approval::Decision)>, ruxiq_agent::agent::RunOptions) -> ruxiq_session::Result<ruxiq_session::Turn>
+pub async fn ruxiq_session::Runner::run(&self, &str, &str, impl core::convert::Into<alloc::string::String>, ruxiq_agent::agent::RunOptions) -> ruxiq_session::Result<ruxiq_session::Turn>
+pub fn ruxiq_session::Runner::sessions(&self) -> &alloc::rcs::arc::Arc<dyn ruxiq_session::SessionStore>
+impl core::marker::Forget for ruxiq_session::Runner
+impl !core::marker::Freeze for ruxiq_session::Runner
+impl core::marker::Move for ruxiq_session::Runner
+impl core::marker::Send for ruxiq_session::Runner
+impl core::marker::Sync for ruxiq_session::Runner
+impl core::marker::Unpin for ruxiq_session::Runner
+impl core::marker::UnsafeUnpin for ruxiq_session::Runner
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::Runner
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_session::Runner
+pub struct ruxiq_session::S3Artifacts
+impl ruxiq_session::S3Artifacts
+pub fn ruxiq_session::S3Artifacts::build(self) -> ruxiq_session::Result<ruxiq_session::ObjectStoreArtifacts>
+pub fn ruxiq_session::S3Artifacts::endpoint(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_session::S3Artifacts::kms_key(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_session::S3Artifacts::new(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_session::S3Artifacts::prefix(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_session::S3Artifacts::region(self, impl core::convert::Into<alloc::string::String>) -> Self
+impl core::marker::Forget for ruxiq_session::S3Artifacts
+impl core::marker::Freeze for ruxiq_session::S3Artifacts
+impl core::marker::Move for ruxiq_session::S3Artifacts
+impl core::marker::Send for ruxiq_session::S3Artifacts
+impl core::marker::Sync for ruxiq_session::S3Artifacts
+impl core::marker::Unpin for ruxiq_session::S3Artifacts
+impl core::marker::UnsafeUnpin for ruxiq_session::S3Artifacts
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::S3Artifacts
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_session::S3Artifacts
+#[non_exhaustive] pub struct ruxiq_session::ScopedDelta
+pub ruxiq_session::ScopedDelta::app: serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub ruxiq_session::ScopedDelta::session: serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub ruxiq_session::ScopedDelta::user: serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+impl ruxiq_session::ScopedDelta
+pub fn ruxiq_session::ScopedDelta::split(&serde_json::map::Map<alloc::string::String, serde_json::value::Value>) -> Self
+impl core::clone::Clone for ruxiq_session::ScopedDelta
+pub fn ruxiq_session::ScopedDelta::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_session::ScopedDelta
+pub fn ruxiq_session::ScopedDelta::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_session::ScopedDelta
+pub fn ruxiq_session::ScopedDelta::default() -> Self
+impl core::fmt::Debug for ruxiq_session::ScopedDelta
+pub fn ruxiq_session::ScopedDelta::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_session::ScopedDelta
+impl core::marker::Forget for ruxiq_session::ScopedDelta
+impl core::marker::Freeze for ruxiq_session::ScopedDelta
+impl core::marker::Move for ruxiq_session::ScopedDelta
+impl core::marker::Send for ruxiq_session::ScopedDelta
+impl core::marker::Sync for ruxiq_session::ScopedDelta
+impl core::marker::Unpin for ruxiq_session::ScopedDelta
+impl core::marker::UnsafeUnpin for ruxiq_session::ScopedDelta
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::ScopedDelta
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_session::ScopedDelta
+#[non_exhaustive] pub struct ruxiq_session::Session
+pub ruxiq_session::Session::created_ms: u64
+pub ruxiq_session::Session::events: alloc::vec::Vec<ruxiq_session::SessionEvent>
+pub ruxiq_session::Session::key: ruxiq_session::SessionKey
+pub ruxiq_session::Session::run: core::option::Option<ruxiq_agent::state::RunState>
+pub ruxiq_session::Session::state: serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub ruxiq_session::Session::updated_ms: u64
+pub ruxiq_session::Session::version: u64
+impl ruxiq_session::Session
+pub fn ruxiq_session::Session::new(ruxiq_session::SessionKey, u64, serde_json::map::Map<alloc::string::String, serde_json::value::Value>, alloc::vec::Vec<ruxiq_session::SessionEvent>, core::option::Option<ruxiq_agent::state::RunState>, u64, u64) -> Self
+impl core::clone::Clone for ruxiq_session::Session
+pub fn ruxiq_session::Session::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_session::Session
+pub fn ruxiq_session::Session::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_session::Session
+pub fn ruxiq_session::Session::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_session::Session
+impl serde_core::ser::Serialize for ruxiq_session::Session
+pub fn ruxiq_session::Session::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_session::Session
+pub fn ruxiq_session::Session::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_session::Session
+impl core::marker::Freeze for ruxiq_session::Session
+impl core::marker::Move for ruxiq_session::Session
+impl core::marker::Send for ruxiq_session::Session
+impl core::marker::Sync for ruxiq_session::Session
+impl core::marker::Unpin for ruxiq_session::Session
+impl core::marker::UnsafeUnpin for ruxiq_session::Session
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::Session
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_session::Session
+#[non_exhaustive] pub struct ruxiq_session::SessionEvent
+pub ruxiq_session::SessionEvent::at_ms: u64
+pub ruxiq_session::SessionEvent::author: alloc::string::String
+pub ruxiq_session::SessionEvent::data: serde_json::value::Value
+pub ruxiq_session::SessionEvent::id: alloc::string::String
+pub ruxiq_session::SessionEvent::kind: ruxiq_session::EventKind
+pub ruxiq_session::SessionEvent::run_id: core::option::Option<alloc::string::String>
+pub ruxiq_session::SessionEvent::state_delta: serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub ruxiq_session::SessionEvent::text: alloc::string::String
+impl ruxiq_session::SessionEvent
+pub fn ruxiq_session::SessionEvent::message(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_session::SessionEvent::new(impl core::convert::Into<alloc::string::String>, ruxiq_session::EventKind, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_session::SessionEvent::with_data(self, serde_json::value::Value) -> Self
+pub fn ruxiq_session::SessionEvent::with_delta(self, serde_json::map::Map<alloc::string::String, serde_json::value::Value>) -> Self
+pub fn ruxiq_session::SessionEvent::with_run(self, impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_session::SessionEvent
+pub fn ruxiq_session::SessionEvent::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_session::SessionEvent
+pub fn ruxiq_session::SessionEvent::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_session::SessionEvent
+pub fn ruxiq_session::SessionEvent::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_session::SessionEvent
+impl serde_core::ser::Serialize for ruxiq_session::SessionEvent
+pub fn ruxiq_session::SessionEvent::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_session::SessionEvent
+pub fn ruxiq_session::SessionEvent::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_session::SessionEvent
+impl core::marker::Freeze for ruxiq_session::SessionEvent
+impl core::marker::Move for ruxiq_session::SessionEvent
+impl core::marker::Send for ruxiq_session::SessionEvent
+impl core::marker::Sync for ruxiq_session::SessionEvent
+impl core::marker::Unpin for ruxiq_session::SessionEvent
+impl core::marker::UnsafeUnpin for ruxiq_session::SessionEvent
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::SessionEvent
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_session::SessionEvent
+pub struct ruxiq_session::SessionHandle
+impl ruxiq_session::SessionHandle
+pub fn ruxiq_session::SessionHandle::delta(&self) -> serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub fn ruxiq_session::SessionHandle::get(&self, &str) -> core::option::Option<serde_json::value::Value>
+pub fn ruxiq_session::SessionHandle::key(&self) -> &ruxiq_session::SessionKey
+pub async fn ruxiq_session::SessionHandle::list_artifacts(&self) -> ruxiq_session::Result<alloc::vec::Vec<alloc::string::String>>
+pub async fn ruxiq_session::SessionHandle::load_artifact(&self, &str, core::option::Option<u64>) -> ruxiq_session::Result<core::option::Option<(ruxiq_session::ArtifactInfo, ruxiq_session::Artifact)>>
+pub fn ruxiq_session::SessionHandle::new(ruxiq_session::SessionKey, serde_json::map::Map<alloc::string::String, serde_json::value::Value>, core::option::Option<alloc::rcs::arc::Arc<dyn ruxiq_session::ArtifactStore>>) -> Self
+pub fn ruxiq_session::SessionHandle::remove(&self, impl core::convert::Into<alloc::string::String>)
+pub async fn ruxiq_session::SessionHandle::save_artifact(&self, &str, &ruxiq_session::Artifact) -> ruxiq_session::Result<ruxiq_session::ArtifactInfo>
+pub fn ruxiq_session::SessionHandle::saved_artifacts(&self) -> alloc::vec::Vec<ruxiq_session::ArtifactInfo>
+pub fn ruxiq_session::SessionHandle::set(&self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<serde_json::value::Value>)
+pub fn ruxiq_session::SessionHandle::state(&self) -> serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+impl core::clone::Clone for ruxiq_session::SessionHandle
+pub fn ruxiq_session::SessionHandle::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_session::SessionHandle
+pub fn ruxiq_session::SessionHandle::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_session::SessionHandle
+impl core::marker::Freeze for ruxiq_session::SessionHandle
+impl core::marker::Move for ruxiq_session::SessionHandle
+impl core::marker::Send for ruxiq_session::SessionHandle
+impl core::marker::Sync for ruxiq_session::SessionHandle
+impl core::marker::Unpin for ruxiq_session::SessionHandle
+impl core::marker::UnsafeUnpin for ruxiq_session::SessionHandle
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::SessionHandle
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_session::SessionHandle
+#[non_exhaustive] pub struct ruxiq_session::SessionInfo
+pub ruxiq_session::SessionInfo::created_ms: u64
+pub ruxiq_session::SessionInfo::id: alloc::string::String
+pub ruxiq_session::SessionInfo::updated_ms: u64
+pub ruxiq_session::SessionInfo::version: u64
+impl ruxiq_session::SessionInfo
+pub fn ruxiq_session::SessionInfo::new(impl core::convert::Into<alloc::string::String>, u64, u64, u64) -> Self
+impl core::clone::Clone for ruxiq_session::SessionInfo
+pub fn ruxiq_session::SessionInfo::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_session::SessionInfo
+impl core::cmp::PartialEq for ruxiq_session::SessionInfo
+pub fn ruxiq_session::SessionInfo::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_session::SessionInfo
+pub fn ruxiq_session::SessionInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_session::SessionInfo
+impl serde_core::ser::Serialize for ruxiq_session::SessionInfo
+pub fn ruxiq_session::SessionInfo::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_session::SessionInfo
+pub fn ruxiq_session::SessionInfo::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_session::SessionInfo
+impl core::marker::Freeze for ruxiq_session::SessionInfo
+impl core::marker::Move for ruxiq_session::SessionInfo
+impl core::marker::Send for ruxiq_session::SessionInfo
+impl core::marker::Sync for ruxiq_session::SessionInfo
+impl core::marker::Unpin for ruxiq_session::SessionInfo
+impl core::marker::UnsafeUnpin for ruxiq_session::SessionInfo
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::SessionInfo
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_session::SessionInfo
+#[non_exhaustive] pub struct ruxiq_session::SessionKey
+pub ruxiq_session::SessionKey::app: alloc::string::String
+pub ruxiq_session::SessionKey::id: alloc::string::String
+pub ruxiq_session::SessionKey::tenant: alloc::string::String
+pub ruxiq_session::SessionKey::user: alloc::string::String
+impl ruxiq_session::SessionKey
+pub fn ruxiq_session::SessionKey::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_session::SessionKey::owner(&self) -> ruxiq_session::SessionOwner
+pub fn ruxiq_session::SessionKey::tenant(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_session::SessionKey::validate(&self) -> ruxiq_session::Result<()>
+impl core::clone::Clone for ruxiq_session::SessionKey
+pub fn ruxiq_session::SessionKey::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_session::SessionKey
+impl core::cmp::Ord for ruxiq_session::SessionKey
+pub fn ruxiq_session::SessionKey::cmp(&self, &Self) -> core::cmp::Ordering
+impl core::cmp::PartialEq for ruxiq_session::SessionKey
+pub fn ruxiq_session::SessionKey::eq(&self, &Self) -> bool
+impl core::cmp::PartialOrd for ruxiq_session::SessionKey
+pub fn ruxiq_session::SessionKey::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
+impl core::fmt::Debug for ruxiq_session::SessionKey
+pub fn ruxiq_session::SessionKey::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_session::SessionKey
+pub fn ruxiq_session::SessionKey::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_session::SessionKey
+impl serde_core::ser::Serialize for ruxiq_session::SessionKey
+pub fn ruxiq_session::SessionKey::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_session::SessionKey
+pub fn ruxiq_session::SessionKey::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_session::SessionKey
+impl core::marker::Freeze for ruxiq_session::SessionKey
+impl core::marker::Move for ruxiq_session::SessionKey
+impl core::marker::Send for ruxiq_session::SessionKey
+impl core::marker::Sync for ruxiq_session::SessionKey
+impl core::marker::Unpin for ruxiq_session::SessionKey
+impl core::marker::UnsafeUnpin for ruxiq_session::SessionKey
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::SessionKey
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_session::SessionKey
+#[non_exhaustive] pub struct ruxiq_session::SessionOwner
+pub ruxiq_session::SessionOwner::app: alloc::string::String
+pub ruxiq_session::SessionOwner::tenant: alloc::string::String
+pub ruxiq_session::SessionOwner::user: alloc::string::String
+impl ruxiq_session::SessionOwner
+pub fn ruxiq_session::SessionOwner::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_session::SessionOwner::session(&self, impl core::convert::Into<alloc::string::String>) -> ruxiq_session::SessionKey
+pub fn ruxiq_session::SessionOwner::tenant(self, impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_session::SessionOwner
+pub fn ruxiq_session::SessionOwner::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_session::SessionOwner
+impl core::cmp::Ord for ruxiq_session::SessionOwner
+pub fn ruxiq_session::SessionOwner::cmp(&self, &Self) -> core::cmp::Ordering
+impl core::cmp::PartialEq for ruxiq_session::SessionOwner
+pub fn ruxiq_session::SessionOwner::eq(&self, &Self) -> bool
+impl core::cmp::PartialOrd for ruxiq_session::SessionOwner
+pub fn ruxiq_session::SessionOwner::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
+impl core::fmt::Debug for ruxiq_session::SessionOwner
+pub fn ruxiq_session::SessionOwner::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_session::SessionOwner
+pub fn ruxiq_session::SessionOwner::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_session::SessionOwner
+impl serde_core::ser::Serialize for ruxiq_session::SessionOwner
+pub fn ruxiq_session::SessionOwner::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_session::SessionOwner
+pub fn ruxiq_session::SessionOwner::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_session::SessionOwner
+impl core::marker::Freeze for ruxiq_session::SessionOwner
+impl core::marker::Move for ruxiq_session::SessionOwner
+impl core::marker::Send for ruxiq_session::SessionOwner
+impl core::marker::Sync for ruxiq_session::SessionOwner
+impl core::marker::Unpin for ruxiq_session::SessionOwner
+impl core::marker::UnsafeUnpin for ruxiq_session::SessionOwner
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::SessionOwner
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_session::SessionOwner
+pub struct ruxiq_session::SqliteSessions
+impl ruxiq_session::SqliteSessions
+pub fn ruxiq_session::SqliteSessions::in_memory() -> ruxiq_session::Result<Self>
+pub fn ruxiq_session::SqliteSessions::open(impl core::convert::AsRef<std::path::Path>) -> ruxiq_session::Result<Self>
+impl core::clone::Clone for ruxiq_session::SqliteSessions
+pub fn ruxiq_session::SqliteSessions::clone(&self) -> Self
+impl ruxiq_session::SessionStore for ruxiq_session::SqliteSessions
+pub fn ruxiq_session::SqliteSessions::commit<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey, ruxiq_session::Commit) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<u64>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::SqliteSessions::create<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey, serde_json::map::Map<alloc::string::String, serde_json::value::Value>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<ruxiq_session::Session>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::SqliteSessions::delete<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::SqliteSessions::get<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey, core::option::Option<usize>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<core::option::Option<ruxiq_session::Session>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::SqliteSessions::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionOwner) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<ruxiq_session::SessionInfo>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_session::SqliteSessions
+impl core::marker::Freeze for ruxiq_session::SqliteSessions
+impl core::marker::Move for ruxiq_session::SqliteSessions
+impl core::marker::Send for ruxiq_session::SqliteSessions
+impl core::marker::Sync for ruxiq_session::SqliteSessions
+impl core::marker::Unpin for ruxiq_session::SqliteSessions
+impl core::marker::UnsafeUnpin for ruxiq_session::SqliteSessions
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::SqliteSessions
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_session::SqliteSessions
+#[non_exhaustive] pub struct ruxiq_session::Turn
+pub ruxiq_session::Turn::report: ruxiq_agent::agent::RunReport
+pub ruxiq_session::Turn::session: ruxiq_session::Session
+impl ruxiq_session::Turn
+pub fn ruxiq_session::Turn::text(&self) -> core::option::Option<&str>
+impl core::clone::Clone for ruxiq_session::Turn
+pub fn ruxiq_session::Turn::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_session::Turn
+pub fn ruxiq_session::Turn::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_session::Turn
+impl core::marker::Freeze for ruxiq_session::Turn
+impl core::marker::Move for ruxiq_session::Turn
+impl core::marker::Send for ruxiq_session::Turn
+impl core::marker::Sync for ruxiq_session::Turn
+impl core::marker::Unpin for ruxiq_session::Turn
+impl core::marker::UnsafeUnpin for ruxiq_session::Turn
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_session::Turn
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_session::Turn
+pub const ruxiq_session::APP_PREFIX: &str
+pub const ruxiq_session::MAX_NAME_LEN: usize
+pub const ruxiq_session::TEMP_PREFIX: &str
+pub const ruxiq_session::USER_PREFIX: &str
+pub trait ruxiq_session::ArtifactStore: core::marker::Send + core::marker::Sync
+pub fn ruxiq_session::ArtifactStore::delete<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::ArtifactStore::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::ArtifactStore::load<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, core::option::Option<u64>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<core::option::Option<(ruxiq_session::ArtifactInfo, ruxiq_session::Artifact)>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::ArtifactStore::save<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, &'life3 ruxiq_session::Artifact) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<ruxiq_session::ArtifactInfo>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_session::ArtifactStore::versions<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<ruxiq_session::ArtifactInfo>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_session::ArtifactStore for ruxiq_session::FsArtifacts
+pub fn ruxiq_session::FsArtifacts::delete<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::FsArtifacts::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::FsArtifacts::load<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, core::option::Option<u64>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<core::option::Option<(ruxiq_session::ArtifactInfo, ruxiq_session::Artifact)>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::FsArtifacts::save<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, &'life3 ruxiq_session::Artifact) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<ruxiq_session::ArtifactInfo>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_session::FsArtifacts::versions<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<ruxiq_session::ArtifactInfo>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_session::ArtifactStore for ruxiq_session::InMemoryArtifacts
+pub fn ruxiq_session::InMemoryArtifacts::delete<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::InMemoryArtifacts::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::InMemoryArtifacts::load<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, core::option::Option<u64>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<core::option::Option<(ruxiq_session::ArtifactInfo, ruxiq_session::Artifact)>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::InMemoryArtifacts::save<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, &'life3 ruxiq_session::Artifact) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<ruxiq_session::ArtifactInfo>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_session::InMemoryArtifacts::versions<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<ruxiq_session::ArtifactInfo>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_session::ArtifactStore for ruxiq_session::LimitedArtifacts
+pub fn ruxiq_session::LimitedArtifacts::delete<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::LimitedArtifacts::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::LimitedArtifacts::load<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, core::option::Option<u64>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<core::option::Option<(ruxiq_session::ArtifactInfo, ruxiq_session::Artifact)>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::LimitedArtifacts::save<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, &'life3 ruxiq_session::Artifact) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<ruxiq_session::ArtifactInfo>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_session::LimitedArtifacts::versions<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<ruxiq_session::ArtifactInfo>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_session::ArtifactStore for ruxiq_session::ObjectStoreArtifacts
+pub fn ruxiq_session::ObjectStoreArtifacts::delete<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::ObjectStoreArtifacts::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::ObjectStoreArtifacts::load<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, core::option::Option<u64>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<core::option::Option<(ruxiq_session::ArtifactInfo, ruxiq_session::Artifact)>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_session::ObjectStoreArtifacts::save<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str, &'life3 ruxiq_session::Artifact) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<ruxiq_session::ArtifactInfo>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_session::ObjectStoreArtifacts::versions<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_session::ArtifactScope, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<ruxiq_session::ArtifactInfo>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub trait ruxiq_session::SessionStore: core::marker::Send + core::marker::Sync
+pub fn ruxiq_session::SessionStore::commit<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey, ruxiq_session::Commit) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<u64>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::SessionStore::create<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey, serde_json::map::Map<alloc::string::String, serde_json::value::Value>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<ruxiq_session::Session>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::SessionStore::delete<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::SessionStore::get<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey, core::option::Option<usize>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<core::option::Option<ruxiq_session::Session>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::SessionStore::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionOwner) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<ruxiq_session::SessionInfo>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_session::SessionStore for ruxiq_session::InMemorySessions
+pub fn ruxiq_session::InMemorySessions::commit<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey, ruxiq_session::Commit) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<u64>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::InMemorySessions::create<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey, serde_json::map::Map<alloc::string::String, serde_json::value::Value>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<ruxiq_session::Session>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::InMemorySessions::delete<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::InMemorySessions::get<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey, core::option::Option<usize>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<core::option::Option<ruxiq_session::Session>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::InMemorySessions::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionOwner) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<ruxiq_session::SessionInfo>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_session::SessionStore for ruxiq_session::SqliteSessions
+pub fn ruxiq_session::SqliteSessions::commit<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey, ruxiq_session::Commit) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<u64>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::SqliteSessions::create<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey, serde_json::map::Map<alloc::string::String, serde_json::value::Value>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<ruxiq_session::Session>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::SqliteSessions::delete<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::SqliteSessions::get<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionKey, core::option::Option<usize>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<core::option::Option<ruxiq_session::Session>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::SqliteSessions::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_session::SessionOwner) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_session::Result<alloc::vec::Vec<ruxiq_session::SessionInfo>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_session::apply_delta(&mut serde_json::map::Map<alloc::string::String, serde_json::value::Value>, &serde_json::map::Map<alloc::string::String, serde_json::value::Value>)
+pub fn ruxiq_session::artifact_tools() -> alloc::vec::Vec<alloc::rcs::arc::Arc<dyn ruxiq_tools::tool::Tool>>
+pub async fn ruxiq_session::ingest_session(&ruxiq_memory::manager::MemoryManager, &ruxiq_session::Session, core::option::Option<&dyn ruxiq_memory::intel::Summarizer>) -> ruxiq_session::Result<core::option::Option<alloc::string::String>>
+pub fn ruxiq_session::is_user_artifact(&str) -> bool
+pub fn ruxiq_session::merged_state(&serde_json::map::Map<alloc::string::String, serde_json::value::Value>, &serde_json::map::Map<alloc::string::String, serde_json::value::Value>, &serde_json::map::Map<alloc::string::String, serde_json::value::Value>) -> serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub fn ruxiq_session::new_id(&str) -> alloc::string::String
+pub fn ruxiq_session::validate_name(&str) -> ruxiq_session::Result<()>
+pub type ruxiq_session::ArtifactScope = ruxiq_session::SessionKey
+pub type ruxiq_session::Result<T> = core::result::Result<T, ruxiq_session::SessionError>

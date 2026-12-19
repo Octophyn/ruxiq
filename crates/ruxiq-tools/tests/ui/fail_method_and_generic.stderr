@@ -1,0 +1,17 @@
+error: #[tool] works on free functions; for a method, implement `Tool` or wrap it in `FnTool`
+ --> tests/ui/fail_method_and_generic.rs:6:16
+  |
+6 |     async fn m(&self, x: u32) -> u32 {
+  |                ^
+
+error: #[tool] functions cannot be generic: the arguments schema needs concrete types
+  --> tests/ui/fail_method_and_generic.rs:13:11
+   |
+13 | async fn g<T: Default>(x: u32) -> u32 {
+   |           ^
+
+error: #[tool] parameters must be plain names, e.g. `city: String`
+  --> tests/ui/fail_method_and_generic.rs:19:12
+   |
+19 | async fn p((a, b): (u32, u32)) -> u32 {
+   |            ^^^^^^

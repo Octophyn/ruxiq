@@ -1,0 +1,67 @@
+[package]
+name = "ruxiq-config"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Build Ruxiq agents, tools, workflows and graphs from TOML, YAML or JSON."
+readme = "README.md"
+keywords = ["ai", "agents", "llm", "config", "toml"]
+categories = ["config", "development-tools"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = ["mcp", "sec", "cache", "builtin-tools", "plugins", "graph", "memory", "knowledge", "sessions"]
+mcp = ["dep:ruxiq-mcp"]
+sec = ["dep:ruxiq-sec"]
+plugins = ["dep:ruxiq-plugin"]
+cache = ["dep:ruxiq-cache"]
+# `[graphs]`: stateful graphs with threads
+graph = ["dep:ruxiq-graph", "ruxiq-graph/sqlite"]
+builtin-tools = ["ruxiq-tools/builtin"]
+# `[memory]` and agents' `memory` (SQLite or in memory; PostgreSQL through the catalog)
+memory = ["dep:ruxiq-memory", "ruxiq-memory/sqlite", "ruxiq-memory/agent-tool", "ruxiq-agent/memory"]
+# `[knowledge.<name>]` and agents' `knowledge` search tools
+knowledge = ["dep:ruxiq-rag", "ruxiq-rag/sqlite", "ruxiq-rag/agent-tool"]
+# `[sessions]`, `[artifacts]` (local directory) and `App::runner`
+sessions = ["dep:ruxiq-session", "ruxiq-session/sqlite", "ruxiq-session/object-store"]
+# `artifacts.s3` and `s3://` knowledge sources: S3 and S3-compatible object storage
+s3 = ["sessions", "ruxiq-session/s3", "ruxiq-rag?/s3"]
+openai = ["ruxiq-models/openai"]
+anthropic = ["ruxiq-models/anthropic"]
+gemini = ["ruxiq-models/gemini"]
+
+[dependencies]
+async-trait = "0.1"
+ruxiq-agent = { version = "0.1.0", path = "../ruxiq-agent" }
+ruxiq-cache = { version = "0.1.0", path = "../ruxiq-cache", optional = true }
+ruxiq-graph = { version = "0.1.0", path = "../ruxiq-graph", optional = true }
+ruxiq-mcp = { version = "0.1.0", path = "../ruxiq-mcp", optional = true, features = ["http"] }
+ruxiq-memory = { version = "0.1.0", path = "../ruxiq-memory", optional = true }
+ruxiq-models = { version = "0.1.0", path = "../ruxiq-models" }
+ruxiq-plugin = { version = "0.1.0", path = "../ruxiq-plugin", optional = true }
+ruxiq-rag = { version = "0.1.0", path = "../ruxiq-rag", optional = true }
+ruxiq-sec = { version = "0.1.0", path = "../ruxiq-sec", optional = true }
+ruxiq-session = { version = "0.1.0", path = "../ruxiq-session", optional = true }
+ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools" }
+ruxiq-workflow = { version = "0.1.0", path = "../ruxiq-workflow" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_path_to_error = "0.1"
+serde_yaml_ng = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "sync", "time", "rt", "macros"] }
+toml = "1"
+tracing = "0.1"
+
+[dev-dependencies]
+ruxiq-testkit = { path = "../ruxiq-testkit" }
+schemars = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["full", "test-util"] }
+
+[lints]
+workspace = true

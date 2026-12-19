@@ -1,0 +1,23 @@
+error: ToolArgs needs named fields: each one is an argument the model fills in by name
+ --> tests/ui/fail_args_shape.rs:4:13
+  |
+4 | struct Tuple(String);
+  |             ^^^^^^^^
+
+error: ToolArgs needs a struct with named fields
+ --> tests/ui/fail_args_shape.rs:7:6
+  |
+7 | enum E {
+  |      ^
+
+error: ToolArgs does not support generic parameters
+  --> tests/ui/fail_args_shape.rs:12:15
+   |
+12 | struct Generic<T> {
+   |               ^
+
+error: ToolArgs does not support generic parameters
+  --> tests/ui/fail_args_shape.rs:17:16
+   |
+17 | struct Borrowed<'a> {
+   |                ^

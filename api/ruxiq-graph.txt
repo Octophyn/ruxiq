@@ -1,0 +1,1387 @@
+pub mod ruxiq_graph
+pub use ruxiq_graph::GraphState
+pub use ruxiq_graph::Message
+pub mod ruxiq_graph::prebuilt
+#[non_exhaustive] pub struct ruxiq_graph::prebuilt::ChatState
+pub ruxiq_graph::prebuilt::ChatState::active: core::option::Option<alloc::string::String>
+pub ruxiq_graph::prebuilt::ChatState::messages: alloc::vec::Vec<ruxiq_models::prompt::types::Message>
+impl ruxiq_graph::prebuilt::ChatState
+pub fn ruxiq_graph::prebuilt::ChatState::answer(&self) -> core::option::Option<&str>
+pub fn ruxiq_graph::prebuilt::ChatState::say(impl core::convert::Into<alloc::string::String>) -> ruxiq_graph::prebuilt::ChatStateUpdate
+impl core::clone::Clone for ruxiq_graph::prebuilt::ChatState
+pub fn ruxiq_graph::prebuilt::ChatState::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_graph::prebuilt::ChatState
+pub fn ruxiq_graph::prebuilt::ChatState::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_graph::prebuilt::ChatState
+pub fn ruxiq_graph::prebuilt::ChatState::default() -> Self
+impl core::fmt::Debug for ruxiq_graph::prebuilt::ChatState
+pub fn ruxiq_graph::prebuilt::ChatState::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_graph::prebuilt::ChatState
+impl ruxiq_graph::GraphState for ruxiq_graph::prebuilt::ChatState
+pub type ruxiq_graph::prebuilt::ChatState::Update = ruxiq_graph::prebuilt::ChatStateUpdate
+pub fn ruxiq_graph::prebuilt::ChatState::apply(&mut self, ruxiq_graph::prebuilt::ChatStateUpdate) -> core::result::Result<(), alloc::string::String>
+pub fn ruxiq_graph::prebuilt::ChatState::exclusive(&self, &ruxiq_graph::prebuilt::ChatStateUpdate) -> alloc::vec::Vec<alloc::string::String>
+pub fn ruxiq_graph::prebuilt::ChatState::into_update(self) -> ruxiq_graph::prebuilt::ChatStateUpdate
+pub fn ruxiq_graph::prebuilt::ChatState::restore(&self, serde_json::value::Value) -> core::result::Result<Self, alloc::string::String>
+pub fn ruxiq_graph::prebuilt::ChatState::update() -> Self::Update
+impl ruxiq_graph::HasMessages for ruxiq_graph::prebuilt::ChatState
+pub fn ruxiq_graph::prebuilt::ChatState::add_messages(alloc::vec::Vec<ruxiq_models::prompt::types::Message>) -> ruxiq_graph::prebuilt::ChatStateUpdate
+pub fn ruxiq_graph::prebuilt::ChatState::messages(&self) -> &[ruxiq_models::prompt::types::Message]
+impl ruxiq_graph::IntoCommand<ruxiq_graph::prebuilt::ChatState> for ruxiq_graph::prebuilt::ChatStateUpdate
+pub fn ruxiq_graph::prebuilt::ChatStateUpdate::into_command(self) -> ruxiq_graph::Command<ruxiq_graph::prebuilt::ChatState>
+impl serde_core::ser::Serialize for ruxiq_graph::prebuilt::ChatState
+pub fn ruxiq_graph::prebuilt::ChatState::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_graph::prebuilt::ChatState
+pub fn ruxiq_graph::prebuilt::ChatState::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_graph::prebuilt::ChatState
+impl core::marker::Freeze for ruxiq_graph::prebuilt::ChatState
+impl core::marker::Move for ruxiq_graph::prebuilt::ChatState
+impl core::marker::Send for ruxiq_graph::prebuilt::ChatState
+impl core::marker::Sync for ruxiq_graph::prebuilt::ChatState
+impl core::marker::Unpin for ruxiq_graph::prebuilt::ChatState
+impl core::marker::UnsafeUnpin for ruxiq_graph::prebuilt::ChatState
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::prebuilt::ChatState
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::prebuilt::ChatState
+pub struct ruxiq_graph::prebuilt::ChatStateUpdate
+pub ruxiq_graph::prebuilt::ChatStateUpdate::active: core::option::Option<core::option::Option<alloc::string::String>>
+pub ruxiq_graph::prebuilt::ChatStateUpdate::messages: core::option::Option<ruxiq_graph::Change<alloc::vec::Vec<ruxiq_models::prompt::types::Message>, alloc::vec::Vec<ruxiq_models::prompt::types::Message>>>
+impl ruxiq_graph::prebuilt::ChatStateUpdate
+pub fn ruxiq_graph::prebuilt::ChatStateUpdate::active(self, impl core::convert::Into<core::option::Option<alloc::string::String>>) -> Self
+pub fn ruxiq_graph::prebuilt::ChatStateUpdate::messages(self, impl core::convert::Into<alloc::vec::Vec<ruxiq_models::prompt::types::Message>>) -> Self
+pub fn ruxiq_graph::prebuilt::ChatStateUpdate::overwrite_messages(self, impl core::convert::Into<alloc::vec::Vec<ruxiq_models::prompt::types::Message>>) -> Self
+impl core::clone::Clone for ruxiq_graph::prebuilt::ChatStateUpdate
+pub fn ruxiq_graph::prebuilt::ChatStateUpdate::clone(&self) -> Self
+impl core::default::Default for ruxiq_graph::prebuilt::ChatStateUpdate
+pub fn ruxiq_graph::prebuilt::ChatStateUpdate::default() -> Self
+impl core::fmt::Debug for ruxiq_graph::prebuilt::ChatStateUpdate
+pub fn ruxiq_graph::prebuilt::ChatStateUpdate::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl ruxiq_graph::IntoCommand<ruxiq_graph::prebuilt::ChatState> for ruxiq_graph::prebuilt::ChatStateUpdate
+pub fn ruxiq_graph::prebuilt::ChatStateUpdate::into_command(self) -> ruxiq_graph::Command<ruxiq_graph::prebuilt::ChatState>
+impl serde_core::ser::Serialize for ruxiq_graph::prebuilt::ChatStateUpdate
+pub fn ruxiq_graph::prebuilt::ChatStateUpdate::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_graph::prebuilt::ChatStateUpdate
+pub fn ruxiq_graph::prebuilt::ChatStateUpdate::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_graph::prebuilt::ChatStateUpdate
+impl core::marker::Freeze for ruxiq_graph::prebuilt::ChatStateUpdate
+impl core::marker::Move for ruxiq_graph::prebuilt::ChatStateUpdate
+impl core::marker::Send for ruxiq_graph::prebuilt::ChatStateUpdate
+impl core::marker::Sync for ruxiq_graph::prebuilt::ChatStateUpdate
+impl core::marker::Unpin for ruxiq_graph::prebuilt::ChatStateUpdate
+impl core::marker::UnsafeUnpin for ruxiq_graph::prebuilt::ChatStateUpdate
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::prebuilt::ChatStateUpdate
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::prebuilt::ChatStateUpdate
+#[non_exhaustive] pub struct ruxiq_graph::prebuilt::FlowState
+pub ruxiq_graph::prebuilt::FlowState::messages: alloc::vec::Vec<ruxiq_models::prompt::types::Message>
+pub ruxiq_graph::prebuilt::FlowState::values: serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+impl ruxiq_graph::prebuilt::FlowState
+pub fn ruxiq_graph::prebuilt::FlowState::answer(&self) -> core::option::Option<&str>
+pub fn ruxiq_graph::prebuilt::FlowState::say(impl core::convert::Into<alloc::string::String>) -> ruxiq_graph::prebuilt::FlowStateUpdate
+pub fn ruxiq_graph::prebuilt::FlowState::say_with(impl core::convert::Into<alloc::string::String>, serde_json::map::Map<alloc::string::String, serde_json::value::Value>) -> ruxiq_graph::prebuilt::FlowStateUpdate
+pub fn ruxiq_graph::prebuilt::FlowState::value(&self, &str) -> core::option::Option<&serde_json::value::Value>
+impl core::clone::Clone for ruxiq_graph::prebuilt::FlowState
+pub fn ruxiq_graph::prebuilt::FlowState::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_graph::prebuilt::FlowState
+pub fn ruxiq_graph::prebuilt::FlowState::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_graph::prebuilt::FlowState
+pub fn ruxiq_graph::prebuilt::FlowState::default() -> Self
+impl core::fmt::Debug for ruxiq_graph::prebuilt::FlowState
+pub fn ruxiq_graph::prebuilt::FlowState::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_graph::prebuilt::FlowState
+impl ruxiq_graph::GraphState for ruxiq_graph::prebuilt::FlowState
+pub type ruxiq_graph::prebuilt::FlowState::Update = ruxiq_graph::prebuilt::FlowStateUpdate
+pub fn ruxiq_graph::prebuilt::FlowState::apply(&mut self, ruxiq_graph::prebuilt::FlowStateUpdate) -> core::result::Result<(), alloc::string::String>
+pub fn ruxiq_graph::prebuilt::FlowState::exclusive(&self, &ruxiq_graph::prebuilt::FlowStateUpdate) -> alloc::vec::Vec<alloc::string::String>
+pub fn ruxiq_graph::prebuilt::FlowState::into_update(self) -> ruxiq_graph::prebuilt::FlowStateUpdate
+pub fn ruxiq_graph::prebuilt::FlowState::restore(&self, serde_json::value::Value) -> core::result::Result<Self, alloc::string::String>
+pub fn ruxiq_graph::prebuilt::FlowState::update() -> Self::Update
+impl ruxiq_graph::HasMessages for ruxiq_graph::prebuilt::FlowState
+pub fn ruxiq_graph::prebuilt::FlowState::add_messages(alloc::vec::Vec<ruxiq_models::prompt::types::Message>) -> ruxiq_graph::prebuilt::FlowStateUpdate
+pub fn ruxiq_graph::prebuilt::FlowState::messages(&self) -> &[ruxiq_models::prompt::types::Message]
+impl ruxiq_graph::IntoCommand<ruxiq_graph::prebuilt::FlowState> for ruxiq_graph::prebuilt::FlowStateUpdate
+pub fn ruxiq_graph::prebuilt::FlowStateUpdate::into_command(self) -> ruxiq_graph::Command<ruxiq_graph::prebuilt::FlowState>
+impl serde_core::ser::Serialize for ruxiq_graph::prebuilt::FlowState
+pub fn ruxiq_graph::prebuilt::FlowState::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_graph::prebuilt::FlowState
+pub fn ruxiq_graph::prebuilt::FlowState::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_graph::prebuilt::FlowState
+impl core::marker::Freeze for ruxiq_graph::prebuilt::FlowState
+impl core::marker::Move for ruxiq_graph::prebuilt::FlowState
+impl core::marker::Send for ruxiq_graph::prebuilt::FlowState
+impl core::marker::Sync for ruxiq_graph::prebuilt::FlowState
+impl core::marker::Unpin for ruxiq_graph::prebuilt::FlowState
+impl core::marker::UnsafeUnpin for ruxiq_graph::prebuilt::FlowState
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::prebuilt::FlowState
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::prebuilt::FlowState
+pub struct ruxiq_graph::prebuilt::FlowStateUpdate
+pub ruxiq_graph::prebuilt::FlowStateUpdate::messages: core::option::Option<ruxiq_graph::Change<alloc::vec::Vec<ruxiq_models::prompt::types::Message>, alloc::vec::Vec<ruxiq_models::prompt::types::Message>>>
+pub ruxiq_graph::prebuilt::FlowStateUpdate::values: core::option::Option<ruxiq_graph::Change<serde_json::map::Map<alloc::string::String, serde_json::value::Value>, serde_json::map::Map<alloc::string::String, serde_json::value::Value>>>
+impl ruxiq_graph::prebuilt::FlowStateUpdate
+pub fn ruxiq_graph::prebuilt::FlowStateUpdate::messages(self, impl core::convert::Into<alloc::vec::Vec<ruxiq_models::prompt::types::Message>>) -> Self
+pub fn ruxiq_graph::prebuilt::FlowStateUpdate::overwrite_messages(self, impl core::convert::Into<alloc::vec::Vec<ruxiq_models::prompt::types::Message>>) -> Self
+pub fn ruxiq_graph::prebuilt::FlowStateUpdate::overwrite_values(self, impl core::convert::Into<serde_json::map::Map<alloc::string::String, serde_json::value::Value>>) -> Self
+pub fn ruxiq_graph::prebuilt::FlowStateUpdate::values(self, impl core::convert::Into<serde_json::map::Map<alloc::string::String, serde_json::value::Value>>) -> Self
+impl core::clone::Clone for ruxiq_graph::prebuilt::FlowStateUpdate
+pub fn ruxiq_graph::prebuilt::FlowStateUpdate::clone(&self) -> Self
+impl core::default::Default for ruxiq_graph::prebuilt::FlowStateUpdate
+pub fn ruxiq_graph::prebuilt::FlowStateUpdate::default() -> Self
+impl core::fmt::Debug for ruxiq_graph::prebuilt::FlowStateUpdate
+pub fn ruxiq_graph::prebuilt::FlowStateUpdate::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl ruxiq_graph::IntoCommand<ruxiq_graph::prebuilt::FlowState> for ruxiq_graph::prebuilt::FlowStateUpdate
+pub fn ruxiq_graph::prebuilt::FlowStateUpdate::into_command(self) -> ruxiq_graph::Command<ruxiq_graph::prebuilt::FlowState>
+impl serde_core::ser::Serialize for ruxiq_graph::prebuilt::FlowStateUpdate
+pub fn ruxiq_graph::prebuilt::FlowStateUpdate::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_graph::prebuilt::FlowStateUpdate
+pub fn ruxiq_graph::prebuilt::FlowStateUpdate::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_graph::prebuilt::FlowStateUpdate
+impl core::marker::Freeze for ruxiq_graph::prebuilt::FlowStateUpdate
+impl core::marker::Move for ruxiq_graph::prebuilt::FlowStateUpdate
+impl core::marker::Send for ruxiq_graph::prebuilt::FlowStateUpdate
+impl core::marker::Sync for ruxiq_graph::prebuilt::FlowStateUpdate
+impl core::marker::Unpin for ruxiq_graph::prebuilt::FlowStateUpdate
+impl core::marker::UnsafeUnpin for ruxiq_graph::prebuilt::FlowStateUpdate
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::prebuilt::FlowStateUpdate
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::prebuilt::FlowStateUpdate
+pub struct ruxiq_graph::prebuilt::Loop
+impl ruxiq_graph::prebuilt::Loop
+pub fn ruxiq_graph::prebuilt::Loop::agent(self, alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>) -> Self
+pub fn ruxiq_graph::prebuilt::Loop::graph(self) -> ruxiq_graph::Result<ruxiq_graph::StateGraph<ruxiq_graph::prebuilt::FlowState>>
+pub fn ruxiq_graph::prebuilt::Loop::max_rounds(self, u64) -> Self
+pub fn ruxiq_graph::prebuilt::Loop::new(impl core::convert::Into<alloc::string::String>) -> Self
+impl core::marker::Forget for ruxiq_graph::prebuilt::Loop
+impl core::marker::Freeze for ruxiq_graph::prebuilt::Loop
+impl core::marker::Move for ruxiq_graph::prebuilt::Loop
+impl core::marker::Send for ruxiq_graph::prebuilt::Loop
+impl core::marker::Sync for ruxiq_graph::prebuilt::Loop
+impl core::marker::Unpin for ruxiq_graph::prebuilt::Loop
+impl core::marker::UnsafeUnpin for ruxiq_graph::prebuilt::Loop
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::prebuilt::Loop
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::prebuilt::Loop
+pub struct ruxiq_graph::prebuilt::Parallel
+impl ruxiq_graph::prebuilt::Parallel
+pub fn ruxiq_graph::prebuilt::Parallel::agent(self, alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>) -> Self
+pub fn ruxiq_graph::prebuilt::Parallel::graph(self) -> ruxiq_graph::Result<ruxiq_graph::StateGraph<ruxiq_graph::prebuilt::FlowState>>
+pub fn ruxiq_graph::prebuilt::Parallel::new(impl core::convert::Into<alloc::string::String>) -> Self
+impl core::marker::Forget for ruxiq_graph::prebuilt::Parallel
+impl core::marker::Freeze for ruxiq_graph::prebuilt::Parallel
+impl core::marker::Move for ruxiq_graph::prebuilt::Parallel
+impl core::marker::Send for ruxiq_graph::prebuilt::Parallel
+impl core::marker::Sync for ruxiq_graph::prebuilt::Parallel
+impl core::marker::Unpin for ruxiq_graph::prebuilt::Parallel
+impl core::marker::UnsafeUnpin for ruxiq_graph::prebuilt::Parallel
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::prebuilt::Parallel
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::prebuilt::Parallel
+pub struct ruxiq_graph::prebuilt::Sequential
+impl ruxiq_graph::prebuilt::Sequential
+pub fn ruxiq_graph::prebuilt::Sequential::agent(self, alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>) -> Self
+pub fn ruxiq_graph::prebuilt::Sequential::graph(self) -> ruxiq_graph::Result<ruxiq_graph::StateGraph<ruxiq_graph::prebuilt::FlowState>>
+pub fn ruxiq_graph::prebuilt::Sequential::new(impl core::convert::Into<alloc::string::String>) -> Self
+impl core::marker::Forget for ruxiq_graph::prebuilt::Sequential
+impl core::marker::Freeze for ruxiq_graph::prebuilt::Sequential
+impl core::marker::Move for ruxiq_graph::prebuilt::Sequential
+impl core::marker::Send for ruxiq_graph::prebuilt::Sequential
+impl core::marker::Sync for ruxiq_graph::prebuilt::Sequential
+impl core::marker::Unpin for ruxiq_graph::prebuilt::Sequential
+impl core::marker::UnsafeUnpin for ruxiq_graph::prebuilt::Sequential
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::prebuilt::Sequential
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::prebuilt::Sequential
+pub struct ruxiq_graph::prebuilt::Supervisor
+impl ruxiq_graph::prebuilt::Supervisor
+pub fn ruxiq_graph::prebuilt::Supervisor::graph(self) -> ruxiq_graph::Result<ruxiq_graph::StateGraph<ruxiq_graph::prebuilt::ChatState>>
+pub fn ruxiq_graph::prebuilt::Supervisor::new(impl core::convert::Into<alloc::string::String>, ruxiq_agent::agent::AgentBuilder) -> Self
+pub fn ruxiq_graph::prebuilt::Supervisor::worker(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>) -> Self
+impl core::marker::Forget for ruxiq_graph::prebuilt::Supervisor
+impl core::marker::Freeze for ruxiq_graph::prebuilt::Supervisor
+impl core::marker::Move for ruxiq_graph::prebuilt::Supervisor
+impl core::marker::Send for ruxiq_graph::prebuilt::Supervisor
+impl core::marker::Sync for ruxiq_graph::prebuilt::Supervisor
+impl core::marker::Unpin for ruxiq_graph::prebuilt::Supervisor
+impl core::marker::UnsafeUnpin for ruxiq_graph::prebuilt::Supervisor
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::prebuilt::Supervisor
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::prebuilt::Supervisor
+pub struct ruxiq_graph::prebuilt::Swarm
+impl ruxiq_graph::prebuilt::Swarm
+pub fn ruxiq_graph::prebuilt::Swarm::graph(self) -> ruxiq_graph::Result<ruxiq_graph::StateGraph<ruxiq_graph::prebuilt::ChatState>>
+pub fn ruxiq_graph::prebuilt::Swarm::member(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, ruxiq_agent::agent::AgentBuilder) -> Self
+pub fn ruxiq_graph::prebuilt::Swarm::new(impl core::convert::Into<alloc::string::String>) -> Self
+impl core::marker::Forget for ruxiq_graph::prebuilt::Swarm
+impl core::marker::Freeze for ruxiq_graph::prebuilt::Swarm
+impl core::marker::Move for ruxiq_graph::prebuilt::Swarm
+impl core::marker::Send for ruxiq_graph::prebuilt::Swarm
+impl core::marker::Sync for ruxiq_graph::prebuilt::Swarm
+impl core::marker::Unpin for ruxiq_graph::prebuilt::Swarm
+impl core::marker::UnsafeUnpin for ruxiq_graph::prebuilt::Swarm
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::prebuilt::Swarm
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::prebuilt::Swarm
+pub const ruxiq_graph::prebuilt::EXIT_LOOP: &str
+pub fn ruxiq_graph::prebuilt::exit_loop() -> alloc::rcs::arc::Arc<dyn ruxiq_tools::tool::Tool>
+pub fn ruxiq_graph::prebuilt::react_agent<S: ruxiq_graph::HasMessages + core::default::Default>(impl core::convert::Into<alloc::string::String>, ruxiq_graph::ModelNode<S>, ruxiq_graph::ToolsNode<S>) -> ruxiq_graph::StateGraph<S>
+pub fn ruxiq_graph::prebuilt::wants_tools<S: ruxiq_graph::HasMessages>(&S) -> bool
+pub enum ruxiq_graph::Change<U, T>
+pub ruxiq_graph::Change::Overwrite(T)
+pub ruxiq_graph::Change::Reduce(U)
+impl<'de, U: serde_core::de::DeserializeOwned, T: serde_core::de::DeserializeOwned> serde_core::de::Deserialize<'de> for ruxiq_graph::Change<U, T>
+pub fn ruxiq_graph::Change<U, T>::deserialize<D: serde_core::de::Deserializer<'de>>(D) -> core::result::Result<Self, <D as serde_core::de::Deserializer>::Error>
+impl<U: core::clone::Clone, T: core::clone::Clone> core::clone::Clone for ruxiq_graph::Change<U, T>
+pub fn ruxiq_graph::Change<U, T>::clone(&self) -> Self
+impl<U: core::cmp::PartialEq, T: core::cmp::PartialEq> core::cmp::PartialEq for ruxiq_graph::Change<U, T>
+pub fn ruxiq_graph::Change<U, T>::eq(&self, &Self) -> bool
+impl<U: core::cmp::PartialEq, T: core::cmp::PartialEq> core::marker::StructuralPartialEq for ruxiq_graph::Change<U, T>
+impl<U: core::fmt::Debug, T: core::fmt::Debug> core::fmt::Debug for ruxiq_graph::Change<U, T>
+pub fn ruxiq_graph::Change<U, T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<U: serde_core::ser::Serialize, T: serde_core::ser::Serialize> serde_core::ser::Serialize for ruxiq_graph::Change<U, T>
+pub fn ruxiq_graph::Change<U, T>::serialize<S: serde_core::ser::Serializer>(&self, S) -> core::result::Result<<S as serde_core::ser::Serializer>::Ok, <S as serde_core::ser::Serializer>::Error>
+impl<U, T> core::marker::Forget for ruxiq_graph::Change<U, T>
+impl<U, T> core::marker::Freeze for ruxiq_graph::Change<U, T> where U: core::marker::Freeze, T: core::marker::Freeze
+impl<U, T> core::marker::Move for ruxiq_graph::Change<U, T>
+impl<U, T> core::marker::Send for ruxiq_graph::Change<U, T> where T: core::marker::Send, U: core::marker::Send
+impl<U, T> core::marker::Sync for ruxiq_graph::Change<U, T> where T: core::marker::Sync, U: core::marker::Sync
+impl<U, T> core::marker::Unpin for ruxiq_graph::Change<U, T> where T: core::marker::Unpin, U: core::marker::Unpin
+impl<U, T> core::marker::UnsafeUnpin for ruxiq_graph::Change<U, T> where U: core::marker::UnsafeUnpin, T: core::marker::UnsafeUnpin
+impl<U, T> core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::Change<U, T> where U: core::panic::unwind_safe::RefUnwindSafe, T: core::panic::unwind_safe::RefUnwindSafe
+impl<U, T> core::panic::unwind_safe::UnwindSafe for ruxiq_graph::Change<U, T> where U: core::panic::unwind_safe::UnwindSafe, T: core::panic::unwind_safe::UnwindSafe
+#[non_exhaustive] pub enum ruxiq_graph::DoubleText
+pub ruxiq_graph::DoubleText::Enqueue
+pub ruxiq_graph::DoubleText::Interrupt
+pub ruxiq_graph::DoubleText::Reject
+pub ruxiq_graph::DoubleText::Rollback
+impl core::clone::Clone for ruxiq_graph::DoubleText
+pub fn ruxiq_graph::DoubleText::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_graph::DoubleText
+impl core::cmp::PartialEq for ruxiq_graph::DoubleText
+pub fn ruxiq_graph::DoubleText::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_graph::DoubleText
+pub fn ruxiq_graph::DoubleText::default() -> Self
+impl core::fmt::Debug for ruxiq_graph::DoubleText
+pub fn ruxiq_graph::DoubleText::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_graph::DoubleText
+impl core::marker::StructuralPartialEq for ruxiq_graph::DoubleText
+impl serde_core::ser::Serialize for ruxiq_graph::DoubleText
+pub fn ruxiq_graph::DoubleText::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_graph::DoubleText
+pub fn ruxiq_graph::DoubleText::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_graph::DoubleText
+impl core::marker::Freeze for ruxiq_graph::DoubleText
+impl core::marker::Move for ruxiq_graph::DoubleText
+impl core::marker::Send for ruxiq_graph::DoubleText
+impl core::marker::Sync for ruxiq_graph::DoubleText
+impl core::marker::Unpin for ruxiq_graph::DoubleText
+impl core::marker::UnsafeUnpin for ruxiq_graph::DoubleText
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::DoubleText
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::DoubleText
+#[non_exhaustive] pub enum ruxiq_graph::EventData
+pub ruxiq_graph::EventData::Agent
+pub ruxiq_graph::EventData::Agent::detail: ruxiq_agent::event::AgentEvent
+pub ruxiq_graph::EventData::Agent::node: alloc::string::String
+pub ruxiq_graph::EventData::Checkpoint
+pub ruxiq_graph::EventData::Checkpoint::id: alloc::string::String
+pub ruxiq_graph::EventData::Checkpoint::next: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_graph::EventData::Checkpoint::seq: u64
+pub ruxiq_graph::EventData::Custom
+pub ruxiq_graph::EventData::Custom::data: serde_json::value::Value
+pub ruxiq_graph::EventData::Custom::node: alloc::string::String
+pub ruxiq_graph::EventData::Interrupted
+pub ruxiq_graph::EventData::Interrupted::interrupts: alloc::vec::Vec<ruxiq_graph::Interrupt>
+pub ruxiq_graph::EventData::Message
+pub ruxiq_graph::EventData::Message::delta: alloc::string::String
+pub ruxiq_graph::EventData::Message::node: alloc::string::String
+pub ruxiq_graph::EventData::Reasoning
+pub ruxiq_graph::EventData::Reasoning::delta: alloc::string::String
+pub ruxiq_graph::EventData::Reasoning::node: alloc::string::String
+pub ruxiq_graph::EventData::TaskFinished
+pub ruxiq_graph::EventData::TaskFinished::duration_ms: u64
+pub ruxiq_graph::EventData::TaskFinished::error: core::option::Option<alloc::string::String>
+pub ruxiq_graph::EventData::TaskFinished::node: alloc::string::String
+pub ruxiq_graph::EventData::TaskFinished::task: alloc::string::String
+pub ruxiq_graph::EventData::TaskRetried
+pub ruxiq_graph::EventData::TaskRetried::attempt: u32
+pub ruxiq_graph::EventData::TaskRetried::error: alloc::string::String
+pub ruxiq_graph::EventData::TaskRetried::node: alloc::string::String
+pub ruxiq_graph::EventData::TaskStarted
+pub ruxiq_graph::EventData::TaskStarted::item: core::option::Option<serde_json::value::Value>
+pub ruxiq_graph::EventData::TaskStarted::node: alloc::string::String
+pub ruxiq_graph::EventData::TaskStarted::task: alloc::string::String
+pub ruxiq_graph::EventData::Update
+pub ruxiq_graph::EventData::Update::node: alloc::string::String
+pub ruxiq_graph::EventData::Update::update: serde_json::value::Value
+pub ruxiq_graph::EventData::Values
+pub ruxiq_graph::EventData::Values::state: serde_json::value::Value
+impl ruxiq_graph::EventData
+pub fn ruxiq_graph::EventData::name(&self) -> &'static str
+impl core::clone::Clone for ruxiq_graph::EventData
+pub fn ruxiq_graph::EventData::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_graph::EventData
+pub fn ruxiq_graph::EventData::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_graph::EventData
+pub fn ruxiq_graph::EventData::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_graph::EventData
+impl serde_core::ser::Serialize for ruxiq_graph::EventData
+pub fn ruxiq_graph::EventData::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_graph::EventData
+impl core::marker::Freeze for ruxiq_graph::EventData
+impl core::marker::Move for ruxiq_graph::EventData
+impl core::marker::Send for ruxiq_graph::EventData
+impl core::marker::Sync for ruxiq_graph::EventData
+impl core::marker::Unpin for ruxiq_graph::EventData
+impl core::marker::UnsafeUnpin for ruxiq_graph::EventData
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::EventData
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::EventData
+#[non_exhaustive] pub enum ruxiq_graph::GraphError
+pub ruxiq_graph::GraphError::BadTarget
+pub ruxiq_graph::GraphError::BadTarget::from: alloc::string::String
+pub ruxiq_graph::GraphError::BadTarget::to: alloc::string::String
+pub ruxiq_graph::GraphError::BadTarget::why: &'static str
+pub ruxiq_graph::GraphError::Busy
+pub ruxiq_graph::GraphError::Concurrent
+pub ruxiq_graph::GraphError::Conflict
+pub ruxiq_graph::GraphError::Conflict::field: alloc::string::String
+pub ruxiq_graph::GraphError::Conflict::nodes: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_graph::GraphError::Invalid(alloc::string::String)
+pub ruxiq_graph::GraphError::NoStore(&'static str)
+pub ruxiq_graph::GraphError::Node
+pub ruxiq_graph::GraphError::Node::node: alloc::string::String
+pub ruxiq_graph::GraphError::Node::source: ruxiq_graph::BoxError
+pub ruxiq_graph::GraphError::NotFound(alloc::string::String)
+pub ruxiq_graph::GraphError::RecursionLimit(usize)
+pub ruxiq_graph::GraphError::Request(alloc::string::String)
+pub ruxiq_graph::GraphError::Store(alloc::string::String)
+impl core::error::Error for ruxiq_graph::GraphError
+pub fn ruxiq_graph::GraphError::source(&self) -> core::option::Option<&(dyn core::error::Error + 'static)>
+impl core::fmt::Debug for ruxiq_graph::GraphError
+pub fn ruxiq_graph::GraphError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_graph::GraphError
+pub fn ruxiq_graph::GraphError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_graph::GraphError
+impl core::marker::Freeze for ruxiq_graph::GraphError
+impl core::marker::Move for ruxiq_graph::GraphError
+impl core::marker::Send for ruxiq_graph::GraphError
+impl core::marker::Sync for ruxiq_graph::GraphError
+impl core::marker::Unpin for ruxiq_graph::GraphError
+impl core::marker::UnsafeUnpin for ruxiq_graph::GraphError
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::GraphError
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::GraphError
+#[non_exhaustive] pub enum ruxiq_graph::GraphInput<U>
+pub ruxiq_graph::GraphInput::Continue
+pub ruxiq_graph::GraphInput::Resume(serde_json::value::Value)
+pub ruxiq_graph::GraphInput::ResumeMany(alloc::collections::btree::map::BTreeMap<alloc::string::String, serde_json::value::Value>)
+pub ruxiq_graph::GraphInput::Update(U)
+impl<U: core::clone::Clone> core::clone::Clone for ruxiq_graph::GraphInput<U>
+pub fn ruxiq_graph::GraphInput<U>::clone(&self) -> Self
+impl<U: core::cmp::PartialEq> core::cmp::PartialEq for ruxiq_graph::GraphInput<U>
+pub fn ruxiq_graph::GraphInput<U>::eq(&self, &Self) -> bool
+impl<U: core::cmp::PartialEq> core::marker::StructuralPartialEq for ruxiq_graph::GraphInput<U>
+impl<U: core::fmt::Debug> core::fmt::Debug for ruxiq_graph::GraphInput<U>
+pub fn ruxiq_graph::GraphInput<U>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<U> core::marker::Forget for ruxiq_graph::GraphInput<U>
+impl<U> core::marker::Freeze for ruxiq_graph::GraphInput<U> where U: core::marker::Freeze
+impl<U> core::marker::Move for ruxiq_graph::GraphInput<U>
+impl<U> core::marker::Send for ruxiq_graph::GraphInput<U> where U: core::marker::Send
+impl<U> core::marker::Sync for ruxiq_graph::GraphInput<U> where U: core::marker::Sync
+impl<U> core::marker::Unpin for ruxiq_graph::GraphInput<U> where U: core::marker::Unpin
+impl<U> core::marker::UnsafeUnpin for ruxiq_graph::GraphInput<U> where U: core::marker::UnsafeUnpin
+impl<U> core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::GraphInput<U> where U: core::panic::unwind_safe::RefUnwindSafe
+impl<U> core::panic::unwind_safe::UnwindSafe for ruxiq_graph::GraphInput<U> where U: core::panic::unwind_safe::UnwindSafe
+#[non_exhaustive] pub enum ruxiq_graph::GraphStatus
+pub ruxiq_graph::GraphStatus::Cancelled
+pub ruxiq_graph::GraphStatus::Completed
+pub ruxiq_graph::GraphStatus::Interrupted
+impl core::clone::Clone for ruxiq_graph::GraphStatus
+pub fn ruxiq_graph::GraphStatus::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_graph::GraphStatus
+impl core::cmp::PartialEq for ruxiq_graph::GraphStatus
+pub fn ruxiq_graph::GraphStatus::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_graph::GraphStatus
+pub fn ruxiq_graph::GraphStatus::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_graph::GraphStatus
+impl core::marker::StructuralPartialEq for ruxiq_graph::GraphStatus
+impl serde_core::ser::Serialize for ruxiq_graph::GraphStatus
+pub fn ruxiq_graph::GraphStatus::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_graph::GraphStatus
+pub fn ruxiq_graph::GraphStatus::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_graph::GraphStatus
+impl core::marker::Freeze for ruxiq_graph::GraphStatus
+impl core::marker::Move for ruxiq_graph::GraphStatus
+impl core::marker::Send for ruxiq_graph::GraphStatus
+impl core::marker::Sync for ruxiq_graph::GraphStatus
+impl core::marker::Unpin for ruxiq_graph::GraphStatus
+impl core::marker::UnsafeUnpin for ruxiq_graph::GraphStatus
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::GraphStatus
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::GraphStatus
+#[non_exhaustive] pub enum ruxiq_graph::Reducer
+pub ruxiq_graph::Reducer::Add
+pub ruxiq_graph::Reducer::Append
+pub ruxiq_graph::Reducer::Custom(alloc::rcs::arc::Arc<(dyn core::ops::function::Fn(serde_json::value::Value, serde_json::value::Value) -> core::result::Result<serde_json::value::Value, alloc::string::String> + core::marker::Send + core::marker::Sync)>)
+pub ruxiq_graph::Reducer::Merge
+pub ruxiq_graph::Reducer::Replace
+impl ruxiq_graph::Reducer
+pub fn ruxiq_graph::Reducer::custom(impl core::ops::function::Fn(serde_json::value::Value, serde_json::value::Value) -> core::result::Result<serde_json::value::Value, alloc::string::String> + core::marker::Send + core::marker::Sync + 'static) -> Self
+impl core::clone::Clone for ruxiq_graph::Reducer
+pub fn ruxiq_graph::Reducer::clone(&self) -> Self
+impl core::default::Default for ruxiq_graph::Reducer
+pub fn ruxiq_graph::Reducer::default() -> Self
+impl core::fmt::Debug for ruxiq_graph::Reducer
+pub fn ruxiq_graph::Reducer::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_graph::Reducer
+impl core::marker::Freeze for ruxiq_graph::Reducer
+impl core::marker::Move for ruxiq_graph::Reducer
+impl core::marker::Send for ruxiq_graph::Reducer
+impl core::marker::Sync for ruxiq_graph::Reducer
+impl core::marker::Unpin for ruxiq_graph::Reducer
+impl core::marker::UnsafeUnpin for ruxiq_graph::Reducer
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::Reducer
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::Reducer
+#[non_exhaustive] pub enum ruxiq_graph::Source
+pub ruxiq_graph::Source::Fork
+pub ruxiq_graph::Source::Input
+pub ruxiq_graph::Source::Resume
+pub ruxiq_graph::Source::Step
+pub ruxiq_graph::Source::Update
+impl core::clone::Clone for ruxiq_graph::Source
+pub fn ruxiq_graph::Source::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_graph::Source
+impl core::cmp::PartialEq for ruxiq_graph::Source
+pub fn ruxiq_graph::Source::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_graph::Source
+pub fn ruxiq_graph::Source::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_graph::Source
+impl core::marker::StructuralPartialEq for ruxiq_graph::Source
+impl serde_core::ser::Serialize for ruxiq_graph::Source
+pub fn ruxiq_graph::Source::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_graph::Source
+pub fn ruxiq_graph::Source::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_graph::Source
+impl core::marker::Freeze for ruxiq_graph::Source
+impl core::marker::Move for ruxiq_graph::Source
+impl core::marker::Send for ruxiq_graph::Source
+impl core::marker::Sync for ruxiq_graph::Source
+impl core::marker::Unpin for ruxiq_graph::Source
+impl core::marker::UnsafeUnpin for ruxiq_graph::Source
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::Source
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::Source
+#[non_exhaustive] pub enum ruxiq_graph::StreamMode
+pub ruxiq_graph::StreamMode::Custom
+pub ruxiq_graph::StreamMode::Debug
+pub ruxiq_graph::StreamMode::Messages
+pub ruxiq_graph::StreamMode::Updates
+pub ruxiq_graph::StreamMode::Values
+impl core::clone::Clone for ruxiq_graph::StreamMode
+pub fn ruxiq_graph::StreamMode::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_graph::StreamMode
+impl core::cmp::Ord for ruxiq_graph::StreamMode
+pub fn ruxiq_graph::StreamMode::cmp(&self, &Self) -> core::cmp::Ordering
+impl core::cmp::PartialEq for ruxiq_graph::StreamMode
+pub fn ruxiq_graph::StreamMode::eq(&self, &Self) -> bool
+impl core::cmp::PartialOrd for ruxiq_graph::StreamMode
+pub fn ruxiq_graph::StreamMode::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
+impl core::fmt::Debug for ruxiq_graph::StreamMode
+pub fn ruxiq_graph::StreamMode::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_graph::StreamMode
+pub fn ruxiq_graph::StreamMode::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for ruxiq_graph::StreamMode
+impl core::marker::StructuralPartialEq for ruxiq_graph::StreamMode
+impl core::str::traits::FromStr for ruxiq_graph::StreamMode
+pub type ruxiq_graph::StreamMode::Err = alloc::string::String
+pub fn ruxiq_graph::StreamMode::from_str(&str) -> core::result::Result<Self, alloc::string::String>
+impl serde_core::ser::Serialize for ruxiq_graph::StreamMode
+pub fn ruxiq_graph::StreamMode::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_graph::StreamMode
+pub fn ruxiq_graph::StreamMode::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_graph::StreamMode
+impl core::marker::Freeze for ruxiq_graph::StreamMode
+impl core::marker::Move for ruxiq_graph::StreamMode
+impl core::marker::Send for ruxiq_graph::StreamMode
+impl core::marker::Sync for ruxiq_graph::StreamMode
+impl core::marker::Unpin for ruxiq_graph::StreamMode
+impl core::marker::UnsafeUnpin for ruxiq_graph::StreamMode
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::StreamMode
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::StreamMode
+pub struct ruxiq_graph::AgentNode<S: ruxiq_graph::GraphState>
+impl ruxiq_graph::AgentNode<ruxiq_graph::JsonState>
+pub fn ruxiq_graph::AgentNode<ruxiq_graph::JsonState>::chat_field(alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>, impl core::convert::Into<alloc::string::String>) -> Self
+impl<S: ruxiq_graph::GraphState> ruxiq_graph::AgentNode<S>
+pub fn ruxiq_graph::AgentNode<S>::new<R: ruxiq_graph::IntoCommand<S>>(alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>, impl core::ops::function::Fn(&S, &ruxiq_graph::NodeCtx) -> ruxiq_graph::NodeResult<alloc::string::String> + core::marker::Send + core::marker::Sync + 'static, impl core::ops::function::Fn(&S, ruxiq_agent::agent::RunReport) -> ruxiq_graph::NodeResult<R> + core::marker::Send + core::marker::Sync + 'static) -> Self
+impl<S: ruxiq_graph::HasMessages> ruxiq_graph::AgentNode<S>
+pub fn ruxiq_graph::AgentNode<S>::chat(alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>) -> Self
+impl<S: ruxiq_graph::GraphState> ruxiq_graph::Node<S> for ruxiq_graph::AgentNode<S>
+pub fn ruxiq_graph::AgentNode<S>::run<'life0, 'async_trait>(&'life0 self, alloc::rcs::arc::Arc<S>, ruxiq_graph::NodeCtx) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::NodeResult<ruxiq_graph::Command<S>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl<S> core::marker::Forget for ruxiq_graph::AgentNode<S>
+impl<S> core::marker::Freeze for ruxiq_graph::AgentNode<S>
+impl<S> core::marker::Move for ruxiq_graph::AgentNode<S>
+impl<S> core::marker::Send for ruxiq_graph::AgentNode<S>
+impl<S> core::marker::Sync for ruxiq_graph::AgentNode<S>
+impl<S> core::marker::Unpin for ruxiq_graph::AgentNode<S>
+impl<S> core::marker::UnsafeUnpin for ruxiq_graph::AgentNode<S>
+impl<S> !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::AgentNode<S>
+impl<S> !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::AgentNode<S>
+#[non_exhaustive] pub struct ruxiq_graph::Checkpoint
+pub ruxiq_graph::Checkpoint::created_ms: u64
+pub ruxiq_graph::Checkpoint::id: alloc::string::String
+pub ruxiq_graph::Checkpoint::joins: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::collections::btree::set::BTreeSet<alloc::string::String>>
+pub ruxiq_graph::Checkpoint::metadata: serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub ruxiq_graph::Checkpoint::parent: core::option::Option<alloc::string::String>
+pub ruxiq_graph::Checkpoint::seq: u64
+pub ruxiq_graph::Checkpoint::source: ruxiq_graph::Source
+pub ruxiq_graph::Checkpoint::state: serde_json::value::Value
+pub ruxiq_graph::Checkpoint::step: u64
+pub ruxiq_graph::Checkpoint::tasks: alloc::vec::Vec<ruxiq_graph::Task>
+impl ruxiq_graph::Checkpoint
+pub fn ruxiq_graph::Checkpoint::interrupts(&self) -> alloc::vec::Vec<ruxiq_graph::Interrupt>
+pub fn ruxiq_graph::Checkpoint::new(u64, ruxiq_graph::Source, serde_json::value::Value) -> Self
+pub fn ruxiq_graph::Checkpoint::next(&self) -> alloc::vec::Vec<alloc::string::String>
+impl core::clone::Clone for ruxiq_graph::Checkpoint
+pub fn ruxiq_graph::Checkpoint::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_graph::Checkpoint
+pub fn ruxiq_graph::Checkpoint::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_graph::Checkpoint
+pub fn ruxiq_graph::Checkpoint::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_graph::Checkpoint
+impl serde_core::ser::Serialize for ruxiq_graph::Checkpoint
+pub fn ruxiq_graph::Checkpoint::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_graph::Checkpoint
+pub fn ruxiq_graph::Checkpoint::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_graph::Checkpoint
+impl core::marker::Freeze for ruxiq_graph::Checkpoint
+impl core::marker::Move for ruxiq_graph::Checkpoint
+impl core::marker::Send for ruxiq_graph::Checkpoint
+impl core::marker::Sync for ruxiq_graph::Checkpoint
+impl core::marker::Unpin for ruxiq_graph::Checkpoint
+impl core::marker::UnsafeUnpin for ruxiq_graph::Checkpoint
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::Checkpoint
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::Checkpoint
+#[non_exhaustive] pub struct ruxiq_graph::Command<S: ruxiq_graph::GraphState>
+pub ruxiq_graph::Command::goto: ruxiq_graph::Next
+pub ruxiq_graph::Command::update: <S as ruxiq_graph::GraphState>::Update
+impl<S: ruxiq_graph::GraphState> ruxiq_graph::Command<S>
+pub fn ruxiq_graph::Command<S>::goto(self, impl core::convert::Into<ruxiq_graph::Next>) -> Self
+pub fn ruxiq_graph::Command<S>::new() -> Self
+pub fn ruxiq_graph::Command<S>::update(<S as ruxiq_graph::GraphState>::Update) -> Self
+impl<S: core::clone::Clone + ruxiq_graph::GraphState> core::clone::Clone for ruxiq_graph::Command<S> where <S as ruxiq_graph::GraphState>::Update: core::clone::Clone
+pub fn ruxiq_graph::Command<S>::clone(&self) -> Self
+impl<S: ruxiq_graph::GraphState> core::default::Default for ruxiq_graph::Command<S>
+pub fn ruxiq_graph::Command<S>::default() -> Self
+impl<S: ruxiq_graph::GraphState> ruxiq_graph::IntoCommand<S> for ruxiq_graph::Command<S>
+pub fn ruxiq_graph::Command<S>::into_command(self) -> ruxiq_graph::Command<S>
+impl<S> core::marker::Forget for ruxiq_graph::Command<S>
+impl<S> core::marker::Freeze for ruxiq_graph::Command<S> where <S as ruxiq_graph::GraphState>::Update: core::marker::Freeze
+impl<S> core::marker::Move for ruxiq_graph::Command<S>
+impl<S> core::marker::Send for ruxiq_graph::Command<S>
+impl<S> core::marker::Sync for ruxiq_graph::Command<S>
+impl<S> core::marker::Unpin for ruxiq_graph::Command<S> where <S as ruxiq_graph::GraphState>::Update: core::marker::Unpin
+impl<S> core::marker::UnsafeUnpin for ruxiq_graph::Command<S> where <S as ruxiq_graph::GraphState>::Update: core::marker::UnsafeUnpin
+impl<S> core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::Command<S> where <S as ruxiq_graph::GraphState>::Update: core::panic::unwind_safe::RefUnwindSafe
+impl<S> core::panic::unwind_safe::UnwindSafe for ruxiq_graph::Command<S> where <S as ruxiq_graph::GraphState>::Update: core::panic::unwind_safe::UnwindSafe
+pub struct ruxiq_graph::FnNode<S, F, R>
+impl<S, F, R> ruxiq_graph::FnNode<S, F, R>
+pub fn ruxiq_graph::FnNode<S, F, R>::new<Fut>(F) -> Self where F: core::ops::function::Fn(S, ruxiq_graph::NodeCtx) -> Fut + core::marker::Send + core::marker::Sync, Fut: core::future::future::Future<Output = ruxiq_graph::NodeResult<R>> + core::marker::Send
+impl<S, F, Fut, R> ruxiq_graph::Node<S> for ruxiq_graph::FnNode<S, F, R> where S: ruxiq_graph::GraphState, F: core::ops::function::Fn(S, ruxiq_graph::NodeCtx) -> Fut + core::marker::Send + core::marker::Sync, Fut: core::future::future::Future<Output = ruxiq_graph::NodeResult<R>> + core::marker::Send, R: ruxiq_graph::IntoCommand<S> + core::marker::Send + 'static
+pub fn ruxiq_graph::FnNode<S, F, R>::run<'life0, 'async_trait>(&'life0 self, alloc::rcs::arc::Arc<S>, ruxiq_graph::NodeCtx) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::NodeResult<ruxiq_graph::Command<S>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl<S, F, R> core::marker::Forget for ruxiq_graph::FnNode<S, F, R>
+impl<S, F, R> core::marker::Freeze for ruxiq_graph::FnNode<S, F, R> where F: core::marker::Freeze
+impl<S, F, R> core::marker::Move for ruxiq_graph::FnNode<S, F, R>
+impl<S, F, R> core::marker::Send for ruxiq_graph::FnNode<S, F, R> where F: core::marker::Send
+impl<S, F, R> core::marker::Sync for ruxiq_graph::FnNode<S, F, R> where F: core::marker::Sync
+impl<S, F, R> core::marker::Unpin for ruxiq_graph::FnNode<S, F, R> where F: core::marker::Unpin
+impl<S, F, R> core::marker::UnsafeUnpin for ruxiq_graph::FnNode<S, F, R> where F: core::marker::UnsafeUnpin
+impl<S, F, R> core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::FnNode<S, F, R> where F: core::panic::unwind_safe::RefUnwindSafe
+impl<S, F, R> core::panic::unwind_safe::UnwindSafe for ruxiq_graph::FnNode<S, F, R> where F: core::panic::unwind_safe::UnwindSafe
+pub struct ruxiq_graph::Graph<S: ruxiq_graph::GraphState>(_)
+impl<S: ruxiq_graph::GraphState> ruxiq_graph::Graph<S>
+pub async fn ruxiq_graph::Graph<S>::continue_run(&self, ruxiq_graph::RunConfig) -> ruxiq_graph::Result<ruxiq_graph::GraphRun<S>>
+pub async fn ruxiq_graph::Graph<S>::delete_thread(&self, &ruxiq_graph::RunConfig) -> ruxiq_graph::Result<bool>
+pub async fn ruxiq_graph::Graph<S>::fork_thread(&self, &ruxiq_graph::RunConfig, impl core::convert::Into<alloc::string::String>) -> ruxiq_graph::Result<ruxiq_graph::Snapshot<S>>
+pub async fn ruxiq_graph::Graph<S>::history(&self, &ruxiq_graph::RunConfig, core::option::Option<u64>, usize) -> ruxiq_graph::Result<alloc::vec::Vec<ruxiq_graph::Snapshot<S>>>
+pub async fn ruxiq_graph::Graph<S>::invoke(&self, <S as ruxiq_graph::GraphState>::Update) -> ruxiq_graph::Result<ruxiq_graph::GraphRun<S>>
+pub async fn ruxiq_graph::Graph<S>::invoke_with(&self, <S as ruxiq_graph::GraphState>::Update, ruxiq_graph::RunConfig) -> ruxiq_graph::Result<ruxiq_graph::GraphRun<S>>
+pub async fn ruxiq_graph::Graph<S>::resume(&self, impl core::convert::Into<serde_json::value::Value>, ruxiq_graph::RunConfig) -> ruxiq_graph::Result<ruxiq_graph::GraphRun<S>>
+pub async fn ruxiq_graph::Graph<S>::resume_many(&self, impl core::iter::traits::collect::IntoIterator<Item = (alloc::string::String, serde_json::value::Value)>, ruxiq_graph::RunConfig) -> ruxiq_graph::Result<ruxiq_graph::GraphRun<S>>
+pub async fn ruxiq_graph::Graph<S>::run(&self, ruxiq_graph::GraphInput<<S as ruxiq_graph::GraphState>::Update>, ruxiq_graph::RunConfig) -> ruxiq_graph::Result<ruxiq_graph::GraphRun<S>>
+pub async fn ruxiq_graph::Graph<S>::state(&self, &ruxiq_graph::RunConfig) -> ruxiq_graph::Result<core::option::Option<ruxiq_graph::Snapshot<S>>>
+pub fn ruxiq_graph::Graph<S>::stream(&self, <S as ruxiq_graph::GraphState>::Update, ruxiq_graph::RunConfig) -> ruxiq_graph::GraphStream<S>
+pub fn ruxiq_graph::Graph<S>::stream_input(&self, ruxiq_graph::GraphInput<<S as ruxiq_graph::GraphState>::Update>, ruxiq_graph::RunConfig) -> ruxiq_graph::GraphStream<S>
+pub async fn ruxiq_graph::Graph<S>::threads(&self, &ruxiq_tools::spec::Principal, core::option::Option<&str>, usize) -> ruxiq_graph::Result<alloc::vec::Vec<alloc::string::String>>
+pub async fn ruxiq_graph::Graph<S>::update_state(&self, &ruxiq_graph::RunConfig, <S as ruxiq_graph::GraphState>::Update, core::option::Option<&str>) -> ruxiq_graph::Result<ruxiq_graph::Snapshot<S>>
+impl<S: ruxiq_graph::GraphState> ruxiq_graph::Graph<S>
+pub fn ruxiq_graph::Graph<S>::mermaid(&self) -> alloc::string::String
+pub fn ruxiq_graph::Graph<S>::name(&self) -> &str
+pub fn ruxiq_graph::Graph<S>::nodes(&self) -> impl core::iter::traits::iterator::Iterator<Item = &str>
+pub fn ruxiq_graph::Graph<S>::with_checkpoints(&self, alloc::rcs::arc::Arc<dyn ruxiq_graph::CheckpointStore>) -> Self
+impl<S: ruxiq_graph::GraphState> core::clone::Clone for ruxiq_graph::Graph<S>
+pub fn ruxiq_graph::Graph<S>::clone(&self) -> Self
+impl<S: ruxiq_graph::GraphState> ruxiq_graph::AnyGraph for ruxiq_graph::Graph<S>
+pub fn ruxiq_graph::Graph<S>::check_input(&self, &ruxiq_graph::GraphInput<serde_json::value::Value>) -> ruxiq_graph::Result<()>
+pub fn ruxiq_graph::Graph<S>::delete_thread<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::Graph<S>::fork_thread<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<ruxiq_graph::Snapshot<serde_json::value::Value>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_graph::Graph<S>::history<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig, core::option::Option<u64>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<alloc::vec::Vec<ruxiq_graph::Snapshot<serde_json::value::Value>>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::Graph<S>::mermaid(&self) -> alloc::string::String
+pub fn ruxiq_graph::Graph<S>::name(&self) -> &str
+pub fn ruxiq_graph::Graph<S>::node_names(&self) -> alloc::vec::Vec<alloc::string::String>
+pub fn ruxiq_graph::Graph<S>::recursion_limit(&self) -> usize
+pub fn ruxiq_graph::Graph<S>::rewind<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig, core::option::Option<u64>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::Graph<S>::state<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<core::option::Option<ruxiq_graph::Snapshot<serde_json::value::Value>>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::Graph<S>::stream_input(&self, ruxiq_graph::GraphInput<serde_json::value::Value>, ruxiq_graph::RunConfig) -> ruxiq_graph::Result<ruxiq_graph::GraphStream<serde_json::value::Value>>
+pub fn ruxiq_graph::Graph<S>::threads<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::spec::Principal, core::option::Option<&'life2 str>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_graph::Graph<S>::update_state<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig, serde_json::value::Value, core::option::Option<&'life2 str>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<ruxiq_graph::Snapshot<serde_json::value::Value>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl<S> core::marker::Forget for ruxiq_graph::Graph<S>
+impl<S> core::marker::Freeze for ruxiq_graph::Graph<S>
+impl<S> core::marker::Move for ruxiq_graph::Graph<S>
+impl<S> core::marker::Send for ruxiq_graph::Graph<S>
+impl<S> core::marker::Sync for ruxiq_graph::Graph<S>
+impl<S> core::marker::Unpin for ruxiq_graph::Graph<S>
+impl<S> core::marker::UnsafeUnpin for ruxiq_graph::Graph<S>
+impl<S> !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::Graph<S>
+impl<S> !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::Graph<S>
+#[non_exhaustive] pub struct ruxiq_graph::GraphEvent
+pub ruxiq_graph::GraphEvent::data: ruxiq_graph::EventData
+pub ruxiq_graph::GraphEvent::path: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_graph::GraphEvent::step: u64
+impl core::clone::Clone for ruxiq_graph::GraphEvent
+pub fn ruxiq_graph::GraphEvent::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_graph::GraphEvent
+pub fn ruxiq_graph::GraphEvent::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_graph::GraphEvent
+pub fn ruxiq_graph::GraphEvent::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_graph::GraphEvent
+impl serde_core::ser::Serialize for ruxiq_graph::GraphEvent
+pub fn ruxiq_graph::GraphEvent::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_graph::GraphEvent
+impl core::marker::Freeze for ruxiq_graph::GraphEvent
+impl core::marker::Move for ruxiq_graph::GraphEvent
+impl core::marker::Send for ruxiq_graph::GraphEvent
+impl core::marker::Sync for ruxiq_graph::GraphEvent
+impl core::marker::Unpin for ruxiq_graph::GraphEvent
+impl core::marker::UnsafeUnpin for ruxiq_graph::GraphEvent
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::GraphEvent
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::GraphEvent
+#[non_exhaustive] pub struct ruxiq_graph::GraphRun<S>
+pub ruxiq_graph::GraphRun::checkpoint_id: core::option::Option<alloc::string::String>
+pub ruxiq_graph::GraphRun::interrupts: alloc::vec::Vec<ruxiq_graph::Interrupt>
+pub ruxiq_graph::GraphRun::next: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_graph::GraphRun::state: S
+pub ruxiq_graph::GraphRun::status: ruxiq_graph::GraphStatus
+pub ruxiq_graph::GraphRun::steps: usize
+pub ruxiq_graph::GraphRun::thread_id: core::option::Option<alloc::string::String>
+impl<S> ruxiq_graph::GraphRun<S>
+pub fn ruxiq_graph::GraphRun<S>::is_completed(&self) -> bool
+impl<S: core::clone::Clone> core::clone::Clone for ruxiq_graph::GraphRun<S>
+pub fn ruxiq_graph::GraphRun<S>::clone(&self) -> Self
+impl<S: core::cmp::PartialEq> core::cmp::PartialEq for ruxiq_graph::GraphRun<S>
+pub fn ruxiq_graph::GraphRun<S>::eq(&self, &Self) -> bool
+impl<S: core::cmp::PartialEq> core::marker::StructuralPartialEq for ruxiq_graph::GraphRun<S>
+impl<S: core::fmt::Debug> core::fmt::Debug for ruxiq_graph::GraphRun<S>
+pub fn ruxiq_graph::GraphRun<S>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<S> serde_core::ser::Serialize for ruxiq_graph::GraphRun<S> where S: serde_core::ser::Serialize
+pub fn ruxiq_graph::GraphRun<S>::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<S> core::marker::Forget for ruxiq_graph::GraphRun<S>
+impl<S> core::marker::Freeze for ruxiq_graph::GraphRun<S> where S: core::marker::Freeze
+impl<S> core::marker::Move for ruxiq_graph::GraphRun<S>
+impl<S> core::marker::Send for ruxiq_graph::GraphRun<S> where S: core::marker::Send
+impl<S> core::marker::Sync for ruxiq_graph::GraphRun<S> where S: core::marker::Sync
+impl<S> core::marker::Unpin for ruxiq_graph::GraphRun<S> where S: core::marker::Unpin
+impl<S> core::marker::UnsafeUnpin for ruxiq_graph::GraphRun<S> where S: core::marker::UnsafeUnpin
+impl<S> core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::GraphRun<S> where S: core::panic::unwind_safe::RefUnwindSafe
+impl<S> core::panic::unwind_safe::UnwindSafe for ruxiq_graph::GraphRun<S> where S: core::panic::unwind_safe::UnwindSafe
+pub struct ruxiq_graph::GraphStream<S>
+impl<S> ruxiq_graph::GraphStream<S>
+pub async fn ruxiq_graph::GraphStream<S>::finish(self) -> ruxiq_graph::Result<ruxiq_graph::GraphRun<S>>
+impl<S> futures_core::stream::Stream for ruxiq_graph::GraphStream<S>
+pub type ruxiq_graph::GraphStream<S>::Item = ruxiq_graph::GraphEvent
+pub fn ruxiq_graph::GraphStream<S>::poll_next(core::pin::Pin<&mut Self>, &mut core::task::wake::Context<'_>) -> core::task::poll::Poll<core::option::Option<ruxiq_graph::GraphEvent>>
+impl<S> core::marker::Forget for ruxiq_graph::GraphStream<S>
+impl<S> core::marker::Freeze for ruxiq_graph::GraphStream<S>
+impl<S> core::marker::Move for ruxiq_graph::GraphStream<S>
+impl<S> core::marker::Send for ruxiq_graph::GraphStream<S> where S: core::marker::Send
+impl<S> core::marker::Sync for ruxiq_graph::GraphStream<S> where S: core::marker::Send
+impl<S> core::marker::Unpin for ruxiq_graph::GraphStream<S>
+impl<S> core::marker::UnsafeUnpin for ruxiq_graph::GraphStream<S>
+impl<S> core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::GraphStream<S>
+impl<S> core::panic::unwind_safe::UnwindSafe for ruxiq_graph::GraphStream<S>
+pub struct ruxiq_graph::InMemoryCheckpoints(_)
+impl ruxiq_graph::InMemoryCheckpoints
+pub fn ruxiq_graph::InMemoryCheckpoints::new() -> Self
+impl core::default::Default for ruxiq_graph::InMemoryCheckpoints
+pub fn ruxiq_graph::InMemoryCheckpoints::default() -> Self
+impl ruxiq_graph::CheckpointStore for ruxiq_graph::InMemoryCheckpoints
+pub fn ruxiq_graph::InMemoryCheckpoints::delete_after<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<u64>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::InMemoryCheckpoints::delete_thread<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::InMemoryCheckpoints::get<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, core::option::Option<&'life2 str>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<core::option::Option<ruxiq_graph::Checkpoint>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_graph::InMemoryCheckpoints::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, core::option::Option<u64>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<alloc::vec::Vec<ruxiq_graph::Checkpoint>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::InMemoryCheckpoints::put<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, &'life2 ruxiq_graph::Checkpoint) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_graph::InMemoryCheckpoints::threads<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, core::option::Option<&'life2 str>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_graph::InMemoryCheckpoints
+impl !core::marker::Freeze for ruxiq_graph::InMemoryCheckpoints
+impl core::marker::Move for ruxiq_graph::InMemoryCheckpoints
+impl core::marker::Send for ruxiq_graph::InMemoryCheckpoints
+impl core::marker::Sync for ruxiq_graph::InMemoryCheckpoints
+impl core::marker::Unpin for ruxiq_graph::InMemoryCheckpoints
+impl core::marker::UnsafeUnpin for ruxiq_graph::InMemoryCheckpoints
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::InMemoryCheckpoints
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::InMemoryCheckpoints
+#[non_exhaustive] pub struct ruxiq_graph::Interrupt
+pub ruxiq_graph::Interrupt::id: alloc::string::String
+pub ruxiq_graph::Interrupt::node: alloc::string::String
+pub ruxiq_graph::Interrupt::payload: serde_json::value::Value
+pub ruxiq_graph::Interrupt::rejected: core::option::Option<alloc::string::String>
+impl core::clone::Clone for ruxiq_graph::Interrupt
+pub fn ruxiq_graph::Interrupt::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_graph::Interrupt
+pub fn ruxiq_graph::Interrupt::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_graph::Interrupt
+pub fn ruxiq_graph::Interrupt::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_graph::Interrupt
+impl serde_core::ser::Serialize for ruxiq_graph::Interrupt
+pub fn ruxiq_graph::Interrupt::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_graph::Interrupt
+pub fn ruxiq_graph::Interrupt::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_graph::Interrupt
+impl core::marker::Freeze for ruxiq_graph::Interrupt
+impl core::marker::Move for ruxiq_graph::Interrupt
+impl core::marker::Send for ruxiq_graph::Interrupt
+impl core::marker::Sync for ruxiq_graph::Interrupt
+impl core::marker::Unpin for ruxiq_graph::Interrupt
+impl core::marker::UnsafeUnpin for ruxiq_graph::Interrupt
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::Interrupt
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::Interrupt
+pub struct ruxiq_graph::Interrupted
+impl core::clone::Clone for ruxiq_graph::Interrupted
+pub fn ruxiq_graph::Interrupted::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_graph::Interrupted
+impl core::cmp::PartialEq for ruxiq_graph::Interrupted
+pub fn ruxiq_graph::Interrupted::eq(&self, &Self) -> bool
+impl core::error::Error for ruxiq_graph::Interrupted
+impl core::fmt::Debug for ruxiq_graph::Interrupted
+pub fn ruxiq_graph::Interrupted::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_graph::Interrupted
+pub fn ruxiq_graph::Interrupted::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_graph::Interrupted
+impl core::marker::StructuralPartialEq for ruxiq_graph::Interrupted
+impl core::marker::Forget for ruxiq_graph::Interrupted
+impl core::marker::Freeze for ruxiq_graph::Interrupted
+impl core::marker::Move for ruxiq_graph::Interrupted
+impl core::marker::Send for ruxiq_graph::Interrupted
+impl core::marker::Sync for ruxiq_graph::Interrupted
+impl core::marker::Unpin for ruxiq_graph::Interrupted
+impl core::marker::UnsafeUnpin for ruxiq_graph::Interrupted
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::Interrupted
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::Interrupted
+pub struct ruxiq_graph::JsonState
+impl ruxiq_graph::JsonState
+pub fn ruxiq_graph::JsonState::field(self, impl core::convert::Into<alloc::string::String>, ruxiq_graph::Reducer) -> Self
+pub fn ruxiq_graph::JsonState::get(&self, &str) -> &serde_json::value::Value
+pub fn ruxiq_graph::JsonState::new() -> Self
+pub fn ruxiq_graph::JsonState::value(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<serde_json::value::Value>) -> Self
+pub fn ruxiq_graph::JsonState::values(&self) -> &serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+impl core::clone::Clone for ruxiq_graph::JsonState
+pub fn ruxiq_graph::JsonState::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_graph::JsonState
+pub fn ruxiq_graph::JsonState::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_graph::JsonState
+pub fn ruxiq_graph::JsonState::default() -> Self
+impl core::fmt::Debug for ruxiq_graph::JsonState
+pub fn ruxiq_graph::JsonState::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl ruxiq_graph::GraphState for ruxiq_graph::JsonState
+pub type ruxiq_graph::JsonState::Update = ruxiq_graph::JsonUpdate
+pub fn ruxiq_graph::JsonState::apply(&mut self, ruxiq_graph::JsonUpdate) -> core::result::Result<(), alloc::string::String>
+pub fn ruxiq_graph::JsonState::exclusive(&self, &ruxiq_graph::JsonUpdate) -> alloc::vec::Vec<alloc::string::String>
+pub fn ruxiq_graph::JsonState::into_update(self) -> ruxiq_graph::JsonUpdate
+pub fn ruxiq_graph::JsonState::restore(&self, serde_json::value::Value) -> core::result::Result<Self, alloc::string::String>
+pub fn ruxiq_graph::JsonState::update() -> Self::Update
+impl ruxiq_graph::IntoCommand<ruxiq_graph::JsonState> for ruxiq_graph::JsonUpdate
+pub fn ruxiq_graph::JsonUpdate::into_command(self) -> ruxiq_graph::Command<ruxiq_graph::JsonState>
+impl serde_core::ser::Serialize for ruxiq_graph::JsonState
+pub fn ruxiq_graph::JsonState::serialize<S: serde_core::ser::Serializer>(&self, S) -> core::result::Result<<S as serde_core::ser::Serializer>::Ok, <S as serde_core::ser::Serializer>::Error>
+impl core::marker::Forget for ruxiq_graph::JsonState
+impl core::marker::Freeze for ruxiq_graph::JsonState
+impl core::marker::Move for ruxiq_graph::JsonState
+impl core::marker::Send for ruxiq_graph::JsonState
+impl core::marker::Sync for ruxiq_graph::JsonState
+impl core::marker::Unpin for ruxiq_graph::JsonState
+impl core::marker::UnsafeUnpin for ruxiq_graph::JsonState
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::JsonState
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::JsonState
+pub struct ruxiq_graph::JsonUpdate(pub serde_json::map::Map<alloc::string::String, serde_json::value::Value>)
+impl ruxiq_graph::JsonUpdate
+pub fn ruxiq_graph::JsonUpdate::overwrite(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<serde_json::value::Value>) -> Self
+pub fn ruxiq_graph::JsonUpdate::set(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<serde_json::value::Value>) -> Self
+impl core::clone::Clone for ruxiq_graph::JsonUpdate
+pub fn ruxiq_graph::JsonUpdate::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_graph::JsonUpdate
+pub fn ruxiq_graph::JsonUpdate::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_graph::JsonUpdate
+pub fn ruxiq_graph::JsonUpdate::default() -> Self
+impl core::fmt::Debug for ruxiq_graph::JsonUpdate
+pub fn ruxiq_graph::JsonUpdate::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_graph::JsonUpdate
+impl ruxiq_graph::IntoCommand<ruxiq_graph::JsonState> for ruxiq_graph::JsonUpdate
+pub fn ruxiq_graph::JsonUpdate::into_command(self) -> ruxiq_graph::Command<ruxiq_graph::JsonState>
+impl serde_core::ser::Serialize for ruxiq_graph::JsonUpdate
+pub fn ruxiq_graph::JsonUpdate::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_graph::JsonUpdate
+pub fn ruxiq_graph::JsonUpdate::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_graph::JsonUpdate
+impl core::marker::Freeze for ruxiq_graph::JsonUpdate
+impl core::marker::Move for ruxiq_graph::JsonUpdate
+impl core::marker::Send for ruxiq_graph::JsonUpdate
+impl core::marker::Sync for ruxiq_graph::JsonUpdate
+impl core::marker::Unpin for ruxiq_graph::JsonUpdate
+impl core::marker::UnsafeUnpin for ruxiq_graph::JsonUpdate
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::JsonUpdate
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::JsonUpdate
+pub struct ruxiq_graph::ModelNode<S>
+impl<S: ruxiq_graph::HasMessages> ruxiq_graph::ModelNode<S>
+pub fn ruxiq_graph::ModelNode<S>::config(self, ruxiq_models::prompt::types::PromptConfig) -> Self
+pub fn ruxiq_graph::ModelNode<S>::hook(self, alloc::rcs::arc::Arc<dyn ruxiq_agent::hook::Hook>) -> Self
+pub fn ruxiq_graph::ModelNode<S>::new(alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>) -> Self
+pub fn ruxiq_graph::ModelNode<S>::system_prompt(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_graph::ModelNode<S>::system_prompt_with(self, impl core::ops::function::Fn(&S) -> alloc::string::String + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_graph::ModelNode<S>::tools(self, ruxiq_tools::registry::ToolRegistry) -> Self
+impl<S: ruxiq_graph::HasMessages> ruxiq_graph::Node<S> for ruxiq_graph::ModelNode<S>
+pub fn ruxiq_graph::ModelNode<S>::run<'life0, 'async_trait>(&'life0 self, alloc::rcs::arc::Arc<S>, ruxiq_graph::NodeCtx) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::NodeResult<ruxiq_graph::Command<S>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl<S> core::marker::Forget for ruxiq_graph::ModelNode<S>
+impl<S> core::marker::Freeze for ruxiq_graph::ModelNode<S>
+impl<S> core::marker::Move for ruxiq_graph::ModelNode<S>
+impl<S> core::marker::Send for ruxiq_graph::ModelNode<S>
+impl<S> core::marker::Sync for ruxiq_graph::ModelNode<S>
+impl<S> core::marker::Unpin for ruxiq_graph::ModelNode<S>
+impl<S> core::marker::UnsafeUnpin for ruxiq_graph::ModelNode<S>
+impl<S> !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::ModelNode<S>
+impl<S> !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::ModelNode<S>
+pub struct ruxiq_graph::Next(_)
+impl ruxiq_graph::Next
+pub fn ruxiq_graph::Next::all<T: core::convert::Into<alloc::string::String>>(impl core::iter::traits::collect::IntoIterator<Item = T>) -> Self
+pub fn ruxiq_graph::Next::and(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_graph::Next::and_send(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<serde_json::value::Value>) -> Self
+pub fn ruxiq_graph::Next::end() -> Self
+pub fn ruxiq_graph::Next::is_end(&self) -> bool
+pub fn ruxiq_graph::Next::send(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<serde_json::value::Value>) -> Self
+pub fn ruxiq_graph::Next::send_each<T: core::convert::Into<serde_json::value::Value>>(&str, impl core::iter::traits::collect::IntoIterator<Item = T>) -> Self
+pub fn ruxiq_graph::Next::targets(&self) -> &[ruxiq_graph::Target]
+pub fn ruxiq_graph::Next::to(impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_graph::Next
+pub fn ruxiq_graph::Next::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_graph::Next
+pub fn ruxiq_graph::Next::eq(&self, &Self) -> bool
+impl core::convert::From<&str> for ruxiq_graph::Next
+pub fn ruxiq_graph::Next::from(&str) -> Self
+impl core::convert::From<alloc::string::String> for ruxiq_graph::Next
+pub fn ruxiq_graph::Next::from(alloc::string::String) -> Self
+impl core::default::Default for ruxiq_graph::Next
+pub fn ruxiq_graph::Next::default() -> Self
+impl core::fmt::Debug for ruxiq_graph::Next
+pub fn ruxiq_graph::Next::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_graph::Next
+impl serde_core::ser::Serialize for ruxiq_graph::Next
+pub fn ruxiq_graph::Next::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_graph::Next
+pub fn ruxiq_graph::Next::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl<T: core::convert::Into<alloc::string::String>> core::convert::From<alloc::vec::Vec<T>> for ruxiq_graph::Next
+pub fn ruxiq_graph::Next::from(alloc::vec::Vec<T>) -> Self
+impl core::marker::Forget for ruxiq_graph::Next
+impl core::marker::Freeze for ruxiq_graph::Next
+impl core::marker::Move for ruxiq_graph::Next
+impl core::marker::Send for ruxiq_graph::Next
+impl core::marker::Sync for ruxiq_graph::Next
+impl core::marker::Unpin for ruxiq_graph::Next
+impl core::marker::UnsafeUnpin for ruxiq_graph::Next
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::Next
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::Next
+pub struct ruxiq_graph::NodeCtx(_)
+impl ruxiq_graph::NodeCtx
+pub fn ruxiq_graph::NodeCtx::cancel_token(&self) -> &ruxiq_tools::cancel::CancelToken
+pub fn ruxiq_graph::NodeCtx::emit(&self, impl core::convert::Into<serde_json::value::Value>)
+pub fn ruxiq_graph::NodeCtx::emit_text(&self, impl core::convert::Into<alloc::string::String>)
+pub fn ruxiq_graph::NodeCtx::extension<T: core::marker::Send + core::marker::Sync + 'static>(&self) -> core::option::Option<&T>
+pub fn ruxiq_graph::NodeCtx::extensions(&self) -> &ruxiq_tools::spec::Extensions
+pub fn ruxiq_graph::NodeCtx::interrupt<T: serde_core::de::DeserializeOwned>(&self, impl core::convert::Into<serde_json::value::Value>) -> core::result::Result<T, ruxiq_graph::Interrupted>
+pub fn ruxiq_graph::NodeCtx::interrupt_keyed<T: serde_core::de::DeserializeOwned>(&self, &str, impl core::convert::Into<serde_json::value::Value>) -> core::result::Result<T, ruxiq_graph::Interrupted>
+pub fn ruxiq_graph::NodeCtx::item<T: serde_core::de::DeserializeOwned>(&self) -> ruxiq_graph::NodeResult<T>
+pub fn ruxiq_graph::NodeCtx::memory(&self) -> core::option::Option<&alloc::rcs::arc::Arc<ruxiq_memory::manager::MemoryManager>>
+pub fn ruxiq_graph::NodeCtx::memory_caller(&self) -> ruxiq_memory::access::Caller
+pub fn ruxiq_graph::NodeCtx::metadata(&self) -> &serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub fn ruxiq_graph::NodeCtx::node(&self) -> &str
+pub async fn ruxiq_graph::NodeCtx::once<T, Fut>(&self, &str, Fut) -> ruxiq_graph::NodeResult<T> where T: serde_core::ser::Serialize + serde_core::de::DeserializeOwned, Fut: core::future::future::Future<Output = ruxiq_graph::NodeResult<T>>
+pub fn ruxiq_graph::NodeCtx::principal(&self) -> core::option::Option<&ruxiq_tools::spec::Principal>
+pub async fn ruxiq_graph::NodeCtx::save(&self, &str, &impl serde_core::ser::Serialize) -> ruxiq_graph::Result<()>
+pub fn ruxiq_graph::NodeCtx::saved<T: serde_core::de::DeserializeOwned>(&self, &str) -> ruxiq_graph::Result<core::option::Option<T>>
+pub fn ruxiq_graph::NodeCtx::step(&self) -> u64
+pub fn ruxiq_graph::NodeCtx::task_id(&self) -> &str
+pub fn ruxiq_graph::NodeCtx::thread_id(&self) -> core::option::Option<&str>
+impl core::clone::Clone for ruxiq_graph::NodeCtx
+pub fn ruxiq_graph::NodeCtx::clone(&self) -> Self
+impl core::marker::Forget for ruxiq_graph::NodeCtx
+impl core::marker::Freeze for ruxiq_graph::NodeCtx
+impl core::marker::Move for ruxiq_graph::NodeCtx
+impl core::marker::Send for ruxiq_graph::NodeCtx
+impl core::marker::Sync for ruxiq_graph::NodeCtx
+impl core::marker::Unpin for ruxiq_graph::NodeCtx
+impl core::marker::UnsafeUnpin for ruxiq_graph::NodeCtx
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::NodeCtx
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::NodeCtx
+#[non_exhaustive] pub struct ruxiq_graph::NodeOptions
+pub ruxiq_graph::NodeOptions::leads_to: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_graph::NodeOptions::retry: ruxiq_tools::spec::RetryPolicy
+pub ruxiq_graph::NodeOptions::timeout: core::option::Option<core::time::Duration>
+impl ruxiq_graph::NodeOptions
+pub fn ruxiq_graph::NodeOptions::leads_to<T: core::convert::Into<alloc::string::String>>(self, impl core::iter::traits::collect::IntoIterator<Item = T>) -> Self
+pub fn ruxiq_graph::NodeOptions::new() -> Self
+pub fn ruxiq_graph::NodeOptions::retry(self, ruxiq_tools::spec::RetryPolicy) -> Self
+pub fn ruxiq_graph::NodeOptions::retry_if(self, impl core::ops::function::Fn(&ruxiq_graph::BoxError) -> bool + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_graph::NodeOptions::timeout(self, core::time::Duration) -> Self
+impl core::clone::Clone for ruxiq_graph::NodeOptions
+pub fn ruxiq_graph::NodeOptions::clone(&self) -> Self
+impl core::default::Default for ruxiq_graph::NodeOptions
+pub fn ruxiq_graph::NodeOptions::default() -> Self
+impl core::marker::Forget for ruxiq_graph::NodeOptions
+impl core::marker::Freeze for ruxiq_graph::NodeOptions
+impl core::marker::Move for ruxiq_graph::NodeOptions
+impl core::marker::Send for ruxiq_graph::NodeOptions
+impl core::marker::Sync for ruxiq_graph::NodeOptions
+impl core::marker::Unpin for ruxiq_graph::NodeOptions
+impl core::marker::UnsafeUnpin for ruxiq_graph::NodeOptions
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::NodeOptions
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::NodeOptions
+#[non_exhaustive] pub struct ruxiq_graph::RunConfig
+pub ruxiq_graph::RunConfig::cancel: ruxiq_tools::cancel::CancelToken
+pub ruxiq_graph::RunConfig::checkpoint: core::option::Option<alloc::string::String>
+pub ruxiq_graph::RunConfig::extensions: ruxiq_tools::spec::Extensions
+pub ruxiq_graph::RunConfig::interrupt_after: alloc::collections::btree::set::BTreeSet<alloc::string::String>
+pub ruxiq_graph::RunConfig::interrupt_before: alloc::collections::btree::set::BTreeSet<alloc::string::String>
+pub ruxiq_graph::RunConfig::metadata: serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub ruxiq_graph::RunConfig::modes: alloc::collections::btree::set::BTreeSet<ruxiq_graph::StreamMode>
+pub ruxiq_graph::RunConfig::principal: core::option::Option<ruxiq_tools::spec::Principal>
+pub ruxiq_graph::RunConfig::recursion_limit: core::option::Option<usize>
+pub ruxiq_graph::RunConfig::thread: core::option::Option<alloc::string::String>
+impl ruxiq_graph::RunConfig
+pub fn ruxiq_graph::RunConfig::cancel(self, ruxiq_tools::cancel::CancelToken) -> Self
+pub fn ruxiq_graph::RunConfig::checkpoint(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_graph::RunConfig::extension<T: core::marker::Send + core::marker::Sync + 'static>(self, T) -> Self
+pub fn ruxiq_graph::RunConfig::interrupt_after<T: core::convert::Into<alloc::string::String>>(self, impl core::iter::traits::collect::IntoIterator<Item = T>) -> Self
+pub fn ruxiq_graph::RunConfig::interrupt_before<T: core::convert::Into<alloc::string::String>>(self, impl core::iter::traits::collect::IntoIterator<Item = T>) -> Self
+pub fn ruxiq_graph::RunConfig::metadata(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<serde_json::value::Value>) -> Self
+pub fn ruxiq_graph::RunConfig::modes(self, impl core::iter::traits::collect::IntoIterator<Item = ruxiq_graph::StreamMode>) -> Self
+pub fn ruxiq_graph::RunConfig::new() -> Self
+pub fn ruxiq_graph::RunConfig::principal(self, ruxiq_tools::spec::Principal) -> Self
+pub fn ruxiq_graph::RunConfig::recursion_limit(self, usize) -> Self
+pub fn ruxiq_graph::RunConfig::thread(impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_graph::RunConfig
+pub fn ruxiq_graph::RunConfig::clone(&self) -> Self
+impl core::default::Default for ruxiq_graph::RunConfig
+pub fn ruxiq_graph::RunConfig::default() -> Self
+impl core::marker::Forget for ruxiq_graph::RunConfig
+impl core::marker::Freeze for ruxiq_graph::RunConfig
+impl core::marker::Move for ruxiq_graph::RunConfig
+impl core::marker::Send for ruxiq_graph::RunConfig
+impl core::marker::Sync for ruxiq_graph::RunConfig
+impl core::marker::Unpin for ruxiq_graph::RunConfig
+impl core::marker::UnsafeUnpin for ruxiq_graph::RunConfig
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::RunConfig
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::RunConfig
+#[non_exhaustive] pub struct ruxiq_graph::Snapshot<S>
+pub ruxiq_graph::Snapshot::checkpoint_id: alloc::string::String
+pub ruxiq_graph::Snapshot::created_ms: u64
+pub ruxiq_graph::Snapshot::errors: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>
+pub ruxiq_graph::Snapshot::interrupts: alloc::vec::Vec<ruxiq_graph::Interrupt>
+pub ruxiq_graph::Snapshot::metadata: serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub ruxiq_graph::Snapshot::next: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_graph::Snapshot::parent_id: core::option::Option<alloc::string::String>
+pub ruxiq_graph::Snapshot::seq: u64
+pub ruxiq_graph::Snapshot::source: ruxiq_graph::Source
+pub ruxiq_graph::Snapshot::state: S
+pub ruxiq_graph::Snapshot::step: u64
+impl<S: core::clone::Clone> core::clone::Clone for ruxiq_graph::Snapshot<S>
+pub fn ruxiq_graph::Snapshot<S>::clone(&self) -> Self
+impl<S: core::cmp::PartialEq> core::cmp::PartialEq for ruxiq_graph::Snapshot<S>
+pub fn ruxiq_graph::Snapshot<S>::eq(&self, &Self) -> bool
+impl<S: core::cmp::PartialEq> core::marker::StructuralPartialEq for ruxiq_graph::Snapshot<S>
+impl<S: core::fmt::Debug> core::fmt::Debug for ruxiq_graph::Snapshot<S>
+pub fn ruxiq_graph::Snapshot<S>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<S> serde_core::ser::Serialize for ruxiq_graph::Snapshot<S> where S: serde_core::ser::Serialize
+pub fn ruxiq_graph::Snapshot<S>::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<S> core::marker::Forget for ruxiq_graph::Snapshot<S>
+impl<S> core::marker::Freeze for ruxiq_graph::Snapshot<S> where S: core::marker::Freeze
+impl<S> core::marker::Move for ruxiq_graph::Snapshot<S>
+impl<S> core::marker::Send for ruxiq_graph::Snapshot<S> where S: core::marker::Send
+impl<S> core::marker::Sync for ruxiq_graph::Snapshot<S> where S: core::marker::Sync
+impl<S> core::marker::Unpin for ruxiq_graph::Snapshot<S> where S: core::marker::Unpin
+impl<S> core::marker::UnsafeUnpin for ruxiq_graph::Snapshot<S> where S: core::marker::UnsafeUnpin
+impl<S> core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::Snapshot<S> where S: core::panic::unwind_safe::RefUnwindSafe
+impl<S> core::panic::unwind_safe::UnwindSafe for ruxiq_graph::Snapshot<S> where S: core::panic::unwind_safe::UnwindSafe
+pub struct ruxiq_graph::SqliteCheckpoints
+impl ruxiq_graph::SqliteCheckpoints
+pub fn ruxiq_graph::SqliteCheckpoints::in_memory() -> ruxiq_graph::Result<Self>
+pub fn ruxiq_graph::SqliteCheckpoints::open(impl core::convert::AsRef<std::path::Path>) -> ruxiq_graph::Result<Self>
+impl core::clone::Clone for ruxiq_graph::SqliteCheckpoints
+pub fn ruxiq_graph::SqliteCheckpoints::clone(&self) -> Self
+impl ruxiq_graph::CheckpointStore for ruxiq_graph::SqliteCheckpoints
+pub fn ruxiq_graph::SqliteCheckpoints::delete_after<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<u64>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::SqliteCheckpoints::delete_thread<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::SqliteCheckpoints::get<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, core::option::Option<&'life2 str>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<core::option::Option<ruxiq_graph::Checkpoint>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_graph::SqliteCheckpoints::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, core::option::Option<u64>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<alloc::vec::Vec<ruxiq_graph::Checkpoint>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::SqliteCheckpoints::put<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, &'life2 ruxiq_graph::Checkpoint) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_graph::SqliteCheckpoints::threads<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, core::option::Option<&'life2 str>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_graph::SqliteCheckpoints
+impl core::marker::Freeze for ruxiq_graph::SqliteCheckpoints
+impl core::marker::Move for ruxiq_graph::SqliteCheckpoints
+impl core::marker::Send for ruxiq_graph::SqliteCheckpoints
+impl core::marker::Sync for ruxiq_graph::SqliteCheckpoints
+impl core::marker::Unpin for ruxiq_graph::SqliteCheckpoints
+impl core::marker::UnsafeUnpin for ruxiq_graph::SqliteCheckpoints
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::SqliteCheckpoints
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::SqliteCheckpoints
+pub struct ruxiq_graph::StateGraph<S: ruxiq_graph::GraphState>
+impl<S: ruxiq_graph::GraphState + core::default::Default> ruxiq_graph::StateGraph<S>
+pub fn ruxiq_graph::StateGraph<S>::new(impl core::convert::Into<alloc::string::String>) -> Self
+impl<S: ruxiq_graph::GraphState> ruxiq_graph::StateGraph<S>
+pub fn ruxiq_graph::StateGraph<S>::add_node(self, impl core::convert::Into<alloc::string::String>, impl ruxiq_graph::Node<S> + 'static) -> Self
+pub fn ruxiq_graph::StateGraph<S>::checkpoints(self, alloc::rcs::arc::Arc<dyn ruxiq_graph::CheckpointStore>) -> Self
+pub fn ruxiq_graph::StateGraph<S>::client_fields<T: core::convert::Into<alloc::string::String>>(self, impl core::iter::traits::collect::IntoIterator<Item = T>) -> Self
+pub fn ruxiq_graph::StateGraph<S>::compile(self) -> ruxiq_graph::Result<ruxiq_graph::Graph<S>>
+pub fn ruxiq_graph::StateGraph<S>::edge(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_graph::StateGraph<S>::interrupt_after<T: core::convert::Into<alloc::string::String>>(self, impl core::iter::traits::collect::IntoIterator<Item = T>) -> Self
+pub fn ruxiq_graph::StateGraph<S>::interrupt_before<T: core::convert::Into<alloc::string::String>>(self, impl core::iter::traits::collect::IntoIterator<Item = T>) -> Self
+pub fn ruxiq_graph::StateGraph<S>::join<T: core::convert::Into<alloc::string::String>>(self, impl core::iter::traits::collect::IntoIterator<Item = T>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_graph::StateGraph<S>::max_concurrency(self, usize) -> Self
+pub fn ruxiq_graph::StateGraph<S>::memory(self, alloc::rcs::arc::Arc<ruxiq_memory::manager::MemoryManager>) -> Self
+pub fn ruxiq_graph::StateGraph<S>::node<F, Fut, R>(self, impl core::convert::Into<alloc::string::String>, F) -> Self where F: core::ops::function::Fn(S, ruxiq_graph::NodeCtx) -> Fut + core::marker::Send + core::marker::Sync + 'static, Fut: core::future::future::Future<Output = ruxiq_graph::NodeResult<R>> + core::marker::Send + 'static, R: ruxiq_graph::IntoCommand<S> + core::marker::Send + 'static
+pub fn ruxiq_graph::StateGraph<S>::options(self, &str, ruxiq_graph::NodeOptions) -> Self
+pub fn ruxiq_graph::StateGraph<S>::recursion_limit(self, usize) -> Self
+pub fn ruxiq_graph::StateGraph<S>::route<F, N>(self, impl core::convert::Into<alloc::string::String>, F) -> Self where F: core::ops::function::Fn(&S) -> N + core::marker::Send + core::marker::Sync + 'static, N: core::convert::Into<ruxiq_graph::Next>
+pub fn ruxiq_graph::StateGraph<S>::route_to<F, N, T>(self, impl core::convert::Into<alloc::string::String>, impl core::iter::traits::collect::IntoIterator<Item = T>, F) -> Self where F: core::ops::function::Fn(&S) -> N + core::marker::Send + core::marker::Sync + 'static, N: core::convert::Into<ruxiq_graph::Next>, T: core::convert::Into<alloc::string::String>
+pub fn ruxiq_graph::StateGraph<S>::starting_with(impl core::convert::Into<alloc::string::String>, S) -> Self
+impl<S> core::marker::Forget for ruxiq_graph::StateGraph<S>
+impl<S> core::marker::Freeze for ruxiq_graph::StateGraph<S> where S: core::marker::Freeze
+impl<S> core::marker::Move for ruxiq_graph::StateGraph<S>
+impl<S> core::marker::Send for ruxiq_graph::StateGraph<S>
+impl<S> core::marker::Sync for ruxiq_graph::StateGraph<S>
+impl<S> core::marker::Unpin for ruxiq_graph::StateGraph<S> where S: core::marker::Unpin
+impl<S> core::marker::UnsafeUnpin for ruxiq_graph::StateGraph<S> where S: core::marker::UnsafeUnpin
+impl<S> !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::StateGraph<S>
+impl<S> !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::StateGraph<S>
+pub struct ruxiq_graph::Subgraph<S: ruxiq_graph::GraphState, C: ruxiq_graph::GraphState>
+impl<S: ruxiq_graph::GraphState, C: ruxiq_graph::GraphState> ruxiq_graph::Subgraph<S, C>
+pub fn ruxiq_graph::Subgraph<S, C>::new<R: ruxiq_graph::IntoCommand<S>>(ruxiq_graph::Graph<C>, impl core::ops::function::Fn(&S, &ruxiq_graph::NodeCtx) -> ruxiq_graph::NodeResult<<C as ruxiq_graph::GraphState>::Update> + core::marker::Send + core::marker::Sync + 'static, impl core::ops::function::Fn(&S, C) -> ruxiq_graph::NodeResult<R> + core::marker::Send + core::marker::Sync + 'static) -> Self
+impl<S: ruxiq_graph::GraphState> ruxiq_graph::Subgraph<S, S>
+pub fn ruxiq_graph::Subgraph<S, S>::shared(ruxiq_graph::Graph<S>) -> Self
+impl<S: ruxiq_graph::GraphState, C: ruxiq_graph::GraphState> ruxiq_graph::Node<S> for ruxiq_graph::Subgraph<S, C>
+pub fn ruxiq_graph::Subgraph<S, C>::run<'life0, 'async_trait>(&'life0 self, alloc::rcs::arc::Arc<S>, ruxiq_graph::NodeCtx) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::NodeResult<ruxiq_graph::Command<S>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl<S, C> core::marker::Forget for ruxiq_graph::Subgraph<S, C>
+impl<S, C> core::marker::Freeze for ruxiq_graph::Subgraph<S, C>
+impl<S, C> core::marker::Move for ruxiq_graph::Subgraph<S, C>
+impl<S, C> core::marker::Send for ruxiq_graph::Subgraph<S, C>
+impl<S, C> core::marker::Sync for ruxiq_graph::Subgraph<S, C>
+impl<S, C> core::marker::Unpin for ruxiq_graph::Subgraph<S, C>
+impl<S, C> core::marker::UnsafeUnpin for ruxiq_graph::Subgraph<S, C>
+impl<S, C> !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::Subgraph<S, C>
+impl<S, C> !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::Subgraph<S, C>
+#[non_exhaustive] pub struct ruxiq_graph::Target
+pub ruxiq_graph::Target::item: core::option::Option<serde_json::value::Value>
+pub ruxiq_graph::Target::node: alloc::string::String
+impl core::clone::Clone for ruxiq_graph::Target
+pub fn ruxiq_graph::Target::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_graph::Target
+pub fn ruxiq_graph::Target::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_graph::Target
+pub fn ruxiq_graph::Target::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_graph::Target
+impl serde_core::ser::Serialize for ruxiq_graph::Target
+pub fn ruxiq_graph::Target::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_graph::Target
+pub fn ruxiq_graph::Target::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_graph::Target
+impl core::marker::Freeze for ruxiq_graph::Target
+impl core::marker::Move for ruxiq_graph::Target
+impl core::marker::Send for ruxiq_graph::Target
+impl core::marker::Sync for ruxiq_graph::Target
+impl core::marker::Unpin for ruxiq_graph::Target
+impl core::marker::UnsafeUnpin for ruxiq_graph::Target
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::Target
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::Target
+#[non_exhaustive] pub struct ruxiq_graph::Task
+pub ruxiq_graph::Task::answers: alloc::collections::btree::map::BTreeMap<alloc::string::String, serde_json::value::Value>
+pub ruxiq_graph::Task::error: core::option::Option<alloc::string::String>
+pub ruxiq_graph::Task::id: alloc::string::String
+pub ruxiq_graph::Task::interrupts: alloc::vec::Vec<ruxiq_graph::Interrupt>
+pub ruxiq_graph::Task::item: core::option::Option<serde_json::value::Value>
+pub ruxiq_graph::Task::node: alloc::string::String
+pub ruxiq_graph::Task::result: core::option::Option<ruxiq_graph::TaskResult>
+pub ruxiq_graph::Task::saved: serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+impl core::clone::Clone for ruxiq_graph::Task
+pub fn ruxiq_graph::Task::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_graph::Task
+pub fn ruxiq_graph::Task::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_graph::Task
+pub fn ruxiq_graph::Task::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_graph::Task
+impl serde_core::ser::Serialize for ruxiq_graph::Task
+pub fn ruxiq_graph::Task::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_graph::Task
+pub fn ruxiq_graph::Task::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_graph::Task
+impl core::marker::Freeze for ruxiq_graph::Task
+impl core::marker::Move for ruxiq_graph::Task
+impl core::marker::Send for ruxiq_graph::Task
+impl core::marker::Sync for ruxiq_graph::Task
+impl core::marker::Unpin for ruxiq_graph::Task
+impl core::marker::UnsafeUnpin for ruxiq_graph::Task
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::Task
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::Task
+#[non_exhaustive] pub struct ruxiq_graph::TaskResult
+pub ruxiq_graph::TaskResult::goto: ruxiq_graph::Next
+pub ruxiq_graph::TaskResult::update: serde_json::value::Value
+impl core::clone::Clone for ruxiq_graph::TaskResult
+pub fn ruxiq_graph::TaskResult::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_graph::TaskResult
+pub fn ruxiq_graph::TaskResult::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_graph::TaskResult
+pub fn ruxiq_graph::TaskResult::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_graph::TaskResult
+impl serde_core::ser::Serialize for ruxiq_graph::TaskResult
+pub fn ruxiq_graph::TaskResult::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_graph::TaskResult
+pub fn ruxiq_graph::TaskResult::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_graph::TaskResult
+impl core::marker::Freeze for ruxiq_graph::TaskResult
+impl core::marker::Move for ruxiq_graph::TaskResult
+impl core::marker::Send for ruxiq_graph::TaskResult
+impl core::marker::Sync for ruxiq_graph::TaskResult
+impl core::marker::Unpin for ruxiq_graph::TaskResult
+impl core::marker::UnsafeUnpin for ruxiq_graph::TaskResult
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::TaskResult
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::TaskResult
+#[non_exhaustive] pub struct ruxiq_graph::ThreadKey
+pub ruxiq_graph::ThreadKey::graph: alloc::string::String
+pub ruxiq_graph::ThreadKey::subject: core::option::Option<alloc::string::String>
+pub ruxiq_graph::ThreadKey::tenant: core::option::Option<alloc::string::String>
+pub ruxiq_graph::ThreadKey::thread: alloc::string::String
+impl ruxiq_graph::ThreadKey
+pub fn ruxiq_graph::ThreadKey::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_graph::ThreadKey::owned_by(self, &ruxiq_tools::spec::Principal) -> Self
+pub fn ruxiq_graph::ThreadKey::scope(&self) -> alloc::string::String
+impl core::clone::Clone for ruxiq_graph::ThreadKey
+pub fn ruxiq_graph::ThreadKey::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_graph::ThreadKey
+impl core::cmp::Ord for ruxiq_graph::ThreadKey
+pub fn ruxiq_graph::ThreadKey::cmp(&self, &Self) -> core::cmp::Ordering
+impl core::cmp::PartialEq for ruxiq_graph::ThreadKey
+pub fn ruxiq_graph::ThreadKey::eq(&self, &Self) -> bool
+impl core::cmp::PartialOrd for ruxiq_graph::ThreadKey
+pub fn ruxiq_graph::ThreadKey::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
+impl core::fmt::Debug for ruxiq_graph::ThreadKey
+pub fn ruxiq_graph::ThreadKey::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_graph::ThreadKey
+pub fn ruxiq_graph::ThreadKey::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_graph::ThreadKey
+impl serde_core::ser::Serialize for ruxiq_graph::ThreadKey
+pub fn ruxiq_graph::ThreadKey::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_graph::ThreadKey
+pub fn ruxiq_graph::ThreadKey::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_graph::ThreadKey
+impl core::marker::Freeze for ruxiq_graph::ThreadKey
+impl core::marker::Move for ruxiq_graph::ThreadKey
+impl core::marker::Send for ruxiq_graph::ThreadKey
+impl core::marker::Sync for ruxiq_graph::ThreadKey
+impl core::marker::Unpin for ruxiq_graph::ThreadKey
+impl core::marker::UnsafeUnpin for ruxiq_graph::ThreadKey
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::ThreadKey
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_graph::ThreadKey
+pub struct ruxiq_graph::Threads
+impl ruxiq_graph::Threads
+pub fn ruxiq_graph::Threads::add(&mut self, alloc::rcs::arc::Arc<dyn ruxiq_graph::AnyGraph>)
+pub fn ruxiq_graph::Threads::cancel(&self, &str, &ruxiq_graph::RunConfig) -> ruxiq_graph::Result<bool>
+pub async fn ruxiq_graph::Threads::delete_thread(&self, &str, &ruxiq_graph::RunConfig) -> ruxiq_graph::Result<bool>
+pub fn ruxiq_graph::Threads::get(&self, &str) -> core::option::Option<&alloc::rcs::arc::Arc<dyn ruxiq_graph::AnyGraph>>
+pub fn ruxiq_graph::Threads::graph(self, impl ruxiq_graph::AnyGraph + 'static) -> Self
+pub fn ruxiq_graph::Threads::names(&self) -> impl core::iter::traits::iterator::Iterator<Item = &str>
+pub fn ruxiq_graph::Threads::new() -> Self
+pub fn ruxiq_graph::Threads::new_thread_id() -> alloc::string::String
+pub async fn ruxiq_graph::Threads::run(&self, &str, ruxiq_graph::GraphInput<serde_json::value::Value>, ruxiq_graph::RunConfig, ruxiq_graph::DoubleText) -> ruxiq_graph::Result<ruxiq_graph::GraphRun<serde_json::value::Value>>
+pub async fn ruxiq_graph::Threads::stream(&self, &str, ruxiq_graph::GraphInput<serde_json::value::Value>, ruxiq_graph::RunConfig, ruxiq_graph::DoubleText) -> ruxiq_graph::Result<ruxiq_graph::GraphStream<serde_json::value::Value>>
+pub async fn ruxiq_graph::Threads::update_state(&self, &str, &ruxiq_graph::RunConfig, serde_json::value::Value, core::option::Option<&str>) -> ruxiq_graph::Result<ruxiq_graph::Snapshot<serde_json::value::Value>>
+impl core::clone::Clone for ruxiq_graph::Threads
+pub fn ruxiq_graph::Threads::clone(&self) -> Self
+impl core::default::Default for ruxiq_graph::Threads
+pub fn ruxiq_graph::Threads::default() -> Self
+impl core::marker::Forget for ruxiq_graph::Threads
+impl core::marker::Freeze for ruxiq_graph::Threads
+impl core::marker::Move for ruxiq_graph::Threads
+impl core::marker::Send for ruxiq_graph::Threads
+impl core::marker::Sync for ruxiq_graph::Threads
+impl core::marker::Unpin for ruxiq_graph::Threads
+impl core::marker::UnsafeUnpin for ruxiq_graph::Threads
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::Threads
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::Threads
+pub struct ruxiq_graph::ToolNode<S: ruxiq_graph::GraphState>
+impl<S: ruxiq_graph::GraphState> ruxiq_graph::ToolNode<S>
+pub fn ruxiq_graph::ToolNode<S>::new<R: ruxiq_graph::IntoCommand<S>>(ruxiq_tools::registry::ToolRegistry, impl core::convert::Into<alloc::string::String>, impl core::ops::function::Fn(&S, &ruxiq_graph::NodeCtx) -> ruxiq_graph::NodeResult<serde_json::value::Value> + core::marker::Send + core::marker::Sync + 'static, impl core::ops::function::Fn(&S, serde_json::value::Value) -> ruxiq_graph::NodeResult<R> + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_graph::ToolNode<S>::principal(self, ruxiq_tools::spec::Principal) -> Self
+impl<S: ruxiq_graph::GraphState> ruxiq_graph::Node<S> for ruxiq_graph::ToolNode<S>
+pub fn ruxiq_graph::ToolNode<S>::run<'life0, 'async_trait>(&'life0 self, alloc::rcs::arc::Arc<S>, ruxiq_graph::NodeCtx) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::NodeResult<ruxiq_graph::Command<S>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl<S> core::marker::Forget for ruxiq_graph::ToolNode<S>
+impl<S> core::marker::Freeze for ruxiq_graph::ToolNode<S>
+impl<S> core::marker::Move for ruxiq_graph::ToolNode<S>
+impl<S> core::marker::Send for ruxiq_graph::ToolNode<S>
+impl<S> core::marker::Sync for ruxiq_graph::ToolNode<S>
+impl<S> core::marker::Unpin for ruxiq_graph::ToolNode<S>
+impl<S> core::marker::UnsafeUnpin for ruxiq_graph::ToolNode<S>
+impl<S> !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::ToolNode<S>
+impl<S> !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::ToolNode<S>
+pub struct ruxiq_graph::ToolsNode<S>
+impl<S: ruxiq_graph::HasMessages> ruxiq_graph::ToolsNode<S>
+pub fn ruxiq_graph::ToolsNode<S>::approval_policy(self, ruxiq_agent::approval::ApprovalPolicy) -> Self
+pub fn ruxiq_graph::ToolsNode<S>::hook(self, alloc::rcs::arc::Arc<dyn ruxiq_agent::hook::Hook>) -> Self
+pub fn ruxiq_graph::ToolsNode<S>::new(ruxiq_tools::registry::ToolRegistry) -> Self
+pub fn ruxiq_graph::ToolsNode<S>::principal(self, ruxiq_tools::spec::Principal) -> Self
+pub fn ruxiq_graph::ToolsNode<S>::registry(&self) -> &ruxiq_tools::registry::ToolRegistry
+impl<S: ruxiq_graph::HasMessages> ruxiq_graph::Node<S> for ruxiq_graph::ToolsNode<S>
+pub fn ruxiq_graph::ToolsNode<S>::run<'life0, 'async_trait>(&'life0 self, alloc::rcs::arc::Arc<S>, ruxiq_graph::NodeCtx) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::NodeResult<ruxiq_graph::Command<S>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl<S> core::marker::Forget for ruxiq_graph::ToolsNode<S>
+impl<S> core::marker::Freeze for ruxiq_graph::ToolsNode<S>
+impl<S> core::marker::Move for ruxiq_graph::ToolsNode<S>
+impl<S> core::marker::Send for ruxiq_graph::ToolsNode<S>
+impl<S> core::marker::Sync for ruxiq_graph::ToolsNode<S>
+impl<S> core::marker::Unpin for ruxiq_graph::ToolsNode<S>
+impl<S> core::marker::UnsafeUnpin for ruxiq_graph::ToolsNode<S>
+impl<S> !core::panic::unwind_safe::RefUnwindSafe for ruxiq_graph::ToolsNode<S>
+impl<S> !core::panic::unwind_safe::UnwindSafe for ruxiq_graph::ToolsNode<S>
+pub const ruxiq_graph::END: &str
+pub const ruxiq_graph::START: &str
+pub trait ruxiq_graph::AnyGraph: core::marker::Send + core::marker::Sync
+pub fn ruxiq_graph::AnyGraph::check_input(&self, &ruxiq_graph::GraphInput<serde_json::value::Value>) -> ruxiq_graph::Result<()>
+pub fn ruxiq_graph::AnyGraph::delete_thread<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::AnyGraph::fork_thread<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<ruxiq_graph::Snapshot<serde_json::value::Value>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_graph::AnyGraph::history<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig, core::option::Option<u64>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<alloc::vec::Vec<ruxiq_graph::Snapshot<serde_json::value::Value>>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::AnyGraph::mermaid(&self) -> alloc::string::String
+pub fn ruxiq_graph::AnyGraph::name(&self) -> &str
+pub fn ruxiq_graph::AnyGraph::node_names(&self) -> alloc::vec::Vec<alloc::string::String>
+pub fn ruxiq_graph::AnyGraph::recursion_limit(&self) -> usize
+pub fn ruxiq_graph::AnyGraph::rewind<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig, core::option::Option<u64>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::AnyGraph::state<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<core::option::Option<ruxiq_graph::Snapshot<serde_json::value::Value>>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::AnyGraph::stream_input(&self, ruxiq_graph::GraphInput<serde_json::value::Value>, ruxiq_graph::RunConfig) -> ruxiq_graph::Result<ruxiq_graph::GraphStream<serde_json::value::Value>>
+pub fn ruxiq_graph::AnyGraph::threads<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::spec::Principal, core::option::Option<&'life2 str>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_graph::AnyGraph::update_state<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig, serde_json::value::Value, core::option::Option<&'life2 str>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<ruxiq_graph::Snapshot<serde_json::value::Value>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl<S: ruxiq_graph::GraphState> ruxiq_graph::AnyGraph for ruxiq_graph::Graph<S>
+pub fn ruxiq_graph::Graph<S>::check_input(&self, &ruxiq_graph::GraphInput<serde_json::value::Value>) -> ruxiq_graph::Result<()>
+pub fn ruxiq_graph::Graph<S>::delete_thread<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::Graph<S>::fork_thread<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig, &'life2 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<ruxiq_graph::Snapshot<serde_json::value::Value>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_graph::Graph<S>::history<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig, core::option::Option<u64>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<alloc::vec::Vec<ruxiq_graph::Snapshot<serde_json::value::Value>>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::Graph<S>::mermaid(&self) -> alloc::string::String
+pub fn ruxiq_graph::Graph<S>::name(&self) -> &str
+pub fn ruxiq_graph::Graph<S>::node_names(&self) -> alloc::vec::Vec<alloc::string::String>
+pub fn ruxiq_graph::Graph<S>::recursion_limit(&self) -> usize
+pub fn ruxiq_graph::Graph<S>::rewind<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig, core::option::Option<u64>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::Graph<S>::state<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<core::option::Option<ruxiq_graph::Snapshot<serde_json::value::Value>>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::Graph<S>::stream_input(&self, ruxiq_graph::GraphInput<serde_json::value::Value>, ruxiq_graph::RunConfig) -> ruxiq_graph::Result<ruxiq_graph::GraphStream<serde_json::value::Value>>
+pub fn ruxiq_graph::Graph<S>::threads<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::spec::Principal, core::option::Option<&'life2 str>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_graph::Graph<S>::update_state<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::RunConfig, serde_json::value::Value, core::option::Option<&'life2 str>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<ruxiq_graph::Snapshot<serde_json::value::Value>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub trait ruxiq_graph::Append
+pub fn ruxiq_graph::Append::append(&mut self, Self)
+impl ruxiq_graph::Append for alloc::string::String
+pub fn alloc::string::String::append(&mut self, Self)
+impl<T> ruxiq_graph::Append for alloc::collections::vec_deque::VecDeque<T>
+pub fn alloc::collections::vec_deque::VecDeque<T>::append(&mut self, Self)
+impl<T> ruxiq_graph::Append for alloc::vec::Vec<T>
+pub fn alloc::vec::Vec<T>::append(&mut self, Self)
+pub trait ruxiq_graph::CheckpointStore: core::marker::Send + core::marker::Sync
+pub fn ruxiq_graph::CheckpointStore::delete_after<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<u64>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::CheckpointStore::delete_thread<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::CheckpointStore::get<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, core::option::Option<&'life2 str>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<core::option::Option<ruxiq_graph::Checkpoint>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_graph::CheckpointStore::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, core::option::Option<u64>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<alloc::vec::Vec<ruxiq_graph::Checkpoint>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::CheckpointStore::put<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, &'life2 ruxiq_graph::Checkpoint) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_graph::CheckpointStore::threads<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, core::option::Option<&'life2 str>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_graph::CheckpointStore for ruxiq_graph::InMemoryCheckpoints
+pub fn ruxiq_graph::InMemoryCheckpoints::delete_after<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<u64>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::InMemoryCheckpoints::delete_thread<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::InMemoryCheckpoints::get<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, core::option::Option<&'life2 str>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<core::option::Option<ruxiq_graph::Checkpoint>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_graph::InMemoryCheckpoints::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, core::option::Option<u64>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<alloc::vec::Vec<ruxiq_graph::Checkpoint>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::InMemoryCheckpoints::put<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, &'life2 ruxiq_graph::Checkpoint) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_graph::InMemoryCheckpoints::threads<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, core::option::Option<&'life2 str>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_graph::CheckpointStore for ruxiq_graph::SqliteCheckpoints
+pub fn ruxiq_graph::SqliteCheckpoints::delete_after<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, u64) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<u64>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::SqliteCheckpoints::delete_thread<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<bool>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::SqliteCheckpoints::get<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, core::option::Option<&'life2 str>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<core::option::Option<ruxiq_graph::Checkpoint>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_graph::SqliteCheckpoints::list<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, core::option::Option<u64>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<alloc::vec::Vec<ruxiq_graph::Checkpoint>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_graph::SqliteCheckpoints::put<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, &'life2 ruxiq_graph::Checkpoint) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_graph::SqliteCheckpoints::threads<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_graph::ThreadKey, core::option::Option<&'life2 str>, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub trait ruxiq_graph::GraphState: core::clone::Clone + core::marker::Send + core::marker::Sync + serde_core::ser::Serialize + 'static
+pub type ruxiq_graph::GraphState::Update: ruxiq_graph::IntoCommand<Self> + core::clone::Clone + core::default::Default + core::marker::Send + core::marker::Sync + serde_core::ser::Serialize + serde_core::de::DeserializeOwned + 'static
+pub fn ruxiq_graph::GraphState::apply(&mut self, Self::Update) -> core::result::Result<(), alloc::string::String>
+pub fn ruxiq_graph::GraphState::exclusive(&self, &Self::Update) -> alloc::vec::Vec<alloc::string::String>
+pub fn ruxiq_graph::GraphState::into_update(self) -> Self::Update
+pub fn ruxiq_graph::GraphState::restore(&self, serde_json::value::Value) -> core::result::Result<Self, alloc::string::String>
+pub fn ruxiq_graph::GraphState::update() -> Self::Update
+impl ruxiq_graph::GraphState for ruxiq_graph::JsonState
+pub type ruxiq_graph::JsonState::Update = ruxiq_graph::JsonUpdate
+pub fn ruxiq_graph::JsonState::apply(&mut self, ruxiq_graph::JsonUpdate) -> core::result::Result<(), alloc::string::String>
+pub fn ruxiq_graph::JsonState::exclusive(&self, &ruxiq_graph::JsonUpdate) -> alloc::vec::Vec<alloc::string::String>
+pub fn ruxiq_graph::JsonState::into_update(self) -> ruxiq_graph::JsonUpdate
+pub fn ruxiq_graph::JsonState::restore(&self, serde_json::value::Value) -> core::result::Result<Self, alloc::string::String>
+pub fn ruxiq_graph::JsonState::update() -> Self::Update
+impl ruxiq_graph::GraphState for ruxiq_graph::prebuilt::ChatState
+pub type ruxiq_graph::prebuilt::ChatState::Update = ruxiq_graph::prebuilt::ChatStateUpdate
+pub fn ruxiq_graph::prebuilt::ChatState::apply(&mut self, ruxiq_graph::prebuilt::ChatStateUpdate) -> core::result::Result<(), alloc::string::String>
+pub fn ruxiq_graph::prebuilt::ChatState::exclusive(&self, &ruxiq_graph::prebuilt::ChatStateUpdate) -> alloc::vec::Vec<alloc::string::String>
+pub fn ruxiq_graph::prebuilt::ChatState::into_update(self) -> ruxiq_graph::prebuilt::ChatStateUpdate
+pub fn ruxiq_graph::prebuilt::ChatState::restore(&self, serde_json::value::Value) -> core::result::Result<Self, alloc::string::String>
+pub fn ruxiq_graph::prebuilt::ChatState::update() -> Self::Update
+impl ruxiq_graph::GraphState for ruxiq_graph::prebuilt::FlowState
+pub type ruxiq_graph::prebuilt::FlowState::Update = ruxiq_graph::prebuilt::FlowStateUpdate
+pub fn ruxiq_graph::prebuilt::FlowState::apply(&mut self, ruxiq_graph::prebuilt::FlowStateUpdate) -> core::result::Result<(), alloc::string::String>
+pub fn ruxiq_graph::prebuilt::FlowState::exclusive(&self, &ruxiq_graph::prebuilt::FlowStateUpdate) -> alloc::vec::Vec<alloc::string::String>
+pub fn ruxiq_graph::prebuilt::FlowState::into_update(self) -> ruxiq_graph::prebuilt::FlowStateUpdate
+pub fn ruxiq_graph::prebuilt::FlowState::restore(&self, serde_json::value::Value) -> core::result::Result<Self, alloc::string::String>
+pub fn ruxiq_graph::prebuilt::FlowState::update() -> Self::Update
+pub trait ruxiq_graph::HasMessages: ruxiq_graph::GraphState
+pub fn ruxiq_graph::HasMessages::add_messages(alloc::vec::Vec<ruxiq_models::prompt::types::Message>) -> Self::Update
+pub fn ruxiq_graph::HasMessages::messages(&self) -> &[ruxiq_models::prompt::types::Message]
+impl ruxiq_graph::HasMessages for ruxiq_graph::prebuilt::ChatState
+pub fn ruxiq_graph::prebuilt::ChatState::add_messages(alloc::vec::Vec<ruxiq_models::prompt::types::Message>) -> ruxiq_graph::prebuilt::ChatStateUpdate
+pub fn ruxiq_graph::prebuilt::ChatState::messages(&self) -> &[ruxiq_models::prompt::types::Message]
+impl ruxiq_graph::HasMessages for ruxiq_graph::prebuilt::FlowState
+pub fn ruxiq_graph::prebuilt::FlowState::add_messages(alloc::vec::Vec<ruxiq_models::prompt::types::Message>) -> ruxiq_graph::prebuilt::FlowStateUpdate
+pub fn ruxiq_graph::prebuilt::FlowState::messages(&self) -> &[ruxiq_models::prompt::types::Message]
+pub trait ruxiq_graph::IntoCommand<S: ruxiq_graph::GraphState>
+pub fn ruxiq_graph::IntoCommand::into_command(self) -> ruxiq_graph::Command<S>
+impl ruxiq_graph::IntoCommand<ruxiq_graph::JsonState> for ruxiq_graph::JsonUpdate
+pub fn ruxiq_graph::JsonUpdate::into_command(self) -> ruxiq_graph::Command<ruxiq_graph::JsonState>
+impl ruxiq_graph::IntoCommand<ruxiq_graph::prebuilt::ChatState> for ruxiq_graph::prebuilt::ChatStateUpdate
+pub fn ruxiq_graph::prebuilt::ChatStateUpdate::into_command(self) -> ruxiq_graph::Command<ruxiq_graph::prebuilt::ChatState>
+impl ruxiq_graph::IntoCommand<ruxiq_graph::prebuilt::FlowState> for ruxiq_graph::prebuilt::FlowStateUpdate
+pub fn ruxiq_graph::prebuilt::FlowStateUpdate::into_command(self) -> ruxiq_graph::Command<ruxiq_graph::prebuilt::FlowState>
+impl<S: ruxiq_graph::GraphState> ruxiq_graph::IntoCommand<S> for ()
+pub fn ()::into_command(self) -> ruxiq_graph::Command<S>
+impl<S: ruxiq_graph::GraphState> ruxiq_graph::IntoCommand<S> for ruxiq_graph::Command<S>
+pub fn ruxiq_graph::Command<S>::into_command(self) -> ruxiq_graph::Command<S>
+pub trait ruxiq_graph::Merge
+pub fn ruxiq_graph::Merge::merge(&mut self, Self)
+impl ruxiq_graph::Merge for serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub fn serde_json::map::Map<alloc::string::String, serde_json::value::Value>::merge(&mut self, Self)
+impl ruxiq_graph::Merge for serde_json::value::Value
+pub fn serde_json::value::Value::merge(&mut self, Self)
+impl<K: core::cmp::Eq + core::hash::Hash, V, H: core::hash::BuildHasher> ruxiq_graph::Merge for std::collections::hash::map::HashMap<K, V, H>
+pub fn std::collections::hash::map::HashMap<K, V, H>::merge(&mut self, Self)
+impl<K: core::cmp::Ord, V> ruxiq_graph::Merge for alloc::collections::btree::map::BTreeMap<K, V>
+pub fn alloc::collections::btree::map::BTreeMap<K, V>::merge(&mut self, Self)
+impl<T: core::cmp::Eq + core::hash::Hash, H: core::hash::BuildHasher> ruxiq_graph::Merge for std::collections::hash::set::HashSet<T, H>
+pub fn std::collections::hash::set::HashSet<T, H>::merge(&mut self, Self)
+impl<T: core::cmp::Ord> ruxiq_graph::Merge for alloc::collections::btree::set::BTreeSet<T>
+pub fn alloc::collections::btree::set::BTreeSet<T>::merge(&mut self, Self)
+impl<T> ruxiq_graph::Merge for core::option::Option<T>
+pub fn core::option::Option<T>::merge(&mut self, Self)
+pub trait ruxiq_graph::Node<S: ruxiq_graph::GraphState>: core::marker::Send + core::marker::Sync
+pub fn ruxiq_graph::Node::run<'life0, 'async_trait>(&'life0 self, alloc::rcs::arc::Arc<S>, ruxiq_graph::NodeCtx) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::NodeResult<ruxiq_graph::Command<S>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl<S, F, Fut, R> ruxiq_graph::Node<S> for ruxiq_graph::FnNode<S, F, R> where S: ruxiq_graph::GraphState, F: core::ops::function::Fn(S, ruxiq_graph::NodeCtx) -> Fut + core::marker::Send + core::marker::Sync, Fut: core::future::future::Future<Output = ruxiq_graph::NodeResult<R>> + core::marker::Send, R: ruxiq_graph::IntoCommand<S> + core::marker::Send + 'static
+pub fn ruxiq_graph::FnNode<S, F, R>::run<'life0, 'async_trait>(&'life0 self, alloc::rcs::arc::Arc<S>, ruxiq_graph::NodeCtx) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::NodeResult<ruxiq_graph::Command<S>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl<S: ruxiq_graph::GraphState, C: ruxiq_graph::GraphState> ruxiq_graph::Node<S> for ruxiq_graph::Subgraph<S, C>
+pub fn ruxiq_graph::Subgraph<S, C>::run<'life0, 'async_trait>(&'life0 self, alloc::rcs::arc::Arc<S>, ruxiq_graph::NodeCtx) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::NodeResult<ruxiq_graph::Command<S>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl<S: ruxiq_graph::GraphState, N: ruxiq_graph::Node<S> + ?core::marker::Sized> ruxiq_graph::Node<S> for alloc::rcs::arc::Arc<N>
+pub fn alloc::rcs::arc::Arc<N>::run<'life0, 'async_trait>(&'life0 self, alloc::rcs::arc::Arc<S>, ruxiq_graph::NodeCtx) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::NodeResult<ruxiq_graph::Command<S>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl<S: ruxiq_graph::GraphState> ruxiq_graph::Node<S> for ruxiq_graph::AgentNode<S>
+pub fn ruxiq_graph::AgentNode<S>::run<'life0, 'async_trait>(&'life0 self, alloc::rcs::arc::Arc<S>, ruxiq_graph::NodeCtx) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::NodeResult<ruxiq_graph::Command<S>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl<S: ruxiq_graph::GraphState> ruxiq_graph::Node<S> for ruxiq_graph::ToolNode<S>
+pub fn ruxiq_graph::ToolNode<S>::run<'life0, 'async_trait>(&'life0 self, alloc::rcs::arc::Arc<S>, ruxiq_graph::NodeCtx) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::NodeResult<ruxiq_graph::Command<S>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl<S: ruxiq_graph::HasMessages> ruxiq_graph::Node<S> for ruxiq_graph::ModelNode<S>
+pub fn ruxiq_graph::ModelNode<S>::run<'life0, 'async_trait>(&'life0 self, alloc::rcs::arc::Arc<S>, ruxiq_graph::NodeCtx) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::NodeResult<ruxiq_graph::Command<S>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl<S: ruxiq_graph::HasMessages> ruxiq_graph::Node<S> for ruxiq_graph::ToolsNode<S>
+pub fn ruxiq_graph::ToolsNode<S>::run<'life0, 'async_trait>(&'life0 self, alloc::rcs::arc::Arc<S>, ruxiq_graph::NodeCtx) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_graph::NodeResult<ruxiq_graph::Command<S>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_graph::approval_decisions(&serde_json::value::Value, &[ruxiq_agent::approval::ApprovalRequest]) -> core::result::Result<alloc::vec::Vec<(alloc::string::String, ruxiq_agent::approval::Decision)>, alloc::string::String>
+pub type ruxiq_graph::BoxError = alloc::boxed::Box<(dyn core::error::Error + core::marker::Send + core::marker::Sync)>
+pub type ruxiq_graph::NodeResult<T> = core::result::Result<T, ruxiq_graph::BoxError>
+pub type ruxiq_graph::Result<T> = core::result::Result<T, ruxiq_graph::GraphError>

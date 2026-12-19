@@ -1,0 +1,87 @@
+[package]
+name = "ruxiq-rag"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Retrieval augmented generation: loading, chunking, indexing, hybrid search, ranking and citations."
+readme = "README.md"
+keywords = ["ai", "llm", "rag", "retrieval", "embeddings"]
+categories = ["text-processing", "database", "asynchronous"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = []
+# embedded, persistent vector store
+sqlite = ["dep:rusqlite"]
+# Qdrant vector store over its REST API
+qdrant = ["http"]
+# hosted cross-encoder rerankers (Cohere / Jina / Voyage style /rerank APIs)
+rerank-http = ["http"]
+# HTML to markdown-ish text
+html = ["dep:scraper"]
+# PDF text extraction with page tracking
+pdf = ["dep:pdf-extract"]
+# Word (.docx) documents
+docx = ["dep:zip", "dep:quick-xml"]
+# html + pdf + docx
+parsers = ["html", "pdf", "docx"]
+# polite web crawler (robots.txt, depth/page limits, sitemaps)
+web = ["http", "html", "dep:url"]
+# paginated JSON REST APIs
+api = ["http", "dep:url"]
+# syntax-aware chunking of source code
+treesitter = ["dep:tree-sitter", "dep:tree-sitter-rust", "dep:tree-sitter-python", "dep:tree-sitter-javascript"]
+# index files of a git repository at a given revision (requires the `git` binary)
+git = ["dep:tempfile"]
+# `loader::ObjectStoreLoader`: documents from any `object_store` backend (re-exported as `loader::object_store`)
+object-store = ["dep:object_store"]
+# `loader::S3Loader`: Amazon S3 and S3-compatible services, with the standard AWS credential chain
+s3 = ["object-store", "object_store/aws"]
+# expose retrievers as `ruxiq-tools` tools for agents
+agent-tool = ["dep:ruxiq-tools"]
+# internal: shared HTTP client
+http = ["dep:reqwest"]
+
+[dependencies]
+csv = "1"
+object_store = { version = "0.14", default-features = false, optional = true }
+pdf-extract = { version = "0.12", optional = true }
+quick-xml = { version = "0.42", optional = true }
+scraper = { version = "0.29", optional = true }
+tempfile = { version = "3", optional = true }
+tree-sitter = { version = "0.27", optional = true }
+tree-sitter-javascript = { version = "0.25", optional = true }
+tree-sitter-python = { version = "0.25", optional = true }
+tree-sitter-rust = { version = "0.24", optional = true }
+url = { version = "2", optional = true }
+zip = { version = "9", optional = true, default-features = false, features = ["deflate"] }
+async-stream = "0.3"
+async-trait = "0.1"
+ruxiq-models = { version = "0.1.0", path = "../ruxiq-models", default-features = false }
+ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools", optional = true }
+futures-util = "0.3"
+reqwest = { version = "0.13.4", features = ["json", "stream"], optional = true }
+rusqlite = { version = "0.41.1", features = ["bundled", "hooks", "limits"], optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "fs", "sync", "macros", "time", "process", "io-util", "net"] }
+walkdir = "2"
+regex = "1"
+tracing = "0.1"
+
+[dev-dependencies]
+ruxiq-testkit = { path = "../ruxiq-testkit", features = ["rag"] }
+lopdf = "0.47"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+tempfile = "3"
+tokio = { version = "1", features = ["full"] }
+tracing-subscriber = "0.3"
+
+[lints]
+workspace = true

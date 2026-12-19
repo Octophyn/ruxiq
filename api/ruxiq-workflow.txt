@@ -1,0 +1,378 @@
+pub mod ruxiq_workflow
+pub enum ruxiq_workflow::ApprovalDecision
+pub ruxiq_workflow::ApprovalDecision::Approve
+pub ruxiq_workflow::ApprovalDecision::Approve::note: core::option::Option<alloc::string::String>
+pub ruxiq_workflow::ApprovalDecision::Reject
+pub ruxiq_workflow::ApprovalDecision::Reject::reason: alloc::string::String
+impl core::clone::Clone for ruxiq_workflow::ApprovalDecision
+pub fn ruxiq_workflow::ApprovalDecision::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_workflow::ApprovalDecision
+pub fn ruxiq_workflow::ApprovalDecision::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_workflow::ApprovalDecision
+impl core::marker::Freeze for ruxiq_workflow::ApprovalDecision
+impl core::marker::Move for ruxiq_workflow::ApprovalDecision
+impl core::marker::Send for ruxiq_workflow::ApprovalDecision
+impl core::marker::Sync for ruxiq_workflow::ApprovalDecision
+impl core::marker::Unpin for ruxiq_workflow::ApprovalDecision
+impl core::marker::UnsafeUnpin for ruxiq_workflow::ApprovalDecision
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_workflow::ApprovalDecision
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_workflow::ApprovalDecision
+pub enum ruxiq_workflow::LoopStep
+pub ruxiq_workflow::LoopStep::Continue(serde_json::value::Value)
+pub ruxiq_workflow::LoopStep::Done(serde_json::value::Value)
+impl core::marker::Forget for ruxiq_workflow::LoopStep
+impl core::marker::Freeze for ruxiq_workflow::LoopStep
+impl core::marker::Move for ruxiq_workflow::LoopStep
+impl core::marker::Send for ruxiq_workflow::LoopStep
+impl core::marker::Sync for ruxiq_workflow::LoopStep
+impl core::marker::Unpin for ruxiq_workflow::LoopStep
+impl core::marker::UnsafeUnpin for ruxiq_workflow::LoopStep
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_workflow::LoopStep
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_workflow::LoopStep
+#[non_exhaustive] pub enum ruxiq_workflow::NodeStatus
+pub ruxiq_workflow::NodeStatus::Failed
+pub ruxiq_workflow::NodeStatus::Failed::error: alloc::string::String
+pub ruxiq_workflow::NodeStatus::Pending
+pub ruxiq_workflow::NodeStatus::Running
+pub ruxiq_workflow::NodeStatus::Skipped
+pub ruxiq_workflow::NodeStatus::Skipped::reason: alloc::string::String
+pub ruxiq_workflow::NodeStatus::Succeeded
+pub ruxiq_workflow::NodeStatus::WaitingApproval
+pub ruxiq_workflow::NodeStatus::WaitingApproval::prompt: alloc::string::String
+impl ruxiq_workflow::NodeStatus
+pub fn ruxiq_workflow::NodeStatus::is_done(&self) -> bool
+impl core::clone::Clone for ruxiq_workflow::NodeStatus
+pub fn ruxiq_workflow::NodeStatus::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_workflow::NodeStatus
+pub fn ruxiq_workflow::NodeStatus::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_workflow::NodeStatus
+pub fn ruxiq_workflow::NodeStatus::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_workflow::NodeStatus
+impl serde_core::ser::Serialize for ruxiq_workflow::NodeStatus
+pub fn ruxiq_workflow::NodeStatus::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_workflow::NodeStatus
+pub fn ruxiq_workflow::NodeStatus::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_workflow::NodeStatus
+impl core::marker::Freeze for ruxiq_workflow::NodeStatus
+impl core::marker::Move for ruxiq_workflow::NodeStatus
+impl core::marker::Send for ruxiq_workflow::NodeStatus
+impl core::marker::Sync for ruxiq_workflow::NodeStatus
+impl core::marker::Unpin for ruxiq_workflow::NodeStatus
+impl core::marker::UnsafeUnpin for ruxiq_workflow::NodeStatus
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_workflow::NodeStatus
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_workflow::NodeStatus
+pub enum ruxiq_workflow::TriggerRule
+pub ruxiq_workflow::TriggerRule::AllDone
+pub ruxiq_workflow::TriggerRule::AllSuccess
+pub ruxiq_workflow::TriggerRule::AnySuccess
+impl core::clone::Clone for ruxiq_workflow::TriggerRule
+pub fn ruxiq_workflow::TriggerRule::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_workflow::TriggerRule
+impl core::cmp::PartialEq for ruxiq_workflow::TriggerRule
+pub fn ruxiq_workflow::TriggerRule::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_workflow::TriggerRule
+pub fn ruxiq_workflow::TriggerRule::default() -> Self
+impl core::fmt::Debug for ruxiq_workflow::TriggerRule
+pub fn ruxiq_workflow::TriggerRule::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_workflow::TriggerRule
+impl core::marker::StructuralPartialEq for ruxiq_workflow::TriggerRule
+impl core::marker::Forget for ruxiq_workflow::TriggerRule
+impl core::marker::Freeze for ruxiq_workflow::TriggerRule
+impl core::marker::Move for ruxiq_workflow::TriggerRule
+impl core::marker::Send for ruxiq_workflow::TriggerRule
+impl core::marker::Sync for ruxiq_workflow::TriggerRule
+impl core::marker::Unpin for ruxiq_workflow::TriggerRule
+impl core::marker::UnsafeUnpin for ruxiq_workflow::TriggerRule
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_workflow::TriggerRule
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_workflow::TriggerRule
+#[non_exhaustive] pub enum ruxiq_workflow::WorkflowError
+pub ruxiq_workflow::WorkflowError::Invalid(alloc::string::String)
+pub ruxiq_workflow::WorkflowError::State(alloc::string::String)
+pub ruxiq_workflow::WorkflowError::Store(alloc::string::String)
+impl core::error::Error for ruxiq_workflow::WorkflowError
+impl core::fmt::Debug for ruxiq_workflow::WorkflowError
+pub fn ruxiq_workflow::WorkflowError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_workflow::WorkflowError
+pub fn ruxiq_workflow::WorkflowError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_workflow::WorkflowError
+impl core::marker::Freeze for ruxiq_workflow::WorkflowError
+impl core::marker::Move for ruxiq_workflow::WorkflowError
+impl core::marker::Send for ruxiq_workflow::WorkflowError
+impl core::marker::Sync for ruxiq_workflow::WorkflowError
+impl core::marker::Unpin for ruxiq_workflow::WorkflowError
+impl core::marker::UnsafeUnpin for ruxiq_workflow::WorkflowError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_workflow::WorkflowError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_workflow::WorkflowError
+#[non_exhaustive] pub enum ruxiq_workflow::WorkflowEvent
+pub ruxiq_workflow::WorkflowEvent::Finished
+pub ruxiq_workflow::WorkflowEvent::Finished::run_id: alloc::string::String
+pub ruxiq_workflow::WorkflowEvent::Finished::status: ruxiq_workflow::WorkflowStatus
+pub ruxiq_workflow::WorkflowEvent::NodeFinished
+pub ruxiq_workflow::WorkflowEvent::NodeFinished::duration_ms: u64
+pub ruxiq_workflow::WorkflowEvent::NodeFinished::node: alloc::string::String
+pub ruxiq_workflow::WorkflowEvent::NodeFinished::run_id: alloc::string::String
+pub ruxiq_workflow::WorkflowEvent::NodeFinished::status: ruxiq_workflow::NodeStatus
+pub ruxiq_workflow::WorkflowEvent::NodeStarted
+pub ruxiq_workflow::WorkflowEvent::NodeStarted::node: alloc::string::String
+pub ruxiq_workflow::WorkflowEvent::NodeStarted::run_id: alloc::string::String
+impl core::clone::Clone for ruxiq_workflow::WorkflowEvent
+pub fn ruxiq_workflow::WorkflowEvent::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_workflow::WorkflowEvent
+pub fn ruxiq_workflow::WorkflowEvent::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_workflow::WorkflowEvent
+pub fn ruxiq_workflow::WorkflowEvent::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_workflow::WorkflowEvent
+impl core::marker::Forget for ruxiq_workflow::WorkflowEvent
+impl core::marker::Freeze for ruxiq_workflow::WorkflowEvent
+impl core::marker::Move for ruxiq_workflow::WorkflowEvent
+impl core::marker::Send for ruxiq_workflow::WorkflowEvent
+impl core::marker::Sync for ruxiq_workflow::WorkflowEvent
+impl core::marker::Unpin for ruxiq_workflow::WorkflowEvent
+impl core::marker::UnsafeUnpin for ruxiq_workflow::WorkflowEvent
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_workflow::WorkflowEvent
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_workflow::WorkflowEvent
+#[non_exhaustive] pub enum ruxiq_workflow::WorkflowStatus
+pub ruxiq_workflow::WorkflowStatus::Cancelled
+pub ruxiq_workflow::WorkflowStatus::Completed
+pub ruxiq_workflow::WorkflowStatus::Failed
+pub ruxiq_workflow::WorkflowStatus::Failed::error: alloc::string::String
+pub ruxiq_workflow::WorkflowStatus::Failed::node: alloc::string::String
+pub ruxiq_workflow::WorkflowStatus::Paused
+pub ruxiq_workflow::WorkflowStatus::Running
+pub ruxiq_workflow::WorkflowStatus::WaitingApproval
+impl ruxiq_workflow::WorkflowStatus
+pub fn ruxiq_workflow::WorkflowStatus::is_finished(&self) -> bool
+impl core::clone::Clone for ruxiq_workflow::WorkflowStatus
+pub fn ruxiq_workflow::WorkflowStatus::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_workflow::WorkflowStatus
+pub fn ruxiq_workflow::WorkflowStatus::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_workflow::WorkflowStatus
+pub fn ruxiq_workflow::WorkflowStatus::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_workflow::WorkflowStatus
+impl serde_core::ser::Serialize for ruxiq_workflow::WorkflowStatus
+pub fn ruxiq_workflow::WorkflowStatus::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_workflow::WorkflowStatus
+pub fn ruxiq_workflow::WorkflowStatus::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_workflow::WorkflowStatus
+impl core::marker::Freeze for ruxiq_workflow::WorkflowStatus
+impl core::marker::Move for ruxiq_workflow::WorkflowStatus
+impl core::marker::Send for ruxiq_workflow::WorkflowStatus
+impl core::marker::Sync for ruxiq_workflow::WorkflowStatus
+impl core::marker::Unpin for ruxiq_workflow::WorkflowStatus
+impl core::marker::UnsafeUnpin for ruxiq_workflow::WorkflowStatus
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_workflow::WorkflowStatus
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_workflow::WorkflowStatus
+pub struct ruxiq_workflow::Ctx
+pub ruxiq_workflow::Ctx::cancel: ruxiq_tools::cancel::CancelToken
+pub ruxiq_workflow::Ctx::inputs: serde_json::value::Value
+pub ruxiq_workflow::Ctx::run_id: alloc::string::String
+impl ruxiq_workflow::Ctx
+pub fn ruxiq_workflow::Ctx::get<T: serde_core::de::DeserializeOwned>(&self, &str) -> core::result::Result<T, alloc::string::String>
+pub fn ruxiq_workflow::Ctx::input(&self, &str) -> core::option::Option<&serde_json::value::Value>
+pub fn ruxiq_workflow::Ctx::inputs_as<T: serde_core::de::DeserializeOwned>(&self) -> core::result::Result<T, alloc::string::String>
+pub fn ruxiq_workflow::Ctx::output(&self, &str) -> core::option::Option<&serde_json::value::Value>
+pub fn ruxiq_workflow::Ctx::outputs(&self) -> &alloc::collections::btree::map::BTreeMap<alloc::string::String, serde_json::value::Value>
+impl core::clone::Clone for ruxiq_workflow::Ctx
+pub fn ruxiq_workflow::Ctx::clone(&self) -> Self
+impl core::marker::Forget for ruxiq_workflow::Ctx
+impl core::marker::Freeze for ruxiq_workflow::Ctx
+impl core::marker::Move for ruxiq_workflow::Ctx
+impl core::marker::Send for ruxiq_workflow::Ctx
+impl core::marker::Sync for ruxiq_workflow::Ctx
+impl core::marker::Unpin for ruxiq_workflow::Ctx
+impl core::marker::UnsafeUnpin for ruxiq_workflow::Ctx
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_workflow::Ctx
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_workflow::Ctx
+pub struct ruxiq_workflow::Engine
+impl ruxiq_workflow::Engine
+pub fn ruxiq_workflow::Engine::new() -> Self
+pub fn ruxiq_workflow::Engine::observer(self, impl core::ops::function::Fn(&ruxiq_workflow::WorkflowEvent) + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub async fn ruxiq_workflow::Engine::resolve_approval(&self, &mut ruxiq_workflow::WorkflowState, &str, ruxiq_workflow::ApprovalDecision) -> ruxiq_workflow::Result<()>
+pub async fn ruxiq_workflow::Engine::resume(&self, &ruxiq_workflow::Workflow, ruxiq_workflow::WorkflowState, ruxiq_workflow::WorkflowControl) -> ruxiq_workflow::Result<ruxiq_workflow::WorkflowState>
+pub fn ruxiq_workflow::Engine::retry_failed(&self, &mut ruxiq_workflow::WorkflowState)
+pub async fn ruxiq_workflow::Engine::run(&self, &ruxiq_workflow::Workflow, serde_json::value::Value) -> ruxiq_workflow::Result<ruxiq_workflow::WorkflowState>
+pub async fn ruxiq_workflow::Engine::run_with(&self, &ruxiq_workflow::Workflow, serde_json::value::Value, ruxiq_workflow::WorkflowControl) -> ruxiq_workflow::Result<ruxiq_workflow::WorkflowState>
+pub fn ruxiq_workflow::Engine::store(self, alloc::rcs::arc::Arc<dyn ruxiq_workflow::StateStore>) -> Self
+impl core::clone::Clone for ruxiq_workflow::Engine
+pub fn ruxiq_workflow::Engine::clone(&self) -> Self
+impl core::default::Default for ruxiq_workflow::Engine
+pub fn ruxiq_workflow::Engine::default() -> Self
+impl core::marker::Forget for ruxiq_workflow::Engine
+impl core::marker::Freeze for ruxiq_workflow::Engine
+impl core::marker::Move for ruxiq_workflow::Engine
+impl core::marker::Send for ruxiq_workflow::Engine
+impl core::marker::Sync for ruxiq_workflow::Engine
+impl core::marker::Unpin for ruxiq_workflow::Engine
+impl core::marker::UnsafeUnpin for ruxiq_workflow::Engine
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_workflow::Engine
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_workflow::Engine
+pub struct ruxiq_workflow::FileStateStore
+impl ruxiq_workflow::FileStateStore
+pub async fn ruxiq_workflow::FileStateStore::open(impl core::convert::Into<std::path::PathBuf>) -> ruxiq_workflow::Result<Self>
+impl ruxiq_workflow::StateStore for ruxiq_workflow::FileStateStore
+pub fn ruxiq_workflow::FileStateStore::list<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_workflow::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_workflow::FileStateStore::load<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_workflow::Result<core::option::Option<ruxiq_workflow::WorkflowState>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_workflow::FileStateStore::save<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_workflow::WorkflowState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_workflow::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_workflow::FileStateStore
+impl core::marker::Freeze for ruxiq_workflow::FileStateStore
+impl core::marker::Move for ruxiq_workflow::FileStateStore
+impl core::marker::Send for ruxiq_workflow::FileStateStore
+impl core::marker::Sync for ruxiq_workflow::FileStateStore
+impl core::marker::Unpin for ruxiq_workflow::FileStateStore
+impl core::marker::UnsafeUnpin for ruxiq_workflow::FileStateStore
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_workflow::FileStateStore
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_workflow::FileStateStore
+pub struct ruxiq_workflow::InMemoryStateStore(_)
+impl ruxiq_workflow::InMemoryStateStore
+pub fn ruxiq_workflow::InMemoryStateStore::new() -> Self
+impl core::default::Default for ruxiq_workflow::InMemoryStateStore
+pub fn ruxiq_workflow::InMemoryStateStore::default() -> Self
+impl ruxiq_workflow::StateStore for ruxiq_workflow::InMemoryStateStore
+pub fn ruxiq_workflow::InMemoryStateStore::list<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_workflow::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_workflow::InMemoryStateStore::load<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_workflow::Result<core::option::Option<ruxiq_workflow::WorkflowState>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_workflow::InMemoryStateStore::save<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_workflow::WorkflowState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_workflow::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_workflow::InMemoryStateStore
+impl !core::marker::Freeze for ruxiq_workflow::InMemoryStateStore
+impl core::marker::Move for ruxiq_workflow::InMemoryStateStore
+impl core::marker::Send for ruxiq_workflow::InMemoryStateStore
+impl core::marker::Sync for ruxiq_workflow::InMemoryStateStore
+impl core::marker::Unpin for ruxiq_workflow::InMemoryStateStore
+impl core::marker::UnsafeUnpin for ruxiq_workflow::InMemoryStateStore
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_workflow::InMemoryStateStore
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_workflow::InMemoryStateStore
+pub struct ruxiq_workflow::Node
+impl ruxiq_workflow::Node
+pub fn ruxiq_workflow::Node::after(self, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
+pub fn ruxiq_workflow::Node::agent(impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>, impl core::ops::function::Fn(&ruxiq_workflow::Ctx) -> alloc::string::String + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_workflow::Node::allow_failure(self) -> Self
+pub fn ruxiq_workflow::Node::approval(impl core::convert::Into<alloc::string::String>, impl core::ops::function::Fn(&ruxiq_workflow::Ctx) -> alloc::string::String + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_workflow::Node::compensate<F, Fut>(self, F) -> Self where F: core::ops::function::Fn(ruxiq_workflow::Ctx, serde_json::value::Value) -> Fut + core::marker::Send + core::marker::Sync + 'static, Fut: core::future::future::Future<Output = core::result::Result<(), alloc::string::String>> + core::marker::Send + 'static
+pub fn ruxiq_workflow::Node::concurrency(self, usize) -> Self
+pub fn ruxiq_workflow::Node::loop_until<F, Fut>(impl core::convert::Into<alloc::string::String>, usize, F) -> Self where F: core::ops::function::Fn(ruxiq_workflow::Ctx, usize, core::option::Option<serde_json::value::Value>) -> Fut + core::marker::Send + core::marker::Sync + 'static, Fut: core::future::future::Future<Output = core::result::Result<ruxiq_workflow::LoopStep, alloc::string::String>> + core::marker::Send + 'static
+pub fn ruxiq_workflow::Node::map<I, F, Fut>(impl core::convert::Into<alloc::string::String>, I, F) -> Self where I: core::ops::function::Fn(&ruxiq_workflow::Ctx) -> core::result::Result<alloc::vec::Vec<serde_json::value::Value>, alloc::string::String> + core::marker::Send + core::marker::Sync + 'static, F: core::ops::function::Fn(ruxiq_workflow::Ctx, serde_json::value::Value) -> Fut + core::marker::Send + core::marker::Sync + 'static, Fut: core::future::future::Future<Output = core::result::Result<serde_json::value::Value, alloc::string::String>> + core::marker::Send + 'static
+pub fn ruxiq_workflow::Node::retry(self, ruxiq_tools::spec::RetryPolicy) -> Self
+pub fn ruxiq_workflow::Node::subworkflow(impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<ruxiq_workflow::Workflow>, impl core::ops::function::Fn(&ruxiq_workflow::Ctx) -> serde_json::value::Value + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_workflow::Node::task<F, Fut>(impl core::convert::Into<alloc::string::String>, F) -> Self where F: core::ops::function::Fn(ruxiq_workflow::Ctx) -> Fut + core::marker::Send + core::marker::Sync + 'static, Fut: core::future::future::Future<Output = core::result::Result<serde_json::value::Value, alloc::string::String>> + core::marker::Send + 'static
+pub fn ruxiq_workflow::Node::timeout(self, core::time::Duration) -> Self
+pub fn ruxiq_workflow::Node::tool(impl core::convert::Into<alloc::string::String>, ruxiq_tools::registry::ToolRegistry, impl core::convert::Into<alloc::string::String>, impl core::ops::function::Fn(&ruxiq_workflow::Ctx) -> serde_json::value::Value + core::marker::Send + core::marker::Sync + 'static) -> Self
+pub fn ruxiq_workflow::Node::trigger(self, ruxiq_workflow::TriggerRule) -> Self
+pub fn ruxiq_workflow::Node::when(self, impl core::ops::function::Fn(&ruxiq_workflow::Ctx) -> bool + core::marker::Send + core::marker::Sync + 'static) -> Self
+impl core::marker::Forget for ruxiq_workflow::Node
+impl core::marker::Freeze for ruxiq_workflow::Node
+impl core::marker::Move for ruxiq_workflow::Node
+impl core::marker::Send for ruxiq_workflow::Node
+impl core::marker::Sync for ruxiq_workflow::Node
+impl core::marker::Unpin for ruxiq_workflow::Node
+impl core::marker::UnsafeUnpin for ruxiq_workflow::Node
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_workflow::Node
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_workflow::Node
+pub struct ruxiq_workflow::NodeState
+pub ruxiq_workflow::NodeState::attempts: u32
+pub ruxiq_workflow::NodeState::duration_ms: u64
+pub ruxiq_workflow::NodeState::output: core::option::Option<serde_json::value::Value>
+pub ruxiq_workflow::NodeState::status: ruxiq_workflow::NodeStatus
+impl core::clone::Clone for ruxiq_workflow::NodeState
+pub fn ruxiq_workflow::NodeState::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_workflow::NodeState
+pub fn ruxiq_workflow::NodeState::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_workflow::NodeState
+pub fn ruxiq_workflow::NodeState::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_workflow::NodeState
+impl serde_core::ser::Serialize for ruxiq_workflow::NodeState
+pub fn ruxiq_workflow::NodeState::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_workflow::NodeState
+pub fn ruxiq_workflow::NodeState::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_workflow::NodeState
+impl core::marker::Freeze for ruxiq_workflow::NodeState
+impl core::marker::Move for ruxiq_workflow::NodeState
+impl core::marker::Send for ruxiq_workflow::NodeState
+impl core::marker::Sync for ruxiq_workflow::NodeState
+impl core::marker::Unpin for ruxiq_workflow::NodeState
+impl core::marker::UnsafeUnpin for ruxiq_workflow::NodeState
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_workflow::NodeState
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_workflow::NodeState
+pub struct ruxiq_workflow::Workflow
+impl ruxiq_workflow::Workflow
+pub fn ruxiq_workflow::Workflow::compensate_on_failure(self) -> Self
+pub fn ruxiq_workflow::Workflow::downstream_of(&self, &str) -> alloc::collections::btree::set::BTreeSet<alloc::string::String>
+pub fn ruxiq_workflow::Workflow::max_parallel(self, usize) -> Self
+pub fn ruxiq_workflow::Workflow::name(&self) -> &str
+pub fn ruxiq_workflow::Workflow::new(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_workflow::Workflow::node(self, ruxiq_workflow::Node) -> Self
+pub fn ruxiq_workflow::Workflow::node_ids(&self) -> alloc::vec::Vec<&str>
+pub fn ruxiq_workflow::Workflow::rollback(&self, &mut ruxiq_workflow::WorkflowState, &str) -> ruxiq_workflow::Result<()>
+pub fn ruxiq_workflow::Workflow::validate(&self) -> ruxiq_workflow::Result<()>
+impl core::marker::Forget for ruxiq_workflow::Workflow
+impl core::marker::Freeze for ruxiq_workflow::Workflow
+impl core::marker::Move for ruxiq_workflow::Workflow
+impl core::marker::Send for ruxiq_workflow::Workflow
+impl core::marker::Sync for ruxiq_workflow::Workflow
+impl core::marker::Unpin for ruxiq_workflow::Workflow
+impl core::marker::UnsafeUnpin for ruxiq_workflow::Workflow
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_workflow::Workflow
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_workflow::Workflow
+pub struct ruxiq_workflow::WorkflowControl
+impl ruxiq_workflow::WorkflowControl
+pub fn ruxiq_workflow::WorkflowControl::cancel(&self)
+pub fn ruxiq_workflow::WorkflowControl::is_cancelled(&self) -> bool
+pub fn ruxiq_workflow::WorkflowControl::new() -> Self
+pub fn ruxiq_workflow::WorkflowControl::pause(&self)
+pub fn ruxiq_workflow::WorkflowControl::unpause(&self)
+impl core::clone::Clone for ruxiq_workflow::WorkflowControl
+pub fn ruxiq_workflow::WorkflowControl::clone(&self) -> Self
+impl core::default::Default for ruxiq_workflow::WorkflowControl
+pub fn ruxiq_workflow::WorkflowControl::default() -> Self
+impl core::marker::Forget for ruxiq_workflow::WorkflowControl
+impl core::marker::Freeze for ruxiq_workflow::WorkflowControl
+impl core::marker::Move for ruxiq_workflow::WorkflowControl
+impl core::marker::Send for ruxiq_workflow::WorkflowControl
+impl core::marker::Sync for ruxiq_workflow::WorkflowControl
+impl core::marker::Unpin for ruxiq_workflow::WorkflowControl
+impl core::marker::UnsafeUnpin for ruxiq_workflow::WorkflowControl
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_workflow::WorkflowControl
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_workflow::WorkflowControl
+pub struct ruxiq_workflow::WorkflowState
+pub ruxiq_workflow::WorkflowState::compensated: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_workflow::WorkflowState::completion_order: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_workflow::WorkflowState::inputs: serde_json::value::Value
+pub ruxiq_workflow::WorkflowState::nodes: alloc::collections::btree::map::BTreeMap<alloc::string::String, ruxiq_workflow::NodeState>
+pub ruxiq_workflow::WorkflowState::run_id: alloc::string::String
+pub ruxiq_workflow::WorkflowState::status: ruxiq_workflow::WorkflowStatus
+pub ruxiq_workflow::WorkflowState::workflow: alloc::string::String
+impl ruxiq_workflow::WorkflowState
+pub fn ruxiq_workflow::WorkflowState::output(&self, &str) -> core::option::Option<&serde_json::value::Value>
+pub fn ruxiq_workflow::WorkflowState::outputs(&self) -> alloc::collections::btree::map::BTreeMap<alloc::string::String, serde_json::value::Value>
+pub fn ruxiq_workflow::WorkflowState::waiting_approval(&self) -> alloc::vec::Vec<(&str, &str)>
+impl core::clone::Clone for ruxiq_workflow::WorkflowState
+pub fn ruxiq_workflow::WorkflowState::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_workflow::WorkflowState
+pub fn ruxiq_workflow::WorkflowState::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_workflow::WorkflowState
+pub fn ruxiq_workflow::WorkflowState::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_workflow::WorkflowState
+impl serde_core::ser::Serialize for ruxiq_workflow::WorkflowState
+pub fn ruxiq_workflow::WorkflowState::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_workflow::WorkflowState
+pub fn ruxiq_workflow::WorkflowState::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_workflow::WorkflowState
+impl core::marker::Freeze for ruxiq_workflow::WorkflowState
+impl core::marker::Move for ruxiq_workflow::WorkflowState
+impl core::marker::Send for ruxiq_workflow::WorkflowState
+impl core::marker::Sync for ruxiq_workflow::WorkflowState
+impl core::marker::Unpin for ruxiq_workflow::WorkflowState
+impl core::marker::UnsafeUnpin for ruxiq_workflow::WorkflowState
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_workflow::WorkflowState
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_workflow::WorkflowState
+pub trait ruxiq_workflow::StateStore: core::marker::Send + core::marker::Sync
+pub fn ruxiq_workflow::StateStore::list<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_workflow::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_workflow::StateStore::load<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_workflow::Result<core::option::Option<ruxiq_workflow::WorkflowState>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_workflow::StateStore::save<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_workflow::WorkflowState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_workflow::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_workflow::StateStore for ruxiq_workflow::FileStateStore
+pub fn ruxiq_workflow::FileStateStore::list<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_workflow::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_workflow::FileStateStore::load<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_workflow::Result<core::option::Option<ruxiq_workflow::WorkflowState>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_workflow::FileStateStore::save<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_workflow::WorkflowState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_workflow::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_workflow::StateStore for ruxiq_workflow::InMemoryStateStore
+pub fn ruxiq_workflow::InMemoryStateStore::list<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_workflow::Result<alloc::vec::Vec<alloc::string::String>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_workflow::InMemoryStateStore::load<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_workflow::Result<core::option::Option<ruxiq_workflow::WorkflowState>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_workflow::InMemoryStateStore::save<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_workflow::WorkflowState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_workflow::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub type ruxiq_workflow::Result<T> = core::result::Result<T, ruxiq_workflow::WorkflowError>

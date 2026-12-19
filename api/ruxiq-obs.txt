@@ -1,0 +1,185 @@
+pub mod ruxiq_obs
+pub struct ruxiq_obs::AgentStats
+pub ruxiq_obs::AgentStats::approvals_approved: u64
+pub ruxiq_obs::AgentStats::approvals_denied: u64
+pub ruxiq_obs::AgentStats::approvals_requested: u64
+pub ruxiq_obs::AgentStats::completion_tokens: u64
+pub ruxiq_obs::AgentStats::model_calls: u64
+pub ruxiq_obs::AgentStats::prompt_tokens: u64
+pub ruxiq_obs::AgentStats::recoveries: alloc::collections::btree::map::BTreeMap<alloc::string::String, u64>
+pub ruxiq_obs::AgentStats::run_latency: ruxiq_obs::Histogram
+pub ruxiq_obs::AgentStats::runs_finished: alloc::collections::btree::map::BTreeMap<alloc::string::String, u64>
+pub ruxiq_obs::AgentStats::runs_started: u64
+pub ruxiq_obs::AgentStats::steps: u64
+pub ruxiq_obs::AgentStats::token_cost: f64
+pub ruxiq_obs::AgentStats::tools: alloc::collections::btree::map::BTreeMap<alloc::string::String, ruxiq_obs::ToolStats>
+impl ruxiq_obs::AgentStats
+pub fn ruxiq_obs::AgentStats::total_cost(&self) -> f64
+pub fn ruxiq_obs::AgentStats::total_tokens(&self) -> u64
+impl core::clone::Clone for ruxiq_obs::AgentStats
+pub fn ruxiq_obs::AgentStats::clone(&self) -> Self
+impl core::default::Default for ruxiq_obs::AgentStats
+pub fn ruxiq_obs::AgentStats::default() -> Self
+impl core::fmt::Debug for ruxiq_obs::AgentStats
+pub fn ruxiq_obs::AgentStats::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_obs::AgentStats
+impl core::marker::Freeze for ruxiq_obs::AgentStats
+impl core::marker::Move for ruxiq_obs::AgentStats
+impl core::marker::Send for ruxiq_obs::AgentStats
+impl core::marker::Sync for ruxiq_obs::AgentStats
+impl core::marker::Unpin for ruxiq_obs::AgentStats
+impl core::marker::UnsafeUnpin for ruxiq_obs::AgentStats
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_obs::AgentStats
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_obs::AgentStats
+pub struct ruxiq_obs::Histogram
+impl ruxiq_obs::Histogram
+pub fn ruxiq_obs::Histogram::count(&self) -> u64
+pub fn ruxiq_obs::Histogram::cumulative(&self) -> alloc::vec::Vec<(core::option::Option<u64>, u64)>
+pub fn ruxiq_obs::Histogram::max_ms(&self) -> u64
+pub fn ruxiq_obs::Histogram::mean_ms(&self) -> core::option::Option<f64>
+pub fn ruxiq_obs::Histogram::observe(&mut self, core::time::Duration)
+pub fn ruxiq_obs::Histogram::observe_ms(&mut self, u64)
+pub fn ruxiq_obs::Histogram::quantile_ms(&self, f64) -> core::option::Option<u64>
+pub fn ruxiq_obs::Histogram::sum_ms(&self) -> u64
+impl core::clone::Clone for ruxiq_obs::Histogram
+pub fn ruxiq_obs::Histogram::clone(&self) -> Self
+impl core::default::Default for ruxiq_obs::Histogram
+pub fn ruxiq_obs::Histogram::default() -> Self
+impl core::fmt::Debug for ruxiq_obs::Histogram
+pub fn ruxiq_obs::Histogram::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_obs::Histogram
+impl core::marker::Freeze for ruxiq_obs::Histogram
+impl core::marker::Move for ruxiq_obs::Histogram
+impl core::marker::Send for ruxiq_obs::Histogram
+impl core::marker::Sync for ruxiq_obs::Histogram
+impl core::marker::Unpin for ruxiq_obs::Histogram
+impl core::marker::UnsafeUnpin for ruxiq_obs::Histogram
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_obs::Histogram
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_obs::Histogram
+pub struct ruxiq_obs::JsonlLog
+impl ruxiq_obs::JsonlLog
+pub fn ruxiq_obs::JsonlLog::flush(&self)
+pub fn ruxiq_obs::JsonlLog::include_text_deltas(self) -> Self
+pub fn ruxiq_obs::JsonlLog::open(impl core::convert::AsRef<std::path::Path>) -> core::io::error::Result<Self>
+impl core::ops::drop::Drop for ruxiq_obs::JsonlLog
+pub fn ruxiq_obs::JsonlLog::drop(&mut self)
+impl ruxiq_agent::event::Observer for ruxiq_obs::JsonlLog
+pub fn ruxiq_obs::JsonlLog::on_event(&self, &str, &ruxiq_agent::event::AgentEvent)
+pub fn ruxiq_obs::JsonlLog::on_run_event(&self, &str, &str, &ruxiq_agent::event::AgentEvent)
+impl core::marker::Forget for ruxiq_obs::JsonlLog
+impl !core::marker::Freeze for ruxiq_obs::JsonlLog
+impl core::marker::Move for ruxiq_obs::JsonlLog
+impl core::marker::Send for ruxiq_obs::JsonlLog
+impl core::marker::Sync for ruxiq_obs::JsonlLog
+impl core::marker::Unpin for ruxiq_obs::JsonlLog
+impl core::marker::UnsafeUnpin for ruxiq_obs::JsonlLog
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_obs::JsonlLog
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_obs::JsonlLog
+pub struct ruxiq_obs::Metrics
+impl ruxiq_obs::Metrics
+pub fn ruxiq_obs::Metrics::agent(&self, &str) -> core::option::Option<ruxiq_obs::AgentStats>
+pub fn ruxiq_obs::Metrics::agent_pricing(self, impl core::convert::Into<alloc::string::String>, ruxiq_obs::Pricing) -> Self
+pub fn ruxiq_obs::Metrics::new() -> Self
+pub fn ruxiq_obs::Metrics::pricing(self, ruxiq_obs::Pricing) -> Self
+pub fn ruxiq_obs::Metrics::render_prometheus(&self) -> alloc::string::String
+pub fn ruxiq_obs::Metrics::snapshot(&self) -> alloc::collections::btree::map::BTreeMap<alloc::string::String, ruxiq_obs::AgentStats>
+impl core::default::Default for ruxiq_obs::Metrics
+pub fn ruxiq_obs::Metrics::default() -> Self
+impl ruxiq_agent::event::Observer for ruxiq_obs::Metrics
+pub fn ruxiq_obs::Metrics::on_event(&self, &str, &ruxiq_agent::event::AgentEvent)
+impl core::marker::Forget for ruxiq_obs::Metrics
+impl !core::marker::Freeze for ruxiq_obs::Metrics
+impl core::marker::Move for ruxiq_obs::Metrics
+impl core::marker::Send for ruxiq_obs::Metrics
+impl core::marker::Sync for ruxiq_obs::Metrics
+impl core::marker::Unpin for ruxiq_obs::Metrics
+impl core::marker::UnsafeUnpin for ruxiq_obs::Metrics
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_obs::Metrics
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_obs::Metrics
+pub struct ruxiq_obs::OtlpExporter
+impl ruxiq_obs::OtlpExporter
+pub async fn ruxiq_obs::OtlpExporter::flush(&self)
+pub fn ruxiq_obs::OtlpExporter::new(&str, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_obs::OtlpExporter::service_name(&self) -> &str
+impl ruxiq_agent::event::Observer for ruxiq_obs::OtlpExporter
+pub fn ruxiq_obs::OtlpExporter::on_event(&self, &str, &ruxiq_agent::event::AgentEvent)
+pub fn ruxiq_obs::OtlpExporter::on_run_event(&self, &str, &str, &ruxiq_agent::event::AgentEvent)
+impl core::marker::Forget for ruxiq_obs::OtlpExporter
+impl !core::marker::Freeze for ruxiq_obs::OtlpExporter
+impl core::marker::Move for ruxiq_obs::OtlpExporter
+impl core::marker::Send for ruxiq_obs::OtlpExporter
+impl core::marker::Sync for ruxiq_obs::OtlpExporter
+impl core::marker::Unpin for ruxiq_obs::OtlpExporter
+impl core::marker::UnsafeUnpin for ruxiq_obs::OtlpExporter
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_obs::OtlpExporter
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_obs::OtlpExporter
+pub struct ruxiq_obs::Pricing
+pub ruxiq_obs::Pricing::completion_per_million: f64
+pub ruxiq_obs::Pricing::prompt_per_million: f64
+impl ruxiq_obs::Pricing
+pub fn ruxiq_obs::Pricing::new(f64, f64) -> Self
+impl core::clone::Clone for ruxiq_obs::Pricing
+pub fn ruxiq_obs::Pricing::clone(&self) -> Self
+impl core::default::Default for ruxiq_obs::Pricing
+pub fn ruxiq_obs::Pricing::default() -> Self
+impl core::fmt::Debug for ruxiq_obs::Pricing
+pub fn ruxiq_obs::Pricing::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_obs::Pricing
+impl core::marker::Forget for ruxiq_obs::Pricing
+impl core::marker::Freeze for ruxiq_obs::Pricing
+impl core::marker::Move for ruxiq_obs::Pricing
+impl core::marker::Send for ruxiq_obs::Pricing
+impl core::marker::Sync for ruxiq_obs::Pricing
+impl core::marker::Unpin for ruxiq_obs::Pricing
+impl core::marker::UnsafeUnpin for ruxiq_obs::Pricing
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_obs::Pricing
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_obs::Pricing
+pub struct ruxiq_obs::ToolStats
+pub ruxiq_obs::ToolStats::calls: u64
+pub ruxiq_obs::ToolStats::cost: f64
+pub ruxiq_obs::ToolStats::denied: u64
+pub ruxiq_obs::ToolStats::errors: u64
+pub ruxiq_obs::ToolStats::latency: ruxiq_obs::Histogram
+pub ruxiq_obs::ToolStats::ok: u64
+pub ruxiq_obs::ToolStats::skipped: u64
+impl core::clone::Clone for ruxiq_obs::ToolStats
+pub fn ruxiq_obs::ToolStats::clone(&self) -> Self
+impl core::default::Default for ruxiq_obs::ToolStats
+pub fn ruxiq_obs::ToolStats::default() -> Self
+impl core::fmt::Debug for ruxiq_obs::ToolStats
+pub fn ruxiq_obs::ToolStats::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl serde_core::ser::Serialize for ruxiq_obs::ToolStats
+pub fn ruxiq_obs::ToolStats::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_obs::ToolStats
+impl core::marker::Freeze for ruxiq_obs::ToolStats
+impl core::marker::Move for ruxiq_obs::ToolStats
+impl core::marker::Send for ruxiq_obs::ToolStats
+impl core::marker::Sync for ruxiq_obs::ToolStats
+impl core::marker::Unpin for ruxiq_obs::ToolStats
+impl core::marker::UnsafeUnpin for ruxiq_obs::ToolStats
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_obs::ToolStats
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_obs::ToolStats
+pub struct ruxiq_obs::TraceContext
+pub ruxiq_obs::TraceContext::parent_span_id: alloc::string::String
+pub ruxiq_obs::TraceContext::sampled: bool
+pub ruxiq_obs::TraceContext::trace_id: alloc::string::String
+impl ruxiq_obs::TraceContext
+pub fn ruxiq_obs::TraceContext::header(&str, &str) -> alloc::string::String
+pub fn ruxiq_obs::TraceContext::parse(&str) -> core::option::Option<Self>
+impl core::clone::Clone for ruxiq_obs::TraceContext
+pub fn ruxiq_obs::TraceContext::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_obs::TraceContext
+impl core::cmp::PartialEq for ruxiq_obs::TraceContext
+pub fn ruxiq_obs::TraceContext::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_obs::TraceContext
+pub fn ruxiq_obs::TraceContext::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_obs::TraceContext
+impl core::marker::Forget for ruxiq_obs::TraceContext
+impl core::marker::Freeze for ruxiq_obs::TraceContext
+impl core::marker::Move for ruxiq_obs::TraceContext
+impl core::marker::Send for ruxiq_obs::TraceContext
+impl core::marker::Sync for ruxiq_obs::TraceContext
+impl core::marker::Unpin for ruxiq_obs::TraceContext
+impl core::marker::UnsafeUnpin for ruxiq_obs::TraceContext
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_obs::TraceContext
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_obs::TraceContext

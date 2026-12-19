@@ -1,0 +1,1030 @@
+pub mod ruxiq_grpc
+pub mod ruxiq_grpc::pb
+pub mod ruxiq_grpc::pb::agent_service_client
+pub struct ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>
+impl ruxiq_grpc::pb::agent_service_client::AgentServiceClient<tonic::transport::channel::Channel>
+pub async fn ruxiq_grpc::pb::agent_service_client::AgentServiceClient<tonic::transport::channel::Channel>::connect<D>(D) -> core::result::Result<Self, tonic::transport::error::Error> where D: core::convert::TryInto<tonic::transport::channel::endpoint::Endpoint>, <D as core::convert::TryInto>::Error: core::convert::Into<tonic::codegen::StdError>
+impl<T> ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T> where T: tonic::client::service::GrpcService<tonic::body::Body>, <T as tonic::client::service::GrpcService>::Error: core::convert::Into<tonic::codegen::StdError>, <T as tonic::client::service::GrpcService>::ResponseBody: http_body::Body<Data = bytes::bytes::Bytes> + core::marker::Send + 'static, <<T as tonic::client::service::GrpcService>::ResponseBody as http_body::Body>::Error: core::convert::Into<tonic::codegen::StdError> + core::marker::Send
+pub fn ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>::accept_compressed(self, tonic::codec::compression::CompressionEncoding) -> Self
+pub async fn ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>::approve(&mut self, impl tonic::request::IntoRequest<ruxiq_grpc::pb::ApproveRequest>) -> core::result::Result<tonic::response::Response<ruxiq_grpc::pb::RunResponse>, tonic::status::Status>
+pub async fn ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>::cancel(&mut self, impl tonic::request::IntoRequest<ruxiq_grpc::pb::CancelRequest>) -> core::result::Result<tonic::response::Response<ruxiq_grpc::pb::CancelResponse>, tonic::status::Status>
+pub async fn ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>::chat(&mut self, impl tonic::request::IntoStreamingRequest<Message = ruxiq_grpc::pb::ChatMessage>) -> core::result::Result<tonic::response::Response<tonic::codec::decode::Streaming<ruxiq_grpc::pb::Event>>, tonic::status::Status>
+pub async fn ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>::list_agents(&mut self, impl tonic::request::IntoRequest<ruxiq_grpc::pb::ListAgentsRequest>) -> core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ListAgentsResponse>, tonic::status::Status>
+pub fn ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>::max_decoding_message_size(self, usize) -> Self
+pub fn ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>::max_encoding_message_size(self, usize) -> Self
+pub fn ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>::new(T) -> Self
+pub async fn ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>::run(&mut self, impl tonic::request::IntoRequest<ruxiq_grpc::pb::RunRequest>) -> core::result::Result<tonic::response::Response<ruxiq_grpc::pb::RunResponse>, tonic::status::Status>
+pub fn ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>::send_compressed(self, tonic::codec::compression::CompressionEncoding) -> Self
+pub async fn ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>::stream(&mut self, impl tonic::request::IntoRequest<ruxiq_grpc::pb::RunRequest>) -> core::result::Result<tonic::response::Response<tonic::codec::decode::Streaming<ruxiq_grpc::pb::Event>>, tonic::status::Status>
+pub fn ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>::with_interceptor<F>(T, F) -> ruxiq_grpc::pb::agent_service_client::AgentServiceClient<tonic::service::interceptor::InterceptedService<T, F>> where F: tonic::service::interceptor::Interceptor, <T as tonic::client::service::GrpcService>::ResponseBody: core::default::Default, T: tower_service::Service<http::request::Request<tonic::body::Body>, Response = http::response::Response<<T as tonic::client::service::GrpcService<tonic::body::Body>>::ResponseBody>>, <T as tower_service::Service<http::request::Request<tonic::body::Body>>>::Error: core::convert::Into<tonic::codegen::StdError> + core::marker::Send + core::marker::Sync
+pub fn ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>::with_origin(T, http::uri::Uri) -> Self
+impl<T: core::clone::Clone> core::clone::Clone for ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>
+pub fn ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>::clone(&self) -> Self
+impl<T: core::fmt::Debug> core::fmt::Debug for ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>
+pub fn ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<T> core::marker::Forget for ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>
+impl<T> !core::marker::Freeze for ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>
+impl<T> core::marker::Move for ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T>
+impl<T> core::marker::Send for ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T> where T: core::marker::Send
+impl<T> core::marker::Sync for ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T> where T: core::marker::Sync
+impl<T> core::marker::Unpin for ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T> where T: core::marker::Unpin
+impl<T> core::marker::UnsafeUnpin for ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T> where T: core::marker::UnsafeUnpin
+impl<T> core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T> where T: core::panic::unwind_safe::RefUnwindSafe
+impl<T> core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::agent_service_client::AgentServiceClient<T> where T: core::panic::unwind_safe::UnwindSafe
+pub mod ruxiq_grpc::pb::agent_service_server
+pub struct ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>
+impl<T> ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>
+pub fn ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>::accept_compressed(self, tonic::codec::compression::CompressionEncoding) -> Self
+pub fn ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>::from_arc(alloc::rcs::arc::Arc<T>) -> Self
+pub fn ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>::max_decoding_message_size(self, usize) -> Self
+pub fn ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>::max_encoding_message_size(self, usize) -> Self
+pub fn ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>::new(T) -> Self
+pub fn ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>::send_compressed(self, tonic::codec::compression::CompressionEncoding) -> Self
+pub fn ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>::with_interceptor<F>(T, F) -> tonic::service::interceptor::InterceptedService<Self, F> where F: tonic::service::interceptor::Interceptor
+impl<T, B> tower_service::Service<http::request::Request<B>> for ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T> where T: ruxiq_grpc::pb::agent_service_server::AgentService, B: http_body::Body + core::marker::Send + 'static, <B as http_body::Body>::Error: core::convert::Into<tonic::codegen::StdError> + core::marker::Send + 'static
+pub type ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>::Error = never
+pub type ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>::Future = core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<<ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T> as tower_service::Service<http::request::Request<B>>>::Response, <ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T> as tower_service::Service<http::request::Request<B>>>::Error>> + core::marker::Send)>>
+pub type ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>::Response = http::response::Response<tonic::body::Body>
+pub fn ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>::call(&mut self, http::request::Request<B>) -> Self::Future
+pub fn ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>::poll_ready(&mut self, &mut core::task::wake::Context<'_>) -> core::task::poll::Poll<core::result::Result<(), Self::Error>>
+impl<T: core::fmt::Debug> core::fmt::Debug for ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>
+pub fn ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<T> core::clone::Clone for ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>
+pub fn ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>::clone(&self) -> Self
+impl<T> tonic::server::NamedService for ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>
+pub const ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>::NAME: &'static str
+impl<T> core::marker::Forget for ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>
+impl<T> core::marker::Freeze for ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>
+impl<T> core::marker::Move for ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>
+impl<T> core::marker::Send for ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T> where T: core::marker::Send + core::marker::Sync
+impl<T> core::marker::Sync for ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T> where T: core::marker::Send + core::marker::Sync
+impl<T> core::marker::Unpin for ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>
+impl<T> core::marker::UnsafeUnpin for ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T>
+impl<T> core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T> where T: core::panic::unwind_safe::RefUnwindSafe
+impl<T> core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::agent_service_server::AgentServiceServer<T> where T: core::panic::unwind_safe::RefUnwindSafe
+pub const ruxiq_grpc::pb::agent_service_server::SERVICE_NAME: &str
+pub trait ruxiq_grpc::pb::agent_service_server::AgentService: core::marker::Send + core::marker::Sync + 'static
+pub type ruxiq_grpc::pb::agent_service_server::AgentService::ChatStream: futures_core::stream::Stream<Item = core::result::Result<ruxiq_grpc::pb::Event, tonic::status::Status>> + core::marker::Send + 'static
+pub type ruxiq_grpc::pb::agent_service_server::AgentService::StreamStream: futures_core::stream::Stream<Item = core::result::Result<ruxiq_grpc::pb::Event, tonic::status::Status>> + core::marker::Send + 'static
+pub fn ruxiq_grpc::pb::agent_service_server::AgentService::approve<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::ApproveRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::RunResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::pb::agent_service_server::AgentService::cancel<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::CancelRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::CancelResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::pb::agent_service_server::AgentService::chat<'life0, 'async_trait>(&'life0 self, tonic::request::Request<tonic::codec::decode::Streaming<ruxiq_grpc::pb::ChatMessage>>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<Self::ChatStream>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::pb::agent_service_server::AgentService::list_agents<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::ListAgentsRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ListAgentsResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::pb::agent_service_server::AgentService::run<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::RunRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::RunResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::pb::agent_service_server::AgentService::stream<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::RunRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<Self::StreamStream>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub mod ruxiq_grpc::pb::graph_service_client
+pub struct ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>
+impl ruxiq_grpc::pb::graph_service_client::GraphServiceClient<tonic::transport::channel::Channel>
+pub async fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<tonic::transport::channel::Channel>::connect<D>(D) -> core::result::Result<Self, tonic::transport::error::Error> where D: core::convert::TryInto<tonic::transport::channel::endpoint::Endpoint>, <D as core::convert::TryInto>::Error: core::convert::Into<tonic::codegen::StdError>
+impl<T> ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T> where T: tonic::client::service::GrpcService<tonic::body::Body>, <T as tonic::client::service::GrpcService>::Error: core::convert::Into<tonic::codegen::StdError>, <T as tonic::client::service::GrpcService>::ResponseBody: http_body::Body<Data = bytes::bytes::Bytes> + core::marker::Send + 'static, <<T as tonic::client::service::GrpcService>::ResponseBody as http_body::Body>::Error: core::convert::Into<tonic::codegen::StdError> + core::marker::Send
+pub fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::accept_compressed(self, tonic::codec::compression::CompressionEncoding) -> Self
+pub async fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::cancel_thread(&mut self, impl tonic::request::IntoRequest<ruxiq_grpc::pb::ThreadRef>) -> core::result::Result<tonic::response::Response<ruxiq_grpc::pb::CancelResponse>, tonic::status::Status>
+pub async fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::create_thread(&mut self, impl tonic::request::IntoRequest<ruxiq_grpc::pb::CreateThreadRequest>) -> core::result::Result<tonic::response::Response<ruxiq_grpc::pb::CreateThreadResponse>, tonic::status::Status>
+pub async fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::delete_thread(&mut self, impl tonic::request::IntoRequest<ruxiq_grpc::pb::ThreadRef>) -> core::result::Result<tonic::response::Response<ruxiq_grpc::pb::DeleteThreadResponse>, tonic::status::Status>
+pub async fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::get_history(&mut self, impl tonic::request::IntoRequest<ruxiq_grpc::pb::GetHistoryRequest>) -> core::result::Result<tonic::response::Response<ruxiq_grpc::pb::GetHistoryResponse>, tonic::status::Status>
+pub async fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::get_state(&mut self, impl tonic::request::IntoRequest<ruxiq_grpc::pb::GetStateRequest>) -> core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ThreadState>, tonic::status::Status>
+pub async fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::list_graphs(&mut self, impl tonic::request::IntoRequest<ruxiq_grpc::pb::ListGraphsRequest>) -> core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ListGraphsResponse>, tonic::status::Status>
+pub async fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::list_threads(&mut self, impl tonic::request::IntoRequest<ruxiq_grpc::pb::ListThreadsRequest>) -> core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ListThreadsResponse>, tonic::status::Status>
+pub fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::max_decoding_message_size(self, usize) -> Self
+pub fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::max_encoding_message_size(self, usize) -> Self
+pub fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::new(T) -> Self
+pub async fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::run_thread(&mut self, impl tonic::request::IntoRequest<ruxiq_grpc::pb::RunThreadRequest>) -> core::result::Result<tonic::response::Response<ruxiq_grpc::pb::GraphRun>, tonic::status::Status>
+pub fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::send_compressed(self, tonic::codec::compression::CompressionEncoding) -> Self
+pub async fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::stream_thread(&mut self, impl tonic::request::IntoRequest<ruxiq_grpc::pb::RunThreadRequest>) -> core::result::Result<tonic::response::Response<tonic::codec::decode::Streaming<ruxiq_grpc::pb::GraphEvent>>, tonic::status::Status>
+pub async fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::update_state(&mut self, impl tonic::request::IntoRequest<ruxiq_grpc::pb::UpdateStateRequest>) -> core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ThreadState>, tonic::status::Status>
+pub fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::with_interceptor<F>(T, F) -> ruxiq_grpc::pb::graph_service_client::GraphServiceClient<tonic::service::interceptor::InterceptedService<T, F>> where F: tonic::service::interceptor::Interceptor, <T as tonic::client::service::GrpcService>::ResponseBody: core::default::Default, T: tower_service::Service<http::request::Request<tonic::body::Body>, Response = http::response::Response<<T as tonic::client::service::GrpcService<tonic::body::Body>>::ResponseBody>>, <T as tower_service::Service<http::request::Request<tonic::body::Body>>>::Error: core::convert::Into<tonic::codegen::StdError> + core::marker::Send + core::marker::Sync
+pub fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::with_origin(T, http::uri::Uri) -> Self
+impl<T: core::clone::Clone> core::clone::Clone for ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>
+pub fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::clone(&self) -> Self
+impl<T: core::fmt::Debug> core::fmt::Debug for ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>
+pub fn ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<T> core::marker::Forget for ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>
+impl<T> !core::marker::Freeze for ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>
+impl<T> core::marker::Move for ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T>
+impl<T> core::marker::Send for ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T> where T: core::marker::Send
+impl<T> core::marker::Sync for ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T> where T: core::marker::Sync
+impl<T> core::marker::Unpin for ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T> where T: core::marker::Unpin
+impl<T> core::marker::UnsafeUnpin for ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T> where T: core::marker::UnsafeUnpin
+impl<T> core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T> where T: core::panic::unwind_safe::RefUnwindSafe
+impl<T> core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::graph_service_client::GraphServiceClient<T> where T: core::panic::unwind_safe::UnwindSafe
+pub mod ruxiq_grpc::pb::graph_service_server
+pub struct ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>
+impl<T> ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>
+pub fn ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>::accept_compressed(self, tonic::codec::compression::CompressionEncoding) -> Self
+pub fn ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>::from_arc(alloc::rcs::arc::Arc<T>) -> Self
+pub fn ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>::max_decoding_message_size(self, usize) -> Self
+pub fn ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>::max_encoding_message_size(self, usize) -> Self
+pub fn ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>::new(T) -> Self
+pub fn ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>::send_compressed(self, tonic::codec::compression::CompressionEncoding) -> Self
+pub fn ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>::with_interceptor<F>(T, F) -> tonic::service::interceptor::InterceptedService<Self, F> where F: tonic::service::interceptor::Interceptor
+impl<T, B> tower_service::Service<http::request::Request<B>> for ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T> where T: ruxiq_grpc::pb::graph_service_server::GraphService, B: http_body::Body + core::marker::Send + 'static, <B as http_body::Body>::Error: core::convert::Into<tonic::codegen::StdError> + core::marker::Send + 'static
+pub type ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>::Error = never
+pub type ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>::Future = core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<<ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T> as tower_service::Service<http::request::Request<B>>>::Response, <ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T> as tower_service::Service<http::request::Request<B>>>::Error>> + core::marker::Send)>>
+pub type ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>::Response = http::response::Response<tonic::body::Body>
+pub fn ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>::call(&mut self, http::request::Request<B>) -> Self::Future
+pub fn ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>::poll_ready(&mut self, &mut core::task::wake::Context<'_>) -> core::task::poll::Poll<core::result::Result<(), Self::Error>>
+impl<T: core::fmt::Debug> core::fmt::Debug for ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>
+pub fn ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<T> core::clone::Clone for ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>
+pub fn ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>::clone(&self) -> Self
+impl<T> tonic::server::NamedService for ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>
+pub const ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>::NAME: &'static str
+impl<T> core::marker::Forget for ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>
+impl<T> core::marker::Freeze for ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>
+impl<T> core::marker::Move for ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>
+impl<T> core::marker::Send for ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T> where T: core::marker::Send + core::marker::Sync
+impl<T> core::marker::Sync for ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T> where T: core::marker::Send + core::marker::Sync
+impl<T> core::marker::Unpin for ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>
+impl<T> core::marker::UnsafeUnpin for ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T>
+impl<T> core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T> where T: core::panic::unwind_safe::RefUnwindSafe
+impl<T> core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::graph_service_server::GraphServiceServer<T> where T: core::panic::unwind_safe::RefUnwindSafe
+pub const ruxiq_grpc::pb::graph_service_server::SERVICE_NAME: &str
+pub trait ruxiq_grpc::pb::graph_service_server::GraphService: core::marker::Send + core::marker::Sync + 'static
+pub type ruxiq_grpc::pb::graph_service_server::GraphService::StreamThreadStream: futures_core::stream::Stream<Item = core::result::Result<ruxiq_grpc::pb::GraphEvent, tonic::status::Status>> + core::marker::Send + 'static
+pub fn ruxiq_grpc::pb::graph_service_server::GraphService::cancel_thread<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::ThreadRef>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::CancelResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::pb::graph_service_server::GraphService::create_thread<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::CreateThreadRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::CreateThreadResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::pb::graph_service_server::GraphService::delete_thread<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::ThreadRef>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::DeleteThreadResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::pb::graph_service_server::GraphService::get_history<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::GetHistoryRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::GetHistoryResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::pb::graph_service_server::GraphService::get_state<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::GetStateRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ThreadState>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::pb::graph_service_server::GraphService::list_graphs<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::ListGraphsRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ListGraphsResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::pb::graph_service_server::GraphService::list_threads<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::ListThreadsRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ListThreadsResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::pb::graph_service_server::GraphService::run_thread<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::RunThreadRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::GraphRun>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::pb::graph_service_server::GraphService::stream_thread<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::RunThreadRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<Self::StreamThreadStream>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::pb::graph_service_server::GraphService::update_state<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::UpdateStateRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ThreadState>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl ruxiq_grpc::pb::graph_service_server::GraphService for ruxiq_grpc::GraphApi
+pub type ruxiq_grpc::GraphApi::StreamThreadStream = core::pin::Pin<alloc::boxed::Box<(dyn futures_core::stream::Stream<Item = core::result::Result<ruxiq_grpc::pb::GraphEvent, tonic::status::Status>> + core::marker::Send)>>
+pub fn ruxiq_grpc::GraphApi::cancel_thread<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::ThreadRef>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::CancelResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::create_thread<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::CreateThreadRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::CreateThreadResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::delete_thread<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::ThreadRef>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::DeleteThreadResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::get_history<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::GetHistoryRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::GetHistoryResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::get_state<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::GetStateRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ThreadState>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::list_graphs<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::ListGraphsRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ListGraphsResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::list_threads<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::ListThreadsRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ListThreadsResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::run_thread<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::RunThreadRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::GraphRun>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::stream_thread<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::RunThreadRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<core::pin::Pin<alloc::boxed::Box<(dyn futures_core::stream::Stream<Item = core::result::Result<ruxiq_grpc::pb::GraphEvent, tonic::status::Status>> + core::marker::Send)>>>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::update_state<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::UpdateStateRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ThreadState>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub mod ruxiq_grpc::pb::run_thread_request
+pub enum ruxiq_grpc::pb::run_thread_request::Action
+pub ruxiq_grpc::pb::run_thread_request::Action::AnswersJson(alloc::string::String)
+pub ruxiq_grpc::pb::run_thread_request::Action::InputJson(alloc::string::String)
+pub ruxiq_grpc::pb::run_thread_request::Action::ResumeJson(alloc::string::String)
+impl ruxiq_grpc::pb::run_thread_request::Action
+pub fn ruxiq_grpc::pb::run_thread_request::Action::encode(&self, &mut impl bytes::buf::buf_mut::BufMut)
+pub fn ruxiq_grpc::pb::run_thread_request::Action::encoded_len(&self) -> usize
+pub fn ruxiq_grpc::pb::run_thread_request::Action::merge(&mut core::option::Option<ruxiq_grpc::pb::run_thread_request::Action>, u32, prost::encoding::wire_type::WireType, &mut impl bytes::buf::buf_impl::Buf, prost::encoding::DecodeContext) -> core::result::Result<(), prost::error::DecodeError>
+impl core::clone::Clone for ruxiq_grpc::pb::run_thread_request::Action
+pub fn ruxiq_grpc::pb::run_thread_request::Action::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::run_thread_request::Action
+impl core::cmp::PartialEq for ruxiq_grpc::pb::run_thread_request::Action
+pub fn ruxiq_grpc::pb::run_thread_request::Action::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_grpc::pb::run_thread_request::Action
+pub fn ruxiq_grpc::pb::run_thread_request::Action::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::run_thread_request::Action
+pub fn ruxiq_grpc::pb::run_thread_request::Action::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::run_thread_request::Action
+impl core::marker::Forget for ruxiq_grpc::pb::run_thread_request::Action
+impl core::marker::Freeze for ruxiq_grpc::pb::run_thread_request::Action
+impl core::marker::Move for ruxiq_grpc::pb::run_thread_request::Action
+impl core::marker::Send for ruxiq_grpc::pb::run_thread_request::Action
+impl core::marker::Sync for ruxiq_grpc::pb::run_thread_request::Action
+impl core::marker::Unpin for ruxiq_grpc::pb::run_thread_request::Action
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::run_thread_request::Action
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::run_thread_request::Action
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::run_thread_request::Action
+pub struct ruxiq_grpc::pb::ApprovalRequest
+pub ruxiq_grpc::pb::ApprovalRequest::arguments_json: alloc::string::String
+pub ruxiq_grpc::pb::ApprovalRequest::call_id: alloc::string::String
+pub ruxiq_grpc::pb::ApprovalRequest::reason: alloc::string::String
+pub ruxiq_grpc::pb::ApprovalRequest::risk: alloc::string::String
+pub ruxiq_grpc::pb::ApprovalRequest::tool: alloc::string::String
+impl core::clone::Clone for ruxiq_grpc::pb::ApprovalRequest
+pub fn ruxiq_grpc::pb::ApprovalRequest::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::ApprovalRequest
+impl core::cmp::PartialEq for ruxiq_grpc::pb::ApprovalRequest
+pub fn ruxiq_grpc::pb::ApprovalRequest::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::ApprovalRequest
+pub fn ruxiq_grpc::pb::ApprovalRequest::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::ApprovalRequest
+pub fn ruxiq_grpc::pb::ApprovalRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::ApprovalRequest
+pub fn ruxiq_grpc::pb::ApprovalRequest::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::ApprovalRequest
+impl prost::message::Message for ruxiq_grpc::pb::ApprovalRequest
+pub fn ruxiq_grpc::pb::ApprovalRequest::clear(&mut self)
+pub fn ruxiq_grpc::pb::ApprovalRequest::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::ApprovalRequest
+impl core::marker::Freeze for ruxiq_grpc::pb::ApprovalRequest
+impl core::marker::Move for ruxiq_grpc::pb::ApprovalRequest
+impl core::marker::Send for ruxiq_grpc::pb::ApprovalRequest
+impl core::marker::Sync for ruxiq_grpc::pb::ApprovalRequest
+impl core::marker::Unpin for ruxiq_grpc::pb::ApprovalRequest
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::ApprovalRequest
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::ApprovalRequest
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::ApprovalRequest
+pub struct ruxiq_grpc::pb::ApproveRequest
+pub ruxiq_grpc::pb::ApproveRequest::agent: alloc::string::String
+pub ruxiq_grpc::pb::ApproveRequest::decisions: alloc::vec::Vec<ruxiq_grpc::pb::Decision>
+pub ruxiq_grpc::pb::ApproveRequest::run_id: alloc::string::String
+impl core::clone::Clone for ruxiq_grpc::pb::ApproveRequest
+pub fn ruxiq_grpc::pb::ApproveRequest::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_grpc::pb::ApproveRequest
+pub fn ruxiq_grpc::pb::ApproveRequest::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::ApproveRequest
+pub fn ruxiq_grpc::pb::ApproveRequest::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::ApproveRequest
+pub fn ruxiq_grpc::pb::ApproveRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::ApproveRequest
+impl prost::message::Message for ruxiq_grpc::pb::ApproveRequest
+pub fn ruxiq_grpc::pb::ApproveRequest::clear(&mut self)
+pub fn ruxiq_grpc::pb::ApproveRequest::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::ApproveRequest
+impl core::marker::Freeze for ruxiq_grpc::pb::ApproveRequest
+impl core::marker::Move for ruxiq_grpc::pb::ApproveRequest
+impl core::marker::Send for ruxiq_grpc::pb::ApproveRequest
+impl core::marker::Sync for ruxiq_grpc::pb::ApproveRequest
+impl core::marker::Unpin for ruxiq_grpc::pb::ApproveRequest
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::ApproveRequest
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::ApproveRequest
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::ApproveRequest
+pub struct ruxiq_grpc::pb::CancelRequest
+pub ruxiq_grpc::pb::CancelRequest::agent: alloc::string::String
+pub ruxiq_grpc::pb::CancelRequest::run_id: alloc::string::String
+impl core::clone::Clone for ruxiq_grpc::pb::CancelRequest
+pub fn ruxiq_grpc::pb::CancelRequest::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::CancelRequest
+impl core::cmp::PartialEq for ruxiq_grpc::pb::CancelRequest
+pub fn ruxiq_grpc::pb::CancelRequest::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::CancelRequest
+pub fn ruxiq_grpc::pb::CancelRequest::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::CancelRequest
+pub fn ruxiq_grpc::pb::CancelRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::CancelRequest
+pub fn ruxiq_grpc::pb::CancelRequest::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::CancelRequest
+impl prost::message::Message for ruxiq_grpc::pb::CancelRequest
+pub fn ruxiq_grpc::pb::CancelRequest::clear(&mut self)
+pub fn ruxiq_grpc::pb::CancelRequest::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::CancelRequest
+impl core::marker::Freeze for ruxiq_grpc::pb::CancelRequest
+impl core::marker::Move for ruxiq_grpc::pb::CancelRequest
+impl core::marker::Send for ruxiq_grpc::pb::CancelRequest
+impl core::marker::Sync for ruxiq_grpc::pb::CancelRequest
+impl core::marker::Unpin for ruxiq_grpc::pb::CancelRequest
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::CancelRequest
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::CancelRequest
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::CancelRequest
+pub struct ruxiq_grpc::pb::CancelResponse
+pub ruxiq_grpc::pb::CancelResponse::cancelled: bool
+impl core::clone::Clone for ruxiq_grpc::pb::CancelResponse
+pub fn ruxiq_grpc::pb::CancelResponse::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::CancelResponse
+impl core::cmp::PartialEq for ruxiq_grpc::pb::CancelResponse
+pub fn ruxiq_grpc::pb::CancelResponse::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::CancelResponse
+pub fn ruxiq_grpc::pb::CancelResponse::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::CancelResponse
+pub fn ruxiq_grpc::pb::CancelResponse::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::CancelResponse
+pub fn ruxiq_grpc::pb::CancelResponse::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for ruxiq_grpc::pb::CancelResponse
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::CancelResponse
+impl prost::message::Message for ruxiq_grpc::pb::CancelResponse
+pub fn ruxiq_grpc::pb::CancelResponse::clear(&mut self)
+pub fn ruxiq_grpc::pb::CancelResponse::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::CancelResponse
+impl core::marker::Freeze for ruxiq_grpc::pb::CancelResponse
+impl core::marker::Move for ruxiq_grpc::pb::CancelResponse
+impl core::marker::Send for ruxiq_grpc::pb::CancelResponse
+impl core::marker::Sync for ruxiq_grpc::pb::CancelResponse
+impl core::marker::Unpin for ruxiq_grpc::pb::CancelResponse
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::CancelResponse
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::CancelResponse
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::CancelResponse
+pub struct ruxiq_grpc::pb::ChatMessage
+pub ruxiq_grpc::pb::ChatMessage::agent: alloc::string::String
+pub ruxiq_grpc::pb::ChatMessage::cancel: bool
+pub ruxiq_grpc::pb::ChatMessage::decisions: alloc::vec::Vec<ruxiq_grpc::pb::Decision>
+pub ruxiq_grpc::pb::ChatMessage::input: alloc::string::String
+impl core::clone::Clone for ruxiq_grpc::pb::ChatMessage
+pub fn ruxiq_grpc::pb::ChatMessage::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_grpc::pb::ChatMessage
+pub fn ruxiq_grpc::pb::ChatMessage::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::ChatMessage
+pub fn ruxiq_grpc::pb::ChatMessage::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::ChatMessage
+pub fn ruxiq_grpc::pb::ChatMessage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::ChatMessage
+impl prost::message::Message for ruxiq_grpc::pb::ChatMessage
+pub fn ruxiq_grpc::pb::ChatMessage::clear(&mut self)
+pub fn ruxiq_grpc::pb::ChatMessage::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::ChatMessage
+impl core::marker::Freeze for ruxiq_grpc::pb::ChatMessage
+impl core::marker::Move for ruxiq_grpc::pb::ChatMessage
+impl core::marker::Send for ruxiq_grpc::pb::ChatMessage
+impl core::marker::Sync for ruxiq_grpc::pb::ChatMessage
+impl core::marker::Unpin for ruxiq_grpc::pb::ChatMessage
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::ChatMessage
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::ChatMessage
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::ChatMessage
+pub struct ruxiq_grpc::pb::CreateThreadRequest
+pub ruxiq_grpc::pb::CreateThreadRequest::checkpoint_id: alloc::string::String
+pub ruxiq_grpc::pb::CreateThreadRequest::fork: alloc::string::String
+pub ruxiq_grpc::pb::CreateThreadRequest::graph: alloc::string::String
+impl core::clone::Clone for ruxiq_grpc::pb::CreateThreadRequest
+pub fn ruxiq_grpc::pb::CreateThreadRequest::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::CreateThreadRequest
+impl core::cmp::PartialEq for ruxiq_grpc::pb::CreateThreadRequest
+pub fn ruxiq_grpc::pb::CreateThreadRequest::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::CreateThreadRequest
+pub fn ruxiq_grpc::pb::CreateThreadRequest::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::CreateThreadRequest
+pub fn ruxiq_grpc::pb::CreateThreadRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::CreateThreadRequest
+pub fn ruxiq_grpc::pb::CreateThreadRequest::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::CreateThreadRequest
+impl prost::message::Message for ruxiq_grpc::pb::CreateThreadRequest
+pub fn ruxiq_grpc::pb::CreateThreadRequest::clear(&mut self)
+pub fn ruxiq_grpc::pb::CreateThreadRequest::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::CreateThreadRequest
+impl core::marker::Freeze for ruxiq_grpc::pb::CreateThreadRequest
+impl core::marker::Move for ruxiq_grpc::pb::CreateThreadRequest
+impl core::marker::Send for ruxiq_grpc::pb::CreateThreadRequest
+impl core::marker::Sync for ruxiq_grpc::pb::CreateThreadRequest
+impl core::marker::Unpin for ruxiq_grpc::pb::CreateThreadRequest
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::CreateThreadRequest
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::CreateThreadRequest
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::CreateThreadRequest
+pub struct ruxiq_grpc::pb::CreateThreadResponse
+pub ruxiq_grpc::pb::CreateThreadResponse::thread_id: alloc::string::String
+impl core::clone::Clone for ruxiq_grpc::pb::CreateThreadResponse
+pub fn ruxiq_grpc::pb::CreateThreadResponse::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::CreateThreadResponse
+impl core::cmp::PartialEq for ruxiq_grpc::pb::CreateThreadResponse
+pub fn ruxiq_grpc::pb::CreateThreadResponse::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::CreateThreadResponse
+pub fn ruxiq_grpc::pb::CreateThreadResponse::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::CreateThreadResponse
+pub fn ruxiq_grpc::pb::CreateThreadResponse::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::CreateThreadResponse
+pub fn ruxiq_grpc::pb::CreateThreadResponse::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::CreateThreadResponse
+impl prost::message::Message for ruxiq_grpc::pb::CreateThreadResponse
+pub fn ruxiq_grpc::pb::CreateThreadResponse::clear(&mut self)
+pub fn ruxiq_grpc::pb::CreateThreadResponse::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::CreateThreadResponse
+impl core::marker::Freeze for ruxiq_grpc::pb::CreateThreadResponse
+impl core::marker::Move for ruxiq_grpc::pb::CreateThreadResponse
+impl core::marker::Send for ruxiq_grpc::pb::CreateThreadResponse
+impl core::marker::Sync for ruxiq_grpc::pb::CreateThreadResponse
+impl core::marker::Unpin for ruxiq_grpc::pb::CreateThreadResponse
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::CreateThreadResponse
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::CreateThreadResponse
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::CreateThreadResponse
+pub struct ruxiq_grpc::pb::Decision
+pub ruxiq_grpc::pb::Decision::call_id: alloc::string::String
+pub ruxiq_grpc::pb::Decision::decision: alloc::string::String
+pub ruxiq_grpc::pb::Decision::reason: alloc::string::String
+impl core::clone::Clone for ruxiq_grpc::pb::Decision
+pub fn ruxiq_grpc::pb::Decision::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::Decision
+impl core::cmp::PartialEq for ruxiq_grpc::pb::Decision
+pub fn ruxiq_grpc::pb::Decision::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::Decision
+pub fn ruxiq_grpc::pb::Decision::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::Decision
+pub fn ruxiq_grpc::pb::Decision::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::Decision
+pub fn ruxiq_grpc::pb::Decision::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::Decision
+impl prost::message::Message for ruxiq_grpc::pb::Decision
+pub fn ruxiq_grpc::pb::Decision::clear(&mut self)
+pub fn ruxiq_grpc::pb::Decision::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::Decision
+impl core::marker::Freeze for ruxiq_grpc::pb::Decision
+impl core::marker::Move for ruxiq_grpc::pb::Decision
+impl core::marker::Send for ruxiq_grpc::pb::Decision
+impl core::marker::Sync for ruxiq_grpc::pb::Decision
+impl core::marker::Unpin for ruxiq_grpc::pb::Decision
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::Decision
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::Decision
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::Decision
+pub struct ruxiq_grpc::pb::DeleteThreadResponse
+pub ruxiq_grpc::pb::DeleteThreadResponse::deleted: bool
+impl core::clone::Clone for ruxiq_grpc::pb::DeleteThreadResponse
+pub fn ruxiq_grpc::pb::DeleteThreadResponse::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::DeleteThreadResponse
+impl core::cmp::PartialEq for ruxiq_grpc::pb::DeleteThreadResponse
+pub fn ruxiq_grpc::pb::DeleteThreadResponse::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::DeleteThreadResponse
+pub fn ruxiq_grpc::pb::DeleteThreadResponse::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::DeleteThreadResponse
+pub fn ruxiq_grpc::pb::DeleteThreadResponse::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::DeleteThreadResponse
+pub fn ruxiq_grpc::pb::DeleteThreadResponse::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for ruxiq_grpc::pb::DeleteThreadResponse
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::DeleteThreadResponse
+impl prost::message::Message for ruxiq_grpc::pb::DeleteThreadResponse
+pub fn ruxiq_grpc::pb::DeleteThreadResponse::clear(&mut self)
+pub fn ruxiq_grpc::pb::DeleteThreadResponse::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::DeleteThreadResponse
+impl core::marker::Freeze for ruxiq_grpc::pb::DeleteThreadResponse
+impl core::marker::Move for ruxiq_grpc::pb::DeleteThreadResponse
+impl core::marker::Send for ruxiq_grpc::pb::DeleteThreadResponse
+impl core::marker::Sync for ruxiq_grpc::pb::DeleteThreadResponse
+impl core::marker::Unpin for ruxiq_grpc::pb::DeleteThreadResponse
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::DeleteThreadResponse
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::DeleteThreadResponse
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::DeleteThreadResponse
+pub struct ruxiq_grpc::pb::Event
+pub ruxiq_grpc::pb::Event::json: alloc::string::String
+pub ruxiq_grpc::pb::Event::kind: alloc::string::String
+pub ruxiq_grpc::pb::Event::report: core::option::Option<ruxiq_grpc::pb::RunResponse>
+pub ruxiq_grpc::pb::Event::run_id: alloc::string::String
+pub ruxiq_grpc::pb::Event::text: alloc::string::String
+impl core::clone::Clone for ruxiq_grpc::pb::Event
+pub fn ruxiq_grpc::pb::Event::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_grpc::pb::Event
+pub fn ruxiq_grpc::pb::Event::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::Event
+pub fn ruxiq_grpc::pb::Event::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::Event
+pub fn ruxiq_grpc::pb::Event::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::Event
+impl prost::message::Message for ruxiq_grpc::pb::Event
+pub fn ruxiq_grpc::pb::Event::clear(&mut self)
+pub fn ruxiq_grpc::pb::Event::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::Event
+impl core::marker::Freeze for ruxiq_grpc::pb::Event
+impl core::marker::Move for ruxiq_grpc::pb::Event
+impl core::marker::Send for ruxiq_grpc::pb::Event
+impl core::marker::Sync for ruxiq_grpc::pb::Event
+impl core::marker::Unpin for ruxiq_grpc::pb::Event
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::Event
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::Event
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::Event
+pub struct ruxiq_grpc::pb::GetHistoryRequest
+pub ruxiq_grpc::pb::GetHistoryRequest::before: core::option::Option<u64>
+pub ruxiq_grpc::pb::GetHistoryRequest::graph: alloc::string::String
+pub ruxiq_grpc::pb::GetHistoryRequest::limit: u32
+pub ruxiq_grpc::pb::GetHistoryRequest::thread_id: alloc::string::String
+impl ruxiq_grpc::pb::GetHistoryRequest
+pub fn ruxiq_grpc::pb::GetHistoryRequest::before(&self) -> u64
+impl core::clone::Clone for ruxiq_grpc::pb::GetHistoryRequest
+pub fn ruxiq_grpc::pb::GetHistoryRequest::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::GetHistoryRequest
+impl core::cmp::PartialEq for ruxiq_grpc::pb::GetHistoryRequest
+pub fn ruxiq_grpc::pb::GetHistoryRequest::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::GetHistoryRequest
+pub fn ruxiq_grpc::pb::GetHistoryRequest::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::GetHistoryRequest
+pub fn ruxiq_grpc::pb::GetHistoryRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::GetHistoryRequest
+pub fn ruxiq_grpc::pb::GetHistoryRequest::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::GetHistoryRequest
+impl prost::message::Message for ruxiq_grpc::pb::GetHistoryRequest
+pub fn ruxiq_grpc::pb::GetHistoryRequest::clear(&mut self)
+pub fn ruxiq_grpc::pb::GetHistoryRequest::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::GetHistoryRequest
+impl core::marker::Freeze for ruxiq_grpc::pb::GetHistoryRequest
+impl core::marker::Move for ruxiq_grpc::pb::GetHistoryRequest
+impl core::marker::Send for ruxiq_grpc::pb::GetHistoryRequest
+impl core::marker::Sync for ruxiq_grpc::pb::GetHistoryRequest
+impl core::marker::Unpin for ruxiq_grpc::pb::GetHistoryRequest
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::GetHistoryRequest
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::GetHistoryRequest
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::GetHistoryRequest
+pub struct ruxiq_grpc::pb::GetHistoryResponse
+pub ruxiq_grpc::pb::GetHistoryResponse::history: alloc::vec::Vec<ruxiq_grpc::pb::ThreadState>
+impl core::clone::Clone for ruxiq_grpc::pb::GetHistoryResponse
+pub fn ruxiq_grpc::pb::GetHistoryResponse::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_grpc::pb::GetHistoryResponse
+pub fn ruxiq_grpc::pb::GetHistoryResponse::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::GetHistoryResponse
+pub fn ruxiq_grpc::pb::GetHistoryResponse::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::GetHistoryResponse
+pub fn ruxiq_grpc::pb::GetHistoryResponse::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::GetHistoryResponse
+impl prost::message::Message for ruxiq_grpc::pb::GetHistoryResponse
+pub fn ruxiq_grpc::pb::GetHistoryResponse::clear(&mut self)
+pub fn ruxiq_grpc::pb::GetHistoryResponse::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::GetHistoryResponse
+impl core::marker::Freeze for ruxiq_grpc::pb::GetHistoryResponse
+impl core::marker::Move for ruxiq_grpc::pb::GetHistoryResponse
+impl core::marker::Send for ruxiq_grpc::pb::GetHistoryResponse
+impl core::marker::Sync for ruxiq_grpc::pb::GetHistoryResponse
+impl core::marker::Unpin for ruxiq_grpc::pb::GetHistoryResponse
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::GetHistoryResponse
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::GetHistoryResponse
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::GetHistoryResponse
+pub struct ruxiq_grpc::pb::GetStateRequest
+pub ruxiq_grpc::pb::GetStateRequest::checkpoint_id: alloc::string::String
+pub ruxiq_grpc::pb::GetStateRequest::graph: alloc::string::String
+pub ruxiq_grpc::pb::GetStateRequest::thread_id: alloc::string::String
+impl core::clone::Clone for ruxiq_grpc::pb::GetStateRequest
+pub fn ruxiq_grpc::pb::GetStateRequest::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::GetStateRequest
+impl core::cmp::PartialEq for ruxiq_grpc::pb::GetStateRequest
+pub fn ruxiq_grpc::pb::GetStateRequest::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::GetStateRequest
+pub fn ruxiq_grpc::pb::GetStateRequest::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::GetStateRequest
+pub fn ruxiq_grpc::pb::GetStateRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::GetStateRequest
+pub fn ruxiq_grpc::pb::GetStateRequest::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::GetStateRequest
+impl prost::message::Message for ruxiq_grpc::pb::GetStateRequest
+pub fn ruxiq_grpc::pb::GetStateRequest::clear(&mut self)
+pub fn ruxiq_grpc::pb::GetStateRequest::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::GetStateRequest
+impl core::marker::Freeze for ruxiq_grpc::pb::GetStateRequest
+impl core::marker::Move for ruxiq_grpc::pb::GetStateRequest
+impl core::marker::Send for ruxiq_grpc::pb::GetStateRequest
+impl core::marker::Sync for ruxiq_grpc::pb::GetStateRequest
+impl core::marker::Unpin for ruxiq_grpc::pb::GetStateRequest
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::GetStateRequest
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::GetStateRequest
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::GetStateRequest
+pub struct ruxiq_grpc::pb::GraphEvent
+pub ruxiq_grpc::pb::GraphEvent::json: alloc::string::String
+pub ruxiq_grpc::pb::GraphEvent::kind: alloc::string::String
+pub ruxiq_grpc::pb::GraphEvent::report: core::option::Option<ruxiq_grpc::pb::GraphRun>
+pub ruxiq_grpc::pb::GraphEvent::text: alloc::string::String
+impl core::clone::Clone for ruxiq_grpc::pb::GraphEvent
+pub fn ruxiq_grpc::pb::GraphEvent::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_grpc::pb::GraphEvent
+pub fn ruxiq_grpc::pb::GraphEvent::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::GraphEvent
+pub fn ruxiq_grpc::pb::GraphEvent::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::GraphEvent
+pub fn ruxiq_grpc::pb::GraphEvent::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::GraphEvent
+impl prost::message::Message for ruxiq_grpc::pb::GraphEvent
+pub fn ruxiq_grpc::pb::GraphEvent::clear(&mut self)
+pub fn ruxiq_grpc::pb::GraphEvent::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::GraphEvent
+impl core::marker::Freeze for ruxiq_grpc::pb::GraphEvent
+impl core::marker::Move for ruxiq_grpc::pb::GraphEvent
+impl core::marker::Send for ruxiq_grpc::pb::GraphEvent
+impl core::marker::Sync for ruxiq_grpc::pb::GraphEvent
+impl core::marker::Unpin for ruxiq_grpc::pb::GraphEvent
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::GraphEvent
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::GraphEvent
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::GraphEvent
+pub struct ruxiq_grpc::pb::GraphRun
+pub ruxiq_grpc::pb::GraphRun::checkpoint_id: alloc::string::String
+pub ruxiq_grpc::pb::GraphRun::interrupts: alloc::vec::Vec<ruxiq_grpc::pb::Interrupt>
+pub ruxiq_grpc::pb::GraphRun::next: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_grpc::pb::GraphRun::state_json: alloc::string::String
+pub ruxiq_grpc::pb::GraphRun::status: alloc::string::String
+pub ruxiq_grpc::pb::GraphRun::steps: u32
+pub ruxiq_grpc::pb::GraphRun::thread_id: alloc::string::String
+impl core::clone::Clone for ruxiq_grpc::pb::GraphRun
+pub fn ruxiq_grpc::pb::GraphRun::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_grpc::pb::GraphRun
+pub fn ruxiq_grpc::pb::GraphRun::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::GraphRun
+pub fn ruxiq_grpc::pb::GraphRun::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::GraphRun
+pub fn ruxiq_grpc::pb::GraphRun::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::GraphRun
+impl prost::message::Message for ruxiq_grpc::pb::GraphRun
+pub fn ruxiq_grpc::pb::GraphRun::clear(&mut self)
+pub fn ruxiq_grpc::pb::GraphRun::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::GraphRun
+impl core::marker::Freeze for ruxiq_grpc::pb::GraphRun
+impl core::marker::Move for ruxiq_grpc::pb::GraphRun
+impl core::marker::Send for ruxiq_grpc::pb::GraphRun
+impl core::marker::Sync for ruxiq_grpc::pb::GraphRun
+impl core::marker::Unpin for ruxiq_grpc::pb::GraphRun
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::GraphRun
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::GraphRun
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::GraphRun
+pub struct ruxiq_grpc::pb::Interrupt
+pub ruxiq_grpc::pb::Interrupt::id: alloc::string::String
+pub ruxiq_grpc::pb::Interrupt::node: alloc::string::String
+pub ruxiq_grpc::pb::Interrupt::payload_json: alloc::string::String
+pub ruxiq_grpc::pb::Interrupt::rejected: alloc::string::String
+impl core::clone::Clone for ruxiq_grpc::pb::Interrupt
+pub fn ruxiq_grpc::pb::Interrupt::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::Interrupt
+impl core::cmp::PartialEq for ruxiq_grpc::pb::Interrupt
+pub fn ruxiq_grpc::pb::Interrupt::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::Interrupt
+pub fn ruxiq_grpc::pb::Interrupt::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::Interrupt
+pub fn ruxiq_grpc::pb::Interrupt::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::Interrupt
+pub fn ruxiq_grpc::pb::Interrupt::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::Interrupt
+impl prost::message::Message for ruxiq_grpc::pb::Interrupt
+pub fn ruxiq_grpc::pb::Interrupt::clear(&mut self)
+pub fn ruxiq_grpc::pb::Interrupt::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::Interrupt
+impl core::marker::Freeze for ruxiq_grpc::pb::Interrupt
+impl core::marker::Move for ruxiq_grpc::pb::Interrupt
+impl core::marker::Send for ruxiq_grpc::pb::Interrupt
+impl core::marker::Sync for ruxiq_grpc::pb::Interrupt
+impl core::marker::Unpin for ruxiq_grpc::pb::Interrupt
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::Interrupt
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::Interrupt
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::Interrupt
+pub struct ruxiq_grpc::pb::ListAgentsRequest
+impl core::clone::Clone for ruxiq_grpc::pb::ListAgentsRequest
+pub fn ruxiq_grpc::pb::ListAgentsRequest::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::ListAgentsRequest
+impl core::cmp::PartialEq for ruxiq_grpc::pb::ListAgentsRequest
+pub fn ruxiq_grpc::pb::ListAgentsRequest::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::ListAgentsRequest
+pub fn ruxiq_grpc::pb::ListAgentsRequest::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::ListAgentsRequest
+pub fn ruxiq_grpc::pb::ListAgentsRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::ListAgentsRequest
+pub fn ruxiq_grpc::pb::ListAgentsRequest::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for ruxiq_grpc::pb::ListAgentsRequest
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::ListAgentsRequest
+impl prost::message::Message for ruxiq_grpc::pb::ListAgentsRequest
+pub fn ruxiq_grpc::pb::ListAgentsRequest::clear(&mut self)
+pub fn ruxiq_grpc::pb::ListAgentsRequest::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::ListAgentsRequest
+impl core::marker::Freeze for ruxiq_grpc::pb::ListAgentsRequest
+impl core::marker::Move for ruxiq_grpc::pb::ListAgentsRequest
+impl core::marker::Send for ruxiq_grpc::pb::ListAgentsRequest
+impl core::marker::Sync for ruxiq_grpc::pb::ListAgentsRequest
+impl core::marker::Unpin for ruxiq_grpc::pb::ListAgentsRequest
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::ListAgentsRequest
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::ListAgentsRequest
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::ListAgentsRequest
+pub struct ruxiq_grpc::pb::ListAgentsResponse
+pub ruxiq_grpc::pb::ListAgentsResponse::agents: alloc::vec::Vec<alloc::string::String>
+impl core::clone::Clone for ruxiq_grpc::pb::ListAgentsResponse
+pub fn ruxiq_grpc::pb::ListAgentsResponse::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::ListAgentsResponse
+impl core::cmp::PartialEq for ruxiq_grpc::pb::ListAgentsResponse
+pub fn ruxiq_grpc::pb::ListAgentsResponse::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::ListAgentsResponse
+pub fn ruxiq_grpc::pb::ListAgentsResponse::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::ListAgentsResponse
+pub fn ruxiq_grpc::pb::ListAgentsResponse::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::ListAgentsResponse
+pub fn ruxiq_grpc::pb::ListAgentsResponse::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::ListAgentsResponse
+impl prost::message::Message for ruxiq_grpc::pb::ListAgentsResponse
+pub fn ruxiq_grpc::pb::ListAgentsResponse::clear(&mut self)
+pub fn ruxiq_grpc::pb::ListAgentsResponse::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::ListAgentsResponse
+impl core::marker::Freeze for ruxiq_grpc::pb::ListAgentsResponse
+impl core::marker::Move for ruxiq_grpc::pb::ListAgentsResponse
+impl core::marker::Send for ruxiq_grpc::pb::ListAgentsResponse
+impl core::marker::Sync for ruxiq_grpc::pb::ListAgentsResponse
+impl core::marker::Unpin for ruxiq_grpc::pb::ListAgentsResponse
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::ListAgentsResponse
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::ListAgentsResponse
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::ListAgentsResponse
+pub struct ruxiq_grpc::pb::ListGraphsRequest
+impl core::clone::Clone for ruxiq_grpc::pb::ListGraphsRequest
+pub fn ruxiq_grpc::pb::ListGraphsRequest::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::ListGraphsRequest
+impl core::cmp::PartialEq for ruxiq_grpc::pb::ListGraphsRequest
+pub fn ruxiq_grpc::pb::ListGraphsRequest::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::ListGraphsRequest
+pub fn ruxiq_grpc::pb::ListGraphsRequest::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::ListGraphsRequest
+pub fn ruxiq_grpc::pb::ListGraphsRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::ListGraphsRequest
+pub fn ruxiq_grpc::pb::ListGraphsRequest::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for ruxiq_grpc::pb::ListGraphsRequest
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::ListGraphsRequest
+impl prost::message::Message for ruxiq_grpc::pb::ListGraphsRequest
+pub fn ruxiq_grpc::pb::ListGraphsRequest::clear(&mut self)
+pub fn ruxiq_grpc::pb::ListGraphsRequest::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::ListGraphsRequest
+impl core::marker::Freeze for ruxiq_grpc::pb::ListGraphsRequest
+impl core::marker::Move for ruxiq_grpc::pb::ListGraphsRequest
+impl core::marker::Send for ruxiq_grpc::pb::ListGraphsRequest
+impl core::marker::Sync for ruxiq_grpc::pb::ListGraphsRequest
+impl core::marker::Unpin for ruxiq_grpc::pb::ListGraphsRequest
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::ListGraphsRequest
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::ListGraphsRequest
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::ListGraphsRequest
+pub struct ruxiq_grpc::pb::ListGraphsResponse
+pub ruxiq_grpc::pb::ListGraphsResponse::graphs: alloc::vec::Vec<alloc::string::String>
+impl core::clone::Clone for ruxiq_grpc::pb::ListGraphsResponse
+pub fn ruxiq_grpc::pb::ListGraphsResponse::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::ListGraphsResponse
+impl core::cmp::PartialEq for ruxiq_grpc::pb::ListGraphsResponse
+pub fn ruxiq_grpc::pb::ListGraphsResponse::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::ListGraphsResponse
+pub fn ruxiq_grpc::pb::ListGraphsResponse::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::ListGraphsResponse
+pub fn ruxiq_grpc::pb::ListGraphsResponse::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::ListGraphsResponse
+pub fn ruxiq_grpc::pb::ListGraphsResponse::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::ListGraphsResponse
+impl prost::message::Message for ruxiq_grpc::pb::ListGraphsResponse
+pub fn ruxiq_grpc::pb::ListGraphsResponse::clear(&mut self)
+pub fn ruxiq_grpc::pb::ListGraphsResponse::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::ListGraphsResponse
+impl core::marker::Freeze for ruxiq_grpc::pb::ListGraphsResponse
+impl core::marker::Move for ruxiq_grpc::pb::ListGraphsResponse
+impl core::marker::Send for ruxiq_grpc::pb::ListGraphsResponse
+impl core::marker::Sync for ruxiq_grpc::pb::ListGraphsResponse
+impl core::marker::Unpin for ruxiq_grpc::pb::ListGraphsResponse
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::ListGraphsResponse
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::ListGraphsResponse
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::ListGraphsResponse
+pub struct ruxiq_grpc::pb::ListThreadsRequest
+pub ruxiq_grpc::pb::ListThreadsRequest::after: alloc::string::String
+pub ruxiq_grpc::pb::ListThreadsRequest::graph: alloc::string::String
+pub ruxiq_grpc::pb::ListThreadsRequest::limit: u32
+impl core::clone::Clone for ruxiq_grpc::pb::ListThreadsRequest
+pub fn ruxiq_grpc::pb::ListThreadsRequest::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::ListThreadsRequest
+impl core::cmp::PartialEq for ruxiq_grpc::pb::ListThreadsRequest
+pub fn ruxiq_grpc::pb::ListThreadsRequest::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::ListThreadsRequest
+pub fn ruxiq_grpc::pb::ListThreadsRequest::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::ListThreadsRequest
+pub fn ruxiq_grpc::pb::ListThreadsRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::ListThreadsRequest
+pub fn ruxiq_grpc::pb::ListThreadsRequest::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::ListThreadsRequest
+impl prost::message::Message for ruxiq_grpc::pb::ListThreadsRequest
+pub fn ruxiq_grpc::pb::ListThreadsRequest::clear(&mut self)
+pub fn ruxiq_grpc::pb::ListThreadsRequest::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::ListThreadsRequest
+impl core::marker::Freeze for ruxiq_grpc::pb::ListThreadsRequest
+impl core::marker::Move for ruxiq_grpc::pb::ListThreadsRequest
+impl core::marker::Send for ruxiq_grpc::pb::ListThreadsRequest
+impl core::marker::Sync for ruxiq_grpc::pb::ListThreadsRequest
+impl core::marker::Unpin for ruxiq_grpc::pb::ListThreadsRequest
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::ListThreadsRequest
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::ListThreadsRequest
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::ListThreadsRequest
+pub struct ruxiq_grpc::pb::ListThreadsResponse
+pub ruxiq_grpc::pb::ListThreadsResponse::thread_ids: alloc::vec::Vec<alloc::string::String>
+impl core::clone::Clone for ruxiq_grpc::pb::ListThreadsResponse
+pub fn ruxiq_grpc::pb::ListThreadsResponse::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::ListThreadsResponse
+impl core::cmp::PartialEq for ruxiq_grpc::pb::ListThreadsResponse
+pub fn ruxiq_grpc::pb::ListThreadsResponse::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::ListThreadsResponse
+pub fn ruxiq_grpc::pb::ListThreadsResponse::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::ListThreadsResponse
+pub fn ruxiq_grpc::pb::ListThreadsResponse::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::ListThreadsResponse
+pub fn ruxiq_grpc::pb::ListThreadsResponse::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::ListThreadsResponse
+impl prost::message::Message for ruxiq_grpc::pb::ListThreadsResponse
+pub fn ruxiq_grpc::pb::ListThreadsResponse::clear(&mut self)
+pub fn ruxiq_grpc::pb::ListThreadsResponse::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::ListThreadsResponse
+impl core::marker::Freeze for ruxiq_grpc::pb::ListThreadsResponse
+impl core::marker::Move for ruxiq_grpc::pb::ListThreadsResponse
+impl core::marker::Send for ruxiq_grpc::pb::ListThreadsResponse
+impl core::marker::Sync for ruxiq_grpc::pb::ListThreadsResponse
+impl core::marker::Unpin for ruxiq_grpc::pb::ListThreadsResponse
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::ListThreadsResponse
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::ListThreadsResponse
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::ListThreadsResponse
+pub struct ruxiq_grpc::pb::RunRequest
+pub ruxiq_grpc::pb::RunRequest::agent: alloc::string::String
+pub ruxiq_grpc::pb::RunRequest::input: alloc::string::String
+pub ruxiq_grpc::pb::RunRequest::metadata: std::collections::hash::map::HashMap<alloc::string::String, alloc::string::String>
+impl core::clone::Clone for ruxiq_grpc::pb::RunRequest
+pub fn ruxiq_grpc::pb::RunRequest::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_grpc::pb::RunRequest
+pub fn ruxiq_grpc::pb::RunRequest::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::RunRequest
+pub fn ruxiq_grpc::pb::RunRequest::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::RunRequest
+pub fn ruxiq_grpc::pb::RunRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::RunRequest
+impl prost::message::Message for ruxiq_grpc::pb::RunRequest
+pub fn ruxiq_grpc::pb::RunRequest::clear(&mut self)
+pub fn ruxiq_grpc::pb::RunRequest::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::RunRequest
+impl core::marker::Freeze for ruxiq_grpc::pb::RunRequest
+impl core::marker::Move for ruxiq_grpc::pb::RunRequest
+impl core::marker::Send for ruxiq_grpc::pb::RunRequest
+impl core::marker::Sync for ruxiq_grpc::pb::RunRequest
+impl core::marker::Unpin for ruxiq_grpc::pb::RunRequest
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::RunRequest
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::RunRequest
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::RunRequest
+pub struct ruxiq_grpc::pb::RunResponse
+pub ruxiq_grpc::pb::RunResponse::detail: alloc::string::String
+pub ruxiq_grpc::pb::RunResponse::output: core::option::Option<alloc::string::String>
+pub ruxiq_grpc::pb::RunResponse::pending_approvals: alloc::vec::Vec<ruxiq_grpc::pb::ApprovalRequest>
+pub ruxiq_grpc::pb::RunResponse::run_id: alloc::string::String
+pub ruxiq_grpc::pb::RunResponse::status: alloc::string::String
+pub ruxiq_grpc::pb::RunResponse::steps: u32
+pub ruxiq_grpc::pb::RunResponse::total_tokens: u64
+impl ruxiq_grpc::pb::RunResponse
+pub fn ruxiq_grpc::pb::RunResponse::output(&self) -> &str
+impl core::clone::Clone for ruxiq_grpc::pb::RunResponse
+pub fn ruxiq_grpc::pb::RunResponse::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_grpc::pb::RunResponse
+pub fn ruxiq_grpc::pb::RunResponse::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::RunResponse
+pub fn ruxiq_grpc::pb::RunResponse::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::RunResponse
+pub fn ruxiq_grpc::pb::RunResponse::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::RunResponse
+impl prost::message::Message for ruxiq_grpc::pb::RunResponse
+pub fn ruxiq_grpc::pb::RunResponse::clear(&mut self)
+pub fn ruxiq_grpc::pb::RunResponse::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::RunResponse
+impl core::marker::Freeze for ruxiq_grpc::pb::RunResponse
+impl core::marker::Move for ruxiq_grpc::pb::RunResponse
+impl core::marker::Send for ruxiq_grpc::pb::RunResponse
+impl core::marker::Sync for ruxiq_grpc::pb::RunResponse
+impl core::marker::Unpin for ruxiq_grpc::pb::RunResponse
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::RunResponse
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::RunResponse
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::RunResponse
+pub struct ruxiq_grpc::pb::RunThreadRequest
+pub ruxiq_grpc::pb::RunThreadRequest::action: core::option::Option<ruxiq_grpc::pb::run_thread_request::Action>
+pub ruxiq_grpc::pb::RunThreadRequest::checkpoint_id: alloc::string::String
+pub ruxiq_grpc::pb::RunThreadRequest::double_text: alloc::string::String
+pub ruxiq_grpc::pb::RunThreadRequest::graph: alloc::string::String
+pub ruxiq_grpc::pb::RunThreadRequest::interrupt_after: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_grpc::pb::RunThreadRequest::interrupt_before: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_grpc::pb::RunThreadRequest::metadata_json: alloc::string::String
+pub ruxiq_grpc::pb::RunThreadRequest::modes: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_grpc::pb::RunThreadRequest::recursion_limit: u32
+pub ruxiq_grpc::pb::RunThreadRequest::thread_id: alloc::string::String
+impl core::clone::Clone for ruxiq_grpc::pb::RunThreadRequest
+pub fn ruxiq_grpc::pb::RunThreadRequest::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::RunThreadRequest
+impl core::cmp::PartialEq for ruxiq_grpc::pb::RunThreadRequest
+pub fn ruxiq_grpc::pb::RunThreadRequest::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::RunThreadRequest
+pub fn ruxiq_grpc::pb::RunThreadRequest::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::RunThreadRequest
+pub fn ruxiq_grpc::pb::RunThreadRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::RunThreadRequest
+pub fn ruxiq_grpc::pb::RunThreadRequest::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::RunThreadRequest
+impl prost::message::Message for ruxiq_grpc::pb::RunThreadRequest
+pub fn ruxiq_grpc::pb::RunThreadRequest::clear(&mut self)
+pub fn ruxiq_grpc::pb::RunThreadRequest::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::RunThreadRequest
+impl core::marker::Freeze for ruxiq_grpc::pb::RunThreadRequest
+impl core::marker::Move for ruxiq_grpc::pb::RunThreadRequest
+impl core::marker::Send for ruxiq_grpc::pb::RunThreadRequest
+impl core::marker::Sync for ruxiq_grpc::pb::RunThreadRequest
+impl core::marker::Unpin for ruxiq_grpc::pb::RunThreadRequest
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::RunThreadRequest
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::RunThreadRequest
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::RunThreadRequest
+pub struct ruxiq_grpc::pb::ThreadRef
+pub ruxiq_grpc::pb::ThreadRef::graph: alloc::string::String
+pub ruxiq_grpc::pb::ThreadRef::thread_id: alloc::string::String
+impl core::clone::Clone for ruxiq_grpc::pb::ThreadRef
+pub fn ruxiq_grpc::pb::ThreadRef::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::ThreadRef
+impl core::cmp::PartialEq for ruxiq_grpc::pb::ThreadRef
+pub fn ruxiq_grpc::pb::ThreadRef::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::ThreadRef
+pub fn ruxiq_grpc::pb::ThreadRef::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::ThreadRef
+pub fn ruxiq_grpc::pb::ThreadRef::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::ThreadRef
+pub fn ruxiq_grpc::pb::ThreadRef::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::ThreadRef
+impl prost::message::Message for ruxiq_grpc::pb::ThreadRef
+pub fn ruxiq_grpc::pb::ThreadRef::clear(&mut self)
+pub fn ruxiq_grpc::pb::ThreadRef::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::ThreadRef
+impl core::marker::Freeze for ruxiq_grpc::pb::ThreadRef
+impl core::marker::Move for ruxiq_grpc::pb::ThreadRef
+impl core::marker::Send for ruxiq_grpc::pb::ThreadRef
+impl core::marker::Sync for ruxiq_grpc::pb::ThreadRef
+impl core::marker::Unpin for ruxiq_grpc::pb::ThreadRef
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::ThreadRef
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::ThreadRef
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::ThreadRef
+pub struct ruxiq_grpc::pb::ThreadState
+pub ruxiq_grpc::pb::ThreadState::checkpoint_id: alloc::string::String
+pub ruxiq_grpc::pb::ThreadState::created_ms: u64
+pub ruxiq_grpc::pb::ThreadState::errors: std::collections::hash::map::HashMap<alloc::string::String, alloc::string::String>
+pub ruxiq_grpc::pb::ThreadState::interrupts: alloc::vec::Vec<ruxiq_grpc::pb::Interrupt>
+pub ruxiq_grpc::pb::ThreadState::next: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_grpc::pb::ThreadState::parent_id: alloc::string::String
+pub ruxiq_grpc::pb::ThreadState::seq: u64
+pub ruxiq_grpc::pb::ThreadState::source: alloc::string::String
+pub ruxiq_grpc::pb::ThreadState::state_json: alloc::string::String
+pub ruxiq_grpc::pb::ThreadState::step: u64
+impl core::clone::Clone for ruxiq_grpc::pb::ThreadState
+pub fn ruxiq_grpc::pb::ThreadState::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_grpc::pb::ThreadState
+pub fn ruxiq_grpc::pb::ThreadState::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::ThreadState
+pub fn ruxiq_grpc::pb::ThreadState::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::ThreadState
+pub fn ruxiq_grpc::pb::ThreadState::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::ThreadState
+impl prost::message::Message for ruxiq_grpc::pb::ThreadState
+pub fn ruxiq_grpc::pb::ThreadState::clear(&mut self)
+pub fn ruxiq_grpc::pb::ThreadState::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::ThreadState
+impl core::marker::Freeze for ruxiq_grpc::pb::ThreadState
+impl core::marker::Move for ruxiq_grpc::pb::ThreadState
+impl core::marker::Send for ruxiq_grpc::pb::ThreadState
+impl core::marker::Sync for ruxiq_grpc::pb::ThreadState
+impl core::marker::Unpin for ruxiq_grpc::pb::ThreadState
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::ThreadState
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::ThreadState
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::ThreadState
+pub struct ruxiq_grpc::pb::UpdateStateRequest
+pub ruxiq_grpc::pb::UpdateStateRequest::as_node: alloc::string::String
+pub ruxiq_grpc::pb::UpdateStateRequest::checkpoint_id: alloc::string::String
+pub ruxiq_grpc::pb::UpdateStateRequest::graph: alloc::string::String
+pub ruxiq_grpc::pb::UpdateStateRequest::thread_id: alloc::string::String
+pub ruxiq_grpc::pb::UpdateStateRequest::update_json: alloc::string::String
+impl core::clone::Clone for ruxiq_grpc::pb::UpdateStateRequest
+pub fn ruxiq_grpc::pb::UpdateStateRequest::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_grpc::pb::UpdateStateRequest
+impl core::cmp::PartialEq for ruxiq_grpc::pb::UpdateStateRequest
+pub fn ruxiq_grpc::pb::UpdateStateRequest::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_grpc::pb::UpdateStateRequest
+pub fn ruxiq_grpc::pb::UpdateStateRequest::default() -> Self
+impl core::fmt::Debug for ruxiq_grpc::pb::UpdateStateRequest
+pub fn ruxiq_grpc::pb::UpdateStateRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_grpc::pb::UpdateStateRequest
+pub fn ruxiq_grpc::pb::UpdateStateRequest::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::StructuralPartialEq for ruxiq_grpc::pb::UpdateStateRequest
+impl prost::message::Message for ruxiq_grpc::pb::UpdateStateRequest
+pub fn ruxiq_grpc::pb::UpdateStateRequest::clear(&mut self)
+pub fn ruxiq_grpc::pb::UpdateStateRequest::encoded_len(&self) -> usize
+impl core::marker::Forget for ruxiq_grpc::pb::UpdateStateRequest
+impl core::marker::Freeze for ruxiq_grpc::pb::UpdateStateRequest
+impl core::marker::Move for ruxiq_grpc::pb::UpdateStateRequest
+impl core::marker::Send for ruxiq_grpc::pb::UpdateStateRequest
+impl core::marker::Sync for ruxiq_grpc::pb::UpdateStateRequest
+impl core::marker::Unpin for ruxiq_grpc::pb::UpdateStateRequest
+impl core::marker::UnsafeUnpin for ruxiq_grpc::pb::UpdateStateRequest
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::pb::UpdateStateRequest
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::pb::UpdateStateRequest
+pub struct ruxiq_grpc::GraphApi
+impl core::clone::Clone for ruxiq_grpc::GraphApi
+pub fn ruxiq_grpc::GraphApi::clone(&self) -> Self
+impl ruxiq_grpc::pb::graph_service_server::GraphService for ruxiq_grpc::GraphApi
+pub type ruxiq_grpc::GraphApi::StreamThreadStream = core::pin::Pin<alloc::boxed::Box<(dyn futures_core::stream::Stream<Item = core::result::Result<ruxiq_grpc::pb::GraphEvent, tonic::status::Status>> + core::marker::Send)>>
+pub fn ruxiq_grpc::GraphApi::cancel_thread<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::ThreadRef>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::CancelResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::create_thread<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::CreateThreadRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::CreateThreadResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::delete_thread<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::ThreadRef>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::DeleteThreadResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::get_history<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::GetHistoryRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::GetHistoryResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::get_state<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::GetStateRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ThreadState>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::list_graphs<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::ListGraphsRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ListGraphsResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::list_threads<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::ListThreadsRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ListThreadsResponse>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::run_thread<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::RunThreadRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::GraphRun>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::stream_thread<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::RunThreadRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<core::pin::Pin<alloc::boxed::Box<(dyn futures_core::stream::Stream<Item = core::result::Result<ruxiq_grpc::pb::GraphEvent, tonic::status::Status>> + core::marker::Send)>>>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_grpc::GraphApi::update_state<'life0, 'async_trait>(&'life0 self, tonic::request::Request<ruxiq_grpc::pb::UpdateStateRequest>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<tonic::response::Response<ruxiq_grpc::pb::ThreadState>, tonic::status::Status>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl core::marker::Forget for ruxiq_grpc::GraphApi
+impl core::marker::Freeze for ruxiq_grpc::GraphApi
+impl core::marker::Move for ruxiq_grpc::GraphApi
+impl core::marker::Send for ruxiq_grpc::GraphApi
+impl core::marker::Sync for ruxiq_grpc::GraphApi
+impl core::marker::Unpin for ruxiq_grpc::GraphApi
+impl core::marker::UnsafeUnpin for ruxiq_grpc::GraphApi
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::GraphApi
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::GraphApi
+pub struct ruxiq_grpc::GrpcServer
+impl ruxiq_grpc::GrpcServer
+pub fn ruxiq_grpc::GrpcServer::agent(self, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>) -> Self
+pub fn ruxiq_grpc::GrpcServer::allow_anonymous(self, bool) -> Self
+pub fn ruxiq_grpc::GrpcServer::graph(self, impl ruxiq_graph::serving::AnyGraph + 'static) -> Self
+pub fn ruxiq_grpc::GrpcServer::graph_state_edits(self, bool) -> Self
+pub fn ruxiq_grpc::GrpcServer::into_service(self) -> ruxiq_grpc::pb::agent_service_server::AgentServiceServer<ruxiq_grpc::server::Service>
+pub fn ruxiq_grpc::GrpcServer::into_services(self) -> (ruxiq_grpc::pb::agent_service_server::AgentServiceServer<ruxiq_grpc::server::Service>, ruxiq_grpc::pb::graph_service_server::GraphServiceServer<ruxiq_grpc::GraphApi>)
+pub fn ruxiq_grpc::GrpcServer::new(alloc::rcs::arc::Arc<dyn ruxiq_serve::auth::Authenticator>) -> Self
+pub fn ruxiq_grpc::GrpcServer::require_graph_permission(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_grpc::GrpcServer::require_permission(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub async fn ruxiq_grpc::GrpcServer::serve_tls_with_shutdown(self, tokio::net::tcp::listener::TcpListener, &ruxiq_serve::tls::TlsConfig, impl core::future::future::Future<Output = ()> + core::marker::Send) -> core::result::Result<(), alloc::boxed::Box<(dyn core::error::Error + core::marker::Send + core::marker::Sync)>>
+pub async fn ruxiq_grpc::GrpcServer::serve_with_shutdown(self, tokio::net::tcp::listener::TcpListener, impl core::future::future::Future<Output = ()> + core::marker::Send) -> core::result::Result<(), tonic::transport::error::Error>
+impl core::marker::Forget for ruxiq_grpc::GrpcServer
+impl core::marker::Freeze for ruxiq_grpc::GrpcServer
+impl core::marker::Move for ruxiq_grpc::GrpcServer
+impl core::marker::Send for ruxiq_grpc::GrpcServer
+impl core::marker::Sync for ruxiq_grpc::GrpcServer
+impl core::marker::Unpin for ruxiq_grpc::GrpcServer
+impl core::marker::UnsafeUnpin for ruxiq_grpc::GrpcServer
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::GrpcServer
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::GrpcServer
+pub struct ruxiq_grpc::TlsConnectInfo
+pub ruxiq_grpc::TlsConnectInfo::peer_certificates: core::option::Option<alloc::rcs::arc::Arc<alloc::vec::Vec<rustls_pki_types::CertificateDer<'static>>>>
+pub ruxiq_grpc::TlsConnectInfo::remote_addr: core::net::socket_addr::SocketAddr
+impl core::clone::Clone for ruxiq_grpc::TlsConnectInfo
+pub fn ruxiq_grpc::TlsConnectInfo::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_grpc::TlsConnectInfo
+pub fn ruxiq_grpc::TlsConnectInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_grpc::TlsConnectInfo
+impl core::marker::Freeze for ruxiq_grpc::TlsConnectInfo
+impl core::marker::Move for ruxiq_grpc::TlsConnectInfo
+impl core::marker::Send for ruxiq_grpc::TlsConnectInfo
+impl core::marker::Sync for ruxiq_grpc::TlsConnectInfo
+impl core::marker::Unpin for ruxiq_grpc::TlsConnectInfo
+impl core::marker::UnsafeUnpin for ruxiq_grpc::TlsConnectInfo
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_grpc::TlsConnectInfo
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_grpc::TlsConnectInfo

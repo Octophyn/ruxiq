@@ -1,0 +1,1284 @@
+pub mod ruxiq_tools
+pub use ruxiq_tools::ToolArgs
+pub use ruxiq_tools::tool
+pub mod ruxiq_tools::builtin
+pub use ruxiq_tools::builtin::Method
+pub mod ruxiq_tools::builtin::sandbox
+pub enum ruxiq_tools::builtin::sandbox::Isolation
+pub ruxiq_tools::builtin::sandbox::Isolation::Bubblewrap
+pub ruxiq_tools::builtin::sandbox::Isolation::Limits
+pub ruxiq_tools::builtin::sandbox::Isolation::Unshare
+impl core::clone::Clone for ruxiq_tools::builtin::sandbox::Isolation
+pub fn ruxiq_tools::builtin::sandbox::Isolation::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_tools::builtin::sandbox::Isolation
+impl core::cmp::Ord for ruxiq_tools::builtin::sandbox::Isolation
+pub fn ruxiq_tools::builtin::sandbox::Isolation::cmp(&self, &Self) -> core::cmp::Ordering
+impl core::cmp::PartialEq for ruxiq_tools::builtin::sandbox::Isolation
+pub fn ruxiq_tools::builtin::sandbox::Isolation::eq(&self, &Self) -> bool
+impl core::cmp::PartialOrd for ruxiq_tools::builtin::sandbox::Isolation
+pub fn ruxiq_tools::builtin::sandbox::Isolation::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
+impl core::fmt::Debug for ruxiq_tools::builtin::sandbox::Isolation
+pub fn ruxiq_tools::builtin::sandbox::Isolation::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_tools::builtin::sandbox::Isolation
+impl core::marker::StructuralPartialEq for ruxiq_tools::builtin::sandbox::Isolation
+impl core::marker::Forget for ruxiq_tools::builtin::sandbox::Isolation
+impl core::marker::Freeze for ruxiq_tools::builtin::sandbox::Isolation
+impl core::marker::Move for ruxiq_tools::builtin::sandbox::Isolation
+impl core::marker::Send for ruxiq_tools::builtin::sandbox::Isolation
+impl core::marker::Sync for ruxiq_tools::builtin::sandbox::Isolation
+impl core::marker::Unpin for ruxiq_tools::builtin::sandbox::Isolation
+impl core::marker::UnsafeUnpin for ruxiq_tools::builtin::sandbox::Isolation
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::builtin::sandbox::Isolation
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::builtin::sandbox::Isolation
+#[non_exhaustive] pub struct ruxiq_tools::builtin::sandbox::Limits
+pub ruxiq_tools::builtin::sandbox::Limits::cpu_secs: u64
+pub ruxiq_tools::builtin::sandbox::Limits::env: alloc::vec::Vec<(alloc::string::String, alloc::string::String)>
+pub ruxiq_tools::builtin::sandbox::Limits::max_file_mb: u64
+pub ruxiq_tools::builtin::sandbox::Limits::max_open_files: u64
+pub ruxiq_tools::builtin::sandbox::Limits::max_output: usize
+pub ruxiq_tools::builtin::sandbox::Limits::max_processes: u64
+pub ruxiq_tools::builtin::sandbox::Limits::memory_mb: u64
+pub ruxiq_tools::builtin::sandbox::Limits::network: bool
+pub ruxiq_tools::builtin::sandbox::Limits::read_only_paths: alloc::vec::Vec<std::path::PathBuf>
+pub ruxiq_tools::builtin::sandbox::Limits::timeout: core::time::Duration
+impl core::clone::Clone for ruxiq_tools::builtin::sandbox::Limits
+pub fn ruxiq_tools::builtin::sandbox::Limits::clone(&self) -> Self
+impl core::default::Default for ruxiq_tools::builtin::sandbox::Limits
+pub fn ruxiq_tools::builtin::sandbox::Limits::default() -> Self
+impl core::fmt::Debug for ruxiq_tools::builtin::sandbox::Limits
+pub fn ruxiq_tools::builtin::sandbox::Limits::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_tools::builtin::sandbox::Limits
+impl core::marker::Freeze for ruxiq_tools::builtin::sandbox::Limits
+impl core::marker::Move for ruxiq_tools::builtin::sandbox::Limits
+impl core::marker::Send for ruxiq_tools::builtin::sandbox::Limits
+impl core::marker::Sync for ruxiq_tools::builtin::sandbox::Limits
+impl core::marker::Unpin for ruxiq_tools::builtin::sandbox::Limits
+impl core::marker::UnsafeUnpin for ruxiq_tools::builtin::sandbox::Limits
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::builtin::sandbox::Limits
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::builtin::sandbox::Limits
+pub struct ruxiq_tools::builtin::sandbox::Outcome
+pub ruxiq_tools::builtin::sandbox::Outcome::exit_code: core::option::Option<i32>
+pub ruxiq_tools::builtin::sandbox::Outcome::isolation: ruxiq_tools::builtin::sandbox::Isolation
+pub ruxiq_tools::builtin::sandbox::Outcome::stderr: alloc::string::String
+pub ruxiq_tools::builtin::sandbox::Outcome::stdout: alloc::string::String
+impl core::clone::Clone for ruxiq_tools::builtin::sandbox::Outcome
+pub fn ruxiq_tools::builtin::sandbox::Outcome::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_tools::builtin::sandbox::Outcome
+pub fn ruxiq_tools::builtin::sandbox::Outcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_tools::builtin::sandbox::Outcome
+impl core::marker::Freeze for ruxiq_tools::builtin::sandbox::Outcome
+impl core::marker::Move for ruxiq_tools::builtin::sandbox::Outcome
+impl core::marker::Send for ruxiq_tools::builtin::sandbox::Outcome
+impl core::marker::Sync for ruxiq_tools::builtin::sandbox::Outcome
+impl core::marker::Unpin for ruxiq_tools::builtin::sandbox::Outcome
+impl core::marker::UnsafeUnpin for ruxiq_tools::builtin::sandbox::Outcome
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::builtin::sandbox::Outcome
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::builtin::sandbox::Outcome
+pub fn ruxiq_tools::builtin::sandbox::command_line(ruxiq_tools::builtin::sandbox::Isolation, &ruxiq_tools::builtin::sandbox::Limits, &std::path::Path, &str, &[alloc::string::String]) -> alloc::vec::Vec<alloc::string::String>
+pub async fn ruxiq_tools::builtin::sandbox::detect() -> ruxiq_tools::builtin::sandbox::Isolation
+pub async fn ruxiq_tools::builtin::sandbox::run(ruxiq_tools::builtin::sandbox::Isolation, &ruxiq_tools::builtin::sandbox::Limits, &str, &[alloc::string::String], &[u8]) -> core::result::Result<ruxiq_tools::builtin::sandbox::Outcome, ruxiq_tools::ToolError>
+pub enum ruxiq_tools::builtin::ParamType
+pub ruxiq_tools::builtin::ParamType::Boolean
+pub ruxiq_tools::builtin::ParamType::Integer
+pub ruxiq_tools::builtin::ParamType::Number
+pub ruxiq_tools::builtin::ParamType::String
+impl core::clone::Clone for ruxiq_tools::builtin::ParamType
+pub fn ruxiq_tools::builtin::ParamType::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_tools::builtin::ParamType
+impl core::cmp::PartialEq for ruxiq_tools::builtin::ParamType
+pub fn ruxiq_tools::builtin::ParamType::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_tools::builtin::ParamType
+pub fn ruxiq_tools::builtin::ParamType::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_tools::builtin::ParamType
+impl core::marker::StructuralPartialEq for ruxiq_tools::builtin::ParamType
+impl core::marker::Forget for ruxiq_tools::builtin::ParamType
+impl core::marker::Freeze for ruxiq_tools::builtin::ParamType
+impl core::marker::Move for ruxiq_tools::builtin::ParamType
+impl core::marker::Send for ruxiq_tools::builtin::ParamType
+impl core::marker::Sync for ruxiq_tools::builtin::ParamType
+impl core::marker::Unpin for ruxiq_tools::builtin::ParamType
+impl core::marker::UnsafeUnpin for ruxiq_tools::builtin::ParamType
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::builtin::ParamType
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::builtin::ParamType
+pub struct ruxiq_tools::builtin::BrowserTool
+impl ruxiq_tools::builtin::BrowserTool
+pub fn ruxiq_tools::builtin::BrowserTool::allow_hosts(self, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
+pub fn ruxiq_tools::builtin::BrowserTool::allow_private_addresses(self) -> Self
+pub fn ruxiq_tools::builtin::BrowserTool::args(&str) -> alloc::vec::Vec<alloc::string::String>
+pub fn ruxiq_tools::builtin::BrowserTool::new(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::builtin::BrowserTool::timeout(self, core::time::Duration) -> Self
+impl ruxiq_tools::Tool for ruxiq_tools::builtin::BrowserTool
+pub fn ruxiq_tools::builtin::BrowserTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::builtin::BrowserTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::builtin::BrowserTool::spec(&self) -> &ruxiq_tools::ToolSpec
+impl core::marker::Forget for ruxiq_tools::builtin::BrowserTool
+impl core::marker::Freeze for ruxiq_tools::builtin::BrowserTool
+impl core::marker::Move for ruxiq_tools::builtin::BrowserTool
+impl core::marker::Send for ruxiq_tools::builtin::BrowserTool
+impl core::marker::Sync for ruxiq_tools::builtin::BrowserTool
+impl core::marker::Unpin for ruxiq_tools::builtin::BrowserTool
+impl core::marker::UnsafeUnpin for ruxiq_tools::builtin::BrowserTool
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::builtin::BrowserTool
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::builtin::BrowserTool
+pub struct ruxiq_tools::builtin::CodeTool
+impl ruxiq_tools::builtin::CodeTool
+pub fn ruxiq_tools::builtin::CodeTool::allow_weak_isolation(self) -> Self
+pub fn ruxiq_tools::builtin::CodeTool::limits(self, ruxiq_tools::builtin::sandbox::Limits) -> Self
+pub fn ruxiq_tools::builtin::CodeTool::node() -> Self
+pub fn ruxiq_tools::builtin::CodeTool::python() -> Self
+pub fn ruxiq_tools::builtin::CodeTool::shell() -> Self
+impl ruxiq_tools::Tool for ruxiq_tools::builtin::CodeTool
+pub fn ruxiq_tools::builtin::CodeTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::builtin::CodeTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::builtin::CodeTool::spec(&self) -> &ruxiq_tools::ToolSpec
+impl core::marker::Forget for ruxiq_tools::builtin::CodeTool
+impl core::marker::Freeze for ruxiq_tools::builtin::CodeTool
+impl core::marker::Move for ruxiq_tools::builtin::CodeTool
+impl core::marker::Send for ruxiq_tools::builtin::CodeTool
+impl core::marker::Sync for ruxiq_tools::builtin::CodeTool
+impl core::marker::Unpin for ruxiq_tools::builtin::CodeTool
+impl core::marker::UnsafeUnpin for ruxiq_tools::builtin::CodeTool
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::builtin::CodeTool
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::builtin::CodeTool
+pub struct ruxiq_tools::builtin::ContainerTool
+impl ruxiq_tools::builtin::ContainerTool
+pub fn ruxiq_tools::builtin::ContainerTool::cpus(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::builtin::ContainerTool::memory(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::builtin::ContainerTool::name(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::builtin::ContainerTool::network(self, bool) -> Self
+pub fn ruxiq_tools::builtin::ContainerTool::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
+pub fn ruxiq_tools::builtin::ContainerTool::run_args(&self) -> alloc::vec::Vec<alloc::string::String>
+pub fn ruxiq_tools::builtin::ContainerTool::timeout(self, core::time::Duration) -> Self
+impl ruxiq_tools::Tool for ruxiq_tools::builtin::ContainerTool
+pub fn ruxiq_tools::builtin::ContainerTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::builtin::ContainerTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::builtin::ContainerTool::spec(&self) -> &ruxiq_tools::ToolSpec
+impl core::marker::Forget for ruxiq_tools::builtin::ContainerTool
+impl core::marker::Freeze for ruxiq_tools::builtin::ContainerTool
+impl core::marker::Move for ruxiq_tools::builtin::ContainerTool
+impl core::marker::Send for ruxiq_tools::builtin::ContainerTool
+impl core::marker::Sync for ruxiq_tools::builtin::ContainerTool
+impl core::marker::Unpin for ruxiq_tools::builtin::ContainerTool
+impl core::marker::UnsafeUnpin for ruxiq_tools::builtin::ContainerTool
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::builtin::ContainerTool
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::builtin::ContainerTool
+pub struct ruxiq_tools::builtin::GraphQlTool
+impl ruxiq_tools::builtin::GraphQlTool
+pub fn ruxiq_tools::builtin::GraphQlTool::bearer_token(self, &str) -> Self
+pub fn ruxiq_tools::builtin::GraphQlTool::header(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::builtin::GraphQlTool::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::builtin::GraphQlTool::variable(self, &str, &str, ruxiq_tools::builtin::ParamType, bool) -> Self
+impl ruxiq_tools::Tool for ruxiq_tools::builtin::GraphQlTool
+pub fn ruxiq_tools::builtin::GraphQlTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::builtin::GraphQlTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::builtin::GraphQlTool::spec(&self) -> &ruxiq_tools::ToolSpec
+impl core::marker::Forget for ruxiq_tools::builtin::GraphQlTool
+impl core::marker::Freeze for ruxiq_tools::builtin::GraphQlTool
+impl core::marker::Move for ruxiq_tools::builtin::GraphQlTool
+impl core::marker::Send for ruxiq_tools::builtin::GraphQlTool
+impl core::marker::Sync for ruxiq_tools::builtin::GraphQlTool
+impl core::marker::Unpin for ruxiq_tools::builtin::GraphQlTool
+impl core::marker::UnsafeUnpin for ruxiq_tools::builtin::GraphQlTool
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::builtin::GraphQlTool
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_tools::builtin::GraphQlTool
+pub struct ruxiq_tools::builtin::HttpGetTool
+impl ruxiq_tools::builtin::HttpGetTool
+pub fn ruxiq_tools::builtin::HttpGetTool::allow_hosts(self, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
+pub fn ruxiq_tools::builtin::HttpGetTool::allow_private_addresses(self) -> Self
+pub fn ruxiq_tools::builtin::HttpGetTool::max_bytes(self, usize) -> Self
+pub fn ruxiq_tools::builtin::HttpGetTool::new() -> Self
+impl core::default::Default for ruxiq_tools::builtin::HttpGetTool
+pub fn ruxiq_tools::builtin::HttpGetTool::default() -> Self
+impl ruxiq_tools::Tool for ruxiq_tools::builtin::HttpGetTool
+pub fn ruxiq_tools::builtin::HttpGetTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::builtin::HttpGetTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::builtin::HttpGetTool::spec(&self) -> &ruxiq_tools::ToolSpec
+impl core::marker::Forget for ruxiq_tools::builtin::HttpGetTool
+impl core::marker::Freeze for ruxiq_tools::builtin::HttpGetTool
+impl core::marker::Move for ruxiq_tools::builtin::HttpGetTool
+impl core::marker::Send for ruxiq_tools::builtin::HttpGetTool
+impl core::marker::Sync for ruxiq_tools::builtin::HttpGetTool
+impl core::marker::Unpin for ruxiq_tools::builtin::HttpGetTool
+impl core::marker::UnsafeUnpin for ruxiq_tools::builtin::HttpGetTool
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::builtin::HttpGetTool
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_tools::builtin::HttpGetTool
+pub struct ruxiq_tools::builtin::OpenApiToolset
+impl ruxiq_tools::builtin::OpenApiToolset
+pub fn ruxiq_tools::builtin::OpenApiToolset::allow_private_addresses(self) -> Self
+pub fn ruxiq_tools::builtin::OpenApiToolset::base_url(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::builtin::OpenApiToolset::credentials(self, alloc::rcs::arc::Arc<dyn ruxiq_tools::CredentialProvider>) -> Self
+pub fn ruxiq_tools::builtin::OpenApiToolset::exclude<I, S>(self, I) -> Self where I: core::iter::traits::collect::IntoIterator<Item = S>, S: core::convert::Into<alloc::string::String>
+pub fn ruxiq_tools::builtin::OpenApiToolset::from_file(impl core::convert::AsRef<std::path::Path>) -> core::result::Result<Self, ruxiq_tools::ToolError>
+pub async fn ruxiq_tools::builtin::OpenApiToolset::from_url(&str) -> core::result::Result<Self, ruxiq_tools::ToolError>
+pub fn ruxiq_tools::builtin::OpenApiToolset::max_bytes(self, usize) -> Self
+pub fn ruxiq_tools::builtin::OpenApiToolset::name_prefix(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::builtin::OpenApiToolset::only<I, S>(self, I) -> Self where I: core::iter::traits::collect::IntoIterator<Item = S>, S: core::convert::Into<alloc::string::String>
+pub fn ruxiq_tools::builtin::OpenApiToolset::parse(&str) -> core::result::Result<Self, ruxiq_tools::ToolError>
+pub fn ruxiq_tools::builtin::OpenApiToolset::timeout(self, core::time::Duration) -> Self
+pub fn ruxiq_tools::builtin::OpenApiToolset::tools(&self) -> core::result::Result<alloc::vec::Vec<alloc::rcs::arc::Arc<dyn ruxiq_tools::Tool>>, ruxiq_tools::ToolError>
+impl core::marker::Forget for ruxiq_tools::builtin::OpenApiToolset
+impl core::marker::Freeze for ruxiq_tools::builtin::OpenApiToolset
+impl core::marker::Move for ruxiq_tools::builtin::OpenApiToolset
+impl core::marker::Send for ruxiq_tools::builtin::OpenApiToolset
+impl core::marker::Sync for ruxiq_tools::builtin::OpenApiToolset
+impl core::marker::Unpin for ruxiq_tools::builtin::OpenApiToolset
+impl core::marker::UnsafeUnpin for ruxiq_tools::builtin::OpenApiToolset
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::builtin::OpenApiToolset
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_tools::builtin::OpenApiToolset
+pub struct ruxiq_tools::builtin::RestTool
+impl ruxiq_tools::builtin::RestTool
+pub fn ruxiq_tools::builtin::RestTool::bearer_token(self, &str) -> Self
+pub fn ruxiq_tools::builtin::RestTool::body_field(self, &str, &str, ruxiq_tools::builtin::ParamType, bool) -> Self
+pub fn ruxiq_tools::builtin::RestTool::header(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::builtin::RestTool::max_bytes(self, usize) -> Self
+pub fn ruxiq_tools::builtin::RestTool::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, http::method::Method, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::builtin::RestTool::path_param(self, &str, &str) -> Self
+pub fn ruxiq_tools::builtin::RestTool::query_param(self, &str, &str, ruxiq_tools::builtin::ParamType, bool) -> Self
+pub fn ruxiq_tools::builtin::RestTool::with_spec(self, impl core::ops::function::FnOnce(&mut ruxiq_tools::ToolSpec)) -> Self
+impl ruxiq_tools::Tool for ruxiq_tools::builtin::RestTool
+pub fn ruxiq_tools::builtin::RestTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::builtin::RestTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::builtin::RestTool::spec(&self) -> &ruxiq_tools::ToolSpec
+impl core::marker::Forget for ruxiq_tools::builtin::RestTool
+impl core::marker::Freeze for ruxiq_tools::builtin::RestTool
+impl core::marker::Move for ruxiq_tools::builtin::RestTool
+impl core::marker::Send for ruxiq_tools::builtin::RestTool
+impl core::marker::Sync for ruxiq_tools::builtin::RestTool
+impl core::marker::Unpin for ruxiq_tools::builtin::RestTool
+impl core::marker::UnsafeUnpin for ruxiq_tools::builtin::RestTool
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::builtin::RestTool
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_tools::builtin::RestTool
+pub struct ruxiq_tools::builtin::SearchHit
+pub ruxiq_tools::builtin::SearchHit::snippet: alloc::string::String
+pub ruxiq_tools::builtin::SearchHit::title: alloc::string::String
+pub ruxiq_tools::builtin::SearchHit::url: alloc::string::String
+impl core::clone::Clone for ruxiq_tools::builtin::SearchHit
+pub fn ruxiq_tools::builtin::SearchHit::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_tools::builtin::SearchHit
+pub fn ruxiq_tools::builtin::SearchHit::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_tools::builtin::SearchHit
+pub fn ruxiq_tools::builtin::SearchHit::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_tools::builtin::SearchHit
+impl core::marker::Forget for ruxiq_tools::builtin::SearchHit
+impl core::marker::Freeze for ruxiq_tools::builtin::SearchHit
+impl core::marker::Move for ruxiq_tools::builtin::SearchHit
+impl core::marker::Send for ruxiq_tools::builtin::SearchHit
+impl core::marker::Sync for ruxiq_tools::builtin::SearchHit
+impl core::marker::Unpin for ruxiq_tools::builtin::SearchHit
+impl core::marker::UnsafeUnpin for ruxiq_tools::builtin::SearchHit
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::builtin::SearchHit
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::builtin::SearchHit
+pub struct ruxiq_tools::builtin::SearchTool
+impl ruxiq_tools::builtin::SearchTool
+pub fn ruxiq_tools::builtin::SearchTool::max_results(self, usize) -> Self
+pub fn ruxiq_tools::builtin::SearchTool::new(impl ruxiq_tools::builtin::SearchProvider + 'static) -> Self
+impl ruxiq_tools::Tool for ruxiq_tools::builtin::SearchTool
+pub fn ruxiq_tools::builtin::SearchTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::builtin::SearchTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::builtin::SearchTool::spec(&self) -> &ruxiq_tools::ToolSpec
+impl core::marker::Forget for ruxiq_tools::builtin::SearchTool
+impl core::marker::Freeze for ruxiq_tools::builtin::SearchTool
+impl core::marker::Move for ruxiq_tools::builtin::SearchTool
+impl core::marker::Send for ruxiq_tools::builtin::SearchTool
+impl core::marker::Sync for ruxiq_tools::builtin::SearchTool
+impl core::marker::Unpin for ruxiq_tools::builtin::SearchTool
+impl core::marker::UnsafeUnpin for ruxiq_tools::builtin::SearchTool
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::builtin::SearchTool
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_tools::builtin::SearchTool
+pub struct ruxiq_tools::builtin::SearxngProvider
+impl ruxiq_tools::builtin::SearxngProvider
+pub fn ruxiq_tools::builtin::SearxngProvider::new(impl core::convert::Into<alloc::string::String>) -> Self
+impl ruxiq_tools::builtin::SearchProvider for ruxiq_tools::builtin::SearxngProvider
+pub fn ruxiq_tools::builtin::SearxngProvider::search<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<ruxiq_tools::builtin::SearchHit>, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_tools::builtin::SearxngProvider
+impl core::marker::Freeze for ruxiq_tools::builtin::SearxngProvider
+impl core::marker::Move for ruxiq_tools::builtin::SearxngProvider
+impl core::marker::Send for ruxiq_tools::builtin::SearxngProvider
+impl core::marker::Sync for ruxiq_tools::builtin::SearxngProvider
+impl core::marker::Unpin for ruxiq_tools::builtin::SearxngProvider
+impl core::marker::UnsafeUnpin for ruxiq_tools::builtin::SearxngProvider
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::builtin::SearxngProvider
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_tools::builtin::SearxngProvider
+pub struct ruxiq_tools::builtin::ShellTool
+impl ruxiq_tools::builtin::ShellTool
+pub fn ruxiq_tools::builtin::ShellTool::cwd(self, impl core::convert::Into<std::path::PathBuf>) -> Self
+pub fn ruxiq_tools::builtin::ShellTool::new(impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
+pub fn ruxiq_tools::builtin::ShellTool::timeout(self, core::time::Duration) -> Self
+impl ruxiq_tools::Tool for ruxiq_tools::builtin::ShellTool
+pub fn ruxiq_tools::builtin::ShellTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::builtin::ShellTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::builtin::ShellTool::spec(&self) -> &ruxiq_tools::ToolSpec
+impl core::marker::Forget for ruxiq_tools::builtin::ShellTool
+impl core::marker::Freeze for ruxiq_tools::builtin::ShellTool
+impl core::marker::Move for ruxiq_tools::builtin::ShellTool
+impl core::marker::Send for ruxiq_tools::builtin::ShellTool
+impl core::marker::Sync for ruxiq_tools::builtin::ShellTool
+impl core::marker::Unpin for ruxiq_tools::builtin::ShellTool
+impl core::marker::UnsafeUnpin for ruxiq_tools::builtin::ShellTool
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::builtin::ShellTool
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::builtin::ShellTool
+pub struct ruxiq_tools::builtin::SqlTool
+impl ruxiq_tools::builtin::SqlTool
+pub fn ruxiq_tools::builtin::SqlTool::allow_tables(self, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
+pub fn ruxiq_tools::builtin::SqlTool::describe(&self) -> core::result::Result<serde_json::value::Value, ruxiq_tools::ToolError>
+pub fn ruxiq_tools::builtin::SqlTool::execute(&self, &str, &[serde_json::value::Value]) -> core::result::Result<serde_json::value::Value, ruxiq_tools::ToolError>
+pub fn ruxiq_tools::builtin::SqlTool::in_memory() -> core::result::Result<Self, ruxiq_tools::ToolError>
+pub fn ruxiq_tools::builtin::SqlTool::max_rows(self, usize) -> Self
+pub fn ruxiq_tools::builtin::SqlTool::max_value_bytes(self, usize) -> core::result::Result<Self, ruxiq_tools::ToolError>
+pub fn ruxiq_tools::builtin::SqlTool::open(impl core::convert::AsRef<std::path::Path>, bool) -> core::result::Result<Self, ruxiq_tools::ToolError>
+pub fn ruxiq_tools::builtin::SqlTool::timeout(self, core::time::Duration) -> Self
+impl core::marker::Forget for ruxiq_tools::builtin::SqlTool
+impl core::marker::Freeze for ruxiq_tools::builtin::SqlTool
+impl core::marker::Move for ruxiq_tools::builtin::SqlTool
+impl core::marker::Send for ruxiq_tools::builtin::SqlTool
+impl core::marker::Sync for ruxiq_tools::builtin::SqlTool
+impl core::marker::Unpin for ruxiq_tools::builtin::SqlTool
+impl core::marker::UnsafeUnpin for ruxiq_tools::builtin::SqlTool
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::builtin::SqlTool
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::builtin::SqlTool
+pub trait ruxiq_tools::builtin::SearchProvider: core::marker::Send + core::marker::Sync
+pub fn ruxiq_tools::builtin::SearchProvider::search<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<ruxiq_tools::builtin::SearchHit>, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_tools::builtin::SearchProvider for ruxiq_tools::builtin::SearxngProvider
+pub fn ruxiq_tools::builtin::SearxngProvider::search<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<ruxiq_tools::builtin::SearchHit>, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::builtin::file_tools(impl core::convert::AsRef<std::path::Path>) -> core::io::error::Result<alloc::vec::Vec<alloc::rcs::arc::Arc<dyn ruxiq_tools::Tool>>>
+pub fn ruxiq_tools::builtin::html_to_text(&str) -> alloc::string::String
+pub fn ruxiq_tools::builtin::read_only_file_tools(impl core::convert::AsRef<std::path::Path>) -> core::io::error::Result<alloc::vec::Vec<alloc::rcs::arc::Arc<dyn ruxiq_tools::Tool>>>
+pub fn ruxiq_tools::builtin::sql_tools(ruxiq_tools::builtin::SqlTool) -> alloc::vec::Vec<alloc::rcs::arc::Arc<dyn ruxiq_tools::Tool>>
+pub mod ruxiq_tools::limit
+pub enum ruxiq_tools::limit::Admission
+pub ruxiq_tools::limit::Admission::Granted
+pub ruxiq_tools::limit::Admission::Wait(core::time::Duration)
+impl ruxiq_tools::limit::Admission
+pub fn ruxiq_tools::limit::Admission::is_granted(self) -> bool
+impl core::clone::Clone for ruxiq_tools::limit::Admission
+pub fn ruxiq_tools::limit::Admission::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_tools::limit::Admission
+impl core::cmp::PartialEq for ruxiq_tools::limit::Admission
+pub fn ruxiq_tools::limit::Admission::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_tools::limit::Admission
+pub fn ruxiq_tools::limit::Admission::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_tools::limit::Admission
+impl core::marker::StructuralPartialEq for ruxiq_tools::limit::Admission
+impl core::marker::Forget for ruxiq_tools::limit::Admission
+impl core::marker::Freeze for ruxiq_tools::limit::Admission
+impl core::marker::Move for ruxiq_tools::limit::Admission
+impl core::marker::Send for ruxiq_tools::limit::Admission
+impl core::marker::Sync for ruxiq_tools::limit::Admission
+impl core::marker::Unpin for ruxiq_tools::limit::Admission
+impl core::marker::UnsafeUnpin for ruxiq_tools::limit::Admission
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::limit::Admission
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::limit::Admission
+pub enum ruxiq_tools::limit::Outcome
+pub ruxiq_tools::limit::Outcome::Failure
+pub ruxiq_tools::limit::Outcome::Neutral
+pub ruxiq_tools::limit::Outcome::Success
+impl core::clone::Clone for ruxiq_tools::limit::Outcome
+pub fn ruxiq_tools::limit::Outcome::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_tools::limit::Outcome
+impl core::cmp::PartialEq for ruxiq_tools::limit::Outcome
+pub fn ruxiq_tools::limit::Outcome::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_tools::limit::Outcome
+pub fn ruxiq_tools::limit::Outcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_tools::limit::Outcome
+impl core::marker::StructuralPartialEq for ruxiq_tools::limit::Outcome
+impl core::marker::Forget for ruxiq_tools::limit::Outcome
+impl core::marker::Freeze for ruxiq_tools::limit::Outcome
+impl core::marker::Move for ruxiq_tools::limit::Outcome
+impl core::marker::Send for ruxiq_tools::limit::Outcome
+impl core::marker::Sync for ruxiq_tools::limit::Outcome
+impl core::marker::Unpin for ruxiq_tools::limit::Outcome
+impl core::marker::UnsafeUnpin for ruxiq_tools::limit::Outcome
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::limit::Outcome
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::limit::Outcome
+pub struct ruxiq_tools::limit::BreakerConfig
+pub ruxiq_tools::limit::BreakerConfig::cooldown: core::time::Duration
+pub ruxiq_tools::limit::BreakerConfig::threshold: u32
+impl core::clone::Clone for ruxiq_tools::limit::BreakerConfig
+pub fn ruxiq_tools::limit::BreakerConfig::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_tools::limit::BreakerConfig
+impl core::cmp::PartialEq for ruxiq_tools::limit::BreakerConfig
+pub fn ruxiq_tools::limit::BreakerConfig::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_tools::limit::BreakerConfig
+pub fn ruxiq_tools::limit::BreakerConfig::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_tools::limit::BreakerConfig
+impl core::marker::StructuralPartialEq for ruxiq_tools::limit::BreakerConfig
+impl core::marker::Forget for ruxiq_tools::limit::BreakerConfig
+impl core::marker::Freeze for ruxiq_tools::limit::BreakerConfig
+impl core::marker::Move for ruxiq_tools::limit::BreakerConfig
+impl core::marker::Send for ruxiq_tools::limit::BreakerConfig
+impl core::marker::Sync for ruxiq_tools::limit::BreakerConfig
+impl core::marker::Unpin for ruxiq_tools::limit::BreakerConfig
+impl core::marker::UnsafeUnpin for ruxiq_tools::limit::BreakerConfig
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::limit::BreakerConfig
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::limit::BreakerConfig
+#[non_exhaustive] pub struct ruxiq_tools::limit::LimitError(pub alloc::string::String)
+impl ruxiq_tools::limit::LimitError
+pub fn ruxiq_tools::limit::LimitError::new(impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_tools::limit::LimitError
+pub fn ruxiq_tools::limit::LimitError::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_tools::limit::LimitError
+impl core::cmp::PartialEq for ruxiq_tools::limit::LimitError
+pub fn ruxiq_tools::limit::LimitError::eq(&self, &Self) -> bool
+impl core::error::Error for ruxiq_tools::limit::LimitError
+impl core::fmt::Debug for ruxiq_tools::limit::LimitError
+pub fn ruxiq_tools::limit::LimitError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_tools::limit::LimitError
+pub fn ruxiq_tools::limit::LimitError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_tools::limit::LimitError
+impl core::marker::Forget for ruxiq_tools::limit::LimitError
+impl core::marker::Freeze for ruxiq_tools::limit::LimitError
+impl core::marker::Move for ruxiq_tools::limit::LimitError
+impl core::marker::Send for ruxiq_tools::limit::LimitError
+impl core::marker::Sync for ruxiq_tools::limit::LimitError
+impl core::marker::Unpin for ruxiq_tools::limit::LimitError
+impl core::marker::UnsafeUnpin for ruxiq_tools::limit::LimitError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::limit::LimitError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::limit::LimitError
+pub struct ruxiq_tools::limit::LocalLimits
+impl ruxiq_tools::limit::LocalLimits
+pub fn ruxiq_tools::limit::LocalLimits::new() -> Self
+impl core::default::Default for ruxiq_tools::limit::LocalLimits
+pub fn ruxiq_tools::limit::LocalLimits::default() -> Self
+impl ruxiq_tools::limit::RateLimitBackend for ruxiq_tools::limit::LocalLimits
+pub fn ruxiq_tools::limit::LocalLimits::acquire<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::RateLimit) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::limit::Admission, ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::limit::LocalLimits::breaker_allow<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::limit::BreakerConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::limit::Admission, ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::limit::LocalLimits::breaker_record<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::limit::Outcome, ruxiq_tools::limit::BreakerConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_tools::limit::LocalLimits
+impl !core::marker::Freeze for ruxiq_tools::limit::LocalLimits
+impl core::marker::Move for ruxiq_tools::limit::LocalLimits
+impl core::marker::Send for ruxiq_tools::limit::LocalLimits
+impl core::marker::Sync for ruxiq_tools::limit::LocalLimits
+impl core::marker::Unpin for ruxiq_tools::limit::LocalLimits
+impl core::marker::UnsafeUnpin for ruxiq_tools::limit::LocalLimits
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::limit::LocalLimits
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::limit::LocalLimits
+pub trait ruxiq_tools::limit::RateLimitBackend: core::marker::Send + core::marker::Sync
+pub fn ruxiq_tools::limit::RateLimitBackend::acquire<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::RateLimit) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::limit::Admission, ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::limit::RateLimitBackend::breaker_allow<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::limit::BreakerConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::limit::Admission, ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::limit::RateLimitBackend::breaker_record<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::limit::Outcome, ruxiq_tools::limit::BreakerConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_tools::limit::RateLimitBackend for ruxiq_tools::limit::LocalLimits
+pub fn ruxiq_tools::limit::LocalLimits::acquire<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::RateLimit) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::limit::Admission, ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::limit::LocalLimits::breaker_allow<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::limit::BreakerConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::limit::Admission, ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::limit::LocalLimits::breaker_record<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::limit::Outcome, ruxiq_tools::limit::BreakerConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub async fn ruxiq_tools::limit::acquire_or_grant(&dyn ruxiq_tools::limit::RateLimitBackend, &str, ruxiq_tools::RateLimit) -> ruxiq_tools::limit::Admission
+pub enum ruxiq_tools::Admission
+pub ruxiq_tools::Admission::Granted
+pub ruxiq_tools::Admission::Wait(core::time::Duration)
+impl ruxiq_tools::limit::Admission
+pub fn ruxiq_tools::limit::Admission::is_granted(self) -> bool
+impl core::clone::Clone for ruxiq_tools::limit::Admission
+pub fn ruxiq_tools::limit::Admission::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_tools::limit::Admission
+impl core::cmp::PartialEq for ruxiq_tools::limit::Admission
+pub fn ruxiq_tools::limit::Admission::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_tools::limit::Admission
+pub fn ruxiq_tools::limit::Admission::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_tools::limit::Admission
+impl core::marker::StructuralPartialEq for ruxiq_tools::limit::Admission
+impl core::marker::Forget for ruxiq_tools::limit::Admission
+impl core::marker::Freeze for ruxiq_tools::limit::Admission
+impl core::marker::Move for ruxiq_tools::limit::Admission
+impl core::marker::Send for ruxiq_tools::limit::Admission
+impl core::marker::Sync for ruxiq_tools::limit::Admission
+impl core::marker::Unpin for ruxiq_tools::limit::Admission
+impl core::marker::UnsafeUnpin for ruxiq_tools::limit::Admission
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::limit::Admission
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::limit::Admission
+#[non_exhaustive] pub enum ruxiq_tools::Credential
+pub ruxiq_tools::Credential::Basic
+pub ruxiq_tools::Credential::Basic::password: alloc::string::String
+pub ruxiq_tools::Credential::Basic::username: alloc::string::String
+pub ruxiq_tools::Credential::Token(alloc::string::String)
+impl ruxiq_tools::Credential
+pub fn ruxiq_tools::Credential::basic(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::Credential::token(impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_tools::Credential
+pub fn ruxiq_tools::Credential::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_tools::Credential
+impl core::cmp::PartialEq for ruxiq_tools::Credential
+pub fn ruxiq_tools::Credential::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_tools::Credential
+pub fn ruxiq_tools::Credential::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_tools::Credential
+impl core::marker::Forget for ruxiq_tools::Credential
+impl core::marker::Freeze for ruxiq_tools::Credential
+impl core::marker::Move for ruxiq_tools::Credential
+impl core::marker::Send for ruxiq_tools::Credential
+impl core::marker::Sync for ruxiq_tools::Credential
+impl core::marker::Unpin for ruxiq_tools::Credential
+impl core::marker::UnsafeUnpin for ruxiq_tools::Credential
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::Credential
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::Credential
+pub enum ruxiq_tools::Health
+pub ruxiq_tools::Health::Degraded(alloc::string::String)
+pub ruxiq_tools::Health::Healthy
+pub ruxiq_tools::Health::Unhealthy(alloc::string::String)
+impl ruxiq_tools::Health
+pub fn ruxiq_tools::Health::is_usable(&self) -> bool
+impl core::clone::Clone for ruxiq_tools::Health
+pub fn ruxiq_tools::Health::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_tools::Health
+impl core::cmp::PartialEq for ruxiq_tools::Health
+pub fn ruxiq_tools::Health::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_tools::Health
+pub fn ruxiq_tools::Health::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_tools::Health
+impl core::marker::Forget for ruxiq_tools::Health
+impl core::marker::Freeze for ruxiq_tools::Health
+impl core::marker::Move for ruxiq_tools::Health
+impl core::marker::Send for ruxiq_tools::Health
+impl core::marker::Sync for ruxiq_tools::Health
+impl core::marker::Unpin for ruxiq_tools::Health
+impl core::marker::UnsafeUnpin for ruxiq_tools::Health
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::Health
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::Health
+pub enum ruxiq_tools::Outcome
+pub ruxiq_tools::Outcome::Failure
+pub ruxiq_tools::Outcome::Neutral
+pub ruxiq_tools::Outcome::Success
+impl core::clone::Clone for ruxiq_tools::limit::Outcome
+pub fn ruxiq_tools::limit::Outcome::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_tools::limit::Outcome
+impl core::cmp::PartialEq for ruxiq_tools::limit::Outcome
+pub fn ruxiq_tools::limit::Outcome::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_tools::limit::Outcome
+pub fn ruxiq_tools::limit::Outcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_tools::limit::Outcome
+impl core::marker::StructuralPartialEq for ruxiq_tools::limit::Outcome
+impl core::marker::Forget for ruxiq_tools::limit::Outcome
+impl core::marker::Freeze for ruxiq_tools::limit::Outcome
+impl core::marker::Move for ruxiq_tools::limit::Outcome
+impl core::marker::Send for ruxiq_tools::limit::Outcome
+impl core::marker::Sync for ruxiq_tools::limit::Outcome
+impl core::marker::Unpin for ruxiq_tools::limit::Outcome
+impl core::marker::UnsafeUnpin for ruxiq_tools::limit::Outcome
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::limit::Outcome
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::limit::Outcome
+pub enum ruxiq_tools::Risk
+pub ruxiq_tools::Risk::Dangerous
+pub ruxiq_tools::Risk::Safe
+pub ruxiq_tools::Risk::Sensitive
+impl core::clone::Clone for ruxiq_tools::Risk
+pub fn ruxiq_tools::Risk::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_tools::Risk
+impl core::cmp::Ord for ruxiq_tools::Risk
+pub fn ruxiq_tools::Risk::cmp(&self, &Self) -> core::cmp::Ordering
+impl core::cmp::PartialEq for ruxiq_tools::Risk
+pub fn ruxiq_tools::Risk::eq(&self, &Self) -> bool
+impl core::cmp::PartialOrd for ruxiq_tools::Risk
+pub fn ruxiq_tools::Risk::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
+impl core::default::Default for ruxiq_tools::Risk
+pub fn ruxiq_tools::Risk::default() -> Self
+impl core::fmt::Debug for ruxiq_tools::Risk
+pub fn ruxiq_tools::Risk::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_tools::Risk
+impl core::marker::StructuralPartialEq for ruxiq_tools::Risk
+impl serde_core::ser::Serialize for ruxiq_tools::Risk
+pub fn ruxiq_tools::Risk::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_tools::Risk
+pub fn ruxiq_tools::Risk::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_tools::Risk
+impl core::marker::Freeze for ruxiq_tools::Risk
+impl core::marker::Move for ruxiq_tools::Risk
+impl core::marker::Send for ruxiq_tools::Risk
+impl core::marker::Sync for ruxiq_tools::Risk
+impl core::marker::Unpin for ruxiq_tools::Risk
+impl core::marker::UnsafeUnpin for ruxiq_tools::Risk
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::Risk
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::Risk
+#[non_exhaustive] pub enum ruxiq_tools::ToolError
+pub ruxiq_tools::ToolError::Cancelled
+pub ruxiq_tools::ToolError::CircuitOpen
+pub ruxiq_tools::ToolError::CircuitOpen::retry_after: core::time::Duration
+pub ruxiq_tools::ToolError::Denied(alloc::string::String)
+pub ruxiq_tools::ToolError::Disabled(alloc::string::String)
+pub ruxiq_tools::ToolError::Failed
+pub ruxiq_tools::ToolError::Failed::message: alloc::string::String
+pub ruxiq_tools::ToolError::Failed::retryable: bool
+pub ruxiq_tools::ToolError::InvalidDefinition(alloc::string::String)
+pub ruxiq_tools::ToolError::InvalidInput(alloc::string::String)
+pub ruxiq_tools::ToolError::NotFound(alloc::string::String)
+pub ruxiq_tools::ToolError::RateLimited
+pub ruxiq_tools::ToolError::RateLimited::retry_after: core::time::Duration
+pub ruxiq_tools::ToolError::Timeout(core::time::Duration)
+impl ruxiq_tools::ToolError
+pub fn ruxiq_tools::ToolError::failed(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::ToolError::is_retryable(&self) -> bool
+pub fn ruxiq_tools::ToolError::is_tool_fault(&self) -> bool
+pub fn ruxiq_tools::ToolError::transient(impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_tools::ToolError
+pub fn ruxiq_tools::ToolError::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_tools::ToolError
+pub fn ruxiq_tools::ToolError::eq(&self, &Self) -> bool
+impl core::error::Error for ruxiq_tools::ToolError
+impl core::fmt::Debug for ruxiq_tools::ToolError
+pub fn ruxiq_tools::ToolError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_tools::ToolError
+pub fn ruxiq_tools::ToolError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_tools::ToolError
+impl core::marker::Forget for ruxiq_tools::ToolError
+impl core::marker::Freeze for ruxiq_tools::ToolError
+impl core::marker::Move for ruxiq_tools::ToolError
+impl core::marker::Send for ruxiq_tools::ToolError
+impl core::marker::Sync for ruxiq_tools::ToolError
+impl core::marker::Unpin for ruxiq_tools::ToolError
+impl core::marker::UnsafeUnpin for ruxiq_tools::ToolError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::ToolError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::ToolError
+pub struct ruxiq_tools::AllTools
+impl core::clone::Clone for ruxiq_tools::AllTools
+pub fn ruxiq_tools::AllTools::clone(&self) -> Self
+impl core::default::Default for ruxiq_tools::AllTools
+pub fn ruxiq_tools::AllTools::default() -> Self
+impl core::fmt::Debug for ruxiq_tools::AllTools
+pub fn ruxiq_tools::AllTools::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_tools::AllTools
+impl ruxiq_tools::ToolSelector for ruxiq_tools::AllTools
+pub fn ruxiq_tools::AllTools::select(&self, &str, &[ruxiq_tools::ToolSpec], usize) -> alloc::vec::Vec<alloc::string::String>
+impl core::marker::Forget for ruxiq_tools::AllTools
+impl core::marker::Freeze for ruxiq_tools::AllTools
+impl core::marker::Move for ruxiq_tools::AllTools
+impl core::marker::Send for ruxiq_tools::AllTools
+impl core::marker::Sync for ruxiq_tools::AllTools
+impl core::marker::Unpin for ruxiq_tools::AllTools
+impl core::marker::UnsafeUnpin for ruxiq_tools::AllTools
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::AllTools
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::AllTools
+pub struct ruxiq_tools::BreakerConfig
+pub ruxiq_tools::BreakerConfig::cooldown: core::time::Duration
+pub ruxiq_tools::BreakerConfig::threshold: u32
+impl core::clone::Clone for ruxiq_tools::limit::BreakerConfig
+pub fn ruxiq_tools::limit::BreakerConfig::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_tools::limit::BreakerConfig
+impl core::cmp::PartialEq for ruxiq_tools::limit::BreakerConfig
+pub fn ruxiq_tools::limit::BreakerConfig::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_tools::limit::BreakerConfig
+pub fn ruxiq_tools::limit::BreakerConfig::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_tools::limit::BreakerConfig
+impl core::marker::StructuralPartialEq for ruxiq_tools::limit::BreakerConfig
+impl core::marker::Forget for ruxiq_tools::limit::BreakerConfig
+impl core::marker::Freeze for ruxiq_tools::limit::BreakerConfig
+impl core::marker::Move for ruxiq_tools::limit::BreakerConfig
+impl core::marker::Send for ruxiq_tools::limit::BreakerConfig
+impl core::marker::Sync for ruxiq_tools::limit::BreakerConfig
+impl core::marker::Unpin for ruxiq_tools::limit::BreakerConfig
+impl core::marker::UnsafeUnpin for ruxiq_tools::limit::BreakerConfig
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::limit::BreakerConfig
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::limit::BreakerConfig
+pub struct ruxiq_tools::CancelToken
+impl ruxiq_tools::CancelToken
+pub fn ruxiq_tools::CancelToken::cancel(&self)
+pub async fn ruxiq_tools::CancelToken::cancelled(&self)
+pub fn ruxiq_tools::CancelToken::is_cancelled(&self) -> bool
+pub fn ruxiq_tools::CancelToken::new() -> Self
+impl core::clone::Clone for ruxiq_tools::CancelToken
+pub fn ruxiq_tools::CancelToken::clone(&self) -> Self
+impl core::default::Default for ruxiq_tools::CancelToken
+pub fn ruxiq_tools::CancelToken::default() -> Self
+impl core::fmt::Debug for ruxiq_tools::CancelToken
+pub fn ruxiq_tools::CancelToken::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_tools::CancelToken
+impl core::marker::Freeze for ruxiq_tools::CancelToken
+impl core::marker::Move for ruxiq_tools::CancelToken
+impl core::marker::Send for ruxiq_tools::CancelToken
+impl core::marker::Sync for ruxiq_tools::CancelToken
+impl core::marker::Unpin for ruxiq_tools::CancelToken
+impl core::marker::UnsafeUnpin for ruxiq_tools::CancelToken
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::CancelToken
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::CancelToken
+pub struct ruxiq_tools::EnvCredentials
+impl ruxiq_tools::EnvCredentials
+pub fn ruxiq_tools::EnvCredentials::basic(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::EnvCredentials::new() -> Self
+pub fn ruxiq_tools::EnvCredentials::token(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_tools::EnvCredentials
+pub fn ruxiq_tools::EnvCredentials::clone(&self) -> Self
+impl core::default::Default for ruxiq_tools::EnvCredentials
+pub fn ruxiq_tools::EnvCredentials::default() -> Self
+impl core::fmt::Debug for ruxiq_tools::EnvCredentials
+pub fn ruxiq_tools::EnvCredentials::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl ruxiq_tools::CredentialProvider for ruxiq_tools::EnvCredentials
+pub fn ruxiq_tools::EnvCredentials::credential<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_tools::ToolContext) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_tools::Credential>, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_tools::EnvCredentials
+impl core::marker::Freeze for ruxiq_tools::EnvCredentials
+impl core::marker::Move for ruxiq_tools::EnvCredentials
+impl core::marker::Send for ruxiq_tools::EnvCredentials
+impl core::marker::Sync for ruxiq_tools::EnvCredentials
+impl core::marker::Unpin for ruxiq_tools::EnvCredentials
+impl core::marker::UnsafeUnpin for ruxiq_tools::EnvCredentials
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::EnvCredentials
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::EnvCredentials
+pub struct ruxiq_tools::Extensions(_)
+impl ruxiq_tools::Extensions
+pub fn ruxiq_tools::Extensions::get<T: core::marker::Send + core::marker::Sync + 'static>(&self) -> core::option::Option<&T>
+pub fn ruxiq_tools::Extensions::insert<T: core::marker::Send + core::marker::Sync + 'static>(&mut self, T)
+pub fn ruxiq_tools::Extensions::is_empty(&self) -> bool
+pub fn ruxiq_tools::Extensions::len(&self) -> usize
+pub fn ruxiq_tools::Extensions::new() -> Self
+pub fn ruxiq_tools::Extensions::with<T: core::marker::Send + core::marker::Sync + 'static>(self, T) -> Self
+impl core::clone::Clone for ruxiq_tools::Extensions
+pub fn ruxiq_tools::Extensions::clone(&self) -> Self
+impl core::default::Default for ruxiq_tools::Extensions
+pub fn ruxiq_tools::Extensions::default() -> Self
+impl core::fmt::Debug for ruxiq_tools::Extensions
+pub fn ruxiq_tools::Extensions::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_tools::Extensions
+impl core::marker::Freeze for ruxiq_tools::Extensions
+impl core::marker::Move for ruxiq_tools::Extensions
+impl core::marker::Send for ruxiq_tools::Extensions
+impl core::marker::Sync for ruxiq_tools::Extensions
+impl core::marker::Unpin for ruxiq_tools::Extensions
+impl core::marker::UnsafeUnpin for ruxiq_tools::Extensions
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::Extensions
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_tools::Extensions
+pub struct ruxiq_tools::FnTool<I, O>
+impl<I, O> ruxiq_tools::FnTool<I, O> where I: serde_core::de::DeserializeOwned + schemars::JsonSchema + core::marker::Send + 'static, O: serde_core::ser::Serialize + core::marker::Send + 'static
+pub fn ruxiq_tools::FnTool<I, O>::cost(self, f64) -> Self
+pub fn ruxiq_tools::FnTool<I, O>::idempotent(self) -> Self
+pub fn ruxiq_tools::FnTool<I, O>::long_running(self) -> Self
+pub fn ruxiq_tools::FnTool<I, O>::max_concurrency(self, usize) -> Self
+pub fn ruxiq_tools::FnTool<I, O>::max_output_bytes(self, usize) -> Self
+pub fn ruxiq_tools::FnTool<I, O>::new<F, Fut>(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, F) -> Self where F: core::ops::function::Fn(I) -> Fut + core::marker::Send + core::marker::Sync + 'static, Fut: core::future::future::Future<Output = core::result::Result<O, ruxiq_tools::ToolError>> + core::marker::Send + 'static
+pub fn ruxiq_tools::FnTool<I, O>::output_schema(self) -> Self where O: schemars::JsonSchema
+pub fn ruxiq_tools::FnTool<I, O>::permission(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::FnTool<I, O>::rate_limit(self, f64, u32) -> Self
+pub fn ruxiq_tools::FnTool<I, O>::read_only(self) -> Self
+pub fn ruxiq_tools::FnTool<I, O>::retry(self, ruxiq_tools::RetryPolicy) -> Self
+pub fn ruxiq_tools::FnTool<I, O>::risk(self, ruxiq_tools::Risk) -> Self
+pub fn ruxiq_tools::FnTool<I, O>::tag(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::FnTool<I, O>::timeout(self, core::time::Duration) -> Self
+pub fn ruxiq_tools::FnTool<I, O>::version(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::FnTool<I, O>::with_context<F, Fut>(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, F) -> Self where F: core::ops::function::Fn(ruxiq_tools::ToolContext, I) -> Fut + core::marker::Send + core::marker::Sync + 'static, Fut: core::future::future::Future<Output = core::result::Result<O, ruxiq_tools::ToolError>> + core::marker::Send + 'static
+impl<I, O> ruxiq_tools::Tool for ruxiq_tools::FnTool<I, O> where I: serde_core::de::DeserializeOwned + schemars::JsonSchema + core::marker::Send + 'static, O: serde_core::ser::Serialize + core::marker::Send + 'static
+pub fn ruxiq_tools::FnTool<I, O>::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::FnTool<I, O>::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::FnTool<I, O>::spec(&self) -> &ruxiq_tools::ToolSpec
+impl<I, O> core::marker::Forget for ruxiq_tools::FnTool<I, O>
+impl<I, O> core::marker::Freeze for ruxiq_tools::FnTool<I, O>
+impl<I, O> core::marker::Move for ruxiq_tools::FnTool<I, O>
+impl<I, O> core::marker::Send for ruxiq_tools::FnTool<I, O>
+impl<I, O> core::marker::Sync for ruxiq_tools::FnTool<I, O>
+impl<I, O> core::marker::Unpin for ruxiq_tools::FnTool<I, O>
+impl<I, O> core::marker::UnsafeUnpin for ruxiq_tools::FnTool<I, O>
+impl<I, O> !core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::FnTool<I, O>
+impl<I, O> !core::panic::unwind_safe::UnwindSafe for ruxiq_tools::FnTool<I, O>
+pub struct ruxiq_tools::KeywordSelector
+impl ruxiq_tools::KeywordSelector
+pub fn ruxiq_tools::KeywordSelector::fallback_all(self, bool) -> Self
+pub fn ruxiq_tools::KeywordSelector::new() -> Self
+impl core::clone::Clone for ruxiq_tools::KeywordSelector
+pub fn ruxiq_tools::KeywordSelector::clone(&self) -> Self
+impl core::default::Default for ruxiq_tools::KeywordSelector
+pub fn ruxiq_tools::KeywordSelector::default() -> Self
+impl core::fmt::Debug for ruxiq_tools::KeywordSelector
+pub fn ruxiq_tools::KeywordSelector::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl ruxiq_tools::ToolSelector for ruxiq_tools::KeywordSelector
+pub fn ruxiq_tools::KeywordSelector::select(&self, &str, &[ruxiq_tools::ToolSpec], usize) -> alloc::vec::Vec<alloc::string::String>
+impl core::marker::Forget for ruxiq_tools::KeywordSelector
+impl core::marker::Freeze for ruxiq_tools::KeywordSelector
+impl core::marker::Move for ruxiq_tools::KeywordSelector
+impl core::marker::Send for ruxiq_tools::KeywordSelector
+impl core::marker::Sync for ruxiq_tools::KeywordSelector
+impl core::marker::Unpin for ruxiq_tools::KeywordSelector
+impl core::marker::UnsafeUnpin for ruxiq_tools::KeywordSelector
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::KeywordSelector
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::KeywordSelector
+#[non_exhaustive] pub struct ruxiq_tools::LimitError(pub alloc::string::String)
+impl ruxiq_tools::limit::LimitError
+pub fn ruxiq_tools::limit::LimitError::new(impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_tools::limit::LimitError
+pub fn ruxiq_tools::limit::LimitError::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_tools::limit::LimitError
+impl core::cmp::PartialEq for ruxiq_tools::limit::LimitError
+pub fn ruxiq_tools::limit::LimitError::eq(&self, &Self) -> bool
+impl core::error::Error for ruxiq_tools::limit::LimitError
+impl core::fmt::Debug for ruxiq_tools::limit::LimitError
+pub fn ruxiq_tools::limit::LimitError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_tools::limit::LimitError
+pub fn ruxiq_tools::limit::LimitError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_tools::limit::LimitError
+impl core::marker::Forget for ruxiq_tools::limit::LimitError
+impl core::marker::Freeze for ruxiq_tools::limit::LimitError
+impl core::marker::Move for ruxiq_tools::limit::LimitError
+impl core::marker::Send for ruxiq_tools::limit::LimitError
+impl core::marker::Sync for ruxiq_tools::limit::LimitError
+impl core::marker::Unpin for ruxiq_tools::limit::LimitError
+impl core::marker::UnsafeUnpin for ruxiq_tools::limit::LimitError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::limit::LimitError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::limit::LimitError
+pub struct ruxiq_tools::LocalLimits
+impl ruxiq_tools::limit::LocalLimits
+pub fn ruxiq_tools::limit::LocalLimits::new() -> Self
+impl core::default::Default for ruxiq_tools::limit::LocalLimits
+pub fn ruxiq_tools::limit::LocalLimits::default() -> Self
+impl ruxiq_tools::limit::RateLimitBackend for ruxiq_tools::limit::LocalLimits
+pub fn ruxiq_tools::limit::LocalLimits::acquire<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::RateLimit) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::limit::Admission, ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::limit::LocalLimits::breaker_allow<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::limit::BreakerConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::limit::Admission, ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::limit::LocalLimits::breaker_record<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::limit::Outcome, ruxiq_tools::limit::BreakerConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_tools::limit::LocalLimits
+impl !core::marker::Freeze for ruxiq_tools::limit::LocalLimits
+impl core::marker::Move for ruxiq_tools::limit::LocalLimits
+impl core::marker::Send for ruxiq_tools::limit::LocalLimits
+impl core::marker::Sync for ruxiq_tools::limit::LocalLimits
+impl core::marker::Unpin for ruxiq_tools::limit::LocalLimits
+impl core::marker::UnsafeUnpin for ruxiq_tools::limit::LocalLimits
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::limit::LocalLimits
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::limit::LocalLimits
+pub struct ruxiq_tools::NoArgs
+impl core::clone::Clone for ruxiq_tools::NoArgs
+pub fn ruxiq_tools::NoArgs::clone(&self) -> Self
+impl core::default::Default for ruxiq_tools::NoArgs
+pub fn ruxiq_tools::NoArgs::default() -> Self
+impl core::fmt::Debug for ruxiq_tools::NoArgs
+pub fn ruxiq_tools::NoArgs::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_tools::NoArgs
+impl schemars::JsonSchema for ruxiq_tools::NoArgs
+pub fn ruxiq_tools::NoArgs::inline_schema() -> bool
+pub fn ruxiq_tools::NoArgs::json_schema(&mut schemars::generate::SchemaGenerator) -> schemars::schema::Schema
+pub fn ruxiq_tools::NoArgs::schema_id() -> alloc::borrow::Cow<'static, str>
+pub fn ruxiq_tools::NoArgs::schema_name() -> alloc::borrow::Cow<'static, str>
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_tools::NoArgs
+pub fn ruxiq_tools::NoArgs::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_tools::NoArgs
+impl core::marker::Freeze for ruxiq_tools::NoArgs
+impl core::marker::Move for ruxiq_tools::NoArgs
+impl core::marker::Send for ruxiq_tools::NoArgs
+impl core::marker::Sync for ruxiq_tools::NoArgs
+impl core::marker::Unpin for ruxiq_tools::NoArgs
+impl core::marker::UnsafeUnpin for ruxiq_tools::NoArgs
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::NoArgs
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::NoArgs
+pub struct ruxiq_tools::Principal
+pub ruxiq_tools::Principal::permissions: alloc::collections::btree::set::BTreeSet<alloc::string::String>
+pub ruxiq_tools::Principal::subject: core::option::Option<alloc::string::String>
+pub ruxiq_tools::Principal::tenant: core::option::Option<alloc::string::String>
+impl ruxiq_tools::Principal
+pub fn ruxiq_tools::Principal::anonymous() -> Self
+pub fn ruxiq_tools::Principal::grant(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::Principal::missing<'a>(&self, &'a [alloc::string::String]) -> core::option::Option<&'a str>
+pub fn ruxiq_tools::Principal::subject(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::Principal::superuser() -> Self
+pub fn ruxiq_tools::Principal::tenant(self, impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_tools::Principal
+pub fn ruxiq_tools::Principal::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_tools::Principal
+impl core::cmp::PartialEq for ruxiq_tools::Principal
+pub fn ruxiq_tools::Principal::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_tools::Principal
+pub fn ruxiq_tools::Principal::default() -> Self
+impl core::fmt::Debug for ruxiq_tools::Principal
+pub fn ruxiq_tools::Principal::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_tools::Principal
+impl core::marker::Forget for ruxiq_tools::Principal
+impl core::marker::Freeze for ruxiq_tools::Principal
+impl core::marker::Move for ruxiq_tools::Principal
+impl core::marker::Send for ruxiq_tools::Principal
+impl core::marker::Sync for ruxiq_tools::Principal
+impl core::marker::Unpin for ruxiq_tools::Principal
+impl core::marker::UnsafeUnpin for ruxiq_tools::Principal
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::Principal
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::Principal
+pub struct ruxiq_tools::RateLimit
+pub ruxiq_tools::RateLimit::burst: u32
+pub ruxiq_tools::RateLimit::per_second: f64
+impl core::clone::Clone for ruxiq_tools::RateLimit
+pub fn ruxiq_tools::RateLimit::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_tools::RateLimit
+pub fn ruxiq_tools::RateLimit::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_tools::RateLimit
+pub fn ruxiq_tools::RateLimit::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_tools::RateLimit
+impl core::marker::StructuralPartialEq for ruxiq_tools::RateLimit
+impl serde_core::ser::Serialize for ruxiq_tools::RateLimit
+pub fn ruxiq_tools::RateLimit::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_tools::RateLimit
+pub fn ruxiq_tools::RateLimit::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_tools::RateLimit
+impl core::marker::Freeze for ruxiq_tools::RateLimit
+impl core::marker::Move for ruxiq_tools::RateLimit
+impl core::marker::Send for ruxiq_tools::RateLimit
+impl core::marker::Sync for ruxiq_tools::RateLimit
+impl core::marker::Unpin for ruxiq_tools::RateLimit
+impl core::marker::UnsafeUnpin for ruxiq_tools::RateLimit
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::RateLimit
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::RateLimit
+#[non_exhaustive] pub struct ruxiq_tools::RegistryConfig
+pub ruxiq_tools::RegistryConfig::breaker_cooldown: core::time::Duration
+pub ruxiq_tools::RegistryConfig::breaker_threshold: u32
+pub ruxiq_tools::RegistryConfig::default_timeout: core::option::Option<core::time::Duration>
+pub ruxiq_tools::RegistryConfig::health_check_timeout: core::time::Duration
+impl core::clone::Clone for ruxiq_tools::RegistryConfig
+pub fn ruxiq_tools::RegistryConfig::clone(&self) -> Self
+impl core::default::Default for ruxiq_tools::RegistryConfig
+pub fn ruxiq_tools::RegistryConfig::default() -> Self
+impl core::fmt::Debug for ruxiq_tools::RegistryConfig
+pub fn ruxiq_tools::RegistryConfig::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_tools::RegistryConfig
+impl core::marker::Freeze for ruxiq_tools::RegistryConfig
+impl core::marker::Move for ruxiq_tools::RegistryConfig
+impl core::marker::Send for ruxiq_tools::RegistryConfig
+impl core::marker::Sync for ruxiq_tools::RegistryConfig
+impl core::marker::Unpin for ruxiq_tools::RegistryConfig
+impl core::marker::UnsafeUnpin for ruxiq_tools::RegistryConfig
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::RegistryConfig
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::RegistryConfig
+pub struct ruxiq_tools::RetryPolicy
+pub ruxiq_tools::RetryPolicy::base_delay_ms: u64
+pub ruxiq_tools::RetryPolicy::max_attempts: u32
+pub ruxiq_tools::RetryPolicy::max_delay_ms: u64
+impl ruxiq_tools::RetryPolicy
+pub fn ruxiq_tools::RetryPolicy::delay(&self, u32) -> core::time::Duration
+pub fn ruxiq_tools::RetryPolicy::exponential(u32, core::time::Duration) -> Self
+pub fn ruxiq_tools::RetryPolicy::none() -> Self
+impl core::clone::Clone for ruxiq_tools::RetryPolicy
+pub fn ruxiq_tools::RetryPolicy::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_tools::RetryPolicy
+pub fn ruxiq_tools::RetryPolicy::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_tools::RetryPolicy
+pub fn ruxiq_tools::RetryPolicy::default() -> Self
+impl core::fmt::Debug for ruxiq_tools::RetryPolicy
+pub fn ruxiq_tools::RetryPolicy::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_tools::RetryPolicy
+impl serde_core::ser::Serialize for ruxiq_tools::RetryPolicy
+pub fn ruxiq_tools::RetryPolicy::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_tools::RetryPolicy
+pub fn ruxiq_tools::RetryPolicy::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_tools::RetryPolicy
+impl core::marker::Freeze for ruxiq_tools::RetryPolicy
+impl core::marker::Move for ruxiq_tools::RetryPolicy
+impl core::marker::Send for ruxiq_tools::RetryPolicy
+impl core::marker::Sync for ruxiq_tools::RetryPolicy
+impl core::marker::Unpin for ruxiq_tools::RetryPolicy
+impl core::marker::UnsafeUnpin for ruxiq_tools::RetryPolicy
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::RetryPolicy
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::RetryPolicy
+pub struct ruxiq_tools::SchemaValidator
+impl ruxiq_tools::SchemaValidator
+pub fn ruxiq_tools::SchemaValidator::check(&self, &serde_json::value::Value) -> core::result::Result<(), ruxiq_tools::ToolError>
+pub fn ruxiq_tools::SchemaValidator::new(&serde_json::value::Value) -> core::result::Result<Self, ruxiq_tools::ToolError>
+impl core::marker::Forget for ruxiq_tools::SchemaValidator
+impl core::marker::Freeze for ruxiq_tools::SchemaValidator
+impl core::marker::Move for ruxiq_tools::SchemaValidator
+impl core::marker::Send for ruxiq_tools::SchemaValidator
+impl core::marker::Sync for ruxiq_tools::SchemaValidator
+impl core::marker::Unpin for ruxiq_tools::SchemaValidator
+impl core::marker::UnsafeUnpin for ruxiq_tools::SchemaValidator
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::SchemaValidator
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_tools::SchemaValidator
+pub struct ruxiq_tools::Spend(_)
+impl ruxiq_tools::Spend
+pub fn ruxiq_tools::Spend::record(&self, ruxiq_models::response::types::TokenUsage, f64)
+pub fn ruxiq_tools::Spend::totals(&self) -> ruxiq_tools::SpendTotals
+impl core::clone::Clone for ruxiq_tools::Spend
+pub fn ruxiq_tools::Spend::clone(&self) -> Self
+impl core::default::Default for ruxiq_tools::Spend
+pub fn ruxiq_tools::Spend::default() -> Self
+impl core::fmt::Debug for ruxiq_tools::Spend
+pub fn ruxiq_tools::Spend::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_tools::Spend
+impl core::marker::Freeze for ruxiq_tools::Spend
+impl core::marker::Move for ruxiq_tools::Spend
+impl core::marker::Send for ruxiq_tools::Spend
+impl core::marker::Sync for ruxiq_tools::Spend
+impl core::marker::Unpin for ruxiq_tools::Spend
+impl core::marker::UnsafeUnpin for ruxiq_tools::Spend
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::Spend
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::Spend
+#[non_exhaustive] pub struct ruxiq_tools::SpendTotals
+pub ruxiq_tools::SpendTotals::cost: f64
+pub ruxiq_tools::SpendTotals::usage: ruxiq_models::response::types::TokenUsage
+impl core::clone::Clone for ruxiq_tools::SpendTotals
+pub fn ruxiq_tools::SpendTotals::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_tools::SpendTotals
+pub fn ruxiq_tools::SpendTotals::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_tools::SpendTotals
+pub fn ruxiq_tools::SpendTotals::default() -> Self
+impl core::fmt::Debug for ruxiq_tools::SpendTotals
+pub fn ruxiq_tools::SpendTotals::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_tools::SpendTotals
+impl core::marker::StructuralPartialEq for ruxiq_tools::SpendTotals
+impl core::marker::Forget for ruxiq_tools::SpendTotals
+impl core::marker::Freeze for ruxiq_tools::SpendTotals
+impl core::marker::Move for ruxiq_tools::SpendTotals
+impl core::marker::Send for ruxiq_tools::SpendTotals
+impl core::marker::Sync for ruxiq_tools::SpendTotals
+impl core::marker::Unpin for ruxiq_tools::SpendTotals
+impl core::marker::UnsafeUnpin for ruxiq_tools::SpendTotals
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::SpendTotals
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::SpendTotals
+pub struct ruxiq_tools::StaticCredentials
+impl ruxiq_tools::StaticCredentials
+pub fn ruxiq_tools::StaticCredentials::new() -> Self
+pub fn ruxiq_tools::StaticCredentials::with(self, impl core::convert::Into<alloc::string::String>, ruxiq_tools::Credential) -> Self
+impl core::clone::Clone for ruxiq_tools::StaticCredentials
+pub fn ruxiq_tools::StaticCredentials::clone(&self) -> Self
+impl core::default::Default for ruxiq_tools::StaticCredentials
+pub fn ruxiq_tools::StaticCredentials::default() -> Self
+impl core::fmt::Debug for ruxiq_tools::StaticCredentials
+pub fn ruxiq_tools::StaticCredentials::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl ruxiq_tools::CredentialProvider for ruxiq_tools::StaticCredentials
+pub fn ruxiq_tools::StaticCredentials::credential<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_tools::ToolContext) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_tools::Credential>, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_tools::StaticCredentials
+impl core::marker::Freeze for ruxiq_tools::StaticCredentials
+impl core::marker::Move for ruxiq_tools::StaticCredentials
+impl core::marker::Send for ruxiq_tools::StaticCredentials
+impl core::marker::Sync for ruxiq_tools::StaticCredentials
+impl core::marker::Unpin for ruxiq_tools::StaticCredentials
+impl core::marker::UnsafeUnpin for ruxiq_tools::StaticCredentials
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::StaticCredentials
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::StaticCredentials
+pub struct ruxiq_tools::TagSelector(pub alloc::vec::Vec<alloc::string::String>)
+impl core::clone::Clone for ruxiq_tools::TagSelector
+pub fn ruxiq_tools::TagSelector::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_tools::TagSelector
+pub fn ruxiq_tools::TagSelector::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl ruxiq_tools::ToolSelector for ruxiq_tools::TagSelector
+pub fn ruxiq_tools::TagSelector::select(&self, &str, &[ruxiq_tools::ToolSpec], usize) -> alloc::vec::Vec<alloc::string::String>
+impl core::marker::Forget for ruxiq_tools::TagSelector
+impl core::marker::Freeze for ruxiq_tools::TagSelector
+impl core::marker::Move for ruxiq_tools::TagSelector
+impl core::marker::Send for ruxiq_tools::TagSelector
+impl core::marker::Sync for ruxiq_tools::TagSelector
+impl core::marker::Unpin for ruxiq_tools::TagSelector
+impl core::marker::UnsafeUnpin for ruxiq_tools::TagSelector
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::TagSelector
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::TagSelector
+#[non_exhaustive] pub struct ruxiq_tools::ToolContext
+pub ruxiq_tools::ToolContext::call_id: alloc::string::String
+pub ruxiq_tools::ToolContext::cancel: ruxiq_tools::CancelToken
+pub ruxiq_tools::ToolContext::extensions: ruxiq_tools::Extensions
+pub ruxiq_tools::ToolContext::metadata: serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub ruxiq_tools::ToolContext::principal: ruxiq_tools::Principal
+pub ruxiq_tools::ToolContext::spend: ruxiq_tools::Spend
+impl ruxiq_tools::ToolContext
+pub fn ruxiq_tools::ToolContext::extension<T: core::marker::Send + core::marker::Sync + 'static>(&self) -> core::option::Option<&T>
+pub fn ruxiq_tools::ToolContext::new(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::ToolContext::with_cancel(self, ruxiq_tools::CancelToken) -> Self
+pub fn ruxiq_tools::ToolContext::with_extension<T: core::marker::Send + core::marker::Sync + 'static>(self, T) -> Self
+pub fn ruxiq_tools::ToolContext::with_extensions(self, ruxiq_tools::Extensions) -> Self
+pub fn ruxiq_tools::ToolContext::with_metadata(self, serde_json::map::Map<alloc::string::String, serde_json::value::Value>) -> Self
+pub fn ruxiq_tools::ToolContext::with_principal(self, ruxiq_tools::Principal) -> Self
+impl core::clone::Clone for ruxiq_tools::ToolContext
+pub fn ruxiq_tools::ToolContext::clone(&self) -> Self
+impl core::default::Default for ruxiq_tools::ToolContext
+pub fn ruxiq_tools::ToolContext::default() -> Self
+impl core::fmt::Debug for ruxiq_tools::ToolContext
+pub fn ruxiq_tools::ToolContext::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_tools::ToolContext
+impl core::marker::Freeze for ruxiq_tools::ToolContext
+impl core::marker::Move for ruxiq_tools::ToolContext
+impl core::marker::Send for ruxiq_tools::ToolContext
+impl core::marker::Sync for ruxiq_tools::ToolContext
+impl core::marker::Unpin for ruxiq_tools::ToolContext
+impl core::marker::UnsafeUnpin for ruxiq_tools::ToolContext
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::ToolContext
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_tools::ToolContext
+pub struct ruxiq_tools::ToolOutput
+pub ruxiq_tools::ToolOutput::value: serde_json::value::Value
+impl ruxiq_tools::ToolOutput
+pub fn ruxiq_tools::ToolOutput::json(serde_json::value::Value) -> Self
+pub fn ruxiq_tools::ToolOutput::text(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::ToolOutput::to_model_text(&self) -> alloc::string::String
+impl core::clone::Clone for ruxiq_tools::ToolOutput
+pub fn ruxiq_tools::ToolOutput::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_tools::ToolOutput
+pub fn ruxiq_tools::ToolOutput::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_tools::ToolOutput
+pub fn ruxiq_tools::ToolOutput::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_tools::ToolOutput
+impl core::marker::Forget for ruxiq_tools::ToolOutput
+impl core::marker::Freeze for ruxiq_tools::ToolOutput
+impl core::marker::Move for ruxiq_tools::ToolOutput
+impl core::marker::Send for ruxiq_tools::ToolOutput
+impl core::marker::Sync for ruxiq_tools::ToolOutput
+impl core::marker::Unpin for ruxiq_tools::ToolOutput
+impl core::marker::UnsafeUnpin for ruxiq_tools::ToolOutput
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::ToolOutput
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::ToolOutput
+pub struct ruxiq_tools::ToolRegistry
+impl ruxiq_tools::ToolRegistry
+pub fn ruxiq_tools::ToolRegistry::all_definitions(&self) -> alloc::vec::Vec<ruxiq_models::tool::types::ToolDefinition>
+pub async fn ruxiq_tools::ToolRegistry::check_health(&self) -> alloc::vec::Vec<(alloc::string::String, ruxiq_tools::Health)>
+pub fn ruxiq_tools::ToolRegistry::circuit_open(&self, &str) -> bool
+pub fn ruxiq_tools::ToolRegistry::contains(&self, &str) -> bool
+pub fn ruxiq_tools::ToolRegistry::definitions(&self, &[alloc::string::String]) -> alloc::vec::Vec<ruxiq_models::tool::types::ToolDefinition>
+pub async fn ruxiq_tools::ToolRegistry::execute(&self, &str, serde_json::value::Value, &ruxiq_tools::ToolContext) -> core::result::Result<ruxiq_tools::ToolRun, ruxiq_tools::ToolError>
+pub fn ruxiq_tools::ToolRegistry::is_empty(&self) -> bool
+pub fn ruxiq_tools::ToolRegistry::is_enabled(&self, &str) -> bool
+pub fn ruxiq_tools::ToolRegistry::len(&self) -> usize
+pub fn ruxiq_tools::ToolRegistry::list(&self) -> alloc::vec::Vec<ruxiq_tools::ToolSpec>
+pub fn ruxiq_tools::ToolRegistry::new() -> Self
+pub fn ruxiq_tools::ToolRegistry::register(&self, alloc::rcs::arc::Arc<dyn ruxiq_tools::Tool>) -> core::result::Result<(), ruxiq_tools::ToolError>
+pub fn ruxiq_tools::ToolRegistry::register_all(&self, impl core::iter::traits::collect::IntoIterator<Item = alloc::rcs::arc::Arc<dyn ruxiq_tools::Tool>>) -> core::result::Result<(), ruxiq_tools::ToolError>
+pub fn ruxiq_tools::ToolRegistry::remove(&self, &str) -> bool
+pub fn ruxiq_tools::ToolRegistry::select(&self, &dyn ruxiq_tools::ToolSelector, &str, usize) -> alloc::vec::Vec<alloc::string::String>
+pub fn ruxiq_tools::ToolRegistry::set_enabled(&self, &str, bool) -> core::result::Result<(), ruxiq_tools::ToolError>
+pub fn ruxiq_tools::ToolRegistry::spec(&self, &str) -> core::option::Option<ruxiq_tools::ToolSpec>
+pub fn ruxiq_tools::ToolRegistry::stats(&self, &str) -> core::option::Option<ruxiq_tools::ToolStats>
+pub fn ruxiq_tools::ToolRegistry::update(&self, alloc::rcs::arc::Arc<dyn ruxiq_tools::Tool>) -> core::result::Result<alloc::string::String, ruxiq_tools::ToolError>
+pub fn ruxiq_tools::ToolRegistry::with_config(ruxiq_tools::RegistryConfig) -> Self
+pub fn ruxiq_tools::ToolRegistry::with_limits(ruxiq_tools::RegistryConfig, alloc::rcs::arc::Arc<dyn ruxiq_tools::limit::RateLimitBackend>) -> Self
+impl core::clone::Clone for ruxiq_tools::ToolRegistry
+pub fn ruxiq_tools::ToolRegistry::clone(&self) -> Self
+impl core::default::Default for ruxiq_tools::ToolRegistry
+pub fn ruxiq_tools::ToolRegistry::default() -> Self
+impl core::marker::Forget for ruxiq_tools::ToolRegistry
+impl core::marker::Freeze for ruxiq_tools::ToolRegistry
+impl core::marker::Move for ruxiq_tools::ToolRegistry
+impl core::marker::Send for ruxiq_tools::ToolRegistry
+impl core::marker::Sync for ruxiq_tools::ToolRegistry
+impl core::marker::Unpin for ruxiq_tools::ToolRegistry
+impl core::marker::UnsafeUnpin for ruxiq_tools::ToolRegistry
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::ToolRegistry
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_tools::ToolRegistry
+pub struct ruxiq_tools::ToolRun
+pub ruxiq_tools::ToolRun::attempts: u32
+pub ruxiq_tools::ToolRun::cost: f64
+pub ruxiq_tools::ToolRun::elapsed: core::time::Duration
+pub ruxiq_tools::ToolRun::output: ruxiq_tools::ToolOutput
+pub ruxiq_tools::ToolRun::text: alloc::string::String
+pub ruxiq_tools::ToolRun::truncated: bool
+impl core::clone::Clone for ruxiq_tools::ToolRun
+pub fn ruxiq_tools::ToolRun::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_tools::ToolRun
+pub fn ruxiq_tools::ToolRun::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_tools::ToolRun
+impl core::marker::Freeze for ruxiq_tools::ToolRun
+impl core::marker::Move for ruxiq_tools::ToolRun
+impl core::marker::Send for ruxiq_tools::ToolRun
+impl core::marker::Sync for ruxiq_tools::ToolRun
+impl core::marker::Unpin for ruxiq_tools::ToolRun
+impl core::marker::UnsafeUnpin for ruxiq_tools::ToolRun
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::ToolRun
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::ToolRun
+pub struct ruxiq_tools::ToolSpec
+pub ruxiq_tools::ToolSpec::cost: f64
+pub ruxiq_tools::ToolSpec::description: alloc::string::String
+pub ruxiq_tools::ToolSpec::idempotent: bool
+pub ruxiq_tools::ToolSpec::input_schema: serde_json::value::Value
+pub ruxiq_tools::ToolSpec::long_running: bool
+pub ruxiq_tools::ToolSpec::max_concurrency: core::option::Option<usize>
+pub ruxiq_tools::ToolSpec::max_output_bytes: usize
+pub ruxiq_tools::ToolSpec::name: alloc::string::String
+pub ruxiq_tools::ToolSpec::output_schema: core::option::Option<serde_json::value::Value>
+pub ruxiq_tools::ToolSpec::permissions: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_tools::ToolSpec::rate_limit: core::option::Option<ruxiq_tools::RateLimit>
+pub ruxiq_tools::ToolSpec::read_only: bool
+pub ruxiq_tools::ToolSpec::retry: ruxiq_tools::RetryPolicy
+pub ruxiq_tools::ToolSpec::risk: ruxiq_tools::Risk
+pub ruxiq_tools::ToolSpec::tags: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_tools::ToolSpec::timeout_ms: core::option::Option<u64>
+pub ruxiq_tools::ToolSpec::version: alloc::string::String
+impl ruxiq_tools::ToolSpec
+pub fn ruxiq_tools::ToolSpec::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, serde_json::value::Value) -> Self
+pub fn ruxiq_tools::ToolSpec::timeout(&self) -> core::option::Option<core::time::Duration>
+pub fn ruxiq_tools::ToolSpec::validate_name(&str) -> bool
+impl core::clone::Clone for ruxiq_tools::ToolSpec
+pub fn ruxiq_tools::ToolSpec::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_tools::ToolSpec
+pub fn ruxiq_tools::ToolSpec::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_tools::ToolSpec
+pub fn ruxiq_tools::ToolSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_tools::ToolSpec
+impl serde_core::ser::Serialize for ruxiq_tools::ToolSpec
+pub fn ruxiq_tools::ToolSpec::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_tools::ToolSpec
+pub fn ruxiq_tools::ToolSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_tools::ToolSpec
+impl core::marker::Freeze for ruxiq_tools::ToolSpec
+impl core::marker::Move for ruxiq_tools::ToolSpec
+impl core::marker::Send for ruxiq_tools::ToolSpec
+impl core::marker::Sync for ruxiq_tools::ToolSpec
+impl core::marker::Unpin for ruxiq_tools::ToolSpec
+impl core::marker::UnsafeUnpin for ruxiq_tools::ToolSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::ToolSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::ToolSpec
+pub struct ruxiq_tools::ToolStats
+pub ruxiq_tools::ToolStats::calls: u64
+pub ruxiq_tools::ToolStats::failures: u64
+pub ruxiq_tools::ToolStats::last_error: core::option::Option<alloc::string::String>
+pub ruxiq_tools::ToolStats::retries: u64
+pub ruxiq_tools::ToolStats::successes: u64
+pub ruxiq_tools::ToolStats::total_ms: u64
+impl core::clone::Clone for ruxiq_tools::ToolStats
+pub fn ruxiq_tools::ToolStats::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_tools::ToolStats
+pub fn ruxiq_tools::ToolStats::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_tools::ToolStats
+pub fn ruxiq_tools::ToolStats::default() -> Self
+impl core::fmt::Debug for ruxiq_tools::ToolStats
+pub fn ruxiq_tools::ToolStats::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_tools::ToolStats
+impl core::marker::Forget for ruxiq_tools::ToolStats
+impl core::marker::Freeze for ruxiq_tools::ToolStats
+impl core::marker::Move for ruxiq_tools::ToolStats
+impl core::marker::Send for ruxiq_tools::ToolStats
+impl core::marker::Sync for ruxiq_tools::ToolStats
+impl core::marker::Unpin for ruxiq_tools::ToolStats
+impl core::marker::UnsafeUnpin for ruxiq_tools::ToolStats
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_tools::ToolStats
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_tools::ToolStats
+pub trait ruxiq_tools::CredentialProvider: core::marker::Send + core::marker::Sync
+pub fn ruxiq_tools::CredentialProvider::credential<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_tools::ToolContext) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_tools::Credential>, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_tools::CredentialProvider for ruxiq_tools::EnvCredentials
+pub fn ruxiq_tools::EnvCredentials::credential<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_tools::ToolContext) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_tools::Credential>, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_tools::CredentialProvider for ruxiq_tools::StaticCredentials
+pub fn ruxiq_tools::StaticCredentials::credential<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_tools::ToolContext) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_tools::Credential>, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub trait ruxiq_tools::RateLimitBackend: core::marker::Send + core::marker::Sync
+pub fn ruxiq_tools::RateLimitBackend::acquire<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::RateLimit) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::limit::Admission, ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::RateLimitBackend::breaker_allow<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::limit::BreakerConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::limit::Admission, ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::RateLimitBackend::breaker_record<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::limit::Outcome, ruxiq_tools::limit::BreakerConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_tools::limit::RateLimitBackend for ruxiq_tools::limit::LocalLimits
+pub fn ruxiq_tools::limit::LocalLimits::acquire<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::RateLimit) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::limit::Admission, ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::limit::LocalLimits::breaker_allow<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::limit::BreakerConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::limit::Admission, ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::limit::LocalLimits::breaker_record<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, ruxiq_tools::limit::Outcome, ruxiq_tools::limit::BreakerConfig) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_tools::limit::LimitError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub trait ruxiq_tools::Tool: core::marker::Send + core::marker::Sync
+pub fn ruxiq_tools::Tool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::Tool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::Tool::spec(&self) -> &ruxiq_tools::ToolSpec
+impl ruxiq_tools::Tool for ruxiq_tools::builtin::BrowserTool
+pub fn ruxiq_tools::builtin::BrowserTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::builtin::BrowserTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::builtin::BrowserTool::spec(&self) -> &ruxiq_tools::ToolSpec
+impl ruxiq_tools::Tool for ruxiq_tools::builtin::CodeTool
+pub fn ruxiq_tools::builtin::CodeTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::builtin::CodeTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::builtin::CodeTool::spec(&self) -> &ruxiq_tools::ToolSpec
+impl ruxiq_tools::Tool for ruxiq_tools::builtin::ContainerTool
+pub fn ruxiq_tools::builtin::ContainerTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::builtin::ContainerTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::builtin::ContainerTool::spec(&self) -> &ruxiq_tools::ToolSpec
+impl ruxiq_tools::Tool for ruxiq_tools::builtin::GraphQlTool
+pub fn ruxiq_tools::builtin::GraphQlTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::builtin::GraphQlTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::builtin::GraphQlTool::spec(&self) -> &ruxiq_tools::ToolSpec
+impl ruxiq_tools::Tool for ruxiq_tools::builtin::HttpGetTool
+pub fn ruxiq_tools::builtin::HttpGetTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::builtin::HttpGetTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::builtin::HttpGetTool::spec(&self) -> &ruxiq_tools::ToolSpec
+impl ruxiq_tools::Tool for ruxiq_tools::builtin::RestTool
+pub fn ruxiq_tools::builtin::RestTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::builtin::RestTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::builtin::RestTool::spec(&self) -> &ruxiq_tools::ToolSpec
+impl ruxiq_tools::Tool for ruxiq_tools::builtin::SearchTool
+pub fn ruxiq_tools::builtin::SearchTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::builtin::SearchTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::builtin::SearchTool::spec(&self) -> &ruxiq_tools::ToolSpec
+impl ruxiq_tools::Tool for ruxiq_tools::builtin::ShellTool
+pub fn ruxiq_tools::builtin::ShellTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::builtin::ShellTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::builtin::ShellTool::spec(&self) -> &ruxiq_tools::ToolSpec
+impl<I, O> ruxiq_tools::Tool for ruxiq_tools::FnTool<I, O> where I: serde_core::de::DeserializeOwned + schemars::JsonSchema + core::marker::Send + 'static, O: serde_core::ser::Serialize + core::marker::Send + 'static
+pub fn ruxiq_tools::FnTool<I, O>::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::ToolOutput, ruxiq_tools::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_tools::FnTool<I, O>::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_tools::FnTool<I, O>::spec(&self) -> &ruxiq_tools::ToolSpec
+pub trait ruxiq_tools::ToolSelector: core::marker::Send + core::marker::Sync
+pub fn ruxiq_tools::ToolSelector::select(&self, &str, &[ruxiq_tools::ToolSpec], usize) -> alloc::vec::Vec<alloc::string::String>
+impl ruxiq_tools::ToolSelector for ruxiq_tools::AllTools
+pub fn ruxiq_tools::AllTools::select(&self, &str, &[ruxiq_tools::ToolSpec], usize) -> alloc::vec::Vec<alloc::string::String>
+impl ruxiq_tools::ToolSelector for ruxiq_tools::KeywordSelector
+pub fn ruxiq_tools::KeywordSelector::select(&self, &str, &[ruxiq_tools::ToolSpec], usize) -> alloc::vec::Vec<alloc::string::String>
+impl ruxiq_tools::ToolSelector for ruxiq_tools::TagSelector
+pub fn ruxiq_tools::TagSelector::select(&self, &str, &[ruxiq_tools::ToolSpec], usize) -> alloc::vec::Vec<alloc::string::String>
+pub fn ruxiq_tools::permission_matches(&str, &str) -> bool
+pub fn ruxiq_tools::schema_of<T: schemars::JsonSchema>() -> serde_json::value::Value

@@ -1,0 +1,226 @@
+pub mod ruxiq_cache
+pub enum ruxiq_cache::CacheWhen
+pub ruxiq_cache::CacheWhen::Always
+pub ruxiq_cache::CacheWhen::TemperatureAtMost(f64)
+pub ruxiq_cache::CacheWhen::ZeroTemperature
+impl core::clone::Clone for ruxiq_cache::CacheWhen
+pub fn ruxiq_cache::CacheWhen::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_cache::CacheWhen
+pub fn ruxiq_cache::CacheWhen::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_cache::CacheWhen
+pub fn ruxiq_cache::CacheWhen::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_cache::CacheWhen
+impl core::marker::StructuralPartialEq for ruxiq_cache::CacheWhen
+impl core::marker::Forget for ruxiq_cache::CacheWhen
+impl core::marker::Freeze for ruxiq_cache::CacheWhen
+impl core::marker::Move for ruxiq_cache::CacheWhen
+impl core::marker::Send for ruxiq_cache::CacheWhen
+impl core::marker::Sync for ruxiq_cache::CacheWhen
+impl core::marker::Unpin for ruxiq_cache::CacheWhen
+impl core::marker::UnsafeUnpin for ruxiq_cache::CacheWhen
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_cache::CacheWhen
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_cache::CacheWhen
+pub enum ruxiq_cache::Share
+pub ruxiq_cache::Share::Everyone
+pub ruxiq_cache::Share::Tenant
+pub ruxiq_cache::Share::User
+impl core::clone::Clone for ruxiq_cache::Share
+pub fn ruxiq_cache::Share::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_cache::Share
+impl core::cmp::PartialEq for ruxiq_cache::Share
+pub fn ruxiq_cache::Share::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_cache::Share
+pub fn ruxiq_cache::Share::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_cache::Share
+impl core::marker::StructuralPartialEq for ruxiq_cache::Share
+impl core::marker::Forget for ruxiq_cache::Share
+impl core::marker::Freeze for ruxiq_cache::Share
+impl core::marker::Move for ruxiq_cache::Share
+impl core::marker::Send for ruxiq_cache::Share
+impl core::marker::Sync for ruxiq_cache::Share
+impl core::marker::Unpin for ruxiq_cache::Share
+impl core::marker::UnsafeUnpin for ruxiq_cache::Share
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_cache::Share
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_cache::Share
+pub struct ruxiq_cache::CacheStats
+pub ruxiq_cache::CacheStats::entries: usize
+pub ruxiq_cache::CacheStats::evictions: u64
+pub ruxiq_cache::CacheStats::expired: u64
+pub ruxiq_cache::CacheStats::hits: u64
+pub ruxiq_cache::CacheStats::inserts: u64
+pub ruxiq_cache::CacheStats::misses: u64
+impl ruxiq_cache::CacheStats
+pub fn ruxiq_cache::CacheStats::hit_rate(&self) -> f64
+impl core::clone::Clone for ruxiq_cache::CacheStats
+pub fn ruxiq_cache::CacheStats::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_cache::CacheStats
+pub fn ruxiq_cache::CacheStats::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_cache::CacheStats
+pub fn ruxiq_cache::CacheStats::default() -> Self
+impl core::fmt::Debug for ruxiq_cache::CacheStats
+pub fn ruxiq_cache::CacheStats::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_cache::CacheStats
+impl serde_core::ser::Serialize for ruxiq_cache::CacheStats
+pub fn ruxiq_cache::CacheStats::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_cache::CacheStats
+impl core::marker::Freeze for ruxiq_cache::CacheStats
+impl core::marker::Move for ruxiq_cache::CacheStats
+impl core::marker::Send for ruxiq_cache::CacheStats
+impl core::marker::Sync for ruxiq_cache::CacheStats
+impl core::marker::Unpin for ruxiq_cache::CacheStats
+impl core::marker::UnsafeUnpin for ruxiq_cache::CacheStats
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_cache::CacheStats
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_cache::CacheStats
+pub struct ruxiq_cache::CachedLlm
+impl ruxiq_cache::CachedLlm
+pub async fn ruxiq_cache::CachedLlm::clear(&self) -> usize
+pub fn ruxiq_cache::CachedLlm::new(alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>, alloc::rcs::arc::Arc<dyn ruxiq_cache::Cache>, core::time::Duration) -> Self
+pub fn ruxiq_cache::CachedLlm::scope(self, ruxiq_cache::Scope) -> Self
+pub fn ruxiq_cache::CachedLlm::semantic(self, ruxiq_cache::Semantic) -> Self
+pub fn ruxiq_cache::CachedLlm::semantic_hits(&self) -> u64
+pub fn ruxiq_cache::CachedLlm::when(self, ruxiq_cache::CacheWhen) -> Self
+impl ruxiq_models::llm::LLM for ruxiq_cache::CachedLlm
+pub fn ruxiq_cache::CachedLlm::model(&self) -> &str
+pub fn ruxiq_cache::CachedLlm::provider(&self) -> &str
+pub fn ruxiq_cache::CachedLlm::run<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::types::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::types::ChatResponse, ruxiq_models::error::model_error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_cache::CachedLlm::run_json<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::types::Prompt, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::types::ChatResponse, ruxiq_models::error::model_error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_cache::CachedLlm::stream<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::types::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::types::ChatStream, ruxiq_models::error::model_error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl core::marker::Forget for ruxiq_cache::CachedLlm
+impl !core::marker::Freeze for ruxiq_cache::CachedLlm
+impl core::marker::Move for ruxiq_cache::CachedLlm
+impl core::marker::Send for ruxiq_cache::CachedLlm
+impl core::marker::Sync for ruxiq_cache::CachedLlm
+impl core::marker::Unpin for ruxiq_cache::CachedLlm
+impl core::marker::UnsafeUnpin for ruxiq_cache::CachedLlm
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_cache::CachedLlm
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_cache::CachedLlm
+pub struct ruxiq_cache::CachedRetriever
+impl ruxiq_cache::CachedRetriever
+pub async fn ruxiq_cache::CachedRetriever::invalidate(&self) -> usize
+pub fn ruxiq_cache::CachedRetriever::new(alloc::rcs::arc::Arc<dyn ruxiq_rag::retrieve::Retriever>, alloc::rcs::arc::Arc<dyn ruxiq_cache::Cache>, core::time::Duration) -> Self
+pub fn ruxiq_cache::CachedRetriever::scope(self, ruxiq_cache::Scope) -> Self
+impl ruxiq_rag::retrieve::Retriever for ruxiq_cache::CachedRetriever
+pub fn ruxiq_cache::CachedRetriever::name(&self) -> &str
+pub fn ruxiq_cache::CachedRetriever::retrieve<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_rag::retrieve::Query) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_rag::error::Result<alloc::vec::Vec<ruxiq_rag::model::Hit>>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_cache::CachedRetriever
+impl !core::marker::Freeze for ruxiq_cache::CachedRetriever
+impl core::marker::Move for ruxiq_cache::CachedRetriever
+impl core::marker::Send for ruxiq_cache::CachedRetriever
+impl core::marker::Sync for ruxiq_cache::CachedRetriever
+impl core::marker::Unpin for ruxiq_cache::CachedRetriever
+impl core::marker::UnsafeUnpin for ruxiq_cache::CachedRetriever
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_cache::CachedRetriever
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_cache::CachedRetriever
+pub struct ruxiq_cache::CachedTool
+impl ruxiq_cache::CachedTool
+pub fn ruxiq_cache::CachedTool::force(alloc::rcs::arc::Arc<dyn ruxiq_tools::tool::Tool>, alloc::rcs::arc::Arc<dyn ruxiq_cache::Cache>, core::time::Duration) -> Self
+pub fn ruxiq_cache::CachedTool::new(alloc::rcs::arc::Arc<dyn ruxiq_tools::tool::Tool>, alloc::rcs::arc::Arc<dyn ruxiq_cache::Cache>, core::time::Duration) -> core::result::Result<Self, ruxiq_tools::error::ToolError>
+pub fn ruxiq_cache::CachedTool::share(self, ruxiq_cache::Share) -> Self
+pub fn ruxiq_cache::CachedTool::version(self, impl core::convert::Into<alloc::string::String>) -> Self
+impl ruxiq_tools::tool::Tool for ruxiq_cache::CachedTool
+pub fn ruxiq_cache::CachedTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::spec::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::spec::ToolOutput, ruxiq_tools::error::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_cache::CachedTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::tool::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_cache::CachedTool::spec(&self) -> &ruxiq_tools::spec::ToolSpec
+impl core::marker::Forget for ruxiq_cache::CachedTool
+impl !core::marker::Freeze for ruxiq_cache::CachedTool
+impl core::marker::Move for ruxiq_cache::CachedTool
+impl core::marker::Send for ruxiq_cache::CachedTool
+impl core::marker::Sync for ruxiq_cache::CachedTool
+impl core::marker::Unpin for ruxiq_cache::CachedTool
+impl core::marker::UnsafeUnpin for ruxiq_cache::CachedTool
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_cache::CachedTool
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_cache::CachedTool
+pub struct ruxiq_cache::Flight
+impl ruxiq_cache::Flight
+pub async fn ruxiq_cache::Flight::get_or_compute<E, F, Fut>(&self, &dyn ruxiq_cache::Cache, &str, core::option::Option<core::time::Duration>, F) -> core::result::Result<(serde_json::value::Value, bool), E> where F: core::ops::function::FnOnce() -> Fut, Fut: core::future::future::Future<Output = core::result::Result<serde_json::value::Value, E>>
+pub fn ruxiq_cache::Flight::new() -> Self
+impl core::default::Default for ruxiq_cache::Flight
+pub fn ruxiq_cache::Flight::default() -> Self
+impl core::marker::Forget for ruxiq_cache::Flight
+impl !core::marker::Freeze for ruxiq_cache::Flight
+impl core::marker::Move for ruxiq_cache::Flight
+impl core::marker::Send for ruxiq_cache::Flight
+impl core::marker::Sync for ruxiq_cache::Flight
+impl core::marker::Unpin for ruxiq_cache::Flight
+impl core::marker::UnsafeUnpin for ruxiq_cache::Flight
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_cache::Flight
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_cache::Flight
+pub struct ruxiq_cache::MemoryCache
+impl ruxiq_cache::MemoryCache
+pub fn ruxiq_cache::MemoryCache::new(usize) -> Self
+impl ruxiq_cache::Cache for ruxiq_cache::MemoryCache
+pub fn ruxiq_cache::MemoryCache::get<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::option::Option<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_cache::MemoryCache::invalidate<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = bool> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_cache::MemoryCache::invalidate_prefix<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = usize> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_cache::MemoryCache::peek<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::option::Option<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_cache::MemoryCache::put<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, serde_json::value::Value, core::option::Option<core::time::Duration>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ()> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_cache::MemoryCache::stats(&self) -> ruxiq_cache::CacheStats
+impl core::marker::Forget for ruxiq_cache::MemoryCache
+impl !core::marker::Freeze for ruxiq_cache::MemoryCache
+impl core::marker::Move for ruxiq_cache::MemoryCache
+impl core::marker::Send for ruxiq_cache::MemoryCache
+impl core::marker::Sync for ruxiq_cache::MemoryCache
+impl core::marker::Unpin for ruxiq_cache::MemoryCache
+impl core::marker::UnsafeUnpin for ruxiq_cache::MemoryCache
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_cache::MemoryCache
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_cache::MemoryCache
+pub struct ruxiq_cache::Scope
+pub ruxiq_cache::Scope::tenant: core::option::Option<alloc::string::String>
+pub ruxiq_cache::Scope::user: core::option::Option<alloc::string::String>
+pub ruxiq_cache::Scope::version: core::option::Option<alloc::string::String>
+impl ruxiq_cache::Scope
+pub fn ruxiq_cache::Scope::global() -> Self
+pub fn ruxiq_cache::Scope::path(&self) -> alloc::string::String
+pub fn ruxiq_cache::Scope::tenant(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_cache::Scope::user(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_cache::Scope::version(self, impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_cache::Scope
+pub fn ruxiq_cache::Scope::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_cache::Scope
+impl core::cmp::PartialEq for ruxiq_cache::Scope
+pub fn ruxiq_cache::Scope::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_cache::Scope
+pub fn ruxiq_cache::Scope::default() -> Self
+impl core::fmt::Debug for ruxiq_cache::Scope
+pub fn ruxiq_cache::Scope::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_cache::Scope
+impl core::marker::Forget for ruxiq_cache::Scope
+impl core::marker::Freeze for ruxiq_cache::Scope
+impl core::marker::Move for ruxiq_cache::Scope
+impl core::marker::Send for ruxiq_cache::Scope
+impl core::marker::Sync for ruxiq_cache::Scope
+impl core::marker::Unpin for ruxiq_cache::Scope
+impl core::marker::UnsafeUnpin for ruxiq_cache::Scope
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_cache::Scope
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_cache::Scope
+pub struct ruxiq_cache::Semantic
+pub ruxiq_cache::Semantic::embedder: alloc::rcs::arc::Arc<dyn ruxiq_models::embedding::EmbeddingModel>
+pub ruxiq_cache::Semantic::max_entries: usize
+pub ruxiq_cache::Semantic::threshold: f32
+impl core::clone::Clone for ruxiq_cache::Semantic
+pub fn ruxiq_cache::Semantic::clone(&self) -> Self
+impl core::marker::Forget for ruxiq_cache::Semantic
+impl core::marker::Freeze for ruxiq_cache::Semantic
+impl core::marker::Move for ruxiq_cache::Semantic
+impl core::marker::Send for ruxiq_cache::Semantic
+impl core::marker::Sync for ruxiq_cache::Semantic
+impl core::marker::Unpin for ruxiq_cache::Semantic
+impl core::marker::UnsafeUnpin for ruxiq_cache::Semantic
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_cache::Semantic
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_cache::Semantic
+pub trait ruxiq_cache::Cache: core::marker::Send + core::marker::Sync
+pub fn ruxiq_cache::Cache::get<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::option::Option<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_cache::Cache::invalidate<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = bool> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_cache::Cache::invalidate_prefix<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = usize> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_cache::Cache::peek<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::option::Option<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_cache::Cache::put<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, serde_json::value::Value, core::option::Option<core::time::Duration>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ()> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_cache::Cache::stats(&self) -> ruxiq_cache::CacheStats
+impl ruxiq_cache::Cache for ruxiq_cache::MemoryCache
+pub fn ruxiq_cache::MemoryCache::get<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::option::Option<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_cache::MemoryCache::invalidate<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = bool> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_cache::MemoryCache::invalidate_prefix<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = usize> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_cache::MemoryCache::peek<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::option::Option<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_cache::MemoryCache::put<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, serde_json::value::Value, core::option::Option<core::time::Duration>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ()> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_cache::MemoryCache::stats(&self) -> ruxiq_cache::CacheStats
+pub fn ruxiq_cache::canonical(&serde_json::value::Value) -> alloc::string::String
+pub fn ruxiq_cache::key(&str, &ruxiq_cache::Scope, &[&str]) -> alloc::string::String

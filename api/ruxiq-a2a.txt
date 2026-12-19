@@ -1,0 +1,567 @@
+pub mod ruxiq_a2a
+#[non_exhaustive] pub enum ruxiq_a2a::A2aError
+pub ruxiq_a2a::A2aError::Card(alloc::string::String)
+pub ruxiq_a2a::A2aError::Protocol(alloc::string::String)
+pub ruxiq_a2a::A2aError::Rpc
+pub ruxiq_a2a::A2aError::Rpc::code: i64
+pub ruxiq_a2a::A2aError::Rpc::message: alloc::string::String
+pub ruxiq_a2a::A2aError::Store(alloc::string::String)
+pub ruxiq_a2a::A2aError::Timeout
+pub ruxiq_a2a::A2aError::Transport(alloc::string::String)
+impl core::clone::Clone for ruxiq_a2a::A2aError
+pub fn ruxiq_a2a::A2aError::clone(&self) -> Self
+impl core::error::Error for ruxiq_a2a::A2aError
+impl core::fmt::Debug for ruxiq_a2a::A2aError
+pub fn ruxiq_a2a::A2aError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_a2a::A2aError
+pub fn ruxiq_a2a::A2aError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_a2a::A2aError
+impl core::marker::Freeze for ruxiq_a2a::A2aError
+impl core::marker::Move for ruxiq_a2a::A2aError
+impl core::marker::Send for ruxiq_a2a::A2aError
+impl core::marker::Sync for ruxiq_a2a::A2aError
+impl core::marker::Unpin for ruxiq_a2a::A2aError
+impl core::marker::UnsafeUnpin for ruxiq_a2a::A2aError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::A2aError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::A2aError
+#[non_exhaustive] pub enum ruxiq_a2a::Event
+pub ruxiq_a2a::Event::Artifact(ruxiq_a2a::ArtifactUpdate)
+pub ruxiq_a2a::Event::Message(ruxiq_a2a::Message)
+pub ruxiq_a2a::Event::Status(ruxiq_a2a::StatusUpdate)
+pub ruxiq_a2a::Event::Task(ruxiq_a2a::Task)
+impl ruxiq_a2a::Event
+pub fn ruxiq_a2a::Event::from_value(serde_json::value::Value) -> core::result::Result<Self, alloc::string::String>
+pub fn ruxiq_a2a::Event::to_value(&self) -> serde_json::value::Value
+impl core::clone::Clone for ruxiq_a2a::Event
+pub fn ruxiq_a2a::Event::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_a2a::Event
+pub fn ruxiq_a2a::Event::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_a2a::Event
+pub fn ruxiq_a2a::Event::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_a2a::Event
+impl core::marker::Forget for ruxiq_a2a::Event
+impl core::marker::Freeze for ruxiq_a2a::Event
+impl core::marker::Move for ruxiq_a2a::Event
+impl core::marker::Send for ruxiq_a2a::Event
+impl core::marker::Sync for ruxiq_a2a::Event
+impl core::marker::Unpin for ruxiq_a2a::Event
+impl core::marker::UnsafeUnpin for ruxiq_a2a::Event
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::Event
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::Event
+pub enum ruxiq_a2a::Part
+pub ruxiq_a2a::Part::Data
+pub ruxiq_a2a::Part::Data::data: serde_json::value::Value
+pub ruxiq_a2a::Part::File
+pub ruxiq_a2a::Part::File::file: serde_json::value::Value
+pub ruxiq_a2a::Part::Text
+pub ruxiq_a2a::Part::Text::text: alloc::string::String
+impl ruxiq_a2a::Part
+pub fn ruxiq_a2a::Part::text(impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_a2a::Part
+pub fn ruxiq_a2a::Part::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_a2a::Part
+pub fn ruxiq_a2a::Part::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_a2a::Part
+pub fn ruxiq_a2a::Part::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_a2a::Part
+impl serde_core::ser::Serialize for ruxiq_a2a::Part
+pub fn ruxiq_a2a::Part::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_a2a::Part
+pub fn ruxiq_a2a::Part::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_a2a::Part
+impl core::marker::Freeze for ruxiq_a2a::Part
+impl core::marker::Move for ruxiq_a2a::Part
+impl core::marker::Send for ruxiq_a2a::Part
+impl core::marker::Sync for ruxiq_a2a::Part
+impl core::marker::Unpin for ruxiq_a2a::Part
+impl core::marker::UnsafeUnpin for ruxiq_a2a::Part
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::Part
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::Part
+pub enum ruxiq_a2a::Role
+pub ruxiq_a2a::Role::Agent
+pub ruxiq_a2a::Role::User
+impl core::clone::Clone for ruxiq_a2a::Role
+pub fn ruxiq_a2a::Role::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_a2a::Role
+impl core::cmp::PartialEq for ruxiq_a2a::Role
+pub fn ruxiq_a2a::Role::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_a2a::Role
+pub fn ruxiq_a2a::Role::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_a2a::Role
+impl core::marker::StructuralPartialEq for ruxiq_a2a::Role
+impl serde_core::ser::Serialize for ruxiq_a2a::Role
+pub fn ruxiq_a2a::Role::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_a2a::Role
+pub fn ruxiq_a2a::Role::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_a2a::Role
+impl core::marker::Freeze for ruxiq_a2a::Role
+impl core::marker::Move for ruxiq_a2a::Role
+impl core::marker::Send for ruxiq_a2a::Role
+impl core::marker::Sync for ruxiq_a2a::Role
+impl core::marker::Unpin for ruxiq_a2a::Role
+impl core::marker::UnsafeUnpin for ruxiq_a2a::Role
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::Role
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::Role
+pub enum ruxiq_a2a::Sent
+pub ruxiq_a2a::Sent::Message(ruxiq_a2a::Message)
+pub ruxiq_a2a::Sent::Task(ruxiq_a2a::Task)
+impl core::clone::Clone for ruxiq_a2a::Sent
+pub fn ruxiq_a2a::Sent::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_a2a::Sent
+pub fn ruxiq_a2a::Sent::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_a2a::Sent
+pub fn ruxiq_a2a::Sent::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_a2a::Sent
+impl core::marker::Forget for ruxiq_a2a::Sent
+impl core::marker::Freeze for ruxiq_a2a::Sent
+impl core::marker::Move for ruxiq_a2a::Sent
+impl core::marker::Send for ruxiq_a2a::Sent
+impl core::marker::Sync for ruxiq_a2a::Sent
+impl core::marker::Unpin for ruxiq_a2a::Sent
+impl core::marker::UnsafeUnpin for ruxiq_a2a::Sent
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::Sent
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::Sent
+#[non_exhaustive] pub enum ruxiq_a2a::TaskState
+pub ruxiq_a2a::TaskState::AuthRequired
+pub ruxiq_a2a::TaskState::Canceled
+pub ruxiq_a2a::TaskState::Completed
+pub ruxiq_a2a::TaskState::Failed
+pub ruxiq_a2a::TaskState::InputRequired
+pub ruxiq_a2a::TaskState::Rejected
+pub ruxiq_a2a::TaskState::Submitted
+pub ruxiq_a2a::TaskState::Unknown
+pub ruxiq_a2a::TaskState::Working
+impl ruxiq_a2a::TaskState
+pub fn ruxiq_a2a::TaskState::is_terminal(self) -> bool
+impl core::clone::Clone for ruxiq_a2a::TaskState
+pub fn ruxiq_a2a::TaskState::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_a2a::TaskState
+impl core::cmp::PartialEq for ruxiq_a2a::TaskState
+pub fn ruxiq_a2a::TaskState::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_a2a::TaskState
+pub fn ruxiq_a2a::TaskState::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_a2a::TaskState
+impl core::marker::StructuralPartialEq for ruxiq_a2a::TaskState
+impl serde_core::ser::Serialize for ruxiq_a2a::TaskState
+pub fn ruxiq_a2a::TaskState::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_a2a::TaskState
+pub fn ruxiq_a2a::TaskState::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_a2a::TaskState
+impl core::marker::Freeze for ruxiq_a2a::TaskState
+impl core::marker::Move for ruxiq_a2a::TaskState
+impl core::marker::Send for ruxiq_a2a::TaskState
+impl core::marker::Sync for ruxiq_a2a::TaskState
+impl core::marker::Unpin for ruxiq_a2a::TaskState
+impl core::marker::UnsafeUnpin for ruxiq_a2a::TaskState
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::TaskState
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::TaskState
+pub struct ruxiq_a2a::A2aClient
+impl ruxiq_a2a::A2aClient
+pub async fn ruxiq_a2a::A2aClient::cancel_task(&self, &str) -> core::result::Result<ruxiq_a2a::Task, ruxiq_a2a::A2aError>
+pub fn ruxiq_a2a::A2aClient::card(&self) -> &ruxiq_a2a::AgentCard
+pub async fn ruxiq_a2a::A2aClient::connect(&str) -> core::result::Result<Self, ruxiq_a2a::A2aError>
+pub async fn ruxiq_a2a::A2aClient::connect_trusting_card(&str, core::option::Option<&str>) -> core::result::Result<Self, ruxiq_a2a::A2aError>
+pub async fn ruxiq_a2a::A2aClient::connect_with_token(&str, &str) -> core::result::Result<Self, ruxiq_a2a::A2aError>
+pub async fn ruxiq_a2a::A2aClient::get_task(&self, &str) -> core::result::Result<ruxiq_a2a::Task, ruxiq_a2a::A2aError>
+pub async fn ruxiq_a2a::A2aClient::send(&self, &str, &ruxiq_a2a::SendOptions) -> core::result::Result<ruxiq_a2a::Sent, ruxiq_a2a::A2aError>
+pub async fn ruxiq_a2a::A2aClient::send_and_wait(&self, &str, &ruxiq_a2a::SendOptions, core::time::Duration) -> core::result::Result<ruxiq_a2a::Task, ruxiq_a2a::A2aError>
+pub async fn ruxiq_a2a::A2aClient::stream(&self, &str, &ruxiq_a2a::SendOptions) -> core::result::Result<impl futures_core::stream::Stream<Item = core::result::Result<ruxiq_a2a::Event, ruxiq_a2a::A2aError>> + use<>, ruxiq_a2a::A2aError>
+impl core::marker::Forget for ruxiq_a2a::A2aClient
+impl !core::marker::Freeze for ruxiq_a2a::A2aClient
+impl core::marker::Move for ruxiq_a2a::A2aClient
+impl core::marker::Send for ruxiq_a2a::A2aClient
+impl core::marker::Sync for ruxiq_a2a::A2aClient
+impl core::marker::Unpin for ruxiq_a2a::A2aClient
+impl core::marker::UnsafeUnpin for ruxiq_a2a::A2aClient
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::A2aClient
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::A2aClient
+pub struct ruxiq_a2a::A2aServer
+impl ruxiq_a2a::A2aServer
+pub fn ruxiq_a2a::A2aServer::allow_anonymous(self, bool) -> Self
+pub fn ruxiq_a2a::A2aServer::authenticator(self, alloc::rcs::arc::Arc<dyn ruxiq_serve::auth::Authenticator>) -> Self
+pub fn ruxiq_a2a::A2aServer::card(&self) -> &ruxiq_a2a::AgentCard
+pub fn ruxiq_a2a::A2aServer::max_tasks(self, usize) -> Self
+pub fn ruxiq_a2a::A2aServer::new(alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_a2a::A2aServer::router(&self) -> axum::routing::Router
+pub fn ruxiq_a2a::A2aServer::skill(self, ruxiq_a2a::Skill) -> Self
+pub fn ruxiq_a2a::A2aServer::task_store(self, alloc::rcs::arc::Arc<dyn ruxiq_a2a::TaskStore>) -> Self
+pub fn ruxiq_a2a::A2aServer::version(self, impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_a2a::A2aServer
+pub fn ruxiq_a2a::A2aServer::clone(&self) -> Self
+impl core::marker::Forget for ruxiq_a2a::A2aServer
+impl core::marker::Freeze for ruxiq_a2a::A2aServer
+impl core::marker::Move for ruxiq_a2a::A2aServer
+impl core::marker::Send for ruxiq_a2a::A2aServer
+impl core::marker::Sync for ruxiq_a2a::A2aServer
+impl core::marker::Unpin for ruxiq_a2a::A2aServer
+impl core::marker::UnsafeUnpin for ruxiq_a2a::A2aServer
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::A2aServer
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::A2aServer
+pub struct ruxiq_a2a::A2aTool
+impl ruxiq_a2a::A2aTool
+pub fn ruxiq_a2a::A2aTool::new(alloc::rcs::arc::Arc<ruxiq_a2a::A2aClient>, core::option::Option<&str>) -> Self
+pub fn ruxiq_a2a::A2aTool::timeout(self, core::time::Duration) -> Self
+impl ruxiq_tools::tool::Tool for ruxiq_a2a::A2aTool
+pub fn ruxiq_a2a::A2aTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::spec::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::spec::ToolOutput, ruxiq_tools::error::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_a2a::A2aTool::spec(&self) -> &ruxiq_tools::spec::ToolSpec
+impl core::marker::Forget for ruxiq_a2a::A2aTool
+impl core::marker::Freeze for ruxiq_a2a::A2aTool
+impl core::marker::Move for ruxiq_a2a::A2aTool
+impl core::marker::Send for ruxiq_a2a::A2aTool
+impl core::marker::Sync for ruxiq_a2a::A2aTool
+impl core::marker::Unpin for ruxiq_a2a::A2aTool
+impl core::marker::UnsafeUnpin for ruxiq_a2a::A2aTool
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::A2aTool
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::A2aTool
+pub struct ruxiq_a2a::AgentCard
+pub ruxiq_a2a::AgentCard::capabilities: ruxiq_a2a::Capabilities
+pub ruxiq_a2a::AgentCard::default_input_modes: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_a2a::AgentCard::default_output_modes: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_a2a::AgentCard::description: alloc::string::String
+pub ruxiq_a2a::AgentCard::name: alloc::string::String
+pub ruxiq_a2a::AgentCard::protocol_version: alloc::string::String
+pub ruxiq_a2a::AgentCard::security: core::option::Option<serde_json::value::Value>
+pub ruxiq_a2a::AgentCard::security_schemes: core::option::Option<serde_json::value::Value>
+pub ruxiq_a2a::AgentCard::skills: alloc::vec::Vec<ruxiq_a2a::Skill>
+pub ruxiq_a2a::AgentCard::url: alloc::string::String
+pub ruxiq_a2a::AgentCard::version: alloc::string::String
+impl core::clone::Clone for ruxiq_a2a::AgentCard
+pub fn ruxiq_a2a::AgentCard::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_a2a::AgentCard
+pub fn ruxiq_a2a::AgentCard::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_a2a::AgentCard
+pub fn ruxiq_a2a::AgentCard::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_a2a::AgentCard
+impl serde_core::ser::Serialize for ruxiq_a2a::AgentCard
+pub fn ruxiq_a2a::AgentCard::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_a2a::AgentCard
+pub fn ruxiq_a2a::AgentCard::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_a2a::AgentCard
+impl core::marker::Freeze for ruxiq_a2a::AgentCard
+impl core::marker::Move for ruxiq_a2a::AgentCard
+impl core::marker::Send for ruxiq_a2a::AgentCard
+impl core::marker::Sync for ruxiq_a2a::AgentCard
+impl core::marker::Unpin for ruxiq_a2a::AgentCard
+impl core::marker::UnsafeUnpin for ruxiq_a2a::AgentCard
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::AgentCard
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::AgentCard
+pub struct ruxiq_a2a::Artifact
+pub ruxiq_a2a::Artifact::artifact_id: alloc::string::String
+pub ruxiq_a2a::Artifact::name: core::option::Option<alloc::string::String>
+pub ruxiq_a2a::Artifact::parts: alloc::vec::Vec<ruxiq_a2a::Part>
+impl core::clone::Clone for ruxiq_a2a::Artifact
+pub fn ruxiq_a2a::Artifact::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_a2a::Artifact
+pub fn ruxiq_a2a::Artifact::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_a2a::Artifact
+pub fn ruxiq_a2a::Artifact::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_a2a::Artifact
+impl serde_core::ser::Serialize for ruxiq_a2a::Artifact
+pub fn ruxiq_a2a::Artifact::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_a2a::Artifact
+pub fn ruxiq_a2a::Artifact::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_a2a::Artifact
+impl core::marker::Freeze for ruxiq_a2a::Artifact
+impl core::marker::Move for ruxiq_a2a::Artifact
+impl core::marker::Send for ruxiq_a2a::Artifact
+impl core::marker::Sync for ruxiq_a2a::Artifact
+impl core::marker::Unpin for ruxiq_a2a::Artifact
+impl core::marker::UnsafeUnpin for ruxiq_a2a::Artifact
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::Artifact
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::Artifact
+pub struct ruxiq_a2a::ArtifactUpdate
+pub ruxiq_a2a::ArtifactUpdate::append: bool
+pub ruxiq_a2a::ArtifactUpdate::artifact: ruxiq_a2a::Artifact
+pub ruxiq_a2a::ArtifactUpdate::context_id: alloc::string::String
+pub ruxiq_a2a::ArtifactUpdate::kind: alloc::string::String
+pub ruxiq_a2a::ArtifactUpdate::last_chunk: bool
+pub ruxiq_a2a::ArtifactUpdate::task_id: alloc::string::String
+impl core::clone::Clone for ruxiq_a2a::ArtifactUpdate
+pub fn ruxiq_a2a::ArtifactUpdate::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_a2a::ArtifactUpdate
+pub fn ruxiq_a2a::ArtifactUpdate::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_a2a::ArtifactUpdate
+pub fn ruxiq_a2a::ArtifactUpdate::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_a2a::ArtifactUpdate
+impl serde_core::ser::Serialize for ruxiq_a2a::ArtifactUpdate
+pub fn ruxiq_a2a::ArtifactUpdate::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_a2a::ArtifactUpdate
+pub fn ruxiq_a2a::ArtifactUpdate::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_a2a::ArtifactUpdate
+impl core::marker::Freeze for ruxiq_a2a::ArtifactUpdate
+impl core::marker::Move for ruxiq_a2a::ArtifactUpdate
+impl core::marker::Send for ruxiq_a2a::ArtifactUpdate
+impl core::marker::Sync for ruxiq_a2a::ArtifactUpdate
+impl core::marker::Unpin for ruxiq_a2a::ArtifactUpdate
+impl core::marker::UnsafeUnpin for ruxiq_a2a::ArtifactUpdate
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::ArtifactUpdate
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::ArtifactUpdate
+pub struct ruxiq_a2a::Capabilities
+pub ruxiq_a2a::Capabilities::push_notifications: bool
+pub ruxiq_a2a::Capabilities::state_transition_history: bool
+pub ruxiq_a2a::Capabilities::streaming: bool
+impl core::clone::Clone for ruxiq_a2a::Capabilities
+pub fn ruxiq_a2a::Capabilities::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_a2a::Capabilities
+pub fn ruxiq_a2a::Capabilities::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_a2a::Capabilities
+pub fn ruxiq_a2a::Capabilities::default() -> Self
+impl core::fmt::Debug for ruxiq_a2a::Capabilities
+pub fn ruxiq_a2a::Capabilities::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_a2a::Capabilities
+impl serde_core::ser::Serialize for ruxiq_a2a::Capabilities
+pub fn ruxiq_a2a::Capabilities::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_a2a::Capabilities
+pub fn ruxiq_a2a::Capabilities::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_a2a::Capabilities
+impl core::marker::Freeze for ruxiq_a2a::Capabilities
+impl core::marker::Move for ruxiq_a2a::Capabilities
+impl core::marker::Send for ruxiq_a2a::Capabilities
+impl core::marker::Sync for ruxiq_a2a::Capabilities
+impl core::marker::Unpin for ruxiq_a2a::Capabilities
+impl core::marker::UnsafeUnpin for ruxiq_a2a::Capabilities
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::Capabilities
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::Capabilities
+pub struct ruxiq_a2a::InMemoryTasks
+impl ruxiq_a2a::InMemoryTasks
+pub fn ruxiq_a2a::InMemoryTasks::new() -> Self
+impl core::default::Default for ruxiq_a2a::InMemoryTasks
+pub fn ruxiq_a2a::InMemoryTasks::default() -> Self
+impl ruxiq_a2a::TaskStore for ruxiq_a2a::InMemoryTasks
+pub fn ruxiq_a2a::InMemoryTasks::get_task<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_a2a::TaskRecord>, ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_a2a::InMemoryTasks::prune<'life0, 'async_trait>(&'life0 self, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<usize, ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_a2a::InMemoryTasks::put_context<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::state::RunState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_a2a::InMemoryTasks::put_task<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_a2a::TaskRecord) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_a2a::InMemoryTasks::take_context<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_agent::state::RunState>, ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_a2a::InMemoryTasks
+impl !core::marker::Freeze for ruxiq_a2a::InMemoryTasks
+impl core::marker::Move for ruxiq_a2a::InMemoryTasks
+impl core::marker::Send for ruxiq_a2a::InMemoryTasks
+impl core::marker::Sync for ruxiq_a2a::InMemoryTasks
+impl core::marker::Unpin for ruxiq_a2a::InMemoryTasks
+impl core::marker::UnsafeUnpin for ruxiq_a2a::InMemoryTasks
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::InMemoryTasks
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::InMemoryTasks
+pub struct ruxiq_a2a::Message
+pub ruxiq_a2a::Message::context_id: core::option::Option<alloc::string::String>
+pub ruxiq_a2a::Message::kind: alloc::string::String
+pub ruxiq_a2a::Message::message_id: alloc::string::String
+pub ruxiq_a2a::Message::parts: alloc::vec::Vec<ruxiq_a2a::Part>
+pub ruxiq_a2a::Message::role: ruxiq_a2a::Role
+pub ruxiq_a2a::Message::task_id: core::option::Option<alloc::string::String>
+impl ruxiq_a2a::Message
+pub fn ruxiq_a2a::Message::new(ruxiq_a2a::Role, impl core::convert::Into<alloc::string::String>, alloc::string::String) -> Self
+pub fn ruxiq_a2a::Message::text(&self) -> alloc::string::String
+impl core::clone::Clone for ruxiq_a2a::Message
+pub fn ruxiq_a2a::Message::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_a2a::Message
+pub fn ruxiq_a2a::Message::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_a2a::Message
+pub fn ruxiq_a2a::Message::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_a2a::Message
+impl serde_core::ser::Serialize for ruxiq_a2a::Message
+pub fn ruxiq_a2a::Message::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_a2a::Message
+pub fn ruxiq_a2a::Message::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_a2a::Message
+impl core::marker::Freeze for ruxiq_a2a::Message
+impl core::marker::Move for ruxiq_a2a::Message
+impl core::marker::Send for ruxiq_a2a::Message
+impl core::marker::Sync for ruxiq_a2a::Message
+impl core::marker::Unpin for ruxiq_a2a::Message
+impl core::marker::UnsafeUnpin for ruxiq_a2a::Message
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::Message
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::Message
+#[non_exhaustive] pub struct ruxiq_a2a::SendOptions
+pub ruxiq_a2a::SendOptions::blocking: bool
+pub ruxiq_a2a::SendOptions::context_id: core::option::Option<alloc::string::String>
+pub ruxiq_a2a::SendOptions::task_id: core::option::Option<alloc::string::String>
+impl ruxiq_a2a::SendOptions
+pub fn ruxiq_a2a::SendOptions::blocking(self) -> Self
+pub fn ruxiq_a2a::SendOptions::context(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_a2a::SendOptions::task(self, impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_a2a::SendOptions
+pub fn ruxiq_a2a::SendOptions::clone(&self) -> Self
+impl core::default::Default for ruxiq_a2a::SendOptions
+pub fn ruxiq_a2a::SendOptions::default() -> Self
+impl core::fmt::Debug for ruxiq_a2a::SendOptions
+pub fn ruxiq_a2a::SendOptions::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_a2a::SendOptions
+impl core::marker::Freeze for ruxiq_a2a::SendOptions
+impl core::marker::Move for ruxiq_a2a::SendOptions
+impl core::marker::Send for ruxiq_a2a::SendOptions
+impl core::marker::Sync for ruxiq_a2a::SendOptions
+impl core::marker::Unpin for ruxiq_a2a::SendOptions
+impl core::marker::UnsafeUnpin for ruxiq_a2a::SendOptions
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::SendOptions
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::SendOptions
+pub struct ruxiq_a2a::Skill
+pub ruxiq_a2a::Skill::description: alloc::string::String
+pub ruxiq_a2a::Skill::examples: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_a2a::Skill::id: alloc::string::String
+pub ruxiq_a2a::Skill::name: alloc::string::String
+pub ruxiq_a2a::Skill::tags: alloc::vec::Vec<alloc::string::String>
+impl core::clone::Clone for ruxiq_a2a::Skill
+pub fn ruxiq_a2a::Skill::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_a2a::Skill
+pub fn ruxiq_a2a::Skill::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_a2a::Skill
+pub fn ruxiq_a2a::Skill::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_a2a::Skill
+impl serde_core::ser::Serialize for ruxiq_a2a::Skill
+pub fn ruxiq_a2a::Skill::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_a2a::Skill
+pub fn ruxiq_a2a::Skill::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_a2a::Skill
+impl core::marker::Freeze for ruxiq_a2a::Skill
+impl core::marker::Move for ruxiq_a2a::Skill
+impl core::marker::Send for ruxiq_a2a::Skill
+impl core::marker::Sync for ruxiq_a2a::Skill
+impl core::marker::Unpin for ruxiq_a2a::Skill
+impl core::marker::UnsafeUnpin for ruxiq_a2a::Skill
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::Skill
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::Skill
+pub struct ruxiq_a2a::SqliteTasks
+impl ruxiq_a2a::SqliteTasks
+pub fn ruxiq_a2a::SqliteTasks::in_memory() -> core::result::Result<Self, ruxiq_a2a::A2aError>
+pub fn ruxiq_a2a::SqliteTasks::open(impl core::convert::AsRef<std::path::Path>) -> core::result::Result<Self, ruxiq_a2a::A2aError>
+impl core::clone::Clone for ruxiq_a2a::SqliteTasks
+pub fn ruxiq_a2a::SqliteTasks::clone(&self) -> Self
+impl ruxiq_a2a::TaskStore for ruxiq_a2a::SqliteTasks
+pub fn ruxiq_a2a::SqliteTasks::get_task<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_a2a::TaskRecord>, ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_a2a::SqliteTasks::prune<'life0, 'async_trait>(&'life0 self, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<usize, ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_a2a::SqliteTasks::put_context<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::state::RunState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_a2a::SqliteTasks::put_task<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_a2a::TaskRecord) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_a2a::SqliteTasks::take_context<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_agent::state::RunState>, ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_a2a::SqliteTasks
+impl core::marker::Freeze for ruxiq_a2a::SqliteTasks
+impl core::marker::Move for ruxiq_a2a::SqliteTasks
+impl core::marker::Send for ruxiq_a2a::SqliteTasks
+impl core::marker::Sync for ruxiq_a2a::SqliteTasks
+impl core::marker::Unpin for ruxiq_a2a::SqliteTasks
+impl core::marker::UnsafeUnpin for ruxiq_a2a::SqliteTasks
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::SqliteTasks
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::SqliteTasks
+pub struct ruxiq_a2a::StatusUpdate
+pub ruxiq_a2a::StatusUpdate::context_id: alloc::string::String
+pub ruxiq_a2a::StatusUpdate::is_final: bool
+pub ruxiq_a2a::StatusUpdate::kind: alloc::string::String
+pub ruxiq_a2a::StatusUpdate::status: ruxiq_a2a::TaskStatus
+pub ruxiq_a2a::StatusUpdate::task_id: alloc::string::String
+impl core::clone::Clone for ruxiq_a2a::StatusUpdate
+pub fn ruxiq_a2a::StatusUpdate::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_a2a::StatusUpdate
+pub fn ruxiq_a2a::StatusUpdate::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_a2a::StatusUpdate
+pub fn ruxiq_a2a::StatusUpdate::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_a2a::StatusUpdate
+impl serde_core::ser::Serialize for ruxiq_a2a::StatusUpdate
+pub fn ruxiq_a2a::StatusUpdate::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_a2a::StatusUpdate
+pub fn ruxiq_a2a::StatusUpdate::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_a2a::StatusUpdate
+impl core::marker::Freeze for ruxiq_a2a::StatusUpdate
+impl core::marker::Move for ruxiq_a2a::StatusUpdate
+impl core::marker::Send for ruxiq_a2a::StatusUpdate
+impl core::marker::Sync for ruxiq_a2a::StatusUpdate
+impl core::marker::Unpin for ruxiq_a2a::StatusUpdate
+impl core::marker::UnsafeUnpin for ruxiq_a2a::StatusUpdate
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::StatusUpdate
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::StatusUpdate
+pub struct ruxiq_a2a::Task
+pub ruxiq_a2a::Task::artifacts: alloc::vec::Vec<ruxiq_a2a::Artifact>
+pub ruxiq_a2a::Task::context_id: alloc::string::String
+pub ruxiq_a2a::Task::history: alloc::vec::Vec<ruxiq_a2a::Message>
+pub ruxiq_a2a::Task::id: alloc::string::String
+pub ruxiq_a2a::Task::kind: alloc::string::String
+pub ruxiq_a2a::Task::status: ruxiq_a2a::TaskStatus
+impl ruxiq_a2a::Task
+pub fn ruxiq_a2a::Task::text(&self) -> alloc::string::String
+impl core::clone::Clone for ruxiq_a2a::Task
+pub fn ruxiq_a2a::Task::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_a2a::Task
+pub fn ruxiq_a2a::Task::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_a2a::Task
+pub fn ruxiq_a2a::Task::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_a2a::Task
+impl serde_core::ser::Serialize for ruxiq_a2a::Task
+pub fn ruxiq_a2a::Task::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_a2a::Task
+pub fn ruxiq_a2a::Task::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_a2a::Task
+impl core::marker::Freeze for ruxiq_a2a::Task
+impl core::marker::Move for ruxiq_a2a::Task
+impl core::marker::Send for ruxiq_a2a::Task
+impl core::marker::Sync for ruxiq_a2a::Task
+impl core::marker::Unpin for ruxiq_a2a::Task
+impl core::marker::UnsafeUnpin for ruxiq_a2a::Task
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::Task
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::Task
+#[non_exhaustive] pub struct ruxiq_a2a::TaskRecord
+pub ruxiq_a2a::TaskRecord::owner: core::option::Option<ruxiq_agent::state::RunOwner>
+pub ruxiq_a2a::TaskRecord::task: ruxiq_a2a::Task
+impl ruxiq_a2a::TaskRecord
+pub fn ruxiq_a2a::TaskRecord::new(ruxiq_a2a::Task, core::option::Option<ruxiq_agent::state::RunOwner>) -> Self
+impl core::clone::Clone for ruxiq_a2a::TaskRecord
+pub fn ruxiq_a2a::TaskRecord::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_a2a::TaskRecord
+pub fn ruxiq_a2a::TaskRecord::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_a2a::TaskRecord
+pub fn ruxiq_a2a::TaskRecord::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_a2a::TaskRecord
+impl serde_core::ser::Serialize for ruxiq_a2a::TaskRecord
+pub fn ruxiq_a2a::TaskRecord::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_a2a::TaskRecord
+pub fn ruxiq_a2a::TaskRecord::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_a2a::TaskRecord
+impl core::marker::Freeze for ruxiq_a2a::TaskRecord
+impl core::marker::Move for ruxiq_a2a::TaskRecord
+impl core::marker::Send for ruxiq_a2a::TaskRecord
+impl core::marker::Sync for ruxiq_a2a::TaskRecord
+impl core::marker::Unpin for ruxiq_a2a::TaskRecord
+impl core::marker::UnsafeUnpin for ruxiq_a2a::TaskRecord
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::TaskRecord
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::TaskRecord
+pub struct ruxiq_a2a::TaskStatus
+pub ruxiq_a2a::TaskStatus::message: core::option::Option<ruxiq_a2a::Message>
+pub ruxiq_a2a::TaskStatus::state: ruxiq_a2a::TaskState
+pub ruxiq_a2a::TaskStatus::timestamp: core::option::Option<alloc::string::String>
+impl core::clone::Clone for ruxiq_a2a::TaskStatus
+pub fn ruxiq_a2a::TaskStatus::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_a2a::TaskStatus
+pub fn ruxiq_a2a::TaskStatus::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_a2a::TaskStatus
+pub fn ruxiq_a2a::TaskStatus::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_a2a::TaskStatus
+impl serde_core::ser::Serialize for ruxiq_a2a::TaskStatus
+pub fn ruxiq_a2a::TaskStatus::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_a2a::TaskStatus
+pub fn ruxiq_a2a::TaskStatus::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_a2a::TaskStatus
+impl core::marker::Freeze for ruxiq_a2a::TaskStatus
+impl core::marker::Move for ruxiq_a2a::TaskStatus
+impl core::marker::Send for ruxiq_a2a::TaskStatus
+impl core::marker::Sync for ruxiq_a2a::TaskStatus
+impl core::marker::Unpin for ruxiq_a2a::TaskStatus
+impl core::marker::UnsafeUnpin for ruxiq_a2a::TaskStatus
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_a2a::TaskStatus
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_a2a::TaskStatus
+pub const ruxiq_a2a::PROTOCOL_VERSION: &str
+pub trait ruxiq_a2a::TaskStore: core::marker::Send + core::marker::Sync
+pub fn ruxiq_a2a::TaskStore::get_task<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_a2a::TaskRecord>, ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_a2a::TaskStore::prune<'life0, 'async_trait>(&'life0 self, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<usize, ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_a2a::TaskStore::put_context<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::state::RunState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_a2a::TaskStore::put_task<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_a2a::TaskRecord) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_a2a::TaskStore::take_context<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_agent::state::RunState>, ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_a2a::TaskStore for ruxiq_a2a::InMemoryTasks
+pub fn ruxiq_a2a::InMemoryTasks::get_task<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_a2a::TaskRecord>, ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_a2a::InMemoryTasks::prune<'life0, 'async_trait>(&'life0 self, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<usize, ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_a2a::InMemoryTasks::put_context<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::state::RunState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_a2a::InMemoryTasks::put_task<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_a2a::TaskRecord) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_a2a::InMemoryTasks::take_context<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_agent::state::RunState>, ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl ruxiq_a2a::TaskStore for ruxiq_a2a::SqliteTasks
+pub fn ruxiq_a2a::SqliteTasks::get_task<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_a2a::TaskRecord>, ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_a2a::SqliteTasks::prune<'life0, 'async_trait>(&'life0 self, usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<usize, ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_a2a::SqliteTasks::put_context<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::state::RunState) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_a2a::SqliteTasks::put_task<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_a2a::TaskRecord) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_a2a::SqliteTasks::take_context<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<ruxiq_agent::state::RunState>, ruxiq_a2a::A2aError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait

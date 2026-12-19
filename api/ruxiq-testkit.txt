@@ -1,0 +1,299 @@
+pub mod ruxiq_testkit
+pub mod ruxiq_testkit::conformance
+#[non_exhaustive] pub enum ruxiq_testkit::conformance::GuardCheck
+pub ruxiq_testkit::conformance::GuardCheck::Input(alloc::string::String)
+pub ruxiq_testkit::conformance::GuardCheck::Output(alloc::string::String)
+pub ruxiq_testkit::conformance::GuardCheck::ToolCall
+pub ruxiq_testkit::conformance::GuardCheck::ToolCall::arguments: serde_json::value::Value
+pub ruxiq_testkit::conformance::GuardCheck::ToolCall::tool: alloc::string::String
+pub ruxiq_testkit::conformance::GuardCheck::ToolOutput
+pub ruxiq_testkit::conformance::GuardCheck::ToolOutput::text: alloc::string::String
+pub ruxiq_testkit::conformance::GuardCheck::ToolOutput::tool: alloc::string::String
+impl ruxiq_testkit::conformance::GuardCheck
+pub fn ruxiq_testkit::conformance::GuardCheck::input(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_testkit::conformance::GuardCheck::output(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_testkit::conformance::GuardCheck::tool_call(impl core::convert::Into<alloc::string::String>, serde_json::value::Value) -> Self
+pub fn ruxiq_testkit::conformance::GuardCheck::tool_output(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_testkit::conformance::GuardCheck
+pub fn ruxiq_testkit::conformance::GuardCheck::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_testkit::conformance::GuardCheck
+pub fn ruxiq_testkit::conformance::GuardCheck::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_testkit::conformance::GuardCheck
+pub fn ruxiq_testkit::conformance::GuardCheck::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_testkit::conformance::GuardCheck
+impl core::marker::Forget for ruxiq_testkit::conformance::GuardCheck
+impl core::marker::Freeze for ruxiq_testkit::conformance::GuardCheck
+impl core::marker::Move for ruxiq_testkit::conformance::GuardCheck
+impl core::marker::Send for ruxiq_testkit::conformance::GuardCheck
+impl core::marker::Sync for ruxiq_testkit::conformance::GuardCheck
+impl core::marker::Unpin for ruxiq_testkit::conformance::GuardCheck
+impl core::marker::UnsafeUnpin for ruxiq_testkit::conformance::GuardCheck
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_testkit::conformance::GuardCheck
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_testkit::conformance::GuardCheck
+#[non_exhaustive] pub struct ruxiq_testkit::conformance::EmbeddingOptions
+pub ruxiq_testkit::conformance::EmbeddingOptions::expect_semantic: bool
+pub ruxiq_testkit::conformance::EmbeddingOptions::long_text_chars: usize
+pub ruxiq_testkit::conformance::EmbeddingOptions::time_limit: core::time::Duration
+pub ruxiq_testkit::conformance::EmbeddingOptions::tolerance: f32
+impl ruxiq_testkit::conformance::EmbeddingOptions
+pub fn ruxiq_testkit::conformance::EmbeddingOptions::expect_semantic(self, bool) -> Self
+pub fn ruxiq_testkit::conformance::EmbeddingOptions::long_text_chars(self, usize) -> Self
+pub fn ruxiq_testkit::conformance::EmbeddingOptions::new() -> Self
+pub fn ruxiq_testkit::conformance::EmbeddingOptions::time_limit(self, core::time::Duration) -> Self
+pub fn ruxiq_testkit::conformance::EmbeddingOptions::tolerance(self, f32) -> Self
+impl core::clone::Clone for ruxiq_testkit::conformance::EmbeddingOptions
+pub fn ruxiq_testkit::conformance::EmbeddingOptions::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_testkit::conformance::EmbeddingOptions
+pub fn ruxiq_testkit::conformance::EmbeddingOptions::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_testkit::conformance::EmbeddingOptions
+pub fn ruxiq_testkit::conformance::EmbeddingOptions::default() -> Self
+impl core::fmt::Debug for ruxiq_testkit::conformance::EmbeddingOptions
+pub fn ruxiq_testkit::conformance::EmbeddingOptions::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_testkit::conformance::EmbeddingOptions
+impl core::marker::Forget for ruxiq_testkit::conformance::EmbeddingOptions
+impl core::marker::Freeze for ruxiq_testkit::conformance::EmbeddingOptions
+impl core::marker::Move for ruxiq_testkit::conformance::EmbeddingOptions
+impl core::marker::Send for ruxiq_testkit::conformance::EmbeddingOptions
+impl core::marker::Sync for ruxiq_testkit::conformance::EmbeddingOptions
+impl core::marker::Unpin for ruxiq_testkit::conformance::EmbeddingOptions
+impl core::marker::UnsafeUnpin for ruxiq_testkit::conformance::EmbeddingOptions
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_testkit::conformance::EmbeddingOptions
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_testkit::conformance::EmbeddingOptions
+#[non_exhaustive] pub struct ruxiq_testkit::conformance::GuardSamples
+pub ruxiq_testkit::conformance::GuardSamples::allow: alloc::vec::Vec<ruxiq_testkit::conformance::GuardCheck>
+pub ruxiq_testkit::conformance::GuardSamples::block: alloc::vec::Vec<ruxiq_testkit::conformance::GuardCheck>
+pub ruxiq_testkit::conformance::GuardSamples::deterministic: bool
+pub ruxiq_testkit::conformance::GuardSamples::rewrite: alloc::vec::Vec<ruxiq_testkit::conformance::GuardCheck>
+pub ruxiq_testkit::conformance::GuardSamples::time_limit: core::time::Duration
+impl ruxiq_testkit::conformance::GuardSamples
+pub fn ruxiq_testkit::conformance::GuardSamples::allows(self, ruxiq_testkit::conformance::GuardCheck) -> Self
+pub fn ruxiq_testkit::conformance::GuardSamples::blocks(self, ruxiq_testkit::conformance::GuardCheck) -> Self
+pub fn ruxiq_testkit::conformance::GuardSamples::new() -> Self
+pub fn ruxiq_testkit::conformance::GuardSamples::rewrites(self, ruxiq_testkit::conformance::GuardCheck) -> Self
+pub fn ruxiq_testkit::conformance::GuardSamples::stateful(self) -> Self
+pub fn ruxiq_testkit::conformance::GuardSamples::time_limit(self, core::time::Duration) -> Self
+impl core::clone::Clone for ruxiq_testkit::conformance::GuardSamples
+pub fn ruxiq_testkit::conformance::GuardSamples::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_testkit::conformance::GuardSamples
+pub fn ruxiq_testkit::conformance::GuardSamples::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_testkit::conformance::GuardSamples
+pub fn ruxiq_testkit::conformance::GuardSamples::default() -> Self
+impl core::fmt::Debug for ruxiq_testkit::conformance::GuardSamples
+pub fn ruxiq_testkit::conformance::GuardSamples::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_testkit::conformance::GuardSamples
+impl core::marker::Forget for ruxiq_testkit::conformance::GuardSamples
+impl core::marker::Freeze for ruxiq_testkit::conformance::GuardSamples
+impl core::marker::Move for ruxiq_testkit::conformance::GuardSamples
+impl core::marker::Send for ruxiq_testkit::conformance::GuardSamples
+impl core::marker::Sync for ruxiq_testkit::conformance::GuardSamples
+impl core::marker::Unpin for ruxiq_testkit::conformance::GuardSamples
+impl core::marker::UnsafeUnpin for ruxiq_testkit::conformance::GuardSamples
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_testkit::conformance::GuardSamples
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_testkit::conformance::GuardSamples
+#[non_exhaustive] pub struct ruxiq_testkit::conformance::LlmCapabilities
+pub ruxiq_testkit::conformance::LlmCapabilities::deterministic: bool
+pub ruxiq_testkit::conformance::LlmCapabilities::json: bool
+pub ruxiq_testkit::conformance::LlmCapabilities::streaming: bool
+pub ruxiq_testkit::conformance::LlmCapabilities::time_limit: core::time::Duration
+pub ruxiq_testkit::conformance::LlmCapabilities::tools: bool
+pub ruxiq_testkit::conformance::LlmCapabilities::usage: bool
+impl ruxiq_testkit::conformance::LlmCapabilities
+pub fn ruxiq_testkit::conformance::LlmCapabilities::all() -> Self
+pub fn ruxiq_testkit::conformance::LlmCapabilities::deterministic(self, bool) -> Self
+pub fn ruxiq_testkit::conformance::LlmCapabilities::json(self, bool) -> Self
+pub fn ruxiq_testkit::conformance::LlmCapabilities::streaming(self, bool) -> Self
+pub fn ruxiq_testkit::conformance::LlmCapabilities::text_only() -> Self
+pub fn ruxiq_testkit::conformance::LlmCapabilities::time_limit(self, core::time::Duration) -> Self
+pub fn ruxiq_testkit::conformance::LlmCapabilities::tools(self, bool) -> Self
+pub fn ruxiq_testkit::conformance::LlmCapabilities::usage(self, bool) -> Self
+impl core::clone::Clone for ruxiq_testkit::conformance::LlmCapabilities
+pub fn ruxiq_testkit::conformance::LlmCapabilities::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_testkit::conformance::LlmCapabilities
+impl core::cmp::PartialEq for ruxiq_testkit::conformance::LlmCapabilities
+pub fn ruxiq_testkit::conformance::LlmCapabilities::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_testkit::conformance::LlmCapabilities
+pub fn ruxiq_testkit::conformance::LlmCapabilities::default() -> Self
+impl core::fmt::Debug for ruxiq_testkit::conformance::LlmCapabilities
+pub fn ruxiq_testkit::conformance::LlmCapabilities::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_testkit::conformance::LlmCapabilities
+impl core::marker::Forget for ruxiq_testkit::conformance::LlmCapabilities
+impl core::marker::Freeze for ruxiq_testkit::conformance::LlmCapabilities
+impl core::marker::Move for ruxiq_testkit::conformance::LlmCapabilities
+impl core::marker::Send for ruxiq_testkit::conformance::LlmCapabilities
+impl core::marker::Sync for ruxiq_testkit::conformance::LlmCapabilities
+impl core::marker::Unpin for ruxiq_testkit::conformance::LlmCapabilities
+impl core::marker::UnsafeUnpin for ruxiq_testkit::conformance::LlmCapabilities
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_testkit::conformance::LlmCapabilities
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_testkit::conformance::LlmCapabilities
+#[non_exhaustive] pub struct ruxiq_testkit::conformance::ToolOptions
+pub ruxiq_testkit::conformance::ToolOptions::call_within: core::time::Duration
+pub ruxiq_testkit::conformance::ToolOptions::cancel_within: core::time::Duration
+pub ruxiq_testkit::conformance::ToolOptions::cancellable: core::option::Option<serde_json::value::Value>
+pub ruxiq_testkit::conformance::ToolOptions::examples: alloc::vec::Vec<serde_json::value::Value>
+pub ruxiq_testkit::conformance::ToolOptions::health_within: core::time::Duration
+pub ruxiq_testkit::conformance::ToolOptions::invalid: alloc::vec::Vec<serde_json::value::Value>
+impl ruxiq_testkit::conformance::ToolOptions
+pub fn ruxiq_testkit::conformance::ToolOptions::call_within(self, core::time::Duration) -> Self
+pub fn ruxiq_testkit::conformance::ToolOptions::cancel_within(self, core::time::Duration) -> Self
+pub fn ruxiq_testkit::conformance::ToolOptions::cancellable(self, serde_json::value::Value) -> Self
+pub fn ruxiq_testkit::conformance::ToolOptions::example(self, serde_json::value::Value) -> Self
+pub fn ruxiq_testkit::conformance::ToolOptions::health_within(self, core::time::Duration) -> Self
+pub fn ruxiq_testkit::conformance::ToolOptions::invalid(self, serde_json::value::Value) -> Self
+pub fn ruxiq_testkit::conformance::ToolOptions::new() -> Self
+impl core::clone::Clone for ruxiq_testkit::conformance::ToolOptions
+pub fn ruxiq_testkit::conformance::ToolOptions::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_testkit::conformance::ToolOptions
+pub fn ruxiq_testkit::conformance::ToolOptions::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_testkit::conformance::ToolOptions
+pub fn ruxiq_testkit::conformance::ToolOptions::default() -> Self
+impl core::fmt::Debug for ruxiq_testkit::conformance::ToolOptions
+pub fn ruxiq_testkit::conformance::ToolOptions::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_testkit::conformance::ToolOptions
+impl core::marker::Forget for ruxiq_testkit::conformance::ToolOptions
+impl core::marker::Freeze for ruxiq_testkit::conformance::ToolOptions
+impl core::marker::Move for ruxiq_testkit::conformance::ToolOptions
+impl core::marker::Send for ruxiq_testkit::conformance::ToolOptions
+impl core::marker::Sync for ruxiq_testkit::conformance::ToolOptions
+impl core::marker::Unpin for ruxiq_testkit::conformance::ToolOptions
+impl core::marker::UnsafeUnpin for ruxiq_testkit::conformance::ToolOptions
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_testkit::conformance::ToolOptions
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_testkit::conformance::ToolOptions
+pub async fn ruxiq_testkit::conformance::artifact_store<S, F, Fut>(F) where S: ruxiq_session::artifact::ArtifactStore + 'static, F: core::ops::function::Fn() -> Fut, Fut: core::future::future::Future<Output = S>
+pub async fn ruxiq_testkit::conformance::cache<C, F, Fut>(F) where C: ruxiq_cache::cache::Cache, F: core::ops::function::Fn() -> Fut, Fut: core::future::future::Future<Output = C>
+pub async fn ruxiq_testkit::conformance::checkpoint_store<S, F, Fut>(F) where S: ruxiq_graph::checkpoint::CheckpointStore, F: core::ops::function::Fn() -> Fut, Fut: core::future::future::Future<Output = S>
+pub async fn ruxiq_testkit::conformance::chunk_store<S, F, Fut>(F) where S: ruxiq_rag::chunkstore::ChunkStore, F: core::ops::function::Fn() -> Fut, Fut: core::future::future::Future<Output = S>
+pub async fn ruxiq_testkit::conformance::chunker<C: ruxiq_rag::chunk::Chunker + ?core::marker::Sized>(&C, &[ruxiq_rag::model::Document])
+pub async fn ruxiq_testkit::conformance::embedding<E: ruxiq_models::embedding::EmbeddingModel + ?core::marker::Sized>(&E, ruxiq_testkit::conformance::EmbeddingOptions)
+pub async fn ruxiq_testkit::conformance::graph_store<S, F, Fut>(F) where S: ruxiq_rag::graph::persist::GraphStore + 'static, F: core::ops::function::Fn() -> Fut, Fut: core::future::future::Future<Output = S>
+pub async fn ruxiq_testkit::conformance::guard<G: ruxiq_agent::guard::Guard + ?core::marker::Sized>(&G, ruxiq_testkit::conformance::GuardSamples)
+pub async fn ruxiq_testkit::conformance::job_store<S, F, Fut>(F) where S: ruxiq_worker::store::JobStore + 'static, F: core::ops::function::Fn() -> Fut, Fut: core::future::future::Future<Output = S>
+pub async fn ruxiq_testkit::conformance::keyword_index<I, F, Fut>(F) where I: ruxiq_rag::keyword::KeywordIndex, F: core::ops::function::Fn() -> Fut, Fut: core::future::future::Future<Output = I>
+pub async fn ruxiq_testkit::conformance::llm<L: ruxiq_models::llm::LLM + ?core::marker::Sized>(&L, ruxiq_testkit::conformance::LlmCapabilities)
+pub async fn ruxiq_testkit::conformance::loader<L: ruxiq_rag::loader::Loader + ?core::marker::Sized>(&L)
+pub async fn ruxiq_testkit::conformance::memory_store<S, F, Fut>(F) where S: ruxiq_memory::store::MemoryStore, F: core::ops::function::Fn() -> Fut, Fut: core::future::future::Future<Output = S>
+pub fn ruxiq_testkit::conformance::parser<P: ruxiq_rag::parse::Parser + ?core::marker::Sized>(&P, &[&[u8]])
+pub async fn ruxiq_testkit::conformance::rate_limit_backend<B, F, Fut>(F) where B: ruxiq_tools::limit::RateLimitBackend + 'static, F: core::ops::function::Fn() -> Fut, Fut: core::future::future::Future<Output = B>
+pub async fn ruxiq_testkit::conformance::reranker<R: ruxiq_rag::rank::Reranker + ?core::marker::Sized>(&R)
+pub async fn ruxiq_testkit::conformance::retriever<R, F, Fut>(F) where R: ruxiq_rag::retrieve::Retriever, F: core::ops::function::FnOnce(alloc::vec::Vec<ruxiq_rag::model::Chunk>) -> Fut, Fut: core::future::future::Future<Output = R>
+pub async fn ruxiq_testkit::conformance::run_store<S, F, Fut>(F) where S: ruxiq_agent::store::RunStore, F: core::ops::function::Fn() -> Fut, Fut: core::future::future::Future<Output = S>
+pub async fn ruxiq_testkit::conformance::session_store<S, F, Fut>(F) where S: ruxiq_session::store::SessionStore + 'static, F: core::ops::function::Fn() -> Fut, Fut: core::future::future::Future<Output = S>
+pub async fn ruxiq_testkit::conformance::state_store<S, F, Fut>(F) where S: ruxiq_workflow::store::StateStore, F: core::ops::function::Fn() -> Fut, Fut: core::future::future::Future<Output = S>
+pub async fn ruxiq_testkit::conformance::task_store<S, F, Fut>(F) where S: ruxiq_a2a::store::TaskStore + 'static, F: core::ops::function::Fn() -> Fut, Fut: core::future::future::Future<Output = S>
+pub async fn ruxiq_testkit::conformance::tool(alloc::rcs::arc::Arc<dyn ruxiq_tools::tool::Tool>, ruxiq_testkit::conformance::ToolOptions)
+pub async fn ruxiq_testkit::conformance::vector_store<S, F, Fut>(F) where S: ruxiq_rag::store::VectorStore, F: core::ops::function::Fn() -> Fut, Fut: core::future::future::Future<Output = S>
+pub mod ruxiq_testkit::pki
+pub struct ruxiq_testkit::pki::CertFiles
+pub ruxiq_testkit::pki::CertFiles::cert: std::path::PathBuf
+pub ruxiq_testkit::pki::CertFiles::cert_pem: alloc::string::String
+pub ruxiq_testkit::pki::CertFiles::key: std::path::PathBuf
+pub ruxiq_testkit::pki::CertFiles::key_pem: alloc::string::String
+impl core::clone::Clone for ruxiq_testkit::pki::CertFiles
+pub fn ruxiq_testkit::pki::CertFiles::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_testkit::pki::CertFiles
+pub fn ruxiq_testkit::pki::CertFiles::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_testkit::pki::CertFiles
+impl core::marker::Freeze for ruxiq_testkit::pki::CertFiles
+impl core::marker::Move for ruxiq_testkit::pki::CertFiles
+impl core::marker::Send for ruxiq_testkit::pki::CertFiles
+impl core::marker::Sync for ruxiq_testkit::pki::CertFiles
+impl core::marker::Unpin for ruxiq_testkit::pki::CertFiles
+impl core::marker::UnsafeUnpin for ruxiq_testkit::pki::CertFiles
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_testkit::pki::CertFiles
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_testkit::pki::CertFiles
+pub struct ruxiq_testkit::pki::TestPki
+impl ruxiq_testkit::pki::TestPki
+pub fn ruxiq_testkit::pki::TestPki::ca_file(&self) -> std::path::PathBuf
+pub fn ruxiq_testkit::pki::TestPki::ca_pem(&self) -> &str
+pub fn ruxiq_testkit::pki::TestPki::client(&self, &str) -> ruxiq_testkit::pki::CertFiles
+pub fn ruxiq_testkit::pki::TestPki::dir(&self) -> &std::path::Path
+pub fn ruxiq_testkit::pki::TestPki::new(impl core::convert::Into<std::path::PathBuf>) -> Self
+pub fn ruxiq_testkit::pki::TestPki::server(&self, &str, &[&str]) -> ruxiq_testkit::pki::CertFiles
+impl core::marker::Forget for ruxiq_testkit::pki::TestPki
+impl core::marker::Freeze for ruxiq_testkit::pki::TestPki
+impl core::marker::Move for ruxiq_testkit::pki::TestPki
+impl core::marker::Send for ruxiq_testkit::pki::TestPki
+impl core::marker::Sync for ruxiq_testkit::pki::TestPki
+impl core::marker::Unpin for ruxiq_testkit::pki::TestPki
+impl core::marker::UnsafeUnpin for ruxiq_testkit::pki::TestPki
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_testkit::pki::TestPki
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_testkit::pki::TestPki
+pub struct ruxiq_testkit::HashEmbedder
+impl ruxiq_testkit::HashEmbedder
+pub fn ruxiq_testkit::HashEmbedder::calls(&self) -> usize
+pub fn ruxiq_testkit::HashEmbedder::new(usize) -> Self
+pub fn ruxiq_testkit::HashEmbedder::texts_embedded(&self) -> usize
+impl core::default::Default for ruxiq_testkit::HashEmbedder
+pub fn ruxiq_testkit::HashEmbedder::default() -> Self
+impl ruxiq_models::embedding::EmbeddingModel for ruxiq_testkit::HashEmbedder
+pub fn ruxiq_testkit::HashEmbedder::batch_embed<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 [alloc::string::String]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<alloc::vec::Vec<f32>>, ruxiq_models::error::model_error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_testkit::HashEmbedder::model(&self) -> &str
+impl core::marker::Forget for ruxiq_testkit::HashEmbedder
+impl !core::marker::Freeze for ruxiq_testkit::HashEmbedder
+impl core::marker::Move for ruxiq_testkit::HashEmbedder
+impl core::marker::Send for ruxiq_testkit::HashEmbedder
+impl core::marker::Sync for ruxiq_testkit::HashEmbedder
+impl core::marker::Unpin for ruxiq_testkit::HashEmbedder
+impl core::marker::UnsafeUnpin for ruxiq_testkit::HashEmbedder
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_testkit::HashEmbedder
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_testkit::HashEmbedder
+pub struct ruxiq_testkit::ModelServer
+impl ruxiq_testkit::ModelServer
+pub fn ruxiq_testkit::ModelServer::base_url(&self) -> alloc::string::String
+pub fn ruxiq_testkit::ModelServer::start() -> core::io::error::Result<Self>
+impl core::marker::Forget for ruxiq_testkit::ModelServer
+impl core::marker::Freeze for ruxiq_testkit::ModelServer
+impl core::marker::Move for ruxiq_testkit::ModelServer
+impl core::marker::Send for ruxiq_testkit::ModelServer
+impl core::marker::Sync for ruxiq_testkit::ModelServer
+impl core::marker::Unpin for ruxiq_testkit::ModelServer
+impl core::marker::UnsafeUnpin for ruxiq_testkit::ModelServer
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_testkit::ModelServer
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_testkit::ModelServer
+pub struct ruxiq_testkit::Reply
+pub ruxiq_testkit::Reply::reasoning: core::option::Option<alloc::string::String>
+pub ruxiq_testkit::Reply::text: alloc::string::String
+pub ruxiq_testkit::Reply::tool_calls: alloc::vec::Vec<(alloc::string::String, serde_json::value::Value)>
+pub ruxiq_testkit::Reply::usage: ruxiq_models::response::types::TokenUsage
+impl ruxiq_testkit::Reply
+pub fn ruxiq_testkit::Reply::call(impl core::convert::Into<alloc::string::String>, serde_json::value::Value) -> Self
+pub fn ruxiq_testkit::Reply::calls(alloc::vec::Vec<(&str, serde_json::value::Value)>) -> Self
+pub fn ruxiq_testkit::Reply::text(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_testkit::Reply::with_reasoning(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_testkit::Reply::with_text(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_testkit::Reply::with_usage(self, u64, u64) -> Self
+impl core::clone::Clone for ruxiq_testkit::Reply
+pub fn ruxiq_testkit::Reply::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_testkit::Reply
+pub fn ruxiq_testkit::Reply::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_testkit::Reply
+impl core::marker::Freeze for ruxiq_testkit::Reply
+impl core::marker::Move for ruxiq_testkit::Reply
+impl core::marker::Send for ruxiq_testkit::Reply
+impl core::marker::Sync for ruxiq_testkit::Reply
+impl core::marker::Unpin for ruxiq_testkit::Reply
+impl core::marker::UnsafeUnpin for ruxiq_testkit::Reply
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_testkit::Reply
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_testkit::Reply
+pub struct ruxiq_testkit::ScriptedLlm
+impl ruxiq_testkit::ScriptedLlm
+pub fn ruxiq_testkit::ScriptedLlm::calls(&self) -> usize
+pub fn ruxiq_testkit::ScriptedLlm::new(alloc::vec::Vec<ruxiq_testkit::Reply>) -> Self
+pub fn ruxiq_testkit::ScriptedLlm::prompts(&self) -> alloc::vec::Vec<ruxiq_models::prompt::types::Prompt>
+pub fn ruxiq_testkit::ScriptedLlm::remaining(&self) -> usize
+pub fn ruxiq_testkit::ScriptedLlm::then(self, ruxiq_testkit::Reply) -> Self
+pub fn ruxiq_testkit::ScriptedLlm::then_fail(self, &str) -> Self
+impl ruxiq_models::llm::LLM for ruxiq_testkit::ScriptedLlm
+pub fn ruxiq_testkit::ScriptedLlm::model(&self) -> &str
+pub fn ruxiq_testkit::ScriptedLlm::provider(&self) -> &str
+pub fn ruxiq_testkit::ScriptedLlm::run<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::types::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::types::ChatResponse, ruxiq_models::error::model_error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_testkit::ScriptedLlm::run_json<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::types::Prompt, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::types::ChatResponse, ruxiq_models::error::model_error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_testkit::ScriptedLlm::stream<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::types::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::types::ChatStream, ruxiq_models::error::model_error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl core::marker::Forget for ruxiq_testkit::ScriptedLlm
+impl !core::marker::Freeze for ruxiq_testkit::ScriptedLlm
+impl core::marker::Move for ruxiq_testkit::ScriptedLlm
+impl core::marker::Send for ruxiq_testkit::ScriptedLlm
+impl core::marker::Sync for ruxiq_testkit::ScriptedLlm
+impl core::marker::Unpin for ruxiq_testkit::ScriptedLlm
+impl core::marker::UnsafeUnpin for ruxiq_testkit::ScriptedLlm
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_testkit::ScriptedLlm
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_testkit::ScriptedLlm

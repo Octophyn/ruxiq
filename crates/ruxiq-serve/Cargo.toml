@@ -1,0 +1,51 @@
+[package]
+name = "ruxiq-serve"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "HTTP, streaming and WebSocket API for Ruxiq agents and graphs."
+readme = "README.md"
+keywords = ["ai", "agents", "llm", "http", "server"]
+categories = ["web-programming::http-server", "asynchronous"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[dependencies]
+async-stream = "0.3"
+async-trait = "0.1"
+axum = { version = "0.8", features = ["ws"] }
+ruxiq-agent = { version = "0.1.0", path = "../ruxiq-agent" }
+ruxiq-graph = { version = "0.1.0", path = "../ruxiq-graph", optional = true }
+ruxiq-obs = { version = "0.1.0", path = "../ruxiq-obs" }
+ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools" }
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "sync", "net", "macros", "time"] }
+tracing = "0.1"
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "std", "tls12", "logging"], optional = true }
+tokio-rustls = { version = "0.26", default-features = false, features = ["aws-lc-rs", "tls12"], optional = true }
+
+[features]
+default = ["tls"]
+# TLS (and mutual TLS) for the listeners, with certificate reloading
+tls = ["dep:rustls", "dep:tokio-rustls"]
+# `Server::graph`: the threads API for `ruxiq-graph` graphs
+graph = ["dep:ruxiq-graph"]
+
+[[test]]
+name = "graphs"
+required-features = ["graph"]
+
+[dev-dependencies]
+ruxiq-testkit = { path = "../ruxiq-testkit", features = ["pki"] }
+reqwest = { version = "0.13.4", features = ["stream", "json"] }
+tokio = { version = "1", features = ["full", "test-util"] }
+tokio-tungstenite = "0.30"
+tempfile = "3"
+
+[lints]
+workspace = true

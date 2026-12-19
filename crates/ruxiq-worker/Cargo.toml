@@ -1,0 +1,40 @@
+[package]
+name = "ruxiq-worker"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Durable background jobs, schedules and worker pools for Ruxiq agents."
+readme = "README.md"
+keywords = ["ai", "agents", "llm", "jobs", "scheduler"]
+categories = ["asynchronous", "concurrency"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = ["sqlite"]
+# durable job queue in a SQLite file
+sqlite = ["dep:rusqlite"]
+
+[dependencies]
+async-trait = "0.1"
+ruxiq-agent = { version = "0.1.0", path = "../ruxiq-agent" }
+ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools" }
+rusqlite = { version = "0.41.1", features = ["bundled"], optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+tracing = "0.1"
+
+[dev-dependencies]
+ruxiq-testkit = { path = "../ruxiq-testkit" }
+ruxiq-models = { path = "../ruxiq-models", default-features = false }
+futures-util = "0.3"
+tempfile = "3"
+tokio = { version = "1", features = ["full", "test-util"] }
+
+[lints]
+workspace = true

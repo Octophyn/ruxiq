@@ -1,0 +1,1504 @@
+pub mod ruxiq_models
+pub mod ruxiq_models::embedding
+pub struct ruxiq_models::embedding::GeminiEmbedding
+impl ruxiq_models::embedding::GeminiEmbedding
+pub fn ruxiq_models::embedding::GeminiEmbedding::batch_size(self, usize) -> Self
+pub fn ruxiq_models::embedding::GeminiEmbedding::dimensions(self, u32) -> Self
+pub fn ruxiq_models::embedding::GeminiEmbedding::max_retries(self, u32) -> Self
+pub fn ruxiq_models::embedding::GeminiEmbedding::new(ruxiq_models::llm::GeminiConfig) -> core::result::Result<Self, ruxiq_models::error::ModelError>
+pub fn ruxiq_models::embedding::GeminiEmbedding::timeout(self, core::option::Option<core::time::Duration>) -> Self
+impl ruxiq_models::embedding::EmbeddingModel for ruxiq_models::embedding::GeminiEmbedding
+pub fn ruxiq_models::embedding::GeminiEmbedding::batch_embed<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 [alloc::string::String]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<alloc::vec::Vec<f32>>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::GeminiEmbedding::embed<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<f32>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::GeminiEmbedding::embed_query<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<f32>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::GeminiEmbedding::model(&self) -> &str
+impl core::marker::Forget for ruxiq_models::embedding::GeminiEmbedding
+impl core::marker::Freeze for ruxiq_models::embedding::GeminiEmbedding
+impl core::marker::Move for ruxiq_models::embedding::GeminiEmbedding
+impl core::marker::Send for ruxiq_models::embedding::GeminiEmbedding
+impl core::marker::Sync for ruxiq_models::embedding::GeminiEmbedding
+impl core::marker::Unpin for ruxiq_models::embedding::GeminiEmbedding
+impl core::marker::UnsafeUnpin for ruxiq_models::embedding::GeminiEmbedding
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::embedding::GeminiEmbedding
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_models::embedding::GeminiEmbedding
+pub struct ruxiq_models::embedding::OllamaEmbedding
+impl ruxiq_models::embedding::OllamaEmbedding
+pub fn ruxiq_models::embedding::OllamaEmbedding::dimensions(self, u32) -> Self
+pub fn ruxiq_models::embedding::OllamaEmbedding::max_retries(self, u32) -> Self
+pub fn ruxiq_models::embedding::OllamaEmbedding::new(ruxiq_models::llm::OllamaConfig) -> core::result::Result<Self, ruxiq_models::error::ModelError>
+pub fn ruxiq_models::embedding::OllamaEmbedding::timeout(self, core::option::Option<core::time::Duration>) -> Self
+impl ruxiq_models::embedding::EmbeddingModel for ruxiq_models::embedding::OllamaEmbedding
+pub fn ruxiq_models::embedding::OllamaEmbedding::batch_embed<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 [alloc::string::String]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<alloc::vec::Vec<f32>>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::OllamaEmbedding::embed<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<f32>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::OllamaEmbedding::embed_query<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<f32>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::OllamaEmbedding::model(&self) -> &str
+impl core::marker::Forget for ruxiq_models::embedding::OllamaEmbedding
+impl core::marker::Freeze for ruxiq_models::embedding::OllamaEmbedding
+impl core::marker::Move for ruxiq_models::embedding::OllamaEmbedding
+impl core::marker::Send for ruxiq_models::embedding::OllamaEmbedding
+impl core::marker::Sync for ruxiq_models::embedding::OllamaEmbedding
+impl core::marker::Unpin for ruxiq_models::embedding::OllamaEmbedding
+impl core::marker::UnsafeUnpin for ruxiq_models::embedding::OllamaEmbedding
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::embedding::OllamaEmbedding
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_models::embedding::OllamaEmbedding
+pub struct ruxiq_models::embedding::OpenAiEmbedding
+impl ruxiq_models::embedding::OpenAiEmbedding
+pub fn ruxiq_models::embedding::OpenAiEmbedding::batch_size(self, usize) -> Self
+pub fn ruxiq_models::embedding::OpenAiEmbedding::dimensions(self, u32) -> Self
+pub fn ruxiq_models::embedding::OpenAiEmbedding::max_retries(self, u32) -> Self
+pub fn ruxiq_models::embedding::OpenAiEmbedding::new(ruxiq_models::llm::OpenAIConfig) -> core::result::Result<Self, ruxiq_models::error::ModelError>
+pub fn ruxiq_models::embedding::OpenAiEmbedding::timeout(self, core::option::Option<core::time::Duration>) -> Self
+impl ruxiq_models::embedding::EmbeddingModel for ruxiq_models::embedding::OpenAiEmbedding
+pub fn ruxiq_models::embedding::OpenAiEmbedding::batch_embed<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 [alloc::string::String]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<alloc::vec::Vec<f32>>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::OpenAiEmbedding::embed<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<f32>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::OpenAiEmbedding::embed_query<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<f32>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::OpenAiEmbedding::model(&self) -> &str
+impl core::marker::Forget for ruxiq_models::embedding::OpenAiEmbedding
+impl core::marker::Freeze for ruxiq_models::embedding::OpenAiEmbedding
+impl core::marker::Move for ruxiq_models::embedding::OpenAiEmbedding
+impl core::marker::Send for ruxiq_models::embedding::OpenAiEmbedding
+impl core::marker::Sync for ruxiq_models::embedding::OpenAiEmbedding
+impl core::marker::Unpin for ruxiq_models::embedding::OpenAiEmbedding
+impl core::marker::UnsafeUnpin for ruxiq_models::embedding::OpenAiEmbedding
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::embedding::OpenAiEmbedding
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_models::embedding::OpenAiEmbedding
+pub trait ruxiq_models::embedding::EmbeddingModel: core::marker::Send + core::marker::Sync
+pub fn ruxiq_models::embedding::EmbeddingModel::batch_embed<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 [alloc::string::String]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<alloc::vec::Vec<f32>>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::EmbeddingModel::embed<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<f32>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::EmbeddingModel::embed_query<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<f32>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::EmbeddingModel::model(&self) -> &str
+impl ruxiq_models::embedding::EmbeddingModel for ruxiq_models::embedding::GeminiEmbedding
+pub fn ruxiq_models::embedding::GeminiEmbedding::batch_embed<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 [alloc::string::String]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<alloc::vec::Vec<f32>>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::GeminiEmbedding::embed<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<f32>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::GeminiEmbedding::embed_query<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<f32>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::GeminiEmbedding::model(&self) -> &str
+impl ruxiq_models::embedding::EmbeddingModel for ruxiq_models::embedding::OllamaEmbedding
+pub fn ruxiq_models::embedding::OllamaEmbedding::batch_embed<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 [alloc::string::String]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<alloc::vec::Vec<f32>>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::OllamaEmbedding::embed<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<f32>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::OllamaEmbedding::embed_query<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<f32>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::OllamaEmbedding::model(&self) -> &str
+impl ruxiq_models::embedding::EmbeddingModel for ruxiq_models::embedding::OpenAiEmbedding
+pub fn ruxiq_models::embedding::OpenAiEmbedding::batch_embed<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 [alloc::string::String]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<alloc::vec::Vec<f32>>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::OpenAiEmbedding::embed<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<f32>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::OpenAiEmbedding::embed_query<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<f32>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_models::embedding::OpenAiEmbedding::model(&self) -> &str
+pub mod ruxiq_models::error
+#[non_exhaustive] pub enum ruxiq_models::error::ModelError
+pub ruxiq_models::error::ModelError::Auth(alloc::string::String)
+pub ruxiq_models::error::ModelError::Config(alloc::string::String)
+pub ruxiq_models::error::ModelError::InvalidRequest(alloc::string::String)
+pub ruxiq_models::error::ModelError::Network(alloc::string::String)
+pub ruxiq_models::error::ModelError::Provider
+pub ruxiq_models::error::ModelError::Provider::message: alloc::string::String
+pub ruxiq_models::error::ModelError::Provider::status: core::option::Option<u16>
+pub ruxiq_models::error::ModelError::RateLimited
+pub ruxiq_models::error::ModelError::RateLimited::message: alloc::string::String
+pub ruxiq_models::error::ModelError::RateLimited::retry_after: core::option::Option<core::time::Duration>
+pub ruxiq_models::error::ModelError::Routing(alloc::string::String)
+pub ruxiq_models::error::ModelError::Serialization(alloc::string::String)
+pub ruxiq_models::error::ModelError::Stream(alloc::string::String)
+pub ruxiq_models::error::ModelError::Timeout(core::time::Duration)
+pub ruxiq_models::error::ModelError::Unsupported(alloc::string::String)
+impl ruxiq_models::error::ModelError
+pub fn ruxiq_models::error::ModelError::from_status(u16, alloc::string::String, core::option::Option<core::time::Duration>) -> Self
+pub fn ruxiq_models::error::ModelError::is_retryable(&self) -> bool
+pub fn ruxiq_models::error::ModelError::retry_after(&self) -> core::option::Option<core::time::Duration>
+impl core::convert::From<reqwest::error::Error> for ruxiq_models::error::ModelError
+pub fn ruxiq_models::error::ModelError::from(reqwest::error::Error) -> Self
+impl core::convert::From<ruxiq_models::error::ModelError> for ruxiq_models::template::TemplateError
+pub fn ruxiq_models::template::TemplateError::from(ruxiq_models::error::ModelError) -> Self
+impl core::convert::From<serde_json::error::Error> for ruxiq_models::error::ModelError
+pub fn ruxiq_models::error::ModelError::from(serde_json::error::Error) -> Self
+impl core::error::Error for ruxiq_models::error::ModelError
+impl core::fmt::Debug for ruxiq_models::error::ModelError
+pub fn ruxiq_models::error::ModelError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_models::error::ModelError
+pub fn ruxiq_models::error::ModelError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_models::error::ModelError
+impl core::marker::Freeze for ruxiq_models::error::ModelError
+impl core::marker::Move for ruxiq_models::error::ModelError
+impl core::marker::Send for ruxiq_models::error::ModelError
+impl core::marker::Sync for ruxiq_models::error::ModelError
+impl core::marker::Unpin for ruxiq_models::error::ModelError
+impl core::marker::UnsafeUnpin for ruxiq_models::error::ModelError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::error::ModelError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::error::ModelError
+pub mod ruxiq_models::gcp
+pub struct ruxiq_models::gcp::AuthorizedUser
+impl ruxiq_models::gcp::AuthorizedUser
+pub fn ruxiq_models::gcp::AuthorizedUser::from_file(&std::path::Path) -> core::result::Result<Self, ruxiq_models::error::ModelError>
+pub fn ruxiq_models::gcp::AuthorizedUser::from_json(&serde_json::value::Value) -> core::result::Result<Self, ruxiq_models::error::ModelError>
+pub fn ruxiq_models::gcp::AuthorizedUser::token_url(self, impl core::convert::Into<alloc::string::String>) -> Self
+impl core::fmt::Debug for ruxiq_models::gcp::AuthorizedUser
+pub fn ruxiq_models::gcp::AuthorizedUser::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl ruxiq_models::gcp::TokenProvider for ruxiq_models::gcp::AuthorizedUser
+pub fn ruxiq_models::gcp::AuthorizedUser::token<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::string::String, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl core::marker::Forget for ruxiq_models::gcp::AuthorizedUser
+impl !core::marker::Freeze for ruxiq_models::gcp::AuthorizedUser
+impl core::marker::Move for ruxiq_models::gcp::AuthorizedUser
+impl core::marker::Send for ruxiq_models::gcp::AuthorizedUser
+impl core::marker::Sync for ruxiq_models::gcp::AuthorizedUser
+impl core::marker::Unpin for ruxiq_models::gcp::AuthorizedUser
+impl core::marker::UnsafeUnpin for ruxiq_models::gcp::AuthorizedUser
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::gcp::AuthorizedUser
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_models::gcp::AuthorizedUser
+pub struct ruxiq_models::gcp::MetadataServer
+impl ruxiq_models::gcp::MetadataServer
+pub fn ruxiq_models::gcp::MetadataServer::at(&str) -> core::result::Result<Self, ruxiq_models::error::ModelError>
+pub fn ruxiq_models::gcp::MetadataServer::new() -> core::result::Result<Self, ruxiq_models::error::ModelError>
+impl ruxiq_models::gcp::TokenProvider for ruxiq_models::gcp::MetadataServer
+pub fn ruxiq_models::gcp::MetadataServer::token<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::string::String, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl core::marker::Forget for ruxiq_models::gcp::MetadataServer
+impl !core::marker::Freeze for ruxiq_models::gcp::MetadataServer
+impl core::marker::Move for ruxiq_models::gcp::MetadataServer
+impl core::marker::Send for ruxiq_models::gcp::MetadataServer
+impl core::marker::Sync for ruxiq_models::gcp::MetadataServer
+impl core::marker::Unpin for ruxiq_models::gcp::MetadataServer
+impl core::marker::UnsafeUnpin for ruxiq_models::gcp::MetadataServer
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::gcp::MetadataServer
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_models::gcp::MetadataServer
+pub struct ruxiq_models::gcp::StaticToken(_)
+impl ruxiq_models::gcp::StaticToken
+pub fn ruxiq_models::gcp::StaticToken::new(impl core::convert::Into<alloc::string::String>) -> Self
+impl core::fmt::Debug for ruxiq_models::gcp::StaticToken
+pub fn ruxiq_models::gcp::StaticToken::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl ruxiq_models::gcp::TokenProvider for ruxiq_models::gcp::StaticToken
+pub fn ruxiq_models::gcp::StaticToken::token<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::string::String, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl core::marker::Forget for ruxiq_models::gcp::StaticToken
+impl core::marker::Freeze for ruxiq_models::gcp::StaticToken
+impl core::marker::Move for ruxiq_models::gcp::StaticToken
+impl core::marker::Send for ruxiq_models::gcp::StaticToken
+impl core::marker::Sync for ruxiq_models::gcp::StaticToken
+impl core::marker::Unpin for ruxiq_models::gcp::StaticToken
+impl core::marker::UnsafeUnpin for ruxiq_models::gcp::StaticToken
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::gcp::StaticToken
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::gcp::StaticToken
+pub trait ruxiq_models::gcp::TokenProvider: core::marker::Send + core::marker::Sync
+pub fn ruxiq_models::gcp::TokenProvider::token<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::string::String, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl ruxiq_models::gcp::TokenProvider for ruxiq_models::gcp::AuthorizedUser
+pub fn ruxiq_models::gcp::AuthorizedUser::token<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::string::String, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl ruxiq_models::gcp::TokenProvider for ruxiq_models::gcp::MetadataServer
+pub fn ruxiq_models::gcp::MetadataServer::token<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::string::String, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl ruxiq_models::gcp::TokenProvider for ruxiq_models::gcp::StaticToken
+pub fn ruxiq_models::gcp::StaticToken::token<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::string::String, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+impl<T: ruxiq_models::gcp::TokenProvider + ?core::marker::Sized> ruxiq_models::gcp::TokenProvider for alloc::rcs::arc::Arc<T>
+pub fn alloc::rcs::arc::Arc<T>::token<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::string::String, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::gcp::default_credentials() -> core::result::Result<alloc::rcs::arc::Arc<dyn ruxiq_models::gcp::TokenProvider>, ruxiq_models::error::ModelError>
+pub mod ruxiq_models::http
+pub use ruxiq_models::http::reqwest
+pub struct ruxiq_models::http::SseEvent
+pub ruxiq_models::http::SseEvent::data: alloc::string::String
+pub ruxiq_models::http::SseEvent::event: core::option::Option<alloc::string::String>
+impl core::clone::Clone for ruxiq_models::http::SseEvent
+pub fn ruxiq_models::http::SseEvent::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_models::http::SseEvent
+impl core::cmp::PartialEq for ruxiq_models::http::SseEvent
+pub fn ruxiq_models::http::SseEvent::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_models::http::SseEvent
+pub fn ruxiq_models::http::SseEvent::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_models::http::SseEvent
+impl core::marker::Forget for ruxiq_models::http::SseEvent
+impl core::marker::Freeze for ruxiq_models::http::SseEvent
+impl core::marker::Move for ruxiq_models::http::SseEvent
+impl core::marker::Send for ruxiq_models::http::SseEvent
+impl core::marker::Sync for ruxiq_models::http::SseEvent
+impl core::marker::Unpin for ruxiq_models::http::SseEvent
+impl core::marker::UnsafeUnpin for ruxiq_models::http::SseEvent
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::http::SseEvent
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::http::SseEvent
+pub struct ruxiq_models::http::SseParser
+impl ruxiq_models::http::SseParser
+pub fn ruxiq_models::http::SseParser::push(&mut self, &[u8]) -> alloc::vec::Vec<ruxiq_models::http::SseEvent>
+impl core::default::Default for ruxiq_models::http::SseParser
+pub fn ruxiq_models::http::SseParser::default() -> Self
+impl core::marker::Forget for ruxiq_models::http::SseParser
+impl core::marker::Freeze for ruxiq_models::http::SseParser
+impl core::marker::Move for ruxiq_models::http::SseParser
+impl core::marker::Send for ruxiq_models::http::SseParser
+impl core::marker::Sync for ruxiq_models::http::SseParser
+impl core::marker::Unpin for ruxiq_models::http::SseParser
+impl core::marker::UnsafeUnpin for ruxiq_models::http::SseParser
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::http::SseParser
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::http::SseParser
+pub fn ruxiq_models::http::build_client() -> core::result::Result<reqwest::async_impl::client::Client, ruxiq_models::error::ModelError>
+pub async fn ruxiq_models::http::check_status(reqwest::async_impl::response::Response) -> core::result::Result<reqwest::async_impl::response::Response, ruxiq_models::error::ModelError>
+pub fn ruxiq_models::http::ndjson_values(reqwest::async_impl::response::Response) -> impl futures_core::stream::Stream<Item = core::result::Result<serde_json::value::Value, ruxiq_models::error::ModelError>> + core::marker::Send
+pub fn ruxiq_models::http::sse_events(reqwest::async_impl::response::Response) -> impl futures_core::stream::Stream<Item = core::result::Result<ruxiq_models::http::SseEvent, ruxiq_models::error::ModelError>> + core::marker::Send
+pub mod ruxiq_models::llm
+#[non_exhaustive] pub enum ruxiq_models::llm::AnthropicJsonMode
+pub ruxiq_models::llm::AnthropicJsonMode::ForcedTool
+pub ruxiq_models::llm::AnthropicJsonMode::OutputFormat
+impl core::clone::Clone for ruxiq_models::llm::AnthropicJsonMode
+pub fn ruxiq_models::llm::AnthropicJsonMode::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_models::llm::AnthropicJsonMode
+impl core::cmp::PartialEq for ruxiq_models::llm::AnthropicJsonMode
+pub fn ruxiq_models::llm::AnthropicJsonMode::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_models::llm::AnthropicJsonMode
+pub fn ruxiq_models::llm::AnthropicJsonMode::default() -> Self
+impl core::fmt::Debug for ruxiq_models::llm::AnthropicJsonMode
+pub fn ruxiq_models::llm::AnthropicJsonMode::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_models::llm::AnthropicJsonMode
+impl core::marker::StructuralPartialEq for ruxiq_models::llm::AnthropicJsonMode
+impl core::marker::Forget for ruxiq_models::llm::AnthropicJsonMode
+impl core::marker::Freeze for ruxiq_models::llm::AnthropicJsonMode
+impl core::marker::Move for ruxiq_models::llm::AnthropicJsonMode
+impl core::marker::Send for ruxiq_models::llm::AnthropicJsonMode
+impl core::marker::Sync for ruxiq_models::llm::AnthropicJsonMode
+impl core::marker::Unpin for ruxiq_models::llm::AnthropicJsonMode
+impl core::marker::UnsafeUnpin for ruxiq_models::llm::AnthropicJsonMode
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::llm::AnthropicJsonMode
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::llm::AnthropicJsonMode
+#[non_exhaustive] pub enum ruxiq_models::llm::AnthropicThinking
+pub ruxiq_models::llm::AnthropicThinking::Adaptive
+pub ruxiq_models::llm::AnthropicThinking::Budget
+impl core::clone::Clone for ruxiq_models::llm::AnthropicThinking
+pub fn ruxiq_models::llm::AnthropicThinking::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_models::llm::AnthropicThinking
+impl core::cmp::PartialEq for ruxiq_models::llm::AnthropicThinking
+pub fn ruxiq_models::llm::AnthropicThinking::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_models::llm::AnthropicThinking
+pub fn ruxiq_models::llm::AnthropicThinking::default() -> Self
+impl core::fmt::Debug for ruxiq_models::llm::AnthropicThinking
+pub fn ruxiq_models::llm::AnthropicThinking::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_models::llm::AnthropicThinking
+impl core::marker::StructuralPartialEq for ruxiq_models::llm::AnthropicThinking
+impl core::marker::Forget for ruxiq_models::llm::AnthropicThinking
+impl core::marker::Freeze for ruxiq_models::llm::AnthropicThinking
+impl core::marker::Move for ruxiq_models::llm::AnthropicThinking
+impl core::marker::Send for ruxiq_models::llm::AnthropicThinking
+impl core::marker::Sync for ruxiq_models::llm::AnthropicThinking
+impl core::marker::Unpin for ruxiq_models::llm::AnthropicThinking
+impl core::marker::UnsafeUnpin for ruxiq_models::llm::AnthropicThinking
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::llm::AnthropicThinking
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::llm::AnthropicThinking
+#[non_exhaustive] pub enum ruxiq_models::llm::GeminiAuth
+pub ruxiq_models::llm::GeminiAuth::ApiKey(alloc::string::String)
+pub ruxiq_models::llm::GeminiAuth::Vertex
+pub ruxiq_models::llm::GeminiAuth::Vertex::location: alloc::string::String
+pub ruxiq_models::llm::GeminiAuth::Vertex::project: alloc::string::String
+pub ruxiq_models::llm::GeminiAuth::Vertex::tokens: alloc::rcs::arc::Arc<dyn ruxiq_models::gcp::TokenProvider>
+impl core::clone::Clone for ruxiq_models::llm::GeminiAuth
+pub fn ruxiq_models::llm::GeminiAuth::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_models::llm::GeminiAuth
+pub fn ruxiq_models::llm::GeminiAuth::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_models::llm::GeminiAuth
+impl core::marker::Freeze for ruxiq_models::llm::GeminiAuth
+impl core::marker::Move for ruxiq_models::llm::GeminiAuth
+impl core::marker::Send for ruxiq_models::llm::GeminiAuth
+impl core::marker::Sync for ruxiq_models::llm::GeminiAuth
+impl core::marker::Unpin for ruxiq_models::llm::GeminiAuth
+impl core::marker::UnsafeUnpin for ruxiq_models::llm::GeminiAuth
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::llm::GeminiAuth
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_models::llm::GeminiAuth
+#[non_exhaustive] pub enum ruxiq_models::llm::GeminiThinking
+pub ruxiq_models::llm::GeminiThinking::Budget
+pub ruxiq_models::llm::GeminiThinking::Level
+impl core::clone::Clone for ruxiq_models::llm::GeminiThinking
+pub fn ruxiq_models::llm::GeminiThinking::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_models::llm::GeminiThinking
+impl core::cmp::PartialEq for ruxiq_models::llm::GeminiThinking
+pub fn ruxiq_models::llm::GeminiThinking::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_models::llm::GeminiThinking
+pub fn ruxiq_models::llm::GeminiThinking::default() -> Self
+impl core::fmt::Debug for ruxiq_models::llm::GeminiThinking
+pub fn ruxiq_models::llm::GeminiThinking::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_models::llm::GeminiThinking
+impl core::marker::StructuralPartialEq for ruxiq_models::llm::GeminiThinking
+impl core::marker::Forget for ruxiq_models::llm::GeminiThinking
+impl core::marker::Freeze for ruxiq_models::llm::GeminiThinking
+impl core::marker::Move for ruxiq_models::llm::GeminiThinking
+impl core::marker::Send for ruxiq_models::llm::GeminiThinking
+impl core::marker::Sync for ruxiq_models::llm::GeminiThinking
+impl core::marker::Unpin for ruxiq_models::llm::GeminiThinking
+impl core::marker::UnsafeUnpin for ruxiq_models::llm::GeminiThinking
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::llm::GeminiThinking
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::llm::GeminiThinking
+pub struct ruxiq_models::llm::Anthropic
+impl ruxiq_models::llm::Anthropic
+pub fn ruxiq_models::llm::Anthropic::new(ruxiq_models::llm::AnthropicConfig) -> core::result::Result<Self, ruxiq_models::error::ModelError>
+impl ruxiq_models::llm::LLM for ruxiq_models::llm::Anthropic
+pub fn ruxiq_models::llm::Anthropic::model(&self) -> &str
+pub fn ruxiq_models::llm::Anthropic::provider(&self) -> &str
+pub fn ruxiq_models::llm::Anthropic::run<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Anthropic::run_json<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Anthropic::stream<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatStream, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Anthropic::structured_run<'life0, 'async_trait, T>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::StructuredResponse<T>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where T: schemars::JsonSchema + serde_core::de::DeserializeOwned + core::marker::Send + 'async_trait, Self: core::marker::Sized + 'async_trait, 'life0: 'async_trait
+impl core::marker::Forget for ruxiq_models::llm::Anthropic
+impl core::marker::Freeze for ruxiq_models::llm::Anthropic
+impl core::marker::Move for ruxiq_models::llm::Anthropic
+impl core::marker::Send for ruxiq_models::llm::Anthropic
+impl core::marker::Sync for ruxiq_models::llm::Anthropic
+impl core::marker::Unpin for ruxiq_models::llm::Anthropic
+impl core::marker::UnsafeUnpin for ruxiq_models::llm::Anthropic
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::llm::Anthropic
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_models::llm::Anthropic
+#[non_exhaustive] pub struct ruxiq_models::llm::AnthropicConfig
+pub ruxiq_models::llm::AnthropicConfig::api_key: alloc::string::String
+pub ruxiq_models::llm::AnthropicConfig::api_version: alloc::string::String
+pub ruxiq_models::llm::AnthropicConfig::base_url: alloc::string::String
+pub ruxiq_models::llm::AnthropicConfig::betas: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_models::llm::AnthropicConfig::default_max_tokens: u32
+pub ruxiq_models::llm::AnthropicConfig::drop_stale_thinking: bool
+pub ruxiq_models::llm::AnthropicConfig::json_mode: ruxiq_models::llm::AnthropicJsonMode
+pub ruxiq_models::llm::AnthropicConfig::model: alloc::string::String
+pub ruxiq_models::llm::AnthropicConfig::thinking_display: core::option::Option<alloc::string::String>
+pub ruxiq_models::llm::AnthropicConfig::thinking_style: ruxiq_models::llm::AnthropicThinking
+impl ruxiq_models::llm::AnthropicConfig
+pub fn ruxiq_models::llm::AnthropicConfig::base_url(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::llm::AnthropicConfig::beta(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::llm::AnthropicConfig::default_max_tokens(self, u32) -> Self
+pub fn ruxiq_models::llm::AnthropicConfig::drop_stale_thinking(self, bool) -> Self
+pub fn ruxiq_models::llm::AnthropicConfig::from_env(impl core::convert::Into<alloc::string::String>) -> core::result::Result<Self, ruxiq_models::error::ModelError>
+pub fn ruxiq_models::llm::AnthropicConfig::json_mode(self, ruxiq_models::llm::AnthropicJsonMode) -> Self
+pub fn ruxiq_models::llm::AnthropicConfig::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::llm::AnthropicConfig::thinking_display(self, core::option::Option<&str>) -> Self
+pub fn ruxiq_models::llm::AnthropicConfig::thinking_style(self, ruxiq_models::llm::AnthropicThinking) -> Self
+impl core::clone::Clone for ruxiq_models::llm::AnthropicConfig
+pub fn ruxiq_models::llm::AnthropicConfig::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_models::llm::AnthropicConfig
+pub fn ruxiq_models::llm::AnthropicConfig::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_models::llm::AnthropicConfig
+impl core::marker::Freeze for ruxiq_models::llm::AnthropicConfig
+impl core::marker::Move for ruxiq_models::llm::AnthropicConfig
+impl core::marker::Send for ruxiq_models::llm::AnthropicConfig
+impl core::marker::Sync for ruxiq_models::llm::AnthropicConfig
+impl core::marker::Unpin for ruxiq_models::llm::AnthropicConfig
+impl core::marker::UnsafeUnpin for ruxiq_models::llm::AnthropicConfig
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::llm::AnthropicConfig
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::llm::AnthropicConfig
+pub struct ruxiq_models::llm::Gemini
+impl ruxiq_models::llm::Gemini
+pub fn ruxiq_models::llm::Gemini::new(ruxiq_models::llm::GeminiConfig) -> core::result::Result<Self, ruxiq_models::error::ModelError>
+impl ruxiq_models::llm::LLM for ruxiq_models::llm::Gemini
+pub fn ruxiq_models::llm::Gemini::model(&self) -> &str
+pub fn ruxiq_models::llm::Gemini::provider(&self) -> &str
+pub fn ruxiq_models::llm::Gemini::run<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Gemini::run_json<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Gemini::stream<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatStream, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Gemini::structured_run<'life0, 'async_trait, T>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::StructuredResponse<T>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where T: schemars::JsonSchema + serde_core::de::DeserializeOwned + core::marker::Send + 'async_trait, Self: core::marker::Sized + 'async_trait, 'life0: 'async_trait
+impl core::marker::Forget for ruxiq_models::llm::Gemini
+impl core::marker::Freeze for ruxiq_models::llm::Gemini
+impl core::marker::Move for ruxiq_models::llm::Gemini
+impl core::marker::Send for ruxiq_models::llm::Gemini
+impl core::marker::Sync for ruxiq_models::llm::Gemini
+impl core::marker::Unpin for ruxiq_models::llm::Gemini
+impl core::marker::UnsafeUnpin for ruxiq_models::llm::Gemini
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::llm::Gemini
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_models::llm::Gemini
+#[non_exhaustive] pub struct ruxiq_models::llm::GeminiConfig
+pub ruxiq_models::llm::GeminiConfig::auth: ruxiq_models::llm::GeminiAuth
+pub ruxiq_models::llm::GeminiConfig::base_url: core::option::Option<alloc::string::String>
+pub ruxiq_models::llm::GeminiConfig::include_thoughts: bool
+pub ruxiq_models::llm::GeminiConfig::model: alloc::string::String
+pub ruxiq_models::llm::GeminiConfig::thinking_style: ruxiq_models::llm::GeminiThinking
+impl ruxiq_models::llm::GeminiConfig
+pub fn ruxiq_models::llm::GeminiConfig::base_url(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::llm::GeminiConfig::from_env(impl core::convert::Into<alloc::string::String>) -> core::result::Result<Self, ruxiq_models::error::ModelError>
+pub fn ruxiq_models::llm::GeminiConfig::include_thoughts(self, bool) -> Self
+pub fn ruxiq_models::llm::GeminiConfig::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::llm::GeminiConfig::thinking_style(self, ruxiq_models::llm::GeminiThinking) -> Self
+pub fn ruxiq_models::llm::GeminiConfig::vertex(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<dyn ruxiq_models::gcp::TokenProvider>) -> Self
+impl core::clone::Clone for ruxiq_models::llm::GeminiConfig
+pub fn ruxiq_models::llm::GeminiConfig::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_models::llm::GeminiConfig
+pub fn ruxiq_models::llm::GeminiConfig::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_models::llm::GeminiConfig
+impl core::marker::Freeze for ruxiq_models::llm::GeminiConfig
+impl core::marker::Move for ruxiq_models::llm::GeminiConfig
+impl core::marker::Send for ruxiq_models::llm::GeminiConfig
+impl core::marker::Sync for ruxiq_models::llm::GeminiConfig
+impl core::marker::Unpin for ruxiq_models::llm::GeminiConfig
+impl core::marker::UnsafeUnpin for ruxiq_models::llm::GeminiConfig
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::llm::GeminiConfig
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_models::llm::GeminiConfig
+pub struct ruxiq_models::llm::Ollama
+impl ruxiq_models::llm::Ollama
+pub fn ruxiq_models::llm::Ollama::new(ruxiq_models::llm::OllamaConfig) -> core::result::Result<Self, ruxiq_models::error::ModelError>
+impl ruxiq_models::llm::LLM for ruxiq_models::llm::Ollama
+pub fn ruxiq_models::llm::Ollama::model(&self) -> &str
+pub fn ruxiq_models::llm::Ollama::provider(&self) -> &str
+pub fn ruxiq_models::llm::Ollama::run<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Ollama::run_json<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Ollama::stream<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatStream, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Ollama::structured_run<'life0, 'async_trait, T>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::StructuredResponse<T>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where T: schemars::JsonSchema + serde_core::de::DeserializeOwned + core::marker::Send + 'async_trait, Self: core::marker::Sized + 'async_trait, 'life0: 'async_trait
+impl core::marker::Forget for ruxiq_models::llm::Ollama
+impl core::marker::Freeze for ruxiq_models::llm::Ollama
+impl core::marker::Move for ruxiq_models::llm::Ollama
+impl core::marker::Send for ruxiq_models::llm::Ollama
+impl core::marker::Sync for ruxiq_models::llm::Ollama
+impl core::marker::Unpin for ruxiq_models::llm::Ollama
+impl core::marker::UnsafeUnpin for ruxiq_models::llm::Ollama
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::llm::Ollama
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_models::llm::Ollama
+#[non_exhaustive] pub struct ruxiq_models::llm::OllamaConfig
+pub ruxiq_models::llm::OllamaConfig::api_key: core::option::Option<alloc::string::String>
+pub ruxiq_models::llm::OllamaConfig::host: alloc::string::String
+pub ruxiq_models::llm::OllamaConfig::keep_alive: core::option::Option<alloc::string::String>
+pub ruxiq_models::llm::OllamaConfig::model: alloc::string::String
+pub ruxiq_models::llm::OllamaConfig::port: u16
+pub ruxiq_models::llm::OllamaConfig::think_levels: bool
+impl ruxiq_models::llm::OllamaConfig
+pub fn ruxiq_models::llm::OllamaConfig::api_key(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::llm::OllamaConfig::from_env(impl core::convert::Into<alloc::string::String>) -> core::result::Result<Self, ruxiq_models::error::ModelError>
+pub fn ruxiq_models::llm::OllamaConfig::host(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::llm::OllamaConfig::keep_alive(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::llm::OllamaConfig::new(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::llm::OllamaConfig::port(self, u16) -> Self
+pub fn ruxiq_models::llm::OllamaConfig::think_levels(self, bool) -> Self
+pub fn ruxiq_models::llm::OllamaConfig::url(self, &str) -> core::result::Result<Self, ruxiq_models::error::ModelError>
+impl core::clone::Clone for ruxiq_models::llm::OllamaConfig
+pub fn ruxiq_models::llm::OllamaConfig::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_models::llm::OllamaConfig
+pub fn ruxiq_models::llm::OllamaConfig::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_models::llm::OllamaConfig
+impl core::marker::Freeze for ruxiq_models::llm::OllamaConfig
+impl core::marker::Move for ruxiq_models::llm::OllamaConfig
+impl core::marker::Send for ruxiq_models::llm::OllamaConfig
+impl core::marker::Sync for ruxiq_models::llm::OllamaConfig
+impl core::marker::Unpin for ruxiq_models::llm::OllamaConfig
+impl core::marker::UnsafeUnpin for ruxiq_models::llm::OllamaConfig
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::llm::OllamaConfig
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::llm::OllamaConfig
+pub struct ruxiq_models::llm::OpenAI
+impl ruxiq_models::llm::OpenAI
+pub fn ruxiq_models::llm::OpenAI::new(ruxiq_models::llm::OpenAIConfig) -> core::result::Result<Self, ruxiq_models::error::ModelError>
+impl ruxiq_models::llm::LLM for ruxiq_models::llm::OpenAI
+pub fn ruxiq_models::llm::OpenAI::model(&self) -> &str
+pub fn ruxiq_models::llm::OpenAI::provider(&self) -> &str
+pub fn ruxiq_models::llm::OpenAI::run<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::OpenAI::run_json<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::OpenAI::stream<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatStream, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::OpenAI::structured_run<'life0, 'async_trait, T>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::StructuredResponse<T>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where T: schemars::JsonSchema + serde_core::de::DeserializeOwned + core::marker::Send + 'async_trait, Self: core::marker::Sized + 'async_trait, 'life0: 'async_trait
+impl core::marker::Forget for ruxiq_models::llm::OpenAI
+impl core::marker::Freeze for ruxiq_models::llm::OpenAI
+impl core::marker::Move for ruxiq_models::llm::OpenAI
+impl core::marker::Send for ruxiq_models::llm::OpenAI
+impl core::marker::Sync for ruxiq_models::llm::OpenAI
+impl core::marker::Unpin for ruxiq_models::llm::OpenAI
+impl core::marker::UnsafeUnpin for ruxiq_models::llm::OpenAI
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::llm::OpenAI
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_models::llm::OpenAI
+#[non_exhaustive] pub struct ruxiq_models::llm::OpenAIConfig
+pub ruxiq_models::llm::OpenAIConfig::api_key: alloc::string::String
+pub ruxiq_models::llm::OpenAIConfig::base_url: alloc::string::String
+pub ruxiq_models::llm::OpenAIConfig::legacy_max_tokens: bool
+pub ruxiq_models::llm::OpenAIConfig::model: alloc::string::String
+pub ruxiq_models::llm::OpenAIConfig::organization: core::option::Option<alloc::string::String>
+impl ruxiq_models::llm::OpenAIConfig
+pub fn ruxiq_models::llm::OpenAIConfig::base_url(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::llm::OpenAIConfig::from_env(impl core::convert::Into<alloc::string::String>) -> core::result::Result<Self, ruxiq_models::error::ModelError>
+pub fn ruxiq_models::llm::OpenAIConfig::legacy_max_tokens(self, bool) -> Self
+pub fn ruxiq_models::llm::OpenAIConfig::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::llm::OpenAIConfig::organization(self, impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_models::llm::OpenAIConfig
+pub fn ruxiq_models::llm::OpenAIConfig::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_models::llm::OpenAIConfig
+pub fn ruxiq_models::llm::OpenAIConfig::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_models::llm::OpenAIConfig
+impl core::marker::Freeze for ruxiq_models::llm::OpenAIConfig
+impl core::marker::Move for ruxiq_models::llm::OpenAIConfig
+impl core::marker::Send for ruxiq_models::llm::OpenAIConfig
+impl core::marker::Sync for ruxiq_models::llm::OpenAIConfig
+impl core::marker::Unpin for ruxiq_models::llm::OpenAIConfig
+impl core::marker::UnsafeUnpin for ruxiq_models::llm::OpenAIConfig
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::llm::OpenAIConfig
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::llm::OpenAIConfig
+pub trait ruxiq_models::llm::LLM: core::marker::Send + core::marker::Sync
+pub fn ruxiq_models::llm::LLM::model(&self) -> &str
+pub fn ruxiq_models::llm::LLM::provider(&self) -> &str
+pub fn ruxiq_models::llm::LLM::run<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::LLM::run_json<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::LLM::stream<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatStream, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::LLM::structured_run<'life0, 'async_trait, T>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::StructuredResponse<T>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where T: schemars::JsonSchema + serde_core::de::DeserializeOwned + core::marker::Send + 'async_trait, Self: core::marker::Sized + 'async_trait, 'life0: 'async_trait
+impl ruxiq_models::llm::LLM for ruxiq_models::llm::Anthropic
+pub fn ruxiq_models::llm::Anthropic::model(&self) -> &str
+pub fn ruxiq_models::llm::Anthropic::provider(&self) -> &str
+pub fn ruxiq_models::llm::Anthropic::run<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Anthropic::run_json<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Anthropic::stream<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatStream, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Anthropic::structured_run<'life0, 'async_trait, T>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::StructuredResponse<T>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where T: schemars::JsonSchema + serde_core::de::DeserializeOwned + core::marker::Send + 'async_trait, Self: core::marker::Sized + 'async_trait, 'life0: 'async_trait
+impl ruxiq_models::llm::LLM for ruxiq_models::llm::Gemini
+pub fn ruxiq_models::llm::Gemini::model(&self) -> &str
+pub fn ruxiq_models::llm::Gemini::provider(&self) -> &str
+pub fn ruxiq_models::llm::Gemini::run<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Gemini::run_json<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Gemini::stream<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatStream, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Gemini::structured_run<'life0, 'async_trait, T>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::StructuredResponse<T>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where T: schemars::JsonSchema + serde_core::de::DeserializeOwned + core::marker::Send + 'async_trait, Self: core::marker::Sized + 'async_trait, 'life0: 'async_trait
+impl ruxiq_models::llm::LLM for ruxiq_models::llm::Ollama
+pub fn ruxiq_models::llm::Ollama::model(&self) -> &str
+pub fn ruxiq_models::llm::Ollama::provider(&self) -> &str
+pub fn ruxiq_models::llm::Ollama::run<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Ollama::run_json<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Ollama::stream<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatStream, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::Ollama::structured_run<'life0, 'async_trait, T>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::StructuredResponse<T>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where T: schemars::JsonSchema + serde_core::de::DeserializeOwned + core::marker::Send + 'async_trait, Self: core::marker::Sized + 'async_trait, 'life0: 'async_trait
+impl ruxiq_models::llm::LLM for ruxiq_models::llm::OpenAI
+pub fn ruxiq_models::llm::OpenAI::model(&self) -> &str
+pub fn ruxiq_models::llm::OpenAI::provider(&self) -> &str
+pub fn ruxiq_models::llm::OpenAI::run<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::OpenAI::run_json<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::OpenAI::stream<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatStream, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::llm::OpenAI::structured_run<'life0, 'async_trait, T>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::StructuredResponse<T>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where T: schemars::JsonSchema + serde_core::de::DeserializeOwned + core::marker::Send + 'async_trait, Self: core::marker::Sized + 'async_trait, 'life0: 'async_trait
+impl ruxiq_models::llm::LLM for ruxiq_models::router::Router
+pub fn ruxiq_models::router::Router::model(&self) -> &str
+pub fn ruxiq_models::router::Router::provider(&self) -> &str
+pub fn ruxiq_models::router::Router::run<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::router::Router::run_json<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::router::Router::stream<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatStream, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::router::Router::structured_run<'life0, 'async_trait, T>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::StructuredResponse<T>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where T: schemars::JsonSchema + serde_core::de::DeserializeOwned + core::marker::Send + 'async_trait, Self: core::marker::Sized + 'async_trait, 'life0: 'async_trait
+impl<L: ruxiq_models::llm::LLM + ?core::marker::Sized> ruxiq_models::llm::LLM for alloc::rcs::arc::Arc<L>
+pub fn alloc::rcs::arc::Arc<L>::model(&self) -> &str
+pub fn alloc::rcs::arc::Arc<L>::provider(&self) -> &str
+pub fn alloc::rcs::arc::Arc<L>::run<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn alloc::rcs::arc::Arc<L>::run_json<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn alloc::rcs::arc::Arc<L>::stream<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatStream, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn alloc::rcs::arc::Arc<L>::structured_run<'life0, 'async_trait, T>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::StructuredResponse<T>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where T: schemars::JsonSchema + serde_core::de::DeserializeOwned + core::marker::Send + 'async_trait, Self: core::marker::Sized + 'async_trait, 'life0: 'async_trait
+pub mod ruxiq_models::prompt
+#[non_exhaustive] pub enum ruxiq_models::prompt::AttachmentKind
+pub ruxiq_models::prompt::AttachmentKind::Audio
+pub ruxiq_models::prompt::AttachmentKind::Document
+pub ruxiq_models::prompt::AttachmentKind::Image
+impl core::clone::Clone for ruxiq_models::prompt::AttachmentKind
+pub fn ruxiq_models::prompt::AttachmentKind::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_models::prompt::AttachmentKind
+impl core::cmp::PartialEq for ruxiq_models::prompt::AttachmentKind
+pub fn ruxiq_models::prompt::AttachmentKind::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_models::prompt::AttachmentKind
+pub fn ruxiq_models::prompt::AttachmentKind::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_models::prompt::AttachmentKind
+pub fn ruxiq_models::prompt::AttachmentKind::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for ruxiq_models::prompt::AttachmentKind
+impl core::marker::StructuralPartialEq for ruxiq_models::prompt::AttachmentKind
+impl serde_core::ser::Serialize for ruxiq_models::prompt::AttachmentKind
+pub fn ruxiq_models::prompt::AttachmentKind::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_models::prompt::AttachmentKind
+pub fn ruxiq_models::prompt::AttachmentKind::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_models::prompt::AttachmentKind
+impl core::marker::Freeze for ruxiq_models::prompt::AttachmentKind
+impl core::marker::Move for ruxiq_models::prompt::AttachmentKind
+impl core::marker::Send for ruxiq_models::prompt::AttachmentKind
+impl core::marker::Sync for ruxiq_models::prompt::AttachmentKind
+impl core::marker::Unpin for ruxiq_models::prompt::AttachmentKind
+impl core::marker::UnsafeUnpin for ruxiq_models::prompt::AttachmentKind
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::prompt::AttachmentKind
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::prompt::AttachmentKind
+#[non_exhaustive] pub enum ruxiq_models::prompt::AttachmentSource
+pub ruxiq_models::prompt::AttachmentSource::Bytes(alloc::vec::Vec<u8>)
+pub ruxiq_models::prompt::AttachmentSource::Url(alloc::string::String)
+impl core::clone::Clone for ruxiq_models::prompt::AttachmentSource
+pub fn ruxiq_models::prompt::AttachmentSource::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_models::prompt::AttachmentSource
+impl core::cmp::PartialEq for ruxiq_models::prompt::AttachmentSource
+pub fn ruxiq_models::prompt::AttachmentSource::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_models::prompt::AttachmentSource
+pub fn ruxiq_models::prompt::AttachmentSource::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_models::prompt::AttachmentSource
+impl serde_core::ser::Serialize for ruxiq_models::prompt::AttachmentSource
+pub fn ruxiq_models::prompt::AttachmentSource::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_models::prompt::AttachmentSource
+pub fn ruxiq_models::prompt::AttachmentSource::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_models::prompt::AttachmentSource
+impl core::marker::Freeze for ruxiq_models::prompt::AttachmentSource
+impl core::marker::Move for ruxiq_models::prompt::AttachmentSource
+impl core::marker::Send for ruxiq_models::prompt::AttachmentSource
+impl core::marker::Sync for ruxiq_models::prompt::AttachmentSource
+impl core::marker::Unpin for ruxiq_models::prompt::AttachmentSource
+impl core::marker::UnsafeUnpin for ruxiq_models::prompt::AttachmentSource
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::prompt::AttachmentSource
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::prompt::AttachmentSource
+pub enum ruxiq_models::prompt::Role
+pub ruxiq_models::prompt::Role::Assistant
+pub ruxiq_models::prompt::Role::System
+pub ruxiq_models::prompt::Role::Tool
+pub ruxiq_models::prompt::Role::User
+impl core::clone::Clone for ruxiq_models::prompt::Role
+pub fn ruxiq_models::prompt::Role::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_models::prompt::Role
+impl core::cmp::PartialEq for ruxiq_models::prompt::Role
+pub fn ruxiq_models::prompt::Role::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_models::prompt::Role
+pub fn ruxiq_models::prompt::Role::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_models::prompt::Role
+impl core::marker::StructuralPartialEq for ruxiq_models::prompt::Role
+impl serde_core::ser::Serialize for ruxiq_models::prompt::Role
+pub fn ruxiq_models::prompt::Role::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_models::prompt::Role
+pub fn ruxiq_models::prompt::Role::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_models::prompt::Role
+impl core::marker::Freeze for ruxiq_models::prompt::Role
+impl core::marker::Move for ruxiq_models::prompt::Role
+impl core::marker::Send for ruxiq_models::prompt::Role
+impl core::marker::Sync for ruxiq_models::prompt::Role
+impl core::marker::Unpin for ruxiq_models::prompt::Role
+impl core::marker::UnsafeUnpin for ruxiq_models::prompt::Role
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::prompt::Role
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::prompt::Role
+#[non_exhaustive] pub enum ruxiq_models::prompt::Thinking
+pub ruxiq_models::prompt::Thinking::Budget(u32)
+pub ruxiq_models::prompt::Thinking::High
+pub ruxiq_models::prompt::Thinking::Low
+pub ruxiq_models::prompt::Thinking::Medium
+pub ruxiq_models::prompt::Thinking::Off
+impl ruxiq_models::prompt::Thinking
+pub fn ruxiq_models::prompt::Thinking::budget_tokens(self) -> core::option::Option<u32>
+pub fn ruxiq_models::prompt::Thinking::level(self) -> core::option::Option<&'static str>
+impl core::clone::Clone for ruxiq_models::prompt::Thinking
+pub fn ruxiq_models::prompt::Thinking::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_models::prompt::Thinking
+impl core::cmp::PartialEq for ruxiq_models::prompt::Thinking
+pub fn ruxiq_models::prompt::Thinking::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_models::prompt::Thinking
+pub fn ruxiq_models::prompt::Thinking::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_models::prompt::Thinking
+impl core::marker::StructuralPartialEq for ruxiq_models::prompt::Thinking
+impl core::str::traits::FromStr for ruxiq_models::prompt::Thinking
+pub type ruxiq_models::prompt::Thinking::Err = alloc::string::String
+pub fn ruxiq_models::prompt::Thinking::from_str(&str) -> core::result::Result<Self, alloc::string::String>
+impl core::marker::Forget for ruxiq_models::prompt::Thinking
+impl core::marker::Freeze for ruxiq_models::prompt::Thinking
+impl core::marker::Move for ruxiq_models::prompt::Thinking
+impl core::marker::Send for ruxiq_models::prompt::Thinking
+impl core::marker::Sync for ruxiq_models::prompt::Thinking
+impl core::marker::Unpin for ruxiq_models::prompt::Thinking
+impl core::marker::UnsafeUnpin for ruxiq_models::prompt::Thinking
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::prompt::Thinking
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::prompt::Thinking
+#[non_exhaustive] pub struct ruxiq_models::prompt::Attachment
+pub ruxiq_models::prompt::Attachment::kind: ruxiq_models::prompt::AttachmentKind
+pub ruxiq_models::prompt::Attachment::mime_type: alloc::string::String
+pub ruxiq_models::prompt::Attachment::name: core::option::Option<alloc::string::String>
+pub ruxiq_models::prompt::Attachment::source: ruxiq_models::prompt::AttachmentSource
+impl ruxiq_models::prompt::Attachment
+pub fn ruxiq_models::prompt::Attachment::as_url(&self) -> alloc::string::String
+pub fn ruxiq_models::prompt::Attachment::audio(impl core::convert::Into<alloc::vec::Vec<u8>>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::prompt::Attachment::base64(&self) -> core::option::Option<alloc::string::String>
+pub fn ruxiq_models::prompt::Attachment::bytes(&self) -> core::option::Option<&[u8]>
+pub fn ruxiq_models::prompt::Attachment::check(&self, &ruxiq_models::prompt::AttachmentPolicy) -> core::result::Result<(), ruxiq_models::error::ModelError>
+pub fn ruxiq_models::prompt::Attachment::document(impl core::convert::Into<alloc::vec::Vec<u8>>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::prompt::Attachment::image(impl core::convert::Into<alloc::vec::Vec<u8>>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::prompt::Attachment::image_url(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::prompt::Attachment::named(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::prompt::Attachment::new(ruxiq_models::prompt::AttachmentKind, impl core::convert::Into<alloc::string::String>, ruxiq_models::prompt::AttachmentSource) -> Self
+pub fn ruxiq_models::prompt::Attachment::url(&self) -> core::option::Option<&str>
+impl core::clone::Clone for ruxiq_models::prompt::Attachment
+pub fn ruxiq_models::prompt::Attachment::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_models::prompt::Attachment
+impl core::cmp::PartialEq for ruxiq_models::prompt::Attachment
+pub fn ruxiq_models::prompt::Attachment::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_models::prompt::Attachment
+pub fn ruxiq_models::prompt::Attachment::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_models::prompt::Attachment
+impl serde_core::ser::Serialize for ruxiq_models::prompt::Attachment
+pub fn ruxiq_models::prompt::Attachment::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_models::prompt::Attachment
+pub fn ruxiq_models::prompt::Attachment::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_models::prompt::Attachment
+impl core::marker::Freeze for ruxiq_models::prompt::Attachment
+impl core::marker::Move for ruxiq_models::prompt::Attachment
+impl core::marker::Send for ruxiq_models::prompt::Attachment
+impl core::marker::Sync for ruxiq_models::prompt::Attachment
+impl core::marker::Unpin for ruxiq_models::prompt::Attachment
+impl core::marker::UnsafeUnpin for ruxiq_models::prompt::Attachment
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::prompt::Attachment
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::prompt::Attachment
+#[non_exhaustive] pub struct ruxiq_models::prompt::AttachmentPolicy
+pub ruxiq_models::prompt::AttachmentPolicy::allow_urls: bool
+pub ruxiq_models::prompt::AttachmentPolicy::audio: core::option::Option<ruxiq_models::prompt::AttachmentRule>
+pub ruxiq_models::prompt::AttachmentPolicy::document: core::option::Option<ruxiq_models::prompt::AttachmentRule>
+pub ruxiq_models::prompt::AttachmentPolicy::image: core::option::Option<ruxiq_models::prompt::AttachmentRule>
+impl ruxiq_models::prompt::AttachmentPolicy
+pub fn ruxiq_models::prompt::AttachmentPolicy::allow_urls(self, bool) -> Self
+pub fn ruxiq_models::prompt::AttachmentPolicy::audio(self, core::option::Option<ruxiq_models::prompt::AttachmentRule>) -> Self
+pub fn ruxiq_models::prompt::AttachmentPolicy::document(self, core::option::Option<ruxiq_models::prompt::AttachmentRule>) -> Self
+pub fn ruxiq_models::prompt::AttachmentPolicy::image(self, core::option::Option<ruxiq_models::prompt::AttachmentRule>) -> Self
+pub fn ruxiq_models::prompt::AttachmentPolicy::none() -> Self
+impl core::clone::Clone for ruxiq_models::prompt::AttachmentPolicy
+pub fn ruxiq_models::prompt::AttachmentPolicy::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_models::prompt::AttachmentPolicy
+impl core::cmp::PartialEq for ruxiq_models::prompt::AttachmentPolicy
+pub fn ruxiq_models::prompt::AttachmentPolicy::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_models::prompt::AttachmentPolicy
+pub fn ruxiq_models::prompt::AttachmentPolicy::default() -> Self
+impl core::fmt::Debug for ruxiq_models::prompt::AttachmentPolicy
+pub fn ruxiq_models::prompt::AttachmentPolicy::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_models::prompt::AttachmentPolicy
+impl core::marker::Forget for ruxiq_models::prompt::AttachmentPolicy
+impl core::marker::Freeze for ruxiq_models::prompt::AttachmentPolicy
+impl core::marker::Move for ruxiq_models::prompt::AttachmentPolicy
+impl core::marker::Send for ruxiq_models::prompt::AttachmentPolicy
+impl core::marker::Sync for ruxiq_models::prompt::AttachmentPolicy
+impl core::marker::Unpin for ruxiq_models::prompt::AttachmentPolicy
+impl core::marker::UnsafeUnpin for ruxiq_models::prompt::AttachmentPolicy
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::prompt::AttachmentPolicy
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::prompt::AttachmentPolicy
+#[non_exhaustive] pub struct ruxiq_models::prompt::AttachmentRule
+pub ruxiq_models::prompt::AttachmentRule::max_bytes: usize
+pub ruxiq_models::prompt::AttachmentRule::mime_types: alloc::vec::Vec<alloc::string::String>
+impl ruxiq_models::prompt::AttachmentRule
+pub fn ruxiq_models::prompt::AttachmentRule::new(&[&str], usize) -> Self
+impl core::clone::Clone for ruxiq_models::prompt::AttachmentRule
+pub fn ruxiq_models::prompt::AttachmentRule::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_models::prompt::AttachmentRule
+impl core::cmp::PartialEq for ruxiq_models::prompt::AttachmentRule
+pub fn ruxiq_models::prompt::AttachmentRule::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_models::prompt::AttachmentRule
+pub fn ruxiq_models::prompt::AttachmentRule::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_models::prompt::AttachmentRule
+impl core::marker::Forget for ruxiq_models::prompt::AttachmentRule
+impl core::marker::Freeze for ruxiq_models::prompt::AttachmentRule
+impl core::marker::Move for ruxiq_models::prompt::AttachmentRule
+impl core::marker::Send for ruxiq_models::prompt::AttachmentRule
+impl core::marker::Sync for ruxiq_models::prompt::AttachmentRule
+impl core::marker::Unpin for ruxiq_models::prompt::AttachmentRule
+impl core::marker::UnsafeUnpin for ruxiq_models::prompt::AttachmentRule
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::prompt::AttachmentRule
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::prompt::AttachmentRule
+#[non_exhaustive] pub struct ruxiq_models::prompt::Message
+pub ruxiq_models::prompt::Message::attachments: alloc::vec::Vec<ruxiq_models::prompt::Attachment>
+pub ruxiq_models::prompt::Message::content: alloc::string::String
+pub ruxiq_models::prompt::Message::provider_data: core::option::Option<serde_json::value::Value>
+pub ruxiq_models::prompt::Message::reasoning: alloc::vec::Vec<ruxiq_models::prompt::Reasoning>
+pub ruxiq_models::prompt::Message::role: ruxiq_models::prompt::Role
+pub ruxiq_models::prompt::Message::tool_call_id: core::option::Option<alloc::string::String>
+pub ruxiq_models::prompt::Message::tool_calls: alloc::vec::Vec<ruxiq_models::tool::ToolCall>
+impl ruxiq_models::prompt::Message
+pub fn ruxiq_models::prompt::Message::assistant(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::prompt::Message::assistant_tool_calls(impl core::convert::Into<alloc::string::String>, alloc::vec::Vec<ruxiq_models::tool::ToolCall>) -> Self
+pub fn ruxiq_models::prompt::Message::new(ruxiq_models::prompt::Role, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::prompt::Message::provider_data_for(&self, &str) -> core::option::Option<&serde_json::value::Value>
+pub fn ruxiq_models::prompt::Message::system(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::prompt::Message::tool_result(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::prompt::Message::user(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::prompt::Message::with_attachment(self, ruxiq_models::prompt::Attachment) -> Self
+pub fn ruxiq_models::prompt::Message::with_attachments(self, impl core::iter::traits::collect::IntoIterator<Item = ruxiq_models::prompt::Attachment>) -> Self
+pub fn ruxiq_models::prompt::Message::with_provider_data(self, core::option::Option<serde_json::value::Value>) -> Self
+pub fn ruxiq_models::prompt::Message::with_reasoning(self, alloc::vec::Vec<ruxiq_models::prompt::Reasoning>) -> Self
+pub fn ruxiq_models::prompt::Message::with_tool_calls(self, alloc::vec::Vec<ruxiq_models::tool::ToolCall>) -> Self
+impl core::clone::Clone for ruxiq_models::prompt::Message
+pub fn ruxiq_models::prompt::Message::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_models::prompt::Message
+pub fn ruxiq_models::prompt::Message::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_models::prompt::Message
+pub fn ruxiq_models::prompt::Message::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_models::prompt::Message
+impl serde_core::ser::Serialize for ruxiq_models::prompt::Message
+pub fn ruxiq_models::prompt::Message::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_models::prompt::Message
+pub fn ruxiq_models::prompt::Message::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_models::prompt::Message
+impl core::marker::Freeze for ruxiq_models::prompt::Message
+impl core::marker::Move for ruxiq_models::prompt::Message
+impl core::marker::Send for ruxiq_models::prompt::Message
+impl core::marker::Sync for ruxiq_models::prompt::Message
+impl core::marker::Unpin for ruxiq_models::prompt::Message
+impl core::marker::UnsafeUnpin for ruxiq_models::prompt::Message
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::prompt::Message
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::prompt::Message
+#[non_exhaustive] pub struct ruxiq_models::prompt::Prompt
+pub ruxiq_models::prompt::Prompt::attachments: alloc::vec::Vec<ruxiq_models::prompt::Attachment>
+pub ruxiq_models::prompt::Prompt::history: alloc::vec::Vec<ruxiq_models::prompt::Message>
+pub ruxiq_models::prompt::Prompt::prompt_config: ruxiq_models::prompt::PromptConfig
+pub ruxiq_models::prompt::Prompt::text: alloc::string::String
+pub ruxiq_models::prompt::Prompt::tools: alloc::vec::Vec<ruxiq_models::tool::ToolDefinition>
+impl ruxiq_models::prompt::Prompt
+pub fn ruxiq_models::prompt::Prompt::messages(&self) -> alloc::vec::Vec<ruxiq_models::prompt::Message>
+pub fn ruxiq_models::prompt::Prompt::new(impl core::convert::Into<alloc::string::String>, ruxiq_models::prompt::PromptConfig) -> Self
+pub fn ruxiq_models::prompt::Prompt::with_attachments(self, impl core::iter::traits::collect::IntoIterator<Item = ruxiq_models::prompt::Attachment>) -> Self
+pub fn ruxiq_models::prompt::Prompt::with_history(self, alloc::vec::Vec<ruxiq_models::prompt::Message>) -> Self
+pub fn ruxiq_models::prompt::Prompt::with_tools(self, alloc::vec::Vec<ruxiq_models::tool::ToolDefinition>) -> Self
+impl core::clone::Clone for ruxiq_models::prompt::Prompt
+pub fn ruxiq_models::prompt::Prompt::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_models::prompt::Prompt
+pub fn ruxiq_models::prompt::Prompt::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_models::prompt::Prompt
+impl core::marker::Freeze for ruxiq_models::prompt::Prompt
+impl core::marker::Move for ruxiq_models::prompt::Prompt
+impl core::marker::Send for ruxiq_models::prompt::Prompt
+impl core::marker::Sync for ruxiq_models::prompt::Prompt
+impl core::marker::Unpin for ruxiq_models::prompt::Prompt
+impl core::marker::UnsafeUnpin for ruxiq_models::prompt::Prompt
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::prompt::Prompt
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::prompt::Prompt
+#[non_exhaustive] pub struct ruxiq_models::prompt::PromptConfig
+pub ruxiq_models::prompt::PromptConfig::max_retries: u32
+pub ruxiq_models::prompt::PromptConfig::max_tokens: core::option::Option<u32>
+pub ruxiq_models::prompt::PromptConfig::system_prompt: alloc::string::String
+pub ruxiq_models::prompt::PromptConfig::temperature: core::option::Option<f64>
+pub ruxiq_models::prompt::PromptConfig::thinking: core::option::Option<ruxiq_models::prompt::Thinking>
+pub ruxiq_models::prompt::PromptConfig::timeout: core::option::Option<core::time::Duration>
+impl ruxiq_models::prompt::PromptConfig
+pub fn ruxiq_models::prompt::PromptConfig::builder() -> ruxiq_models::prompt::PromptConfigBuilder
+impl core::clone::Clone for ruxiq_models::prompt::PromptConfig
+pub fn ruxiq_models::prompt::PromptConfig::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_models::prompt::PromptConfig
+pub fn ruxiq_models::prompt::PromptConfig::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_models::prompt::PromptConfig
+pub fn ruxiq_models::prompt::PromptConfig::default() -> Self
+impl core::fmt::Debug for ruxiq_models::prompt::PromptConfig
+pub fn ruxiq_models::prompt::PromptConfig::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_models::prompt::PromptConfig
+impl core::marker::Forget for ruxiq_models::prompt::PromptConfig
+impl core::marker::Freeze for ruxiq_models::prompt::PromptConfig
+impl core::marker::Move for ruxiq_models::prompt::PromptConfig
+impl core::marker::Send for ruxiq_models::prompt::PromptConfig
+impl core::marker::Sync for ruxiq_models::prompt::PromptConfig
+impl core::marker::Unpin for ruxiq_models::prompt::PromptConfig
+impl core::marker::UnsafeUnpin for ruxiq_models::prompt::PromptConfig
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::prompt::PromptConfig
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::prompt::PromptConfig
+pub struct ruxiq_models::prompt::PromptConfigBuilder
+impl ruxiq_models::prompt::PromptConfigBuilder
+pub fn ruxiq_models::prompt::PromptConfigBuilder::build(self) -> ruxiq_models::prompt::PromptConfig
+pub fn ruxiq_models::prompt::PromptConfigBuilder::max_retries(self, u32) -> Self
+pub fn ruxiq_models::prompt::PromptConfigBuilder::max_tokens(self, u32) -> Self
+pub fn ruxiq_models::prompt::PromptConfigBuilder::no_timeout(self) -> Self
+pub fn ruxiq_models::prompt::PromptConfigBuilder::system_prompt(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::prompt::PromptConfigBuilder::temperature(self, f64) -> Self
+pub fn ruxiq_models::prompt::PromptConfigBuilder::thinking(self, ruxiq_models::prompt::Thinking) -> Self
+pub fn ruxiq_models::prompt::PromptConfigBuilder::timeout(self, core::time::Duration) -> Self
+impl core::clone::Clone for ruxiq_models::prompt::PromptConfigBuilder
+pub fn ruxiq_models::prompt::PromptConfigBuilder::clone(&self) -> Self
+impl core::default::Default for ruxiq_models::prompt::PromptConfigBuilder
+pub fn ruxiq_models::prompt::PromptConfigBuilder::default() -> Self
+impl core::fmt::Debug for ruxiq_models::prompt::PromptConfigBuilder
+pub fn ruxiq_models::prompt::PromptConfigBuilder::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_models::prompt::PromptConfigBuilder
+impl core::marker::Freeze for ruxiq_models::prompt::PromptConfigBuilder
+impl core::marker::Move for ruxiq_models::prompt::PromptConfigBuilder
+impl core::marker::Send for ruxiq_models::prompt::PromptConfigBuilder
+impl core::marker::Sync for ruxiq_models::prompt::PromptConfigBuilder
+impl core::marker::Unpin for ruxiq_models::prompt::PromptConfigBuilder
+impl core::marker::UnsafeUnpin for ruxiq_models::prompt::PromptConfigBuilder
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::prompt::PromptConfigBuilder
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::prompt::PromptConfigBuilder
+#[non_exhaustive] pub struct ruxiq_models::prompt::Reasoning
+pub ruxiq_models::prompt::Reasoning::provider: alloc::string::String
+pub ruxiq_models::prompt::Reasoning::redacted: bool
+pub ruxiq_models::prompt::Reasoning::signature: core::option::Option<alloc::string::String>
+pub ruxiq_models::prompt::Reasoning::text: alloc::string::String
+impl ruxiq_models::prompt::Reasoning
+pub fn ruxiq_models::prompt::Reasoning::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::prompt::Reasoning::redacted(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::prompt::Reasoning::signed(self, impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_models::prompt::Reasoning
+pub fn ruxiq_models::prompt::Reasoning::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_models::prompt::Reasoning
+impl core::cmp::PartialEq for ruxiq_models::prompt::Reasoning
+pub fn ruxiq_models::prompt::Reasoning::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_models::prompt::Reasoning
+pub fn ruxiq_models::prompt::Reasoning::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_models::prompt::Reasoning
+impl serde_core::ser::Serialize for ruxiq_models::prompt::Reasoning
+pub fn ruxiq_models::prompt::Reasoning::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_models::prompt::Reasoning
+pub fn ruxiq_models::prompt::Reasoning::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_models::prompt::Reasoning
+impl core::marker::Freeze for ruxiq_models::prompt::Reasoning
+impl core::marker::Move for ruxiq_models::prompt::Reasoning
+impl core::marker::Send for ruxiq_models::prompt::Reasoning
+impl core::marker::Sync for ruxiq_models::prompt::Reasoning
+impl core::marker::Unpin for ruxiq_models::prompt::Reasoning
+impl core::marker::UnsafeUnpin for ruxiq_models::prompt::Reasoning
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::prompt::Reasoning
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::prompt::Reasoning
+pub mod ruxiq_models::reliability
+pub fn ruxiq_models::reliability::backoff_delay(u32, core::option::Option<core::time::Duration>) -> core::time::Duration
+pub async fn ruxiq_models::reliability::with_retry<T, F, Fut>(core::option::Option<core::time::Duration>, u32, F) -> core::result::Result<T, ruxiq_models::error::ModelError> where F: core::ops::function::FnMut() -> Fut, Fut: core::future::future::Future<Output = core::result::Result<T, ruxiq_models::error::ModelError>>
+pub mod ruxiq_models::response
+#[non_exhaustive] pub enum ruxiq_models::response::FinishReason
+pub ruxiq_models::response::FinishReason::ContentFilter
+pub ruxiq_models::response::FinishReason::Length
+pub ruxiq_models::response::FinishReason::Other(alloc::string::String)
+pub ruxiq_models::response::FinishReason::Stop
+pub ruxiq_models::response::FinishReason::ToolCalls
+impl core::clone::Clone for ruxiq_models::response::FinishReason
+pub fn ruxiq_models::response::FinishReason::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_models::response::FinishReason
+impl core::cmp::PartialEq for ruxiq_models::response::FinishReason
+pub fn ruxiq_models::response::FinishReason::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_models::response::FinishReason
+pub fn ruxiq_models::response::FinishReason::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_models::response::FinishReason
+impl serde_core::ser::Serialize for ruxiq_models::response::FinishReason
+pub fn ruxiq_models::response::FinishReason::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_models::response::FinishReason
+pub fn ruxiq_models::response::FinishReason::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_models::response::FinishReason
+impl core::marker::Freeze for ruxiq_models::response::FinishReason
+impl core::marker::Move for ruxiq_models::response::FinishReason
+impl core::marker::Send for ruxiq_models::response::FinishReason
+impl core::marker::Sync for ruxiq_models::response::FinishReason
+impl core::marker::Unpin for ruxiq_models::response::FinishReason
+impl core::marker::UnsafeUnpin for ruxiq_models::response::FinishReason
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::response::FinishReason
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::response::FinishReason
+#[non_exhaustive] pub struct ruxiq_models::response::ChatResponse
+pub ruxiq_models::response::ChatResponse::finish_reason: core::option::Option<ruxiq_models::response::FinishReason>
+pub ruxiq_models::response::ChatResponse::model: alloc::string::String
+pub ruxiq_models::response::ChatResponse::provider_data: core::option::Option<serde_json::value::Value>
+pub ruxiq_models::response::ChatResponse::reasoning: alloc::vec::Vec<ruxiq_models::prompt::Reasoning>
+pub ruxiq_models::response::ChatResponse::text: alloc::string::String
+pub ruxiq_models::response::ChatResponse::tool_calls: alloc::vec::Vec<ruxiq_models::tool::ToolCall>
+pub ruxiq_models::response::ChatResponse::usage: ruxiq_models::response::TokenUsage
+impl ruxiq_models::response::ChatResponse
+pub fn ruxiq_models::response::ChatResponse::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::response::ChatResponse::to_message(&self) -> ruxiq_models::prompt::Message
+pub fn ruxiq_models::response::ChatResponse::with_finish_reason(self, ruxiq_models::response::FinishReason) -> Self
+pub fn ruxiq_models::response::ChatResponse::with_provider_data(self, serde_json::value::Value) -> Self
+pub fn ruxiq_models::response::ChatResponse::with_reasoning(self, alloc::vec::Vec<ruxiq_models::prompt::Reasoning>) -> Self
+pub fn ruxiq_models::response::ChatResponse::with_tool_calls(self, alloc::vec::Vec<ruxiq_models::tool::ToolCall>) -> Self
+pub fn ruxiq_models::response::ChatResponse::with_usage(self, ruxiq_models::response::TokenUsage) -> Self
+impl core::clone::Clone for ruxiq_models::response::ChatResponse
+pub fn ruxiq_models::response::ChatResponse::clone(&self) -> Self
+impl core::default::Default for ruxiq_models::response::ChatResponse
+pub fn ruxiq_models::response::ChatResponse::default() -> Self
+impl core::fmt::Debug for ruxiq_models::response::ChatResponse
+pub fn ruxiq_models::response::ChatResponse::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_models::response::ChatResponse
+impl core::marker::Freeze for ruxiq_models::response::ChatResponse
+impl core::marker::Move for ruxiq_models::response::ChatResponse
+impl core::marker::Send for ruxiq_models::response::ChatResponse
+impl core::marker::Sync for ruxiq_models::response::ChatResponse
+impl core::marker::Unpin for ruxiq_models::response::ChatResponse
+impl core::marker::UnsafeUnpin for ruxiq_models::response::ChatResponse
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::response::ChatResponse
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::response::ChatResponse
+#[non_exhaustive] pub struct ruxiq_models::response::StreamChunk
+pub ruxiq_models::response::StreamChunk::delta: alloc::string::String
+pub ruxiq_models::response::StreamChunk::done: bool
+pub ruxiq_models::response::StreamChunk::finish_reason: core::option::Option<ruxiq_models::response::FinishReason>
+pub ruxiq_models::response::StreamChunk::provider_data: core::option::Option<serde_json::value::Value>
+pub ruxiq_models::response::StreamChunk::reasoning: alloc::vec::Vec<ruxiq_models::prompt::Reasoning>
+pub ruxiq_models::response::StreamChunk::reasoning_delta: alloc::string::String
+pub ruxiq_models::response::StreamChunk::tool_calls: alloc::vec::Vec<ruxiq_models::tool::ToolCall>
+pub ruxiq_models::response::StreamChunk::usage: core::option::Option<ruxiq_models::response::TokenUsage>
+impl ruxiq_models::response::StreamChunk
+pub fn ruxiq_models::response::StreamChunk::done(core::option::Option<ruxiq_models::response::TokenUsage>) -> Self
+pub fn ruxiq_models::response::StreamChunk::reasoning_text(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::response::StreamChunk::text(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::response::StreamChunk::tool_calls(alloc::vec::Vec<ruxiq_models::tool::ToolCall>) -> Self
+pub fn ruxiq_models::response::StreamChunk::with_finish_reason(self, ruxiq_models::response::FinishReason) -> Self
+pub fn ruxiq_models::response::StreamChunk::with_provider_data(self, serde_json::value::Value) -> Self
+pub fn ruxiq_models::response::StreamChunk::with_reasoning(self, alloc::vec::Vec<ruxiq_models::prompt::Reasoning>) -> Self
+pub fn ruxiq_models::response::StreamChunk::with_text(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::response::StreamChunk::with_tool_calls(self, alloc::vec::Vec<ruxiq_models::tool::ToolCall>) -> Self
+pub fn ruxiq_models::response::StreamChunk::with_usage(self, ruxiq_models::response::TokenUsage) -> Self
+impl core::clone::Clone for ruxiq_models::response::StreamChunk
+pub fn ruxiq_models::response::StreamChunk::clone(&self) -> Self
+impl core::default::Default for ruxiq_models::response::StreamChunk
+pub fn ruxiq_models::response::StreamChunk::default() -> Self
+impl core::fmt::Debug for ruxiq_models::response::StreamChunk
+pub fn ruxiq_models::response::StreamChunk::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_models::response::StreamChunk
+impl core::marker::Freeze for ruxiq_models::response::StreamChunk
+impl core::marker::Move for ruxiq_models::response::StreamChunk
+impl core::marker::Send for ruxiq_models::response::StreamChunk
+impl core::marker::Sync for ruxiq_models::response::StreamChunk
+impl core::marker::Unpin for ruxiq_models::response::StreamChunk
+impl core::marker::UnsafeUnpin for ruxiq_models::response::StreamChunk
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::response::StreamChunk
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::response::StreamChunk
+#[non_exhaustive] pub struct ruxiq_models::response::StructuredResponse<T>
+pub ruxiq_models::response::StructuredResponse::data: T
+pub ruxiq_models::response::StructuredResponse::model: alloc::string::String
+pub ruxiq_models::response::StructuredResponse::raw: alloc::string::String
+pub ruxiq_models::response::StructuredResponse::usage: ruxiq_models::response::TokenUsage
+impl<T: core::clone::Clone> core::clone::Clone for ruxiq_models::response::StructuredResponse<T>
+pub fn ruxiq_models::response::StructuredResponse<T>::clone(&self) -> Self
+impl<T: core::fmt::Debug> core::fmt::Debug for ruxiq_models::response::StructuredResponse<T>
+pub fn ruxiq_models::response::StructuredResponse<T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<T> core::marker::Forget for ruxiq_models::response::StructuredResponse<T>
+impl<T> core::marker::Freeze for ruxiq_models::response::StructuredResponse<T> where T: core::marker::Freeze
+impl<T> core::marker::Move for ruxiq_models::response::StructuredResponse<T>
+impl<T> core::marker::Send for ruxiq_models::response::StructuredResponse<T> where T: core::marker::Send
+impl<T> core::marker::Sync for ruxiq_models::response::StructuredResponse<T> where T: core::marker::Sync
+impl<T> core::marker::Unpin for ruxiq_models::response::StructuredResponse<T> where T: core::marker::Unpin
+impl<T> core::marker::UnsafeUnpin for ruxiq_models::response::StructuredResponse<T> where T: core::marker::UnsafeUnpin
+impl<T> core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::response::StructuredResponse<T> where T: core::panic::unwind_safe::RefUnwindSafe
+impl<T> core::panic::unwind_safe::UnwindSafe for ruxiq_models::response::StructuredResponse<T> where T: core::panic::unwind_safe::UnwindSafe
+#[non_exhaustive] pub struct ruxiq_models::response::TokenUsage
+pub ruxiq_models::response::TokenUsage::cached_prompt_tokens: u64
+pub ruxiq_models::response::TokenUsage::completion_tokens: u64
+pub ruxiq_models::response::TokenUsage::prompt_tokens: u64
+pub ruxiq_models::response::TokenUsage::reasoning_tokens: u64
+pub ruxiq_models::response::TokenUsage::total_tokens: u64
+impl ruxiq_models::response::TokenUsage
+pub fn ruxiq_models::response::TokenUsage::add(&mut self, ruxiq_models::response::TokenUsage)
+pub fn ruxiq_models::response::TokenUsage::new(u64, u64) -> Self
+pub fn ruxiq_models::response::TokenUsage::with_cached_prompt_tokens(self, u64) -> Self
+pub fn ruxiq_models::response::TokenUsage::with_reasoning_tokens(self, u64) -> Self
+impl core::clone::Clone for ruxiq_models::response::TokenUsage
+pub fn ruxiq_models::response::TokenUsage::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_models::response::TokenUsage
+impl core::cmp::PartialEq for ruxiq_models::response::TokenUsage
+pub fn ruxiq_models::response::TokenUsage::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_models::response::TokenUsage
+pub fn ruxiq_models::response::TokenUsage::default() -> Self
+impl core::fmt::Debug for ruxiq_models::response::TokenUsage
+pub fn ruxiq_models::response::TokenUsage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_models::response::TokenUsage
+impl core::marker::StructuralPartialEq for ruxiq_models::response::TokenUsage
+impl serde_core::ser::Serialize for ruxiq_models::response::TokenUsage
+pub fn ruxiq_models::response::TokenUsage::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_models::response::TokenUsage
+pub fn ruxiq_models::response::TokenUsage::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_models::response::TokenUsage
+impl core::marker::Freeze for ruxiq_models::response::TokenUsage
+impl core::marker::Move for ruxiq_models::response::TokenUsage
+impl core::marker::Send for ruxiq_models::response::TokenUsage
+impl core::marker::Sync for ruxiq_models::response::TokenUsage
+impl core::marker::Unpin for ruxiq_models::response::TokenUsage
+impl core::marker::UnsafeUnpin for ruxiq_models::response::TokenUsage
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::response::TokenUsage
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::response::TokenUsage
+pub type ruxiq_models::response::ChatStream = core::pin::Pin<alloc::boxed::Box<(dyn futures_core::stream::Stream<Item = core::result::Result<ruxiq_models::response::StreamChunk, ruxiq_models::error::ModelError>> + core::marker::Send)>>
+pub mod ruxiq_models::router
+#[non_exhaustive] pub enum ruxiq_models::router::RoutingStrategy
+pub ruxiq_models::router::RoutingStrategy::CostBased
+pub ruxiq_models::router::RoutingStrategy::Fallback
+pub ruxiq_models::router::RoutingStrategy::RoundRobin
+impl core::clone::Clone for ruxiq_models::router::RoutingStrategy
+pub fn ruxiq_models::router::RoutingStrategy::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_models::router::RoutingStrategy
+impl core::cmp::PartialEq for ruxiq_models::router::RoutingStrategy
+pub fn ruxiq_models::router::RoutingStrategy::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_models::router::RoutingStrategy
+pub fn ruxiq_models::router::RoutingStrategy::default() -> Self
+impl core::fmt::Debug for ruxiq_models::router::RoutingStrategy
+pub fn ruxiq_models::router::RoutingStrategy::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_models::router::RoutingStrategy
+impl core::marker::StructuralPartialEq for ruxiq_models::router::RoutingStrategy
+impl core::marker::Forget for ruxiq_models::router::RoutingStrategy
+impl core::marker::Freeze for ruxiq_models::router::RoutingStrategy
+impl core::marker::Move for ruxiq_models::router::RoutingStrategy
+impl core::marker::Send for ruxiq_models::router::RoutingStrategy
+impl core::marker::Sync for ruxiq_models::router::RoutingStrategy
+impl core::marker::Unpin for ruxiq_models::router::RoutingStrategy
+impl core::marker::UnsafeUnpin for ruxiq_models::router::RoutingStrategy
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::router::RoutingStrategy
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::router::RoutingStrategy
+pub struct ruxiq_models::router::Route
+pub ruxiq_models::router::Route::cost_per_1k_tokens: f64
+pub ruxiq_models::router::Route::llm: alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>
+impl core::marker::Forget for ruxiq_models::router::Route
+impl core::marker::Freeze for ruxiq_models::router::Route
+impl core::marker::Move for ruxiq_models::router::Route
+impl core::marker::Send for ruxiq_models::router::Route
+impl core::marker::Sync for ruxiq_models::router::Route
+impl core::marker::Unpin for ruxiq_models::router::Route
+impl core::marker::UnsafeUnpin for ruxiq_models::router::Route
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::router::Route
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_models::router::Route
+pub struct ruxiq_models::router::Router
+impl ruxiq_models::router::Router
+pub fn ruxiq_models::router::Router::new(ruxiq_models::router::RoutingStrategy) -> Self
+pub fn ruxiq_models::router::Router::policy(self, ruxiq_models::router::RoutingPolicy) -> Self
+pub fn ruxiq_models::router::Router::priced_route(self, impl ruxiq_models::llm::LLM + 'static, f64) -> Self
+pub fn ruxiq_models::router::Router::route(self, impl ruxiq_models::llm::LLM + 'static) -> Self
+impl ruxiq_models::llm::LLM for ruxiq_models::router::Router
+pub fn ruxiq_models::router::Router::model(&self) -> &str
+pub fn ruxiq_models::router::Router::provider(&self) -> &str
+pub fn ruxiq_models::router::Router::run<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::router::Router::run_json<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatResponse, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::router::Router::stream<'life0, 'async_trait>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::ChatStream, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_models::router::Router::structured_run<'life0, 'async_trait, T>(&'life0 self, ruxiq_models::prompt::Prompt) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_models::response::StructuredResponse<T>, ruxiq_models::error::ModelError>> + core::marker::Send + 'async_trait)>> where T: schemars::JsonSchema + serde_core::de::DeserializeOwned + core::marker::Send + 'async_trait, Self: core::marker::Sized + 'async_trait, 'life0: 'async_trait
+impl core::marker::Forget for ruxiq_models::router::Router
+impl !core::marker::Freeze for ruxiq_models::router::Router
+impl core::marker::Move for ruxiq_models::router::Router
+impl core::marker::Send for ruxiq_models::router::Router
+impl core::marker::Sync for ruxiq_models::router::Router
+impl core::marker::Unpin for ruxiq_models::router::Router
+impl core::marker::UnsafeUnpin for ruxiq_models::router::Router
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::router::Router
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_models::router::Router
+pub struct ruxiq_models::router::RoutingPolicy
+pub ruxiq_models::router::RoutingPolicy::fallback_on_error: bool
+pub ruxiq_models::router::RoutingPolicy::max_attempts: core::option::Option<usize>
+impl core::clone::Clone for ruxiq_models::router::RoutingPolicy
+pub fn ruxiq_models::router::RoutingPolicy::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_models::router::RoutingPolicy
+impl core::cmp::PartialEq for ruxiq_models::router::RoutingPolicy
+pub fn ruxiq_models::router::RoutingPolicy::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_models::router::RoutingPolicy
+pub fn ruxiq_models::router::RoutingPolicy::default() -> Self
+impl core::fmt::Debug for ruxiq_models::router::RoutingPolicy
+pub fn ruxiq_models::router::RoutingPolicy::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_models::router::RoutingPolicy
+impl core::marker::StructuralPartialEq for ruxiq_models::router::RoutingPolicy
+impl core::marker::Forget for ruxiq_models::router::RoutingPolicy
+impl core::marker::Freeze for ruxiq_models::router::RoutingPolicy
+impl core::marker::Move for ruxiq_models::router::RoutingPolicy
+impl core::marker::Send for ruxiq_models::router::RoutingPolicy
+impl core::marker::Sync for ruxiq_models::router::RoutingPolicy
+impl core::marker::Unpin for ruxiq_models::router::RoutingPolicy
+impl core::marker::UnsafeUnpin for ruxiq_models::router::RoutingPolicy
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::router::RoutingPolicy
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::router::RoutingPolicy
+pub mod ruxiq_models::template
+#[non_exhaustive] pub enum ruxiq_models::template::TemplateError
+pub ruxiq_models::template::TemplateError::Embedding(ruxiq_models::error::ModelError)
+pub ruxiq_models::template::TemplateError::InvalidName
+pub ruxiq_models::template::TemplateError::InvalidName::name: alloc::string::String
+pub ruxiq_models::template::TemplateError::InvalidName::position: usize
+pub ruxiq_models::template::TemplateError::InvalidSelection
+pub ruxiq_models::template::TemplateError::InvalidSelection::index: usize
+pub ruxiq_models::template::TemplateError::InvalidSelection::len: usize
+pub ruxiq_models::template::TemplateError::Missing(alloc::string::String)
+pub ruxiq_models::template::TemplateError::MissingHistory(alloc::string::String)
+pub ruxiq_models::template::TemplateError::NotAField
+pub ruxiq_models::template::TemplateError::NotAField::name: alloc::string::String
+pub ruxiq_models::template::TemplateError::NotAField::type_name: alloc::string::String
+pub ruxiq_models::template::TemplateError::NotAnObject
+pub ruxiq_models::template::TemplateError::UnclosedBrace
+pub ruxiq_models::template::TemplateError::UnclosedBrace::position: usize
+pub ruxiq_models::template::TemplateError::UnmatchedBrace
+pub ruxiq_models::template::TemplateError::UnmatchedBrace::position: usize
+pub ruxiq_models::template::TemplateError::Unused(alloc::vec::Vec<alloc::string::String>)
+pub ruxiq_models::template::TemplateError::Values(alloc::string::String)
+impl core::convert::From<ruxiq_models::error::ModelError> for ruxiq_models::template::TemplateError
+pub fn ruxiq_models::template::TemplateError::from(ruxiq_models::error::ModelError) -> Self
+impl core::error::Error for ruxiq_models::template::TemplateError
+pub fn ruxiq_models::template::TemplateError::source(&self) -> core::option::Option<&(dyn core::error::Error + 'static)>
+impl core::fmt::Debug for ruxiq_models::template::TemplateError
+pub fn ruxiq_models::template::TemplateError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_models::template::TemplateError
+pub fn ruxiq_models::template::TemplateError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_models::template::TemplateError
+impl core::marker::Freeze for ruxiq_models::template::TemplateError
+impl core::marker::Move for ruxiq_models::template::TemplateError
+impl core::marker::Send for ruxiq_models::template::TemplateError
+impl core::marker::Sync for ruxiq_models::template::TemplateError
+impl core::marker::Unpin for ruxiq_models::template::TemplateError
+impl core::marker::UnsafeUnpin for ruxiq_models::template::TemplateError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::template::TemplateError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::template::TemplateError
+pub struct ruxiq_models::template::ChatTemplate
+impl ruxiq_models::template::ChatTemplate
+pub fn ruxiq_models::template::ChatTemplate::assistant(self, impl ruxiq_models::template::IntoTemplate) -> core::result::Result<Self, ruxiq_models::template::TemplateError>
+pub fn ruxiq_models::template::ChatTemplate::history(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::template::ChatTemplate::history_keys(&self) -> alloc::vec::Vec<&str>
+pub fn ruxiq_models::template::ChatTemplate::new() -> Self
+pub fn ruxiq_models::template::ChatTemplate::optional_history(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::template::ChatTemplate::render(&self, &ruxiq_models::template::Vars, &ruxiq_models::template::Histories) -> core::result::Result<alloc::vec::Vec<ruxiq_models::prompt::Message>, ruxiq_models::template::TemplateError>
+pub fn ruxiq_models::template::ChatTemplate::strict(self) -> Self
+pub fn ruxiq_models::template::ChatTemplate::system(self, impl ruxiq_models::template::IntoTemplate) -> core::result::Result<Self, ruxiq_models::template::TemplateError>
+pub fn ruxiq_models::template::ChatTemplate::to_prompt(&self, &ruxiq_models::template::Vars, &ruxiq_models::template::Histories) -> core::result::Result<ruxiq_models::prompt::Prompt, ruxiq_models::template::TemplateError>
+pub fn ruxiq_models::template::ChatTemplate::user(self, impl ruxiq_models::template::IntoTemplate) -> core::result::Result<Self, ruxiq_models::template::TemplateError>
+pub fn ruxiq_models::template::ChatTemplate::variables(&self) -> alloc::vec::Vec<&str>
+impl core::clone::Clone for ruxiq_models::template::ChatTemplate
+pub fn ruxiq_models::template::ChatTemplate::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_models::template::ChatTemplate
+pub fn ruxiq_models::template::ChatTemplate::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_models::template::ChatTemplate
+pub fn ruxiq_models::template::ChatTemplate::default() -> Self
+impl core::fmt::Debug for ruxiq_models::template::ChatTemplate
+pub fn ruxiq_models::template::ChatTemplate::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_models::template::ChatTemplate
+impl core::marker::Forget for ruxiq_models::template::ChatTemplate
+impl core::marker::Freeze for ruxiq_models::template::ChatTemplate
+impl core::marker::Move for ruxiq_models::template::ChatTemplate
+impl core::marker::Send for ruxiq_models::template::ChatTemplate
+impl core::marker::Sync for ruxiq_models::template::ChatTemplate
+impl core::marker::Unpin for ruxiq_models::template::ChatTemplate
+impl core::marker::UnsafeUnpin for ruxiq_models::template::ChatTemplate
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::template::ChatTemplate
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::template::ChatTemplate
+pub struct ruxiq_models::template::Example
+impl ruxiq_models::template::Example
+pub fn ruxiq_models::template::Example::new(ruxiq_models::template::Vars) -> Self
+pub fn ruxiq_models::template::Example::pair(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::template::Example::text(&self) -> alloc::string::String
+pub fn ruxiq_models::template::Example::vars(&self) -> &ruxiq_models::template::Vars
+impl core::clone::Clone for ruxiq_models::template::Example
+pub fn ruxiq_models::template::Example::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_models::template::Example
+pub fn ruxiq_models::template::Example::eq(&self, &Self) -> bool
+impl core::convert::From<ruxiq_models::template::Vars> for ruxiq_models::template::Example
+pub fn ruxiq_models::template::Example::from(ruxiq_models::template::Vars) -> Self
+impl core::fmt::Debug for ruxiq_models::template::Example
+pub fn ruxiq_models::template::Example::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_models::template::Example
+impl core::marker::Forget for ruxiq_models::template::Example
+impl core::marker::Freeze for ruxiq_models::template::Example
+impl core::marker::Move for ruxiq_models::template::Example
+impl core::marker::Send for ruxiq_models::template::Example
+impl core::marker::Sync for ruxiq_models::template::Example
+impl core::marker::Unpin for ruxiq_models::template::Example
+impl core::marker::UnsafeUnpin for ruxiq_models::template::Example
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::template::Example
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::template::Example
+pub struct ruxiq_models::template::FewShot<F>
+impl ruxiq_models::template::FewShot<ruxiq_models::template::ChatTemplate>
+pub async fn ruxiq_models::template::FewShot<ruxiq_models::template::ChatTemplate>::render(&self, &str) -> core::result::Result<alloc::vec::Vec<ruxiq_models::prompt::Message>, ruxiq_models::template::TemplateError>
+impl ruxiq_models::template::FewShot<ruxiq_models::template::PromptTemplate>
+pub async fn ruxiq_models::template::FewShot<ruxiq_models::template::PromptTemplate>::render(&self, &str) -> core::result::Result<alloc::string::String, ruxiq_models::template::TemplateError>
+pub fn ruxiq_models::template::FewShot<ruxiq_models::template::PromptTemplate>::separator(self, impl core::convert::Into<alloc::string::String>) -> Self
+impl<F> ruxiq_models::template::FewShot<F>
+pub fn ruxiq_models::template::FewShot<F>::examples(&self) -> &[ruxiq_models::template::Example]
+pub fn ruxiq_models::template::FewShot<F>::k(self, usize) -> Self
+pub fn ruxiq_models::template::FewShot<F>::new(alloc::vec::Vec<ruxiq_models::template::Example>, F) -> Self
+pub async fn ruxiq_models::template::FewShot<F>::select(&self, &str) -> core::result::Result<alloc::vec::Vec<&ruxiq_models::template::Example>, ruxiq_models::template::TemplateError>
+pub fn ruxiq_models::template::FewShot<F>::selector(self, impl ruxiq_models::template::ExampleSelector + 'static) -> Self
+impl<F: core::clone::Clone> core::clone::Clone for ruxiq_models::template::FewShot<F>
+pub fn ruxiq_models::template::FewShot<F>::clone(&self) -> Self
+impl<F: core::fmt::Debug> core::fmt::Debug for ruxiq_models::template::FewShot<F>
+pub fn ruxiq_models::template::FewShot<F>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<F> core::marker::Forget for ruxiq_models::template::FewShot<F>
+impl<F> core::marker::Freeze for ruxiq_models::template::FewShot<F> where F: core::marker::Freeze
+impl<F> core::marker::Move for ruxiq_models::template::FewShot<F>
+impl<F> core::marker::Send for ruxiq_models::template::FewShot<F> where F: core::marker::Send
+impl<F> core::marker::Sync for ruxiq_models::template::FewShot<F> where F: core::marker::Sync
+impl<F> core::marker::Unpin for ruxiq_models::template::FewShot<F> where F: core::marker::Unpin
+impl<F> core::marker::UnsafeUnpin for ruxiq_models::template::FewShot<F> where F: core::marker::UnsafeUnpin
+impl<F> !core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::template::FewShot<F>
+impl<F> !core::panic::unwind_safe::UnwindSafe for ruxiq_models::template::FewShot<F>
+pub struct ruxiq_models::template::FirstK
+impl core::clone::Clone for ruxiq_models::template::FirstK
+pub fn ruxiq_models::template::FirstK::clone(&self) -> Self
+impl core::default::Default for ruxiq_models::template::FirstK
+pub fn ruxiq_models::template::FirstK::default() -> Self
+impl core::fmt::Debug for ruxiq_models::template::FirstK
+pub fn ruxiq_models::template::FirstK::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_models::template::FirstK
+impl ruxiq_models::template::ExampleSelector for ruxiq_models::template::FirstK
+pub fn ruxiq_models::template::FirstK::select<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_models::template::Example], usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<usize>, ruxiq_models::template::TemplateError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_models::template::FirstK
+impl core::marker::Freeze for ruxiq_models::template::FirstK
+impl core::marker::Move for ruxiq_models::template::FirstK
+impl core::marker::Send for ruxiq_models::template::FirstK
+impl core::marker::Sync for ruxiq_models::template::FirstK
+impl core::marker::Unpin for ruxiq_models::template::FirstK
+impl core::marker::UnsafeUnpin for ruxiq_models::template::FirstK
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::template::FirstK
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::template::FirstK
+pub struct ruxiq_models::template::Histories(_)
+impl ruxiq_models::template::Histories
+pub fn ruxiq_models::template::Histories::get(&self, &str) -> core::option::Option<&[ruxiq_models::prompt::Message]>
+pub fn ruxiq_models::template::Histories::insert(&mut self, impl core::convert::Into<alloc::string::String>, alloc::vec::Vec<ruxiq_models::prompt::Message>) -> core::option::Option<alloc::vec::Vec<ruxiq_models::prompt::Message>>
+pub fn ruxiq_models::template::Histories::new() -> Self
+pub fn ruxiq_models::template::Histories::set(self, impl core::convert::Into<alloc::string::String>, alloc::vec::Vec<ruxiq_models::prompt::Message>) -> Self
+impl core::clone::Clone for ruxiq_models::template::Histories
+pub fn ruxiq_models::template::Histories::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_models::template::Histories
+pub fn ruxiq_models::template::Histories::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_models::template::Histories
+pub fn ruxiq_models::template::Histories::default() -> Self
+impl core::fmt::Debug for ruxiq_models::template::Histories
+pub fn ruxiq_models::template::Histories::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_models::template::Histories
+impl<K: core::convert::Into<alloc::string::String>> core::iter::traits::collect::FromIterator<(K, alloc::vec::Vec<ruxiq_models::prompt::Message>)> for ruxiq_models::template::Histories
+pub fn ruxiq_models::template::Histories::from_iter<I: core::iter::traits::collect::IntoIterator<Item = (K, alloc::vec::Vec<ruxiq_models::prompt::Message>)>>(I) -> Self
+impl core::marker::Forget for ruxiq_models::template::Histories
+impl core::marker::Freeze for ruxiq_models::template::Histories
+impl core::marker::Move for ruxiq_models::template::Histories
+impl core::marker::Send for ruxiq_models::template::Histories
+impl core::marker::Sync for ruxiq_models::template::Histories
+impl core::marker::Unpin for ruxiq_models::template::Histories
+impl core::marker::UnsafeUnpin for ruxiq_models::template::Histories
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::template::Histories
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::template::Histories
+pub struct ruxiq_models::template::MaxChars
+impl ruxiq_models::template::MaxChars
+pub fn ruxiq_models::template::MaxChars::new(usize) -> Self
+pub fn ruxiq_models::template::MaxChars::over(self, impl ruxiq_models::template::ExampleSelector + 'static) -> Self
+impl core::clone::Clone for ruxiq_models::template::MaxChars
+pub fn ruxiq_models::template::MaxChars::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_models::template::MaxChars
+pub fn ruxiq_models::template::MaxChars::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl ruxiq_models::template::ExampleSelector for ruxiq_models::template::MaxChars
+pub fn ruxiq_models::template::MaxChars::select<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_models::template::Example], usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<usize>, ruxiq_models::template::TemplateError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_models::template::MaxChars
+impl core::marker::Freeze for ruxiq_models::template::MaxChars
+impl core::marker::Move for ruxiq_models::template::MaxChars
+impl core::marker::Send for ruxiq_models::template::MaxChars
+impl core::marker::Sync for ruxiq_models::template::MaxChars
+impl core::marker::Unpin for ruxiq_models::template::MaxChars
+impl core::marker::UnsafeUnpin for ruxiq_models::template::MaxChars
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::template::MaxChars
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_models::template::MaxChars
+pub struct ruxiq_models::template::PromptTemplate
+impl ruxiq_models::template::PromptTemplate
+pub fn ruxiq_models::template::PromptTemplate::new(&str) -> core::result::Result<Self, ruxiq_models::template::TemplateError>
+pub fn ruxiq_models::template::PromptTemplate::partial(&self, &str, impl core::convert::Into<serde_json::value::Value>) -> core::result::Result<Self, ruxiq_models::template::TemplateError>
+pub fn ruxiq_models::template::PromptTemplate::render(&self, &ruxiq_models::template::Vars) -> core::result::Result<alloc::string::String, ruxiq_models::template::TemplateError>
+pub fn ruxiq_models::template::PromptTemplate::strict(self) -> Self
+pub fn ruxiq_models::template::PromptTemplate::variables(&self) -> &[alloc::string::String]
+impl ruxiq_models::template::PromptTemplate
+pub fn ruxiq_models::template::PromptTemplate::typed<T: schemars::JsonSchema + serde_core::ser::Serialize>(self) -> core::result::Result<ruxiq_models::template::TypedTemplate<T>, ruxiq_models::template::TemplateError>
+impl core::clone::Clone for ruxiq_models::template::PromptTemplate
+pub fn ruxiq_models::template::PromptTemplate::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_models::template::PromptTemplate
+pub fn ruxiq_models::template::PromptTemplate::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_models::template::PromptTemplate
+pub fn ruxiq_models::template::PromptTemplate::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_models::template::PromptTemplate
+pub fn ruxiq_models::template::PromptTemplate::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_models::template::PromptTemplate
+impl core::str::traits::FromStr for ruxiq_models::template::PromptTemplate
+pub type ruxiq_models::template::PromptTemplate::Err = ruxiq_models::template::TemplateError
+pub fn ruxiq_models::template::PromptTemplate::from_str(&str) -> core::result::Result<Self, ruxiq_models::template::TemplateError>
+impl ruxiq_models::template::IntoTemplate for ruxiq_models::template::PromptTemplate
+pub fn ruxiq_models::template::PromptTemplate::into_template(self) -> core::result::Result<ruxiq_models::template::PromptTemplate, ruxiq_models::template::TemplateError>
+impl core::marker::Forget for ruxiq_models::template::PromptTemplate
+impl core::marker::Freeze for ruxiq_models::template::PromptTemplate
+impl core::marker::Move for ruxiq_models::template::PromptTemplate
+impl core::marker::Send for ruxiq_models::template::PromptTemplate
+impl core::marker::Sync for ruxiq_models::template::PromptTemplate
+impl core::marker::Unpin for ruxiq_models::template::PromptTemplate
+impl core::marker::UnsafeUnpin for ruxiq_models::template::PromptTemplate
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::template::PromptTemplate
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::template::PromptTemplate
+pub struct ruxiq_models::template::SemanticSelector
+impl ruxiq_models::template::SemanticSelector
+pub fn ruxiq_models::template::SemanticSelector::keys<I, S>(self, I) -> Self where I: core::iter::traits::collect::IntoIterator<Item = S>, S: core::convert::Into<alloc::string::String>
+pub fn ruxiq_models::template::SemanticSelector::new(alloc::rcs::arc::Arc<dyn ruxiq_models::embedding::EmbeddingModel>) -> Self
+impl core::fmt::Debug for ruxiq_models::template::SemanticSelector
+pub fn ruxiq_models::template::SemanticSelector::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl ruxiq_models::template::ExampleSelector for ruxiq_models::template::SemanticSelector
+pub fn ruxiq_models::template::SemanticSelector::select<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_models::template::Example], usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<usize>, ruxiq_models::template::TemplateError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_models::template::SemanticSelector
+impl !core::marker::Freeze for ruxiq_models::template::SemanticSelector
+impl core::marker::Move for ruxiq_models::template::SemanticSelector
+impl core::marker::Send for ruxiq_models::template::SemanticSelector
+impl core::marker::Sync for ruxiq_models::template::SemanticSelector
+impl core::marker::Unpin for ruxiq_models::template::SemanticSelector
+impl core::marker::UnsafeUnpin for ruxiq_models::template::SemanticSelector
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::template::SemanticSelector
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_models::template::SemanticSelector
+pub struct ruxiq_models::template::TypedTemplate<T>
+impl<T: serde_core::ser::Serialize> ruxiq_models::template::TypedTemplate<T>
+pub fn ruxiq_models::template::TypedTemplate<T>::render(&self, &T) -> core::result::Result<alloc::string::String, ruxiq_models::template::TemplateError>
+pub fn ruxiq_models::template::TypedTemplate<T>::template(&self) -> &ruxiq_models::template::PromptTemplate
+impl<T: core::clone::Clone> core::clone::Clone for ruxiq_models::template::TypedTemplate<T>
+pub fn ruxiq_models::template::TypedTemplate<T>::clone(&self) -> Self
+impl<T: core::fmt::Debug> core::fmt::Debug for ruxiq_models::template::TypedTemplate<T>
+pub fn ruxiq_models::template::TypedTemplate<T>::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl<T> core::marker::Forget for ruxiq_models::template::TypedTemplate<T>
+impl<T> core::marker::Freeze for ruxiq_models::template::TypedTemplate<T>
+impl<T> core::marker::Move for ruxiq_models::template::TypedTemplate<T>
+impl<T> core::marker::Send for ruxiq_models::template::TypedTemplate<T>
+impl<T> core::marker::Sync for ruxiq_models::template::TypedTemplate<T>
+impl<T> core::marker::Unpin for ruxiq_models::template::TypedTemplate<T>
+impl<T> core::marker::UnsafeUnpin for ruxiq_models::template::TypedTemplate<T>
+impl<T> core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::template::TypedTemplate<T>
+impl<T> core::panic::unwind_safe::UnwindSafe for ruxiq_models::template::TypedTemplate<T>
+pub struct ruxiq_models::template::Vars(_)
+impl ruxiq_models::template::Vars
+pub fn ruxiq_models::template::Vars::as_json(&self) -> &serde_json::map::Map<alloc::string::String, serde_json::value::Value>
+pub fn ruxiq_models::template::Vars::from_json(serde_json::value::Value) -> core::result::Result<Self, ruxiq_models::template::TemplateError>
+pub fn ruxiq_models::template::Vars::get(&self, &str) -> core::option::Option<&serde_json::value::Value>
+pub fn ruxiq_models::template::Vars::insert(&mut self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<serde_json::value::Value>) -> core::option::Option<serde_json::value::Value>
+pub fn ruxiq_models::template::Vars::is_empty(&self) -> bool
+pub fn ruxiq_models::template::Vars::keys(&self) -> impl core::iter::traits::iterator::Iterator<Item = &str>
+pub fn ruxiq_models::template::Vars::len(&self) -> usize
+pub fn ruxiq_models::template::Vars::new() -> Self
+pub fn ruxiq_models::template::Vars::set(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<serde_json::value::Value>) -> Self
+impl core::clone::Clone for ruxiq_models::template::Vars
+pub fn ruxiq_models::template::Vars::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_models::template::Vars
+pub fn ruxiq_models::template::Vars::eq(&self, &Self) -> bool
+impl core::convert::From<alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>> for ruxiq_models::template::Vars
+pub fn ruxiq_models::template::Vars::from(alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>) -> Self
+impl core::convert::From<ruxiq_models::template::Vars> for ruxiq_models::template::Example
+pub fn ruxiq_models::template::Example::from(ruxiq_models::template::Vars) -> Self
+impl core::convert::From<serde_json::map::Map<alloc::string::String, serde_json::value::Value>> for ruxiq_models::template::Vars
+pub fn ruxiq_models::template::Vars::from(serde_json::map::Map<alloc::string::String, serde_json::value::Value>) -> Self
+impl core::convert::From<std::collections::hash::map::HashMap<alloc::string::String, alloc::string::String>> for ruxiq_models::template::Vars
+pub fn ruxiq_models::template::Vars::from(std::collections::hash::map::HashMap<alloc::string::String, alloc::string::String>) -> Self
+impl core::convert::TryFrom<serde_json::value::Value> for ruxiq_models::template::Vars
+pub type ruxiq_models::template::Vars::Error = ruxiq_models::template::TemplateError
+pub fn ruxiq_models::template::Vars::try_from(serde_json::value::Value) -> core::result::Result<Self, ruxiq_models::template::TemplateError>
+impl core::default::Default for ruxiq_models::template::Vars
+pub fn ruxiq_models::template::Vars::default() -> Self
+impl core::fmt::Debug for ruxiq_models::template::Vars
+pub fn ruxiq_models::template::Vars::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_models::template::Vars
+impl<K: core::convert::Into<alloc::string::String>, V: core::convert::Into<serde_json::value::Value>> core::iter::traits::collect::Extend<(K, V)> for ruxiq_models::template::Vars
+pub fn ruxiq_models::template::Vars::extend<I: core::iter::traits::collect::IntoIterator<Item = (K, V)>>(&mut self, I)
+impl<K: core::convert::Into<alloc::string::String>, V: core::convert::Into<serde_json::value::Value>> core::iter::traits::collect::FromIterator<(K, V)> for ruxiq_models::template::Vars
+pub fn ruxiq_models::template::Vars::from_iter<I: core::iter::traits::collect::IntoIterator<Item = (K, V)>>(I) -> Self
+impl core::marker::Forget for ruxiq_models::template::Vars
+impl core::marker::Freeze for ruxiq_models::template::Vars
+impl core::marker::Move for ruxiq_models::template::Vars
+impl core::marker::Send for ruxiq_models::template::Vars
+impl core::marker::Sync for ruxiq_models::template::Vars
+impl core::marker::Unpin for ruxiq_models::template::Vars
+impl core::marker::UnsafeUnpin for ruxiq_models::template::Vars
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::template::Vars
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::template::Vars
+pub trait ruxiq_models::template::ExampleSelector: core::marker::Send + core::marker::Sync
+pub fn ruxiq_models::template::ExampleSelector::select<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_models::template::Example], usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<usize>, ruxiq_models::template::TemplateError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_models::template::ExampleSelector for ruxiq_models::template::FirstK
+pub fn ruxiq_models::template::FirstK::select<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_models::template::Example], usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<usize>, ruxiq_models::template::TemplateError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_models::template::ExampleSelector for ruxiq_models::template::MaxChars
+pub fn ruxiq_models::template::MaxChars::select<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_models::template::Example], usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<usize>, ruxiq_models::template::TemplateError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_models::template::ExampleSelector for ruxiq_models::template::SemanticSelector
+pub fn ruxiq_models::template::SemanticSelector::select<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_models::template::Example], usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<usize>, ruxiq_models::template::TemplateError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl<T: ruxiq_models::template::ExampleSelector + ?core::marker::Sized> ruxiq_models::template::ExampleSelector for alloc::rcs::arc::Arc<T>
+pub fn alloc::rcs::arc::Arc<T>::select<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_models::template::Example], usize) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<usize>, ruxiq_models::template::TemplateError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub trait ruxiq_models::template::IntoTemplate
+pub fn ruxiq_models::template::IntoTemplate::into_template(self) -> core::result::Result<ruxiq_models::template::PromptTemplate, ruxiq_models::template::TemplateError>
+impl ruxiq_models::template::IntoTemplate for &alloc::string::String
+pub fn &alloc::string::String::into_template(self) -> core::result::Result<ruxiq_models::template::PromptTemplate, ruxiq_models::template::TemplateError>
+impl ruxiq_models::template::IntoTemplate for &str
+pub fn &str::into_template(self) -> core::result::Result<ruxiq_models::template::PromptTemplate, ruxiq_models::template::TemplateError>
+impl ruxiq_models::template::IntoTemplate for alloc::string::String
+pub fn alloc::string::String::into_template(self) -> core::result::Result<ruxiq_models::template::PromptTemplate, ruxiq_models::template::TemplateError>
+impl ruxiq_models::template::IntoTemplate for ruxiq_models::template::PromptTemplate
+pub fn ruxiq_models::template::PromptTemplate::into_template(self) -> core::result::Result<ruxiq_models::template::PromptTemplate, ruxiq_models::template::TemplateError>
+pub mod ruxiq_models::tool
+#[non_exhaustive] pub struct ruxiq_models::tool::ToolCall
+pub ruxiq_models::tool::ToolCall::arguments: serde_json::value::Value
+pub ruxiq_models::tool::ToolCall::id: alloc::string::String
+pub ruxiq_models::tool::ToolCall::meta: core::option::Option<serde_json::value::Value>
+pub ruxiq_models::tool::ToolCall::name: alloc::string::String
+impl ruxiq_models::tool::ToolCall
+pub fn ruxiq_models::tool::ToolCall::meta_for(&self, &str) -> core::option::Option<&serde_json::value::Value>
+pub fn ruxiq_models::tool::ToolCall::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, serde_json::value::Value) -> Self
+pub fn ruxiq_models::tool::ToolCall::with_meta(self, serde_json::value::Value) -> Self
+impl core::clone::Clone for ruxiq_models::tool::ToolCall
+pub fn ruxiq_models::tool::ToolCall::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_models::tool::ToolCall
+pub fn ruxiq_models::tool::ToolCall::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_models::tool::ToolCall
+pub fn ruxiq_models::tool::ToolCall::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_models::tool::ToolCall
+impl serde_core::ser::Serialize for ruxiq_models::tool::ToolCall
+pub fn ruxiq_models::tool::ToolCall::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_models::tool::ToolCall
+pub fn ruxiq_models::tool::ToolCall::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_models::tool::ToolCall
+impl core::marker::Freeze for ruxiq_models::tool::ToolCall
+impl core::marker::Move for ruxiq_models::tool::ToolCall
+impl core::marker::Send for ruxiq_models::tool::ToolCall
+impl core::marker::Sync for ruxiq_models::tool::ToolCall
+impl core::marker::Unpin for ruxiq_models::tool::ToolCall
+impl core::marker::UnsafeUnpin for ruxiq_models::tool::ToolCall
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::tool::ToolCall
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::tool::ToolCall
+pub struct ruxiq_models::tool::ToolDefinition
+pub ruxiq_models::tool::ToolDefinition::description: alloc::string::String
+pub ruxiq_models::tool::ToolDefinition::name: alloc::string::String
+pub ruxiq_models::tool::ToolDefinition::parameters: serde_json::value::Value
+impl ruxiq_models::tool::ToolDefinition
+pub fn ruxiq_models::tool::ToolDefinition::from_type<P: schemars::JsonSchema>(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_models::tool::ToolDefinition::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, serde_json::value::Value) -> Self
+impl core::clone::Clone for ruxiq_models::tool::ToolDefinition
+pub fn ruxiq_models::tool::ToolDefinition::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_models::tool::ToolDefinition
+pub fn ruxiq_models::tool::ToolDefinition::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_models::tool::ToolDefinition
+pub fn ruxiq_models::tool::ToolDefinition::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_models::tool::ToolDefinition
+impl serde_core::ser::Serialize for ruxiq_models::tool::ToolDefinition
+pub fn ruxiq_models::tool::ToolDefinition::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_models::tool::ToolDefinition
+pub fn ruxiq_models::tool::ToolDefinition::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_models::tool::ToolDefinition
+impl core::marker::Freeze for ruxiq_models::tool::ToolDefinition
+impl core::marker::Move for ruxiq_models::tool::ToolDefinition
+impl core::marker::Send for ruxiq_models::tool::ToolDefinition
+impl core::marker::Sync for ruxiq_models::tool::ToolDefinition
+impl core::marker::Unpin for ruxiq_models::tool::ToolDefinition
+impl core::marker::UnsafeUnpin for ruxiq_models::tool::ToolDefinition
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_models::tool::ToolDefinition
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_models::tool::ToolDefinition

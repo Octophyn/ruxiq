@@ -1,0 +1,109 @@
+pub mod ruxiq_auth
+pub struct ruxiq_auth::AnyOf(_)
+impl ruxiq_auth::AnyOf
+pub fn ruxiq_auth::AnyOf::new(alloc::vec::Vec<alloc::rcs::arc::Arc<dyn ruxiq_serve::auth::Authenticator>>) -> Self
+impl ruxiq_serve::auth::Authenticator for ruxiq_auth::AnyOf
+pub fn ruxiq_auth::AnyOf::authenticate<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 http::header::map::HeaderMap) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::spec::Principal, ruxiq_serve::auth::AuthError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_auth::AnyOf
+impl core::marker::Freeze for ruxiq_auth::AnyOf
+impl core::marker::Move for ruxiq_auth::AnyOf
+impl core::marker::Send for ruxiq_auth::AnyOf
+impl core::marker::Sync for ruxiq_auth::AnyOf
+impl core::marker::Unpin for ruxiq_auth::AnyOf
+impl core::marker::UnsafeUnpin for ruxiq_auth::AnyOf
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_auth::AnyOf
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_auth::AnyOf
+pub struct ruxiq_auth::AttributeRule
+pub ruxiq_auth::AttributeRule::claim: alloc::string::String
+pub ruxiq_auth::AttributeRule::equals: serde_json::value::Value
+pub ruxiq_auth::AttributeRule::grant: alloc::vec::Vec<alloc::string::String>
+impl core::clone::Clone for ruxiq_auth::AttributeRule
+pub fn ruxiq_auth::AttributeRule::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_auth::AttributeRule
+pub fn ruxiq_auth::AttributeRule::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_auth::AttributeRule
+impl core::marker::Freeze for ruxiq_auth::AttributeRule
+impl core::marker::Move for ruxiq_auth::AttributeRule
+impl core::marker::Send for ruxiq_auth::AttributeRule
+impl core::marker::Sync for ruxiq_auth::AttributeRule
+impl core::marker::Unpin for ruxiq_auth::AttributeRule
+impl core::marker::UnsafeUnpin for ruxiq_auth::AttributeRule
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_auth::AttributeRule
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_auth::AttributeRule
+pub struct ruxiq_auth::ClaimMapping
+pub ruxiq_auth::ClaimMapping::attribute_rules: alloc::vec::Vec<ruxiq_auth::AttributeRule>
+pub ruxiq_auth::ClaimMapping::require_tenant: bool
+pub ruxiq_auth::ClaimMapping::role_permissions: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::vec::Vec<alloc::string::String>>
+pub ruxiq_auth::ClaimMapping::roles: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_auth::ClaimMapping::scopes: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_auth::ClaimMapping::scopes_are_permissions: bool
+pub ruxiq_auth::ClaimMapping::subject: alloc::string::String
+pub ruxiq_auth::ClaimMapping::tenant: core::option::Option<alloc::string::String>
+impl ruxiq_auth::ClaimMapping
+pub fn ruxiq_auth::ClaimMapping::new() -> Self
+pub fn ruxiq_auth::ClaimMapping::principal(&self, &serde_json::value::Value) -> core::result::Result<ruxiq_tools::spec::Principal, ruxiq_serve::auth::AuthError>
+pub fn ruxiq_auth::ClaimMapping::role(self, impl core::convert::Into<alloc::string::String>, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
+pub fn ruxiq_auth::ClaimMapping::role_claims(self, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
+pub fn ruxiq_auth::ClaimMapping::scope_claims(self, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
+pub fn ruxiq_auth::ClaimMapping::scopes_are_not_permissions(self) -> Self
+pub fn ruxiq_auth::ClaimMapping::subject_claim(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_auth::ClaimMapping::tenant_claim(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_auth::ClaimMapping::tenant_optional(self) -> Self
+pub fn ruxiq_auth::ClaimMapping::when(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<serde_json::value::Value>, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
+impl core::clone::Clone for ruxiq_auth::ClaimMapping
+pub fn ruxiq_auth::ClaimMapping::clone(&self) -> Self
+impl core::default::Default for ruxiq_auth::ClaimMapping
+pub fn ruxiq_auth::ClaimMapping::default() -> Self
+impl core::fmt::Debug for ruxiq_auth::ClaimMapping
+pub fn ruxiq_auth::ClaimMapping::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_auth::ClaimMapping
+impl core::marker::Freeze for ruxiq_auth::ClaimMapping
+impl core::marker::Move for ruxiq_auth::ClaimMapping
+impl core::marker::Send for ruxiq_auth::ClaimMapping
+impl core::marker::Sync for ruxiq_auth::ClaimMapping
+impl core::marker::Unpin for ruxiq_auth::ClaimMapping
+impl core::marker::UnsafeUnpin for ruxiq_auth::ClaimMapping
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_auth::ClaimMapping
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_auth::ClaimMapping
+pub struct ruxiq_auth::IntrospectionAuthenticator
+impl ruxiq_auth::IntrospectionAuthenticator
+pub fn ruxiq_auth::IntrospectionAuthenticator::cache_ttl(self, core::time::Duration) -> Self
+pub fn ruxiq_auth::IntrospectionAuthenticator::mapping(self, ruxiq_auth::ClaimMapping) -> Self
+pub fn ruxiq_auth::IntrospectionAuthenticator::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+impl ruxiq_serve::auth::Authenticator for ruxiq_auth::IntrospectionAuthenticator
+pub fn ruxiq_auth::IntrospectionAuthenticator::authenticate<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 http::header::map::HeaderMap) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::spec::Principal, ruxiq_serve::auth::AuthError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_auth::IntrospectionAuthenticator
+impl !core::marker::Freeze for ruxiq_auth::IntrospectionAuthenticator
+impl core::marker::Move for ruxiq_auth::IntrospectionAuthenticator
+impl core::marker::Send for ruxiq_auth::IntrospectionAuthenticator
+impl core::marker::Sync for ruxiq_auth::IntrospectionAuthenticator
+impl core::marker::Unpin for ruxiq_auth::IntrospectionAuthenticator
+impl core::marker::UnsafeUnpin for ruxiq_auth::IntrospectionAuthenticator
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_auth::IntrospectionAuthenticator
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_auth::IntrospectionAuthenticator
+pub struct ruxiq_auth::JwtAuthenticator
+impl ruxiq_auth::JwtAuthenticator
+pub fn ruxiq_auth::JwtAuthenticator::any_audience(self) -> Self
+pub fn ruxiq_auth::JwtAuthenticator::audience(self, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
+pub fn ruxiq_auth::JwtAuthenticator::hs256(&[u8]) -> Self
+pub fn ruxiq_auth::JwtAuthenticator::issuer(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_auth::JwtAuthenticator::jwks(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_auth::JwtAuthenticator::key_ttl(self, core::time::Duration) -> Self
+pub fn ruxiq_auth::JwtAuthenticator::leeway(self, u64) -> Self
+pub fn ruxiq_auth::JwtAuthenticator::mapping(self, ruxiq_auth::ClaimMapping) -> Self
+pub async fn ruxiq_auth::JwtAuthenticator::oidc(&str) -> core::result::Result<Self, ruxiq_serve::auth::AuthError>
+pub fn ruxiq_auth::JwtAuthenticator::rsa_pem(&[u8]) -> core::result::Result<Self, ruxiq_serve::auth::AuthError>
+pub async fn ruxiq_auth::JwtAuthenticator::verify(&self, &str) -> core::result::Result<serde_json::value::Value, ruxiq_serve::auth::AuthError>
+impl ruxiq_serve::auth::Authenticator for ruxiq_auth::JwtAuthenticator
+pub fn ruxiq_auth::JwtAuthenticator::authenticate<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 http::header::map::HeaderMap) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::spec::Principal, ruxiq_serve::auth::AuthError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+impl core::marker::Forget for ruxiq_auth::JwtAuthenticator
+impl core::marker::Freeze for ruxiq_auth::JwtAuthenticator
+impl core::marker::Move for ruxiq_auth::JwtAuthenticator
+impl core::marker::Send for ruxiq_auth::JwtAuthenticator
+impl core::marker::Sync for ruxiq_auth::JwtAuthenticator
+impl core::marker::Unpin for ruxiq_auth::JwtAuthenticator
+impl core::marker::UnsafeUnpin for ruxiq_auth::JwtAuthenticator
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_auth::JwtAuthenticator
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_auth::JwtAuthenticator
+pub fn ruxiq_auth::claim<'a>(&'a serde_json::value::Value, &str) -> core::option::Option<&'a serde_json::value::Value>
+pub fn ruxiq_auth::claim_list(&serde_json::value::Value, &str) -> alloc::vec::Vec<alloc::string::String>

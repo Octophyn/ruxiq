@@ -1,0 +1,207 @@
+# Checks for every change. Branch flow: feature branch → PR to `dev` → PR from `dev` to `master` (release).
+#
+#   PR to dev               fast checks, only for what the PR touches: lint, tests, dependency audit,
+#                           doc samples (if docs changed), fuzz build (if parsers or fuzz targets changed)
+#   push to dev (merge)     the above, plus PostgreSQL tests, examples, doc claims, MSRV, every feature alone
+#   PR to master            the same as a push to dev (release.yml adds the release checks)
+#
+# A newer push to the same PR cancels the run in progress.
+name: ci
+
+on:
+  pull_request:
+    branches: [dev, master]
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  # smaller target directories: no incremental artefacts, line tables only for backtraces
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: line-tables-only
+  CARGO_PROFILE_TEST_DEBUG: line-tables-only
+
+jobs:
+  # what changed, so a PR runs only the checks it needs; pushes and manual runs check everything
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      rust: ${{ steps.filter.outputs.rust }}
+      docs: ${{ steps.filter.outputs.docs }}
+      fuzz: ${{ steps.filter.outputs.fuzz }}
+      full: ${{ steps.filter.outputs.full }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: filter
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ "$EVENT" != "pull_request" ] || [ "$BASE_REF" = "master" ]; then
+            echo "full=true" >> "$GITHUB_OUTPUT"
+            echo "rust=true" >> "$GITHUB_OUTPUT"
+            echo "docs=true" >> "$GITHUB_OUTPUT"
+            echo "fuzz=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          files=$(git diff --name-only "origin/$BASE_REF...HEAD")
+          printf '%s\n' "$files"
+          has() { printf '%s\n' "$files" | grep -Eq "$1" && echo true || echo false; }
+          echo "full=false" >> "$GITHUB_OUTPUT"
+          echo "rust=$(has '^(crates/|Cargo\.(toml|lock)$|scripts/|deny\.toml$|\.github/)')" >> "$GITHUB_OUTPUT"
+          # doc samples compile against the crates, so code changes can break them too
+          echo "docs=$(has '^(docs/|crates/[^/]+/src/|Cargo\.(toml|lock)$)')" >> "$GITHUB_OUTPUT"
+          echo "fuzz=$(has '^(fuzz/|crates/ruxiq-rag/src/(parse|loader)|crates/ruxiq-tools/src/)')" >> "$GITHUB_OUTPUT"
+
+  lint:
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.event_name == 'push' }}
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - run: cargo doc --workspace --all-features --no-deps --locked
+        env:
+          RUSTDOCFLAGS: -D warnings
+
+  test:
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: free disk space (the all-features test build needs more than the runner's default free space)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.event_name == 'push' }}
+      # the code and plugin sandbox tests need bubblewrap and unprivileged user namespaces
+      - run: |
+          sudo apt-get update && sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - run: cargo test --workspace --all-features --locked
+
+  # RustSec advisories, licences, bans and sources (see deny.toml); fast, and new advisories appear without code changes
+  dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check advisories licenses bans sources
+
+  # the documentation's code samples compile, and its configuration blocks are valid
+  docs:
+    needs: changes
+    if: needs.changes.outputs.docs == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.event_name == 'push' }}
+      - run: python3 docs/tools/check_samples.py
+
+  # the fuzz targets still build (they run for a few minutes on release PRs, see release.yml)
+  fuzz-build:
+    needs: changes
+    if: needs.changes.outputs.fuzz == 'true' && needs.changes.outputs.full != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: fuzz
+          save-if: false
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-fuzz
+      # the prebuilt cargo-fuzz is a musl binary and would default to its own target, which has no sanitizer support
+      - run: cargo fuzz build --target x86_64-unknown-linux-gnu
+
+  # ---- after a merge to dev, and on release PRs ----
+
+  integration:
+    needs: changes
+    if: needs.changes.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.event_name == 'push' }}
+      - run: |
+          sudo apt-get update && sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      # PostgreSQL (plain and TLS-only) in throwaway containers
+      - run: scripts/test-postgres.sh --locked
+      # every example of the `ruxiq` crate, with the features it declares
+      - run: scripts/run-examples.sh --locked
+      # the behaviour the documentation states, run against the real crates (including a real `ruxiq serve`)
+      - run: python3 docs/tools/check_samples.py --claims
+
+  msrv:
+    needs: changes
+    if: needs.changes.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      # keep in step with `rust-version` in Cargo.toml
+      - uses: dtolnay/rust-toolchain@1.90
+      - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.event_name == 'push' }}
+      - run: cargo check --workspace --all-features --all-targets --locked
+
+  # every feature builds on its own
+  features:
+    needs: changes
+    if: needs.changes.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.event_name == 'push' }}
+      - uses: taiki-e/install-action@cargo-hack
+      - run: cargo hack check --workspace --each-feature --no-dev-deps
+        env:
+          RUSTFLAGS: -D warnings

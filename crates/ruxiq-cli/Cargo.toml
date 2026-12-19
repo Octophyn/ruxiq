@@ -1,0 +1,53 @@
+[package]
+name = "ruxiq-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "The ruxiq command line: scaffold, check, run, chat with and serve agents defined in config files."
+readme = "README.md"
+keywords = ["ai", "agents", "llm", "cli", "ruxiq"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "ruxiq"
+path = "src/main.rs"
+# a library crate is also called `ruxiq`; only that one gets API documentation
+doc = false
+
+[package.metadata.docs.rs]
+all-features = true
+
+[dependencies]
+async-trait = "0.1"
+ruxiq-agent = { version = "0.1.0", path = "../ruxiq-agent" }
+ruxiq-eval = { version = "0.1.0", path = "../ruxiq-eval" }
+ruxiq-config = { version = "0.1.0", path = "../ruxiq-config", features = ["openai", "anthropic", "gemini", "s3"] }
+ruxiq-graph = { version = "0.1.0", path = "../ruxiq-graph" }
+ruxiq-grpc = { version = "0.1.0", path = "../ruxiq-grpc", features = ["graph"] }
+ruxiq-models = { version = "0.1.0", path = "../ruxiq-models", default-features = false }
+ruxiq-a2a = { version = "0.1.0", path = "../ruxiq-a2a" }
+ruxiq-auth = { version = "0.1.0", path = "../ruxiq-auth" }
+ruxiq-obs = { version = "0.1.0", path = "../ruxiq-obs" }
+ruxiq-plugin = { version = "0.1.0", path = "../ruxiq-plugin" }
+ruxiq-serve = { version = "0.1.0", path = "../ruxiq-serve", features = ["graph"] }
+ruxiq-store-postgres = { version = "0.1.0", path = "../ruxiq-store-postgres", features = ["rag"] }
+ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools" }
+ruxiq-worker = { version = "0.1.0", path = "../ruxiq-worker" }
+ruxiq-workflow = { version = "0.1.0", path = "../ruxiq-workflow" }
+clap = { version = "4", features = ["derive", "env"] }
+futures-util = "0.3"
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "io-std", "io-util", "fs", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+[dev-dependencies]
+ruxiq-testkit = { path = "../ruxiq-testkit", features = ["pki"] }
+reqwest = { version = "0.13.4", features = ["blocking"] }
+serde_json = "1"
+tempfile = "3"
+
+[lints]
+workspace = true

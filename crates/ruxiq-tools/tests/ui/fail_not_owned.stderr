@@ -1,0 +1,5 @@
+error: tool arguments are deserialised from JSON, so they must be owned: use `String` instead of `&str`, `Vec<T>` instead of `&[T]`
+ --> tests/ui/fail_not_owned.rs:3:22
+  |
+3 | async fn shout(text: &str) -> String {
+  |                      ^

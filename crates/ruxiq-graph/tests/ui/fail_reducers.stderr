@@ -1,0 +1,29 @@
+error: expected `replace`, `append`, `merge`, `add` or `with = function`
+ --> tests/ui/fail_reducers.rs:6:15
+  |
+6 |     #[reducer(sum)]
+  |               ^^^
+
+error: a field has one reducer
+  --> tests/ui/fail_reducers.rs:13:5
+   |
+13 |     #[reducer(replace)]
+   |     ^
+
+error: `update = Type` goes with `with = function`
+  --> tests/ui/fail_reducers.rs:19:5
+   |
+19 |     #[reducer(append, update = u32)]
+   |     ^
+
+error: the `messages` field needs #[reducer(append)]
+  --> tests/ui/fail_reducers.rs:26:5
+   |
+26 |     messages: Vec<Message>,
+   |     ^^^^^^^^
+
+error: only one field can be the `messages` field
+  --> tests/ui/fail_reducers.rs:30:8
+   |
+30 | struct TwoMessageFields {
+   |        ^^^^^^^^^^^^^^^^

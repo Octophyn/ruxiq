@@ -1,0 +1,43 @@
+[package]
+name = "ruxiq-a2a"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Agent2Agent (A2A) protocol server and client for Ruxiq agents."
+readme = "README.md"
+keywords = ["ai", "agents", "a2a", "json-rpc", "llm"]
+categories = ["asynchronous", "network-programming", "web-programming"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = []
+# `SqliteTasks`
+sqlite = ["dep:rusqlite"]
+
+[dependencies]
+async-stream = "0.3"
+async-trait = "0.1"
+axum = "0.8"
+ruxiq-agent = { version = "0.1.0", path = "../ruxiq-agent" }
+ruxiq-serve = { version = "0.1.0", path = "../ruxiq-serve" }
+ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools" }
+futures-util = "0.3"
+rusqlite = { version = "0.41.1", features = ["bundled"], optional = true }
+reqwest = { version = "0.13.4", features = ["stream", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+tracing = "0.1"
+
+[dev-dependencies]
+ruxiq-testkit = { path = "../ruxiq-testkit", features = ["a2a"] }
+tempfile = "3"
+tokio = { version = "1", features = ["full", "test-util"] }
+
+[lints]
+workspace = true

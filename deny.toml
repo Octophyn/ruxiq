@@ -1,0 +1,41 @@
+# Dependency policy, checked in CI: `cargo deny check`.
+
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+ignore = []
+
+[licenses]
+version = 2
+# permissive licences only
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+    "MIT-0",
+    # root certificate data
+    "CDLA-Permissive-2.0",
+    # file-level copyleft: HTML parsing in `ruxiq-rag` (scraper → cssparser, selectors)
+    "MPL-2.0",
+]
+confidence-threshold = 0.9
+
+[licenses.private]
+# the workspace's own crates are checked like any dependency (MIT OR Apache-2.0)
+ignore = false
+
+[bans]
+multiple-versions = "allow"
+wildcards = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

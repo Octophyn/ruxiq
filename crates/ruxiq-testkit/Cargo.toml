@@ -1,0 +1,63 @@
+[package]
+name = "ruxiq-testkit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Test support for Ruxiq applications: a scripted model, a deterministic embedder and store conformance suites."
+readme = "README.md"
+keywords = ["ai", "agents", "llm", "testing", "mock"]
+categories = ["development-tools::testing"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = []
+runs = ["dep:ruxiq-agent"]
+memory = ["dep:ruxiq-memory"]
+jobs = ["dep:ruxiq-worker", "dep:ruxiq-tools"]
+workflow = ["dep:ruxiq-workflow"]
+cache = ["dep:ruxiq-cache"]
+# suite for graph checkpoint stores: `conformance::checkpoint_store`
+graph = ["dep:ruxiq-graph", "dep:ruxiq-tools"]
+# suites for custom model providers: `conformance::llm`, `conformance::embedding`
+models = []
+# suites for retrieval components: vector stores, keyword indexes, chunk stores, retrievers, rerankers,
+# chunkers, parsers and loaders
+rag = ["dep:ruxiq-rag"]
+# suites for custom tools and rate-limit backends: `conformance::tool`, `conformance::rate_limit_backend`
+tools = ["dep:ruxiq-tools"]
+# suites for session and artifact stores: `conformance::session_store`, `conformance::artifact_store`
+sessions = ["dep:ruxiq-session", "dep:ruxiq-agent"]
+# suite for A2A task stores: `conformance::task_store`
+a2a = ["dep:ruxiq-a2a", "dep:ruxiq-agent", "dep:ruxiq-tools"]
+# suite for custom agent guards: `conformance::guard`
+guards = ["dep:ruxiq-agent"]
+# throwaway certificate authorities for TLS and mutual-TLS tests
+pki = ["dep:rcgen"]
+
+[dependencies]
+async-trait = "0.1"
+ruxiq-a2a = { version = "0.1.0", path = "../ruxiq-a2a", optional = true }
+ruxiq-agent = { version = "0.1.0", path = "../ruxiq-agent", optional = true }
+ruxiq-cache = { version = "0.1.0", path = "../ruxiq-cache", optional = true }
+ruxiq-graph = { version = "0.1.0", path = "../ruxiq-graph", optional = true }
+ruxiq-memory = { version = "0.1.0", path = "../ruxiq-memory", optional = true }
+ruxiq-models = { version = "0.1.0", path = "../ruxiq-models", default-features = false }
+ruxiq-rag = { version = "0.1.0", path = "../ruxiq-rag", default-features = false, optional = true }
+ruxiq-session = { version = "0.1.0", path = "../ruxiq-session", optional = true }
+ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools", optional = true }
+ruxiq-worker = { version = "0.1.0", path = "../ruxiq-worker", default-features = false, optional = true }
+ruxiq-workflow = { version = "0.1.0", path = "../ruxiq-workflow", optional = true }
+futures-util = "0.3"
+rcgen = { version = "0.14", optional = true }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full", "test-util"] }
+
+[lints]
+workspace = true

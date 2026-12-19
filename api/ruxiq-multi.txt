@@ -1,0 +1,488 @@
+pub mod ruxiq_multi
+pub enum ruxiq_multi::Mode
+pub ruxiq_multi::Mode::Plan
+pub ruxiq_multi::Mode::Run
+impl core::clone::Clone for ruxiq_multi::Mode
+pub fn ruxiq_multi::Mode::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_multi::Mode
+impl core::cmp::PartialEq for ruxiq_multi::Mode
+pub fn ruxiq_multi::Mode::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_multi::Mode
+pub fn ruxiq_multi::Mode::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_multi::Mode
+impl core::marker::StructuralPartialEq for ruxiq_multi::Mode
+impl core::marker::Forget for ruxiq_multi::Mode
+impl core::marker::Freeze for ruxiq_multi::Mode
+impl core::marker::Move for ruxiq_multi::Mode
+impl core::marker::Send for ruxiq_multi::Mode
+impl core::marker::Sync for ruxiq_multi::Mode
+impl core::marker::Unpin for ruxiq_multi::Mode
+impl core::marker::UnsafeUnpin for ruxiq_multi::Mode
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::Mode
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_multi::Mode
+#[non_exhaustive] pub enum ruxiq_multi::MultiError
+pub ruxiq_multi::MultiError::Agent(ruxiq_agent::error::AgentError)
+pub ruxiq_multi::MultiError::NoAnswers
+pub ruxiq_multi::MultiError::Setup(alloc::string::String)
+pub ruxiq_multi::MultiError::Unfinished
+pub ruxiq_multi::MultiError::Unfinished::agent: alloc::string::String
+pub ruxiq_multi::MultiError::Unfinished::status: alloc::string::String
+impl core::convert::From<ruxiq_agent::error::AgentError> for ruxiq_multi::MultiError
+pub fn ruxiq_multi::MultiError::from(ruxiq_agent::error::AgentError) -> Self
+impl core::error::Error for ruxiq_multi::MultiError
+pub fn ruxiq_multi::MultiError::source(&self) -> core::option::Option<&(dyn core::error::Error + 'static)>
+impl core::fmt::Debug for ruxiq_multi::MultiError
+pub fn ruxiq_multi::MultiError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_multi::MultiError
+pub fn ruxiq_multi::MultiError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_multi::MultiError
+impl core::marker::Freeze for ruxiq_multi::MultiError
+impl core::marker::Move for ruxiq_multi::MultiError
+impl core::marker::Send for ruxiq_multi::MultiError
+impl core::marker::Sync for ruxiq_multi::MultiError
+impl core::marker::Unpin for ruxiq_multi::MultiError
+impl core::marker::UnsafeUnpin for ruxiq_multi::MultiError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::MultiError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_multi::MultiError
+pub enum ruxiq_multi::RouteKind
+pub ruxiq_multi::RouteKind::Action
+pub ruxiq_multi::RouteKind::Direct
+pub ruxiq_multi::RouteKind::Knowledge
+pub ruxiq_multi::RouteKind::Planned
+pub ruxiq_multi::RouteKind::Team
+impl ruxiq_multi::RouteKind
+pub const ruxiq_multi::RouteKind::ALL: [ruxiq_multi::RouteKind; 5]
+pub fn ruxiq_multi::RouteKind::name(self) -> &'static str
+pub fn ruxiq_multi::RouteKind::parse(&str) -> core::option::Option<Self>
+impl core::clone::Clone for ruxiq_multi::RouteKind
+pub fn ruxiq_multi::RouteKind::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_multi::RouteKind
+impl core::cmp::Ord for ruxiq_multi::RouteKind
+pub fn ruxiq_multi::RouteKind::cmp(&self, &Self) -> core::cmp::Ordering
+impl core::cmp::PartialEq for ruxiq_multi::RouteKind
+pub fn ruxiq_multi::RouteKind::eq(&self, &Self) -> bool
+impl core::cmp::PartialOrd for ruxiq_multi::RouteKind
+pub fn ruxiq_multi::RouteKind::partial_cmp(&self, &Self) -> core::option::Option<core::cmp::Ordering>
+impl core::fmt::Debug for ruxiq_multi::RouteKind
+pub fn ruxiq_multi::RouteKind::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_multi::RouteKind
+pub fn ruxiq_multi::RouteKind::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for ruxiq_multi::RouteKind
+impl core::marker::StructuralPartialEq for ruxiq_multi::RouteKind
+impl serde_core::ser::Serialize for ruxiq_multi::RouteKind
+pub fn ruxiq_multi::RouteKind::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_multi::RouteKind
+impl core::marker::Freeze for ruxiq_multi::RouteKind
+impl core::marker::Move for ruxiq_multi::RouteKind
+impl core::marker::Send for ruxiq_multi::RouteKind
+impl core::marker::Sync for ruxiq_multi::RouteKind
+impl core::marker::Unpin for ruxiq_multi::RouteKind
+impl core::marker::UnsafeUnpin for ruxiq_multi::RouteKind
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::RouteKind
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_multi::RouteKind
+pub struct ruxiq_multi::AdaptiveAgent
+impl ruxiq_multi::AdaptiveAgent
+pub fn ruxiq_multi::AdaptiveAgent::available(&self) -> alloc::vec::Vec<ruxiq_multi::RouteKind>
+pub fn ruxiq_multi::AdaptiveAgent::escalate_on_failure(self, bool) -> Self
+pub fn ruxiq_multi::AdaptiveAgent::new(alloc::rcs::arc::Arc<dyn ruxiq_multi::Classifier>) -> Self
+pub fn ruxiq_multi::AdaptiveAgent::route(self, ruxiq_multi::RouteKind, alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>, ruxiq_multi::Mode) -> Self
+pub async fn ruxiq_multi::AdaptiveAgent::run(&self, impl core::convert::Into<alloc::string::String>, ruxiq_agent::agent::RunOptions) -> ruxiq_multi::Result<ruxiq_multi::AdaptiveReport>
+impl core::marker::Forget for ruxiq_multi::AdaptiveAgent
+impl core::marker::Freeze for ruxiq_multi::AdaptiveAgent
+impl core::marker::Move for ruxiq_multi::AdaptiveAgent
+impl core::marker::Send for ruxiq_multi::AdaptiveAgent
+impl core::marker::Sync for ruxiq_multi::AdaptiveAgent
+impl core::marker::Unpin for ruxiq_multi::AdaptiveAgent
+impl core::marker::UnsafeUnpin for ruxiq_multi::AdaptiveAgent
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::AdaptiveAgent
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_multi::AdaptiveAgent
+pub struct ruxiq_multi::AdaptiveReport
+pub ruxiq_multi::AdaptiveReport::escalations: alloc::vec::Vec<(ruxiq_multi::RouteKind, alloc::string::String)>
+pub ruxiq_multi::AdaptiveReport::reason: alloc::string::String
+pub ruxiq_multi::AdaptiveReport::report: ruxiq_agent::agent::RunReport
+pub ruxiq_multi::AdaptiveReport::route: ruxiq_multi::RouteKind
+pub ruxiq_multi::AdaptiveReport::total_tokens: u64
+impl ruxiq_multi::AdaptiveReport
+pub fn ruxiq_multi::AdaptiveReport::text(&self) -> core::option::Option<&str>
+impl core::fmt::Debug for ruxiq_multi::AdaptiveReport
+pub fn ruxiq_multi::AdaptiveReport::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_multi::AdaptiveReport
+impl core::marker::Freeze for ruxiq_multi::AdaptiveReport
+impl core::marker::Move for ruxiq_multi::AdaptiveReport
+impl core::marker::Send for ruxiq_multi::AdaptiveReport
+impl core::marker::Sync for ruxiq_multi::AdaptiveReport
+impl core::marker::Unpin for ruxiq_multi::AdaptiveReport
+impl core::marker::UnsafeUnpin for ruxiq_multi::AdaptiveReport
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::AdaptiveReport
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_multi::AdaptiveReport
+pub struct ruxiq_multi::AgentCard
+pub ruxiq_multi::AgentCard::capabilities: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_multi::AgentCard::description: alloc::string::String
+pub ruxiq_multi::AgentCard::name: alloc::string::String
+impl core::clone::Clone for ruxiq_multi::AgentCard
+pub fn ruxiq_multi::AgentCard::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_multi::AgentCard
+pub fn ruxiq_multi::AgentCard::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl serde_core::ser::Serialize for ruxiq_multi::AgentCard
+pub fn ruxiq_multi::AgentCard::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_multi::AgentCard
+impl core::marker::Freeze for ruxiq_multi::AgentCard
+impl core::marker::Move for ruxiq_multi::AgentCard
+impl core::marker::Send for ruxiq_multi::AgentCard
+impl core::marker::Sync for ruxiq_multi::AgentCard
+impl core::marker::Unpin for ruxiq_multi::AgentCard
+impl core::marker::UnsafeUnpin for ruxiq_multi::AgentCard
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::AgentCard
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_multi::AgentCard
+pub struct ruxiq_multi::AgentRegistry
+impl ruxiq_multi::AgentRegistry
+pub fn ruxiq_multi::AgentRegistry::as_tool(&self, &str) -> core::option::Option<ruxiq_multi::AgentTool>
+pub fn ruxiq_multi::AgentRegistry::cards(&self) -> alloc::vec::Vec<ruxiq_multi::AgentCard>
+pub fn ruxiq_multi::AgentRegistry::get(&self, &str) -> core::option::Option<alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>>
+pub fn ruxiq_multi::AgentRegistry::new() -> Self
+pub fn ruxiq_multi::AgentRegistry::register(&self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>, alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>)
+pub fn ruxiq_multi::AgentRegistry::remove(&self, &str) -> bool
+pub fn ruxiq_multi::AgentRegistry::with_capability(&self, &str) -> alloc::vec::Vec<ruxiq_multi::AgentCard>
+impl core::clone::Clone for ruxiq_multi::AgentRegistry
+pub fn ruxiq_multi::AgentRegistry::clone(&self) -> Self
+impl core::default::Default for ruxiq_multi::AgentRegistry
+pub fn ruxiq_multi::AgentRegistry::default() -> Self
+impl core::marker::Forget for ruxiq_multi::AgentRegistry
+impl core::marker::Freeze for ruxiq_multi::AgentRegistry
+impl core::marker::Move for ruxiq_multi::AgentRegistry
+impl core::marker::Send for ruxiq_multi::AgentRegistry
+impl core::marker::Sync for ruxiq_multi::AgentRegistry
+impl core::marker::Unpin for ruxiq_multi::AgentRegistry
+impl core::marker::UnsafeUnpin for ruxiq_multi::AgentRegistry
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::AgentRegistry
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_multi::AgentRegistry
+pub struct ruxiq_multi::AgentTool
+impl ruxiq_multi::AgentTool
+pub fn ruxiq_multi::AgentTool::max_depth(self, u64) -> Self
+pub fn ruxiq_multi::AgentTool::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>) -> Self
+pub fn ruxiq_multi::AgentTool::with_spec(self, impl core::ops::function::FnOnce(&mut ruxiq_tools::spec::ToolSpec)) -> Self
+impl ruxiq_tools::tool::Tool for ruxiq_multi::AgentTool
+pub fn ruxiq_multi::AgentTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::spec::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::spec::ToolOutput, ruxiq_tools::error::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_multi::AgentTool::spec(&self) -> &ruxiq_tools::spec::ToolSpec
+impl core::marker::Forget for ruxiq_multi::AgentTool
+impl core::marker::Freeze for ruxiq_multi::AgentTool
+impl core::marker::Move for ruxiq_multi::AgentTool
+impl core::marker::Send for ruxiq_multi::AgentTool
+impl core::marker::Sync for ruxiq_multi::AgentTool
+impl core::marker::Unpin for ruxiq_multi::AgentTool
+impl core::marker::UnsafeUnpin for ruxiq_multi::AgentTool
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::AgentTool
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_multi::AgentTool
+pub struct ruxiq_multi::Blackboard
+impl ruxiq_multi::Blackboard
+pub fn ruxiq_multi::Blackboard::get(&self, &str) -> core::option::Option<ruxiq_multi::Entry>
+pub fn ruxiq_multi::Blackboard::keys(&self) -> alloc::vec::Vec<alloc::string::String>
+pub fn ruxiq_multi::Blackboard::new() -> Self
+pub fn ruxiq_multi::Blackboard::remove(&self, &str) -> bool
+pub fn ruxiq_multi::Blackboard::set(&self, &str, serde_json::value::Value, &str, core::option::Option<u64>) -> core::result::Result<u64, ruxiq_multi::Conflict>
+impl core::clone::Clone for ruxiq_multi::Blackboard
+pub fn ruxiq_multi::Blackboard::clone(&self) -> Self
+impl core::default::Default for ruxiq_multi::Blackboard
+pub fn ruxiq_multi::Blackboard::default() -> Self
+impl core::marker::Forget for ruxiq_multi::Blackboard
+impl core::marker::Freeze for ruxiq_multi::Blackboard
+impl core::marker::Move for ruxiq_multi::Blackboard
+impl core::marker::Send for ruxiq_multi::Blackboard
+impl core::marker::Sync for ruxiq_multi::Blackboard
+impl core::marker::Unpin for ruxiq_multi::Blackboard
+impl core::marker::UnsafeUnpin for ruxiq_multi::Blackboard
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::Blackboard
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_multi::Blackboard
+pub struct ruxiq_multi::Classification
+pub ruxiq_multi::Classification::confidence: f64
+pub ruxiq_multi::Classification::reason: alloc::string::String
+pub ruxiq_multi::Classification::route: ruxiq_multi::RouteKind
+impl core::clone::Clone for ruxiq_multi::Classification
+pub fn ruxiq_multi::Classification::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_multi::Classification
+pub fn ruxiq_multi::Classification::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_multi::Classification
+pub fn ruxiq_multi::Classification::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_multi::Classification
+impl core::marker::Forget for ruxiq_multi::Classification
+impl core::marker::Freeze for ruxiq_multi::Classification
+impl core::marker::Move for ruxiq_multi::Classification
+impl core::marker::Send for ruxiq_multi::Classification
+impl core::marker::Sync for ruxiq_multi::Classification
+impl core::marker::Unpin for ruxiq_multi::Classification
+impl core::marker::UnsafeUnpin for ruxiq_multi::Classification
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::Classification
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_multi::Classification
+pub struct ruxiq_multi::Conflict
+pub ruxiq_multi::Conflict::expected: u64
+pub ruxiq_multi::Conflict::found: u64
+pub ruxiq_multi::Conflict::key: alloc::string::String
+impl core::clone::Clone for ruxiq_multi::Conflict
+pub fn ruxiq_multi::Conflict::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_multi::Conflict
+impl core::cmp::PartialEq for ruxiq_multi::Conflict
+pub fn ruxiq_multi::Conflict::eq(&self, &Self) -> bool
+impl core::error::Error for ruxiq_multi::Conflict
+impl core::fmt::Debug for ruxiq_multi::Conflict
+pub fn ruxiq_multi::Conflict::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_multi::Conflict
+pub fn ruxiq_multi::Conflict::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_multi::Conflict
+impl core::marker::Forget for ruxiq_multi::Conflict
+impl core::marker::Freeze for ruxiq_multi::Conflict
+impl core::marker::Move for ruxiq_multi::Conflict
+impl core::marker::Send for ruxiq_multi::Conflict
+impl core::marker::Sync for ruxiq_multi::Conflict
+impl core::marker::Unpin for ruxiq_multi::Conflict
+impl core::marker::UnsafeUnpin for ruxiq_multi::Conflict
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::Conflict
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_multi::Conflict
+#[non_exhaustive] pub struct ruxiq_multi::DebateReport
+pub ruxiq_multi::DebateReport::ruling: alloc::string::String
+pub ruxiq_multi::DebateReport::runs: alloc::vec::Vec<(alloc::string::String, alloc::string::String)>
+pub ruxiq_multi::DebateReport::transcript: alloc::vec::Vec<(alloc::string::String, alloc::string::String)>
+pub ruxiq_multi::DebateReport::usage: ruxiq_models::response::types::TokenUsage
+impl core::clone::Clone for ruxiq_multi::DebateReport
+pub fn ruxiq_multi::DebateReport::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_multi::DebateReport
+pub fn ruxiq_multi::DebateReport::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_multi::DebateReport
+impl core::marker::Freeze for ruxiq_multi::DebateReport
+impl core::marker::Move for ruxiq_multi::DebateReport
+impl core::marker::Send for ruxiq_multi::DebateReport
+impl core::marker::Sync for ruxiq_multi::DebateReport
+impl core::marker::Unpin for ruxiq_multi::DebateReport
+impl core::marker::UnsafeUnpin for ruxiq_multi::DebateReport
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::DebateReport
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_multi::DebateReport
+pub struct ruxiq_multi::Entry
+pub ruxiq_multi::Entry::author: alloc::string::String
+pub ruxiq_multi::Entry::value: serde_json::value::Value
+pub ruxiq_multi::Entry::version: u64
+impl core::clone::Clone for ruxiq_multi::Entry
+pub fn ruxiq_multi::Entry::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_multi::Entry
+pub fn ruxiq_multi::Entry::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_multi::Entry
+pub fn ruxiq_multi::Entry::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_multi::Entry
+impl serde_core::ser::Serialize for ruxiq_multi::Entry
+pub fn ruxiq_multi::Entry::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl core::marker::Forget for ruxiq_multi::Entry
+impl core::marker::Freeze for ruxiq_multi::Entry
+impl core::marker::Move for ruxiq_multi::Entry
+impl core::marker::Send for ruxiq_multi::Entry
+impl core::marker::Sync for ruxiq_multi::Entry
+impl core::marker::Unpin for ruxiq_multi::Entry
+impl core::marker::UnsafeUnpin for ruxiq_multi::Entry
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::Entry
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_multi::Entry
+pub struct ruxiq_multi::EventBus
+impl ruxiq_multi::EventBus
+pub fn ruxiq_multi::EventBus::history(self, usize) -> Self
+pub fn ruxiq_multi::EventBus::new() -> Self
+pub fn ruxiq_multi::EventBus::publish(&self, &str, &str, serde_json::value::Value) -> ruxiq_multi::Message
+pub fn ruxiq_multi::EventBus::read(&self, &str, u64, usize) -> alloc::vec::Vec<ruxiq_multi::Message>
+pub fn ruxiq_multi::EventBus::send_to(&self, &str, &str, serde_json::value::Value) -> ruxiq_multi::Message
+pub fn ruxiq_multi::EventBus::subscribe(&self, &str) -> tokio::sync::broadcast::Receiver<ruxiq_multi::Message>
+impl core::clone::Clone for ruxiq_multi::EventBus
+pub fn ruxiq_multi::EventBus::clone(&self) -> Self
+impl core::default::Default for ruxiq_multi::EventBus
+pub fn ruxiq_multi::EventBus::default() -> Self
+impl core::marker::Forget for ruxiq_multi::EventBus
+impl core::marker::Freeze for ruxiq_multi::EventBus
+impl core::marker::Move for ruxiq_multi::EventBus
+impl core::marker::Send for ruxiq_multi::EventBus
+impl core::marker::Sync for ruxiq_multi::EventBus
+impl core::marker::Unpin for ruxiq_multi::EventBus
+impl core::marker::UnsafeUnpin for ruxiq_multi::EventBus
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::EventBus
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_multi::EventBus
+pub struct ruxiq_multi::HybridClassifier
+impl ruxiq_multi::HybridClassifier
+pub fn ruxiq_multi::HybridClassifier::new(ruxiq_multi::RuleClassifier, alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>, f64) -> Self
+impl ruxiq_multi::Classifier for ruxiq_multi::HybridClassifier
+pub fn ruxiq_multi::HybridClassifier::classify<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_multi::RouteKind]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_multi::Result<ruxiq_multi::Classification>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_multi::HybridClassifier
+impl core::marker::Freeze for ruxiq_multi::HybridClassifier
+impl core::marker::Move for ruxiq_multi::HybridClassifier
+impl core::marker::Send for ruxiq_multi::HybridClassifier
+impl core::marker::Sync for ruxiq_multi::HybridClassifier
+impl core::marker::Unpin for ruxiq_multi::HybridClassifier
+impl core::marker::UnsafeUnpin for ruxiq_multi::HybridClassifier
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::HybridClassifier
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_multi::HybridClassifier
+pub struct ruxiq_multi::LlmClassifier
+impl ruxiq_multi::LlmClassifier
+pub fn ruxiq_multi::LlmClassifier::new(alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>) -> Self
+impl ruxiq_multi::Classifier for ruxiq_multi::LlmClassifier
+pub fn ruxiq_multi::LlmClassifier::classify<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_multi::RouteKind]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_multi::Result<ruxiq_multi::Classification>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_multi::LlmClassifier
+impl core::marker::Freeze for ruxiq_multi::LlmClassifier
+impl core::marker::Move for ruxiq_multi::LlmClassifier
+impl core::marker::Send for ruxiq_multi::LlmClassifier
+impl core::marker::Sync for ruxiq_multi::LlmClassifier
+impl core::marker::Unpin for ruxiq_multi::LlmClassifier
+impl core::marker::UnsafeUnpin for ruxiq_multi::LlmClassifier
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::LlmClassifier
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_multi::LlmClassifier
+pub struct ruxiq_multi::Member
+pub ruxiq_multi::Member::builder: ruxiq_agent::agent::AgentBuilder
+pub ruxiq_multi::Member::description: alloc::string::String
+pub ruxiq_multi::Member::name: alloc::string::String
+impl ruxiq_multi::Member
+pub fn ruxiq_multi::Member::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, ruxiq_agent::agent::AgentBuilder) -> Self
+impl core::marker::Forget for ruxiq_multi::Member
+impl core::marker::Freeze for ruxiq_multi::Member
+impl core::marker::Move for ruxiq_multi::Member
+impl core::marker::Send for ruxiq_multi::Member
+impl core::marker::Sync for ruxiq_multi::Member
+impl core::marker::Unpin for ruxiq_multi::Member
+impl core::marker::UnsafeUnpin for ruxiq_multi::Member
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::Member
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_multi::Member
+pub struct ruxiq_multi::Message
+pub ruxiq_multi::Message::from: alloc::string::String
+pub ruxiq_multi::Message::payload: serde_json::value::Value
+pub ruxiq_multi::Message::seq: u64
+pub ruxiq_multi::Message::topic: alloc::string::String
+impl core::clone::Clone for ruxiq_multi::Message
+pub fn ruxiq_multi::Message::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_multi::Message
+pub fn ruxiq_multi::Message::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_multi::Message
+pub fn ruxiq_multi::Message::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_multi::Message
+impl serde_core::ser::Serialize for ruxiq_multi::Message
+pub fn ruxiq_multi::Message::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_multi::Message
+pub fn ruxiq_multi::Message::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_multi::Message
+impl core::marker::Freeze for ruxiq_multi::Message
+impl core::marker::Move for ruxiq_multi::Message
+impl core::marker::Send for ruxiq_multi::Message
+impl core::marker::Sync for ruxiq_multi::Message
+impl core::marker::Unpin for ruxiq_multi::Message
+impl core::marker::UnsafeUnpin for ruxiq_multi::Message
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::Message
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_multi::Message
+#[non_exhaustive] pub struct ruxiq_multi::PanelReport
+pub ruxiq_multi::PanelReport::answers: alloc::vec::Vec<(alloc::string::String, alloc::string::String)>
+pub ruxiq_multi::PanelReport::failures: alloc::vec::Vec<(alloc::string::String, alloc::string::String)>
+pub ruxiq_multi::PanelReport::output: alloc::string::String
+pub ruxiq_multi::PanelReport::runs: alloc::vec::Vec<(alloc::string::String, alloc::string::String)>
+pub ruxiq_multi::PanelReport::usage: ruxiq_models::response::types::TokenUsage
+impl core::clone::Clone for ruxiq_multi::PanelReport
+pub fn ruxiq_multi::PanelReport::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_multi::PanelReport
+pub fn ruxiq_multi::PanelReport::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_multi::PanelReport
+impl core::marker::Freeze for ruxiq_multi::PanelReport
+impl core::marker::Move for ruxiq_multi::PanelReport
+impl core::marker::Send for ruxiq_multi::PanelReport
+impl core::marker::Sync for ruxiq_multi::PanelReport
+impl core::marker::Unpin for ruxiq_multi::PanelReport
+impl core::marker::UnsafeUnpin for ruxiq_multi::PanelReport
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::PanelReport
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_multi::PanelReport
+#[non_exhaustive] pub struct ruxiq_multi::PipelineReport
+pub ruxiq_multi::PipelineReport::output: alloc::string::String
+pub ruxiq_multi::PipelineReport::outputs: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_multi::PipelineReport::runs: alloc::vec::Vec<(alloc::string::String, alloc::string::String)>
+pub ruxiq_multi::PipelineReport::usage: ruxiq_models::response::types::TokenUsage
+impl core::clone::Clone for ruxiq_multi::PipelineReport
+pub fn ruxiq_multi::PipelineReport::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_multi::PipelineReport
+pub fn ruxiq_multi::PipelineReport::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_multi::PipelineReport
+impl core::marker::Freeze for ruxiq_multi::PipelineReport
+impl core::marker::Move for ruxiq_multi::PipelineReport
+impl core::marker::Send for ruxiq_multi::PipelineReport
+impl core::marker::Sync for ruxiq_multi::PipelineReport
+impl core::marker::Unpin for ruxiq_multi::PipelineReport
+impl core::marker::UnsafeUnpin for ruxiq_multi::PipelineReport
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::PipelineReport
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_multi::PipelineReport
+pub struct ruxiq_multi::RuleClassifier
+impl ruxiq_multi::RuleClassifier
+pub fn ruxiq_multi::RuleClassifier::action_verb(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_multi::RuleClassifier::complexity(&self, &str) -> u32
+pub fn ruxiq_multi::RuleClassifier::knowledge_cue(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_multi::RuleClassifier::new() -> Self
+impl core::default::Default for ruxiq_multi::RuleClassifier
+pub fn ruxiq_multi::RuleClassifier::default() -> Self
+impl ruxiq_multi::Classifier for ruxiq_multi::RuleClassifier
+pub fn ruxiq_multi::RuleClassifier::classify<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_multi::RouteKind]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_multi::Result<ruxiq_multi::Classification>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl core::marker::Forget for ruxiq_multi::RuleClassifier
+impl core::marker::Freeze for ruxiq_multi::RuleClassifier
+impl core::marker::Move for ruxiq_multi::RuleClassifier
+impl core::marker::Send for ruxiq_multi::RuleClassifier
+impl core::marker::Sync for ruxiq_multi::RuleClassifier
+impl core::marker::Unpin for ruxiq_multi::RuleClassifier
+impl core::marker::UnsafeUnpin for ruxiq_multi::RuleClassifier
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::RuleClassifier
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_multi::RuleClassifier
+pub struct ruxiq_multi::Swarm
+impl ruxiq_multi::Swarm
+pub fn ruxiq_multi::Swarm::agent(&self, &str) -> core::option::Option<alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>>
+pub fn ruxiq_multi::Swarm::max_handoffs(self, usize) -> Self
+pub fn ruxiq_multi::Swarm::new(alloc::vec::Vec<ruxiq_multi::Member>) -> ruxiq_multi::Result<Self>
+pub async fn ruxiq_multi::Swarm::run(&self, impl core::convert::Into<alloc::string::String>, ruxiq_agent::agent::RunOptions) -> ruxiq_multi::Result<ruxiq_multi::SwarmReport>
+impl core::marker::Forget for ruxiq_multi::Swarm
+impl core::marker::Freeze for ruxiq_multi::Swarm
+impl core::marker::Move for ruxiq_multi::Swarm
+impl core::marker::Send for ruxiq_multi::Swarm
+impl core::marker::Sync for ruxiq_multi::Swarm
+impl core::marker::Unpin for ruxiq_multi::Swarm
+impl core::marker::UnsafeUnpin for ruxiq_multi::Swarm
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::Swarm
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_multi::Swarm
+#[non_exhaustive] pub struct ruxiq_multi::SwarmReport
+pub ruxiq_multi::SwarmReport::path: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_multi::SwarmReport::report: ruxiq_agent::agent::RunReport
+pub ruxiq_multi::SwarmReport::runs: alloc::vec::Vec<(alloc::string::String, alloc::string::String)>
+pub ruxiq_multi::SwarmReport::usage: ruxiq_models::response::types::TokenUsage
+impl core::fmt::Debug for ruxiq_multi::SwarmReport
+pub fn ruxiq_multi::SwarmReport::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_multi::SwarmReport
+impl core::marker::Freeze for ruxiq_multi::SwarmReport
+impl core::marker::Move for ruxiq_multi::SwarmReport
+impl core::marker::Send for ruxiq_multi::SwarmReport
+impl core::marker::Sync for ruxiq_multi::SwarmReport
+impl core::marker::Unpin for ruxiq_multi::SwarmReport
+impl core::marker::UnsafeUnpin for ruxiq_multi::SwarmReport
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::SwarmReport
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_multi::SwarmReport
+pub struct ruxiq_multi::Worker
+pub ruxiq_multi::Worker::agent: alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>
+pub ruxiq_multi::Worker::description: alloc::string::String
+pub ruxiq_multi::Worker::name: alloc::string::String
+impl ruxiq_multi::Worker
+pub fn ruxiq_multi::Worker::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>) -> Self
+impl core::clone::Clone for ruxiq_multi::Worker
+pub fn ruxiq_multi::Worker::clone(&self) -> Self
+impl core::marker::Forget for ruxiq_multi::Worker
+impl core::marker::Freeze for ruxiq_multi::Worker
+impl core::marker::Move for ruxiq_multi::Worker
+impl core::marker::Send for ruxiq_multi::Worker
+impl core::marker::Sync for ruxiq_multi::Worker
+impl core::marker::Unpin for ruxiq_multi::Worker
+impl core::marker::UnsafeUnpin for ruxiq_multi::Worker
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_multi::Worker
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_multi::Worker
+pub const ruxiq_multi::DEFAULT_MAX_DEPTH: u64
+pub trait ruxiq_multi::Classifier: core::marker::Send + core::marker::Sync
+pub fn ruxiq_multi::Classifier::classify<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_multi::RouteKind]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_multi::Result<ruxiq_multi::Classification>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_multi::Classifier for ruxiq_multi::HybridClassifier
+pub fn ruxiq_multi::HybridClassifier::classify<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_multi::RouteKind]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_multi::Result<ruxiq_multi::Classification>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_multi::Classifier for ruxiq_multi::LlmClassifier
+pub fn ruxiq_multi::LlmClassifier::classify<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_multi::RouteKind]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_multi::Result<ruxiq_multi::Classification>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+impl ruxiq_multi::Classifier for ruxiq_multi::RuleClassifier
+pub fn ruxiq_multi::RuleClassifier::classify<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 str, &'life2 [ruxiq_multi::RouteKind]) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_multi::Result<ruxiq_multi::Classification>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_multi::collaboration_tools(impl core::convert::Into<alloc::string::String>, ruxiq_multi::EventBus, ruxiq_multi::Blackboard) -> alloc::vec::Vec<alloc::rcs::arc::Arc<dyn ruxiq_tools::tool::Tool>>
+pub async fn ruxiq_multi::council(&[alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>], &ruxiq_agent::agent::Agent, &str, usize, ruxiq_agent::agent::RunOptions) -> ruxiq_multi::Result<ruxiq_multi::PanelReport>
+pub async fn ruxiq_multi::debate(&[alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>], &ruxiq_agent::agent::Agent, &str, usize, ruxiq_agent::agent::RunOptions) -> ruxiq_multi::Result<ruxiq_multi::DebateReport>
+pub async fn ruxiq_multi::mixture_of_agents(&[alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>], &ruxiq_agent::agent::Agent, &str, usize, ruxiq_agent::agent::RunOptions) -> ruxiq_multi::Result<ruxiq_multi::PanelReport>
+pub async fn ruxiq_multi::pipeline(&[alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>], &str, ruxiq_agent::agent::RunOptions) -> ruxiq_multi::Result<ruxiq_multi::PipelineReport>
+pub fn ruxiq_multi::supervise(ruxiq_agent::agent::AgentBuilder, &[ruxiq_multi::Worker]) -> ruxiq_agent::agent::AgentBuilder
+pub type ruxiq_multi::Result<T> = core::result::Result<T, ruxiq_multi::MultiError>

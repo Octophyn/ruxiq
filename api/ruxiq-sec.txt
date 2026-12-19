@@ -1,0 +1,195 @@
+pub mod ruxiq_sec
+pub enum ruxiq_sec::OnFind
+pub ruxiq_sec::OnFind::Block
+pub ruxiq_sec::OnFind::Redact
+impl core::clone::Clone for ruxiq_sec::OnFind
+pub fn ruxiq_sec::OnFind::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_sec::OnFind
+impl core::cmp::PartialEq for ruxiq_sec::OnFind
+pub fn ruxiq_sec::OnFind::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_sec::OnFind
+pub fn ruxiq_sec::OnFind::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_sec::OnFind
+impl core::marker::StructuralPartialEq for ruxiq_sec::OnFind
+impl core::marker::Forget for ruxiq_sec::OnFind
+impl core::marker::Freeze for ruxiq_sec::OnFind
+impl core::marker::Move for ruxiq_sec::OnFind
+impl core::marker::Send for ruxiq_sec::OnFind
+impl core::marker::Sync for ruxiq_sec::OnFind
+impl core::marker::Unpin for ruxiq_sec::OnFind
+impl core::marker::UnsafeUnpin for ruxiq_sec::OnFind
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_sec::OnFind
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_sec::OnFind
+pub enum ruxiq_sec::PiiKind
+pub ruxiq_sec::PiiKind::CreditCard
+pub ruxiq_sec::PiiKind::Email
+pub ruxiq_sec::PiiKind::IpAddress
+pub ruxiq_sec::PiiKind::Phone
+pub ruxiq_sec::PiiKind::Secret
+pub ruxiq_sec::PiiKind::Ssn
+impl ruxiq_sec::PiiKind
+pub fn ruxiq_sec::PiiKind::label(self) -> &'static str
+impl core::clone::Clone for ruxiq_sec::PiiKind
+pub fn ruxiq_sec::PiiKind::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_sec::PiiKind
+impl core::cmp::PartialEq for ruxiq_sec::PiiKind
+pub fn ruxiq_sec::PiiKind::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_sec::PiiKind
+pub fn ruxiq_sec::PiiKind::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::hash::Hash for ruxiq_sec::PiiKind
+pub fn ruxiq_sec::PiiKind::hash<__H: core::hash::Hasher>(&self, &mut __H)
+impl core::marker::Copy for ruxiq_sec::PiiKind
+impl core::marker::StructuralPartialEq for ruxiq_sec::PiiKind
+impl core::marker::Forget for ruxiq_sec::PiiKind
+impl core::marker::Freeze for ruxiq_sec::PiiKind
+impl core::marker::Move for ruxiq_sec::PiiKind
+impl core::marker::Send for ruxiq_sec::PiiKind
+impl core::marker::Sync for ruxiq_sec::PiiKind
+impl core::marker::Unpin for ruxiq_sec::PiiKind
+impl core::marker::UnsafeUnpin for ruxiq_sec::PiiKind
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_sec::PiiKind
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_sec::PiiKind
+pub enum ruxiq_sec::Response
+pub ruxiq_sec::Response::Block
+pub ruxiq_sec::Response::Neutralize
+impl core::clone::Clone for ruxiq_sec::Response
+pub fn ruxiq_sec::Response::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_sec::Response
+impl core::cmp::PartialEq for ruxiq_sec::Response
+pub fn ruxiq_sec::Response::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_sec::Response
+pub fn ruxiq_sec::Response::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_sec::Response
+impl core::marker::StructuralPartialEq for ruxiq_sec::Response
+impl core::marker::Forget for ruxiq_sec::Response
+impl core::marker::Freeze for ruxiq_sec::Response
+impl core::marker::Move for ruxiq_sec::Response
+impl core::marker::Send for ruxiq_sec::Response
+impl core::marker::Sync for ruxiq_sec::Response
+impl core::marker::Unpin for ruxiq_sec::Response
+impl core::marker::UnsafeUnpin for ruxiq_sec::Response
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_sec::Response
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_sec::Response
+pub struct ruxiq_sec::ContentPolicy
+impl ruxiq_sec::ContentPolicy
+pub fn ruxiq_sec::ContentPolicy::ban(self, &[&str]) -> core::result::Result<Self, regex::error::Error>
+pub fn ruxiq_sec::ContentPolicy::ban_in_output(self, &[&str]) -> core::result::Result<Self, regex::error::Error>
+pub fn ruxiq_sec::ContentPolicy::max_input_chars(self, usize) -> Self
+pub fn ruxiq_sec::ContentPolicy::max_output_chars(self, usize) -> Self
+pub fn ruxiq_sec::ContentPolicy::new() -> Self
+impl core::default::Default for ruxiq_sec::ContentPolicy
+pub fn ruxiq_sec::ContentPolicy::default() -> Self
+impl ruxiq_agent::guard::Guard for ruxiq_sec::ContentPolicy
+pub fn ruxiq_sec::ContentPolicy::check_input<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::guard::GuardContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::guard::GuardVerdict> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_sec::ContentPolicy::check_output<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::guard::GuardContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::guard::GuardVerdict> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+impl core::marker::Forget for ruxiq_sec::ContentPolicy
+impl core::marker::Freeze for ruxiq_sec::ContentPolicy
+impl core::marker::Move for ruxiq_sec::ContentPolicy
+impl core::marker::Send for ruxiq_sec::ContentPolicy
+impl core::marker::Sync for ruxiq_sec::ContentPolicy
+impl core::marker::Unpin for ruxiq_sec::ContentPolicy
+impl core::marker::UnsafeUnpin for ruxiq_sec::ContentPolicy
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_sec::ContentPolicy
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_sec::ContentPolicy
+pub struct ruxiq_sec::Finding
+pub ruxiq_sec::Finding::end: usize
+pub ruxiq_sec::Finding::rule: &'static str
+pub ruxiq_sec::Finding::start: usize
+pub ruxiq_sec::Finding::weight: u32
+impl core::clone::Clone for ruxiq_sec::Finding
+pub fn ruxiq_sec::Finding::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_sec::Finding
+impl core::cmp::PartialEq for ruxiq_sec::Finding
+pub fn ruxiq_sec::Finding::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_sec::Finding
+pub fn ruxiq_sec::Finding::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_sec::Finding
+impl core::marker::Forget for ruxiq_sec::Finding
+impl core::marker::Freeze for ruxiq_sec::Finding
+impl core::marker::Move for ruxiq_sec::Finding
+impl core::marker::Send for ruxiq_sec::Finding
+impl core::marker::Sync for ruxiq_sec::Finding
+impl core::marker::Unpin for ruxiq_sec::Finding
+impl core::marker::UnsafeUnpin for ruxiq_sec::Finding
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_sec::Finding
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_sec::Finding
+pub struct ruxiq_sec::InjectionGuard
+impl ruxiq_sec::InjectionGuard
+pub fn ruxiq_sec::InjectionGuard::new() -> Self
+pub fn ruxiq_sec::InjectionGuard::on_input(self, core::option::Option<ruxiq_sec::Response>) -> Self
+pub fn ruxiq_sec::InjectionGuard::on_tool_output(self, core::option::Option<ruxiq_sec::Response>) -> Self
+pub fn ruxiq_sec::InjectionGuard::threshold(self, u32) -> Self
+impl core::default::Default for ruxiq_sec::InjectionGuard
+pub fn ruxiq_sec::InjectionGuard::default() -> Self
+impl ruxiq_agent::guard::Guard for ruxiq_sec::InjectionGuard
+pub fn ruxiq_sec::InjectionGuard::check_input<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::guard::GuardContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::guard::GuardVerdict> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_sec::InjectionGuard::check_tool_output<'life0, 'life1, 'life2, 'life3, 'life4, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, &'life3 ruxiq_agent::guard::GuardContext<'life4>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::guard::GuardVerdict> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait
+impl core::marker::Forget for ruxiq_sec::InjectionGuard
+impl core::marker::Freeze for ruxiq_sec::InjectionGuard
+impl core::marker::Move for ruxiq_sec::InjectionGuard
+impl core::marker::Send for ruxiq_sec::InjectionGuard
+impl core::marker::Sync for ruxiq_sec::InjectionGuard
+impl core::marker::Unpin for ruxiq_sec::InjectionGuard
+impl core::marker::UnsafeUnpin for ruxiq_sec::InjectionGuard
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_sec::InjectionGuard
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_sec::InjectionGuard
+pub struct ruxiq_sec::PiiGuard
+impl ruxiq_sec::PiiGuard
+pub fn ruxiq_sec::PiiGuard::kinds(self, impl core::iter::traits::collect::IntoIterator<Item = ruxiq_sec::PiiKind>) -> Self
+pub fn ruxiq_sec::PiiGuard::new() -> Self
+pub fn ruxiq_sec::PiiGuard::on_input(self, core::option::Option<ruxiq_sec::OnFind>) -> Self
+pub fn ruxiq_sec::PiiGuard::on_output(self, core::option::Option<ruxiq_sec::OnFind>) -> Self
+pub fn ruxiq_sec::PiiGuard::on_tool_output(self, core::option::Option<ruxiq_sec::OnFind>) -> Self
+impl core::default::Default for ruxiq_sec::PiiGuard
+pub fn ruxiq_sec::PiiGuard::default() -> Self
+impl ruxiq_agent::guard::Guard for ruxiq_sec::PiiGuard
+pub fn ruxiq_sec::PiiGuard::check_input<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::guard::GuardContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::guard::GuardVerdict> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_sec::PiiGuard::check_output<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::guard::GuardContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::guard::GuardVerdict> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+pub fn ruxiq_sec::PiiGuard::check_tool_output<'life0, 'life1, 'life2, 'life3, 'life4, 'async_trait>(&'life0 self, &'life1 str, &'life2 str, &'life3 ruxiq_agent::guard::GuardContext<'life4>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::guard::GuardVerdict> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait
+impl core::marker::Forget for ruxiq_sec::PiiGuard
+impl core::marker::Freeze for ruxiq_sec::PiiGuard
+impl core::marker::Move for ruxiq_sec::PiiGuard
+impl core::marker::Send for ruxiq_sec::PiiGuard
+impl core::marker::Sync for ruxiq_sec::PiiGuard
+impl core::marker::Unpin for ruxiq_sec::PiiGuard
+impl core::marker::UnsafeUnpin for ruxiq_sec::PiiGuard
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_sec::PiiGuard
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_sec::PiiGuard
+pub struct ruxiq_sec::RequestLimiter
+impl ruxiq_sec::RequestLimiter
+pub fn ruxiq_sec::RequestLimiter::backend(self, alloc::rcs::arc::Arc<dyn ruxiq_tools::limit::RateLimitBackend>) -> Self
+pub fn ruxiq_sec::RequestLimiter::new(f64, u32) -> Self
+pub fn ruxiq_sec::RequestLimiter::take(&self, &str) -> core::result::Result<(), core::time::Duration>
+impl ruxiq_agent::guard::Guard for ruxiq_sec::RequestLimiter
+pub fn ruxiq_sec::RequestLimiter::check_input<'life0, 'life1, 'life2, 'life3, 'async_trait>(&'life0 self, &'life1 str, &'life2 ruxiq_agent::guard::GuardContext<'life3>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::guard::GuardVerdict> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait
+impl core::marker::Forget for ruxiq_sec::RequestLimiter
+impl !core::marker::Freeze for ruxiq_sec::RequestLimiter
+impl core::marker::Move for ruxiq_sec::RequestLimiter
+impl core::marker::Send for ruxiq_sec::RequestLimiter
+impl core::marker::Sync for ruxiq_sec::RequestLimiter
+impl core::marker::Unpin for ruxiq_sec::RequestLimiter
+impl core::marker::UnsafeUnpin for ruxiq_sec::RequestLimiter
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_sec::RequestLimiter
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_sec::RequestLimiter
+pub struct ruxiq_sec::ToolPolicy
+impl ruxiq_sec::ToolPolicy
+pub fn ruxiq_sec::ToolPolicy::allow(self, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
+pub fn ruxiq_sec::ToolPolicy::deny(self, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
+pub fn ruxiq_sec::ToolPolicy::forbid_argument(self, impl core::convert::Into<alloc::string::String>, &str, impl core::convert::Into<alloc::string::String>) -> core::result::Result<Self, regex::error::Error>
+pub fn ruxiq_sec::ToolPolicy::new() -> Self
+impl core::default::Default for ruxiq_sec::ToolPolicy
+pub fn ruxiq_sec::ToolPolicy::default() -> Self
+impl ruxiq_agent::guard::Guard for ruxiq_sec::ToolPolicy
+pub fn ruxiq_sec::ToolPolicy::check_tool_call<'life0, 'life1, 'life2, 'life3, 'life4, 'async_trait>(&'life0 self, &'life1 str, &'life2 serde_json::value::Value, &'life3 ruxiq_agent::guard::GuardContext<'life4>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_agent::guard::GuardVerdict> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait, 'life3: 'async_trait, 'life4: 'async_trait
+impl core::marker::Forget for ruxiq_sec::ToolPolicy
+impl core::marker::Freeze for ruxiq_sec::ToolPolicy
+impl core::marker::Move for ruxiq_sec::ToolPolicy
+impl core::marker::Send for ruxiq_sec::ToolPolicy
+impl core::marker::Sync for ruxiq_sec::ToolPolicy
+impl core::marker::Unpin for ruxiq_sec::ToolPolicy
+impl core::marker::UnsafeUnpin for ruxiq_sec::ToolPolicy
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_sec::ToolPolicy
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_sec::ToolPolicy
+pub fn ruxiq_sec::find_pii(&str, &[ruxiq_sec::PiiKind]) -> alloc::vec::Vec<(ruxiq_sec::PiiKind, usize, usize)>
+pub fn ruxiq_sec::redact(&str, &[ruxiq_sec::PiiKind]) -> (alloc::string::String, usize)
+pub fn ruxiq_sec::scan(&str) -> alloc::vec::Vec<ruxiq_sec::Finding>

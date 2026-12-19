@@ -1,0 +1,42 @@
+[package]
+name = "ruxiq-models"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Chat and embedding model providers (OpenAI, Anthropic, Gemini, Ollama) with templates, routing and reliability."
+readme = "README.md"
+keywords = ["ai", "llm", "openai", "anthropic", "gemini"]
+categories = ["api-bindings", "asynchronous"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = ["ollama"]
+ollama = ["http"]
+openai = ["http"]
+anthropic = ["http"]
+gemini = ["http"]
+# HTTP, SSE and NDJSON plumbing for REST providers; public for custom providers (`ruxiq_models::http`)
+http = ["dep:reqwest", "dep:async-stream"]
+
+[dependencies]
+async-stream = { version = "0.3", optional = true }
+async-trait = "0.1.92"
+base64 = "0.22"
+futures-util = "0.3"
+reqwest = { version = "0.13.4", features = ["json", "stream", "form"], optional = true }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "time", "sync", "macros"] }
+
+[dev-dependencies]
+ruxiq-testkit = { path = "../ruxiq-testkit", features = ["models"] }
+tokio = { version = "1", features = ["full", "test-util"] }
+
+[lints]
+workspace = true

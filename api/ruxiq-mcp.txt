@@ -1,0 +1,241 @@
+pub mod ruxiq_mcp
+#[non_exhaustive] pub enum ruxiq_mcp::McpError
+pub ruxiq_mcp::McpError::Closed
+pub ruxiq_mcp::McpError::Protocol(alloc::string::String)
+pub ruxiq_mcp::McpError::Rpc
+pub ruxiq_mcp::McpError::Rpc::code: i64
+pub ruxiq_mcp::McpError::Rpc::message: alloc::string::String
+pub ruxiq_mcp::McpError::Timeout
+pub ruxiq_mcp::McpError::Transport(alloc::string::String)
+impl core::clone::Clone for ruxiq_mcp::McpError
+pub fn ruxiq_mcp::McpError::clone(&self) -> Self
+impl core::error::Error for ruxiq_mcp::McpError
+impl core::fmt::Debug for ruxiq_mcp::McpError
+pub fn ruxiq_mcp::McpError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_mcp::McpError
+pub fn ruxiq_mcp::McpError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_mcp::McpError
+impl core::marker::Freeze for ruxiq_mcp::McpError
+impl core::marker::Move for ruxiq_mcp::McpError
+impl core::marker::Send for ruxiq_mcp::McpError
+impl core::marker::Sync for ruxiq_mcp::McpError
+impl core::marker::Unpin for ruxiq_mcp::McpError
+impl core::marker::UnsafeUnpin for ruxiq_mcp::McpError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_mcp::McpError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_mcp::McpError
+pub struct ruxiq_mcp::CallResult
+pub ruxiq_mcp::CallResult::is_error: bool
+pub ruxiq_mcp::CallResult::structured: core::option::Option<serde_json::value::Value>
+pub ruxiq_mcp::CallResult::text: alloc::string::String
+impl core::clone::Clone for ruxiq_mcp::CallResult
+pub fn ruxiq_mcp::CallResult::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_mcp::CallResult
+pub fn ruxiq_mcp::CallResult::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_mcp::CallResult
+pub fn ruxiq_mcp::CallResult::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_mcp::CallResult
+impl core::marker::Forget for ruxiq_mcp::CallResult
+impl core::marker::Freeze for ruxiq_mcp::CallResult
+impl core::marker::Move for ruxiq_mcp::CallResult
+impl core::marker::Send for ruxiq_mcp::CallResult
+impl core::marker::Sync for ruxiq_mcp::CallResult
+impl core::marker::Unpin for ruxiq_mcp::CallResult
+impl core::marker::UnsafeUnpin for ruxiq_mcp::CallResult
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_mcp::CallResult
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_mcp::CallResult
+pub struct ruxiq_mcp::HttpTransport
+impl ruxiq_mcp::HttpTransport
+pub fn ruxiq_mcp::HttpTransport::bearer_token(self, &str) -> Self
+pub fn ruxiq_mcp::HttpTransport::header(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_mcp::HttpTransport::new(impl core::convert::Into<alloc::string::String>) -> Self
+impl ruxiq_mcp::Transport for ruxiq_mcp::HttpTransport
+pub fn ruxiq_mcp::HttpTransport::is_closed(&self) -> bool
+pub fn ruxiq_mcp::HttpTransport::notify<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_mcp::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_mcp::HttpTransport::request<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, serde_json::value::Value, core::time::Duration) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_mcp::Result<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_mcp::HttpTransport::take_list_changed(&self) -> bool
+impl core::marker::Forget for ruxiq_mcp::HttpTransport
+impl !core::marker::Freeze for ruxiq_mcp::HttpTransport
+impl core::marker::Move for ruxiq_mcp::HttpTransport
+impl core::marker::Send for ruxiq_mcp::HttpTransport
+impl core::marker::Sync for ruxiq_mcp::HttpTransport
+impl core::marker::Unpin for ruxiq_mcp::HttpTransport
+impl core::marker::UnsafeUnpin for ruxiq_mcp::HttpTransport
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_mcp::HttpTransport
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_mcp::HttpTransport
+pub struct ruxiq_mcp::McpClient
+impl ruxiq_mcp::McpClient
+pub async fn ruxiq_mcp::McpClient::call_tool(&self, &str, serde_json::value::Value) -> ruxiq_mcp::Result<ruxiq_mcp::CallResult>
+pub async fn ruxiq_mcp::McpClient::connect(alloc::rcs::arc::Arc<dyn ruxiq_mcp::Transport>, &str) -> ruxiq_mcp::Result<Self>
+pub fn ruxiq_mcp::McpClient::is_closed(&self) -> bool
+pub async fn ruxiq_mcp::McpClient::list_tools(&self) -> ruxiq_mcp::Result<alloc::vec::Vec<ruxiq_mcp::RemoteTool>>
+pub async fn ruxiq_mcp::McpClient::ping(&self) -> ruxiq_mcp::Result<()>
+pub fn ruxiq_mcp::McpClient::server(&self) -> &ruxiq_mcp::ServerInfo
+pub fn ruxiq_mcp::McpClient::tools_changed(&self) -> bool
+pub fn ruxiq_mcp::McpClient::with_timeout(self, core::time::Duration) -> Self
+impl core::marker::Forget for ruxiq_mcp::McpClient
+impl core::marker::Freeze for ruxiq_mcp::McpClient
+impl core::marker::Move for ruxiq_mcp::McpClient
+impl core::marker::Send for ruxiq_mcp::McpClient
+impl core::marker::Sync for ruxiq_mcp::McpClient
+impl core::marker::Unpin for ruxiq_mcp::McpClient
+impl core::marker::UnsafeUnpin for ruxiq_mcp::McpClient
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_mcp::McpClient
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_mcp::McpClient
+pub struct ruxiq_mcp::McpHub
+impl ruxiq_mcp::McpHub
+pub fn ruxiq_mcp::McpHub::add(&mut self, impl core::convert::Into<alloc::string::String>, ruxiq_mcp::McpClient) -> &mut Self
+pub fn ruxiq_mcp::McpHub::client(&self, &str) -> core::option::Option<alloc::rcs::arc::Arc<ruxiq_mcp::McpClient>>
+pub async fn ruxiq_mcp::McpHub::health(&self) -> alloc::vec::Vec<(alloc::string::String, bool)>
+pub fn ruxiq_mcp::McpHub::new() -> Self
+pub async fn ruxiq_mcp::McpHub::refresh(&self, &ruxiq_tools::registry::ToolRegistry, bool) -> ruxiq_mcp::Result<usize>
+pub async fn ruxiq_mcp::McpHub::register_all(&self, &ruxiq_tools::registry::ToolRegistry) -> ruxiq_mcp::Result<usize>
+impl core::default::Default for ruxiq_mcp::McpHub
+pub fn ruxiq_mcp::McpHub::default() -> Self
+impl core::marker::Forget for ruxiq_mcp::McpHub
+impl core::marker::Freeze for ruxiq_mcp::McpHub
+impl core::marker::Move for ruxiq_mcp::McpHub
+impl core::marker::Send for ruxiq_mcp::McpHub
+impl core::marker::Sync for ruxiq_mcp::McpHub
+impl core::marker::Unpin for ruxiq_mcp::McpHub
+impl core::marker::UnsafeUnpin for ruxiq_mcp::McpHub
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_mcp::McpHub
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_mcp::McpHub
+pub struct ruxiq_mcp::McpServer
+impl ruxiq_mcp::McpServer
+pub async fn ruxiq_mcp::McpServer::handle(&self, serde_json::value::Value) -> core::option::Option<serde_json::value::Value>
+pub fn ruxiq_mcp::McpServer::name(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_mcp::McpServer::new(ruxiq_tools::registry::ToolRegistry) -> Self
+pub fn ruxiq_mcp::McpServer::principal(self, ruxiq_tools::spec::Principal) -> Self
+pub async fn ruxiq_mcp::McpServer::serve<R, W>(alloc::rcs::arc::Arc<Self>, R, W) where R: tokio::io::async_read::AsyncRead + core::marker::Unpin + core::marker::Send + 'static, W: tokio::io::async_write::AsyncWrite + core::marker::Unpin + core::marker::Send + 'static
+pub async fn ruxiq_mcp::McpServer::serve_stdio(alloc::rcs::arc::Arc<Self>)
+impl core::marker::Forget for ruxiq_mcp::McpServer
+impl core::marker::Freeze for ruxiq_mcp::McpServer
+impl core::marker::Move for ruxiq_mcp::McpServer
+impl core::marker::Send for ruxiq_mcp::McpServer
+impl core::marker::Sync for ruxiq_mcp::McpServer
+impl core::marker::Unpin for ruxiq_mcp::McpServer
+impl core::marker::UnsafeUnpin for ruxiq_mcp::McpServer
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_mcp::McpServer
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_mcp::McpServer
+pub struct ruxiq_mcp::McpTool
+impl ruxiq_mcp::McpTool
+pub async fn ruxiq_mcp::McpTool::all(alloc::rcs::arc::Arc<ruxiq_mcp::McpClient>, &str) -> ruxiq_mcp::Result<alloc::vec::Vec<alloc::rcs::arc::Arc<dyn ruxiq_tools::tool::Tool>>>
+pub fn ruxiq_mcp::McpTool::new(alloc::rcs::arc::Arc<ruxiq_mcp::McpClient>, &ruxiq_mcp::RemoteTool, &str) -> Self
+impl ruxiq_tools::tool::Tool for ruxiq_mcp::McpTool
+pub fn ruxiq_mcp::McpTool::call<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 ruxiq_tools::spec::ToolContext, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<ruxiq_tools::spec::ToolOutput, ruxiq_tools::error::ToolError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_mcp::McpTool::health<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_tools::tool::Health> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn ruxiq_mcp::McpTool::spec(&self) -> &ruxiq_tools::spec::ToolSpec
+impl core::marker::Forget for ruxiq_mcp::McpTool
+impl core::marker::Freeze for ruxiq_mcp::McpTool
+impl core::marker::Move for ruxiq_mcp::McpTool
+impl core::marker::Send for ruxiq_mcp::McpTool
+impl core::marker::Sync for ruxiq_mcp::McpTool
+impl core::marker::Unpin for ruxiq_mcp::McpTool
+impl core::marker::UnsafeUnpin for ruxiq_mcp::McpTool
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_mcp::McpTool
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_mcp::McpTool
+pub struct ruxiq_mcp::RemoteTool
+pub ruxiq_mcp::RemoteTool::description: alloc::string::String
+pub ruxiq_mcp::RemoteTool::destructive: core::option::Option<bool>
+pub ruxiq_mcp::RemoteTool::input_schema: serde_json::value::Value
+pub ruxiq_mcp::RemoteTool::name: alloc::string::String
+pub ruxiq_mcp::RemoteTool::read_only: core::option::Option<bool>
+impl core::clone::Clone for ruxiq_mcp::RemoteTool
+pub fn ruxiq_mcp::RemoteTool::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_mcp::RemoteTool
+pub fn ruxiq_mcp::RemoteTool::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_mcp::RemoteTool
+pub fn ruxiq_mcp::RemoteTool::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_mcp::RemoteTool
+impl serde_core::ser::Serialize for ruxiq_mcp::RemoteTool
+pub fn ruxiq_mcp::RemoteTool::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_mcp::RemoteTool
+pub fn ruxiq_mcp::RemoteTool::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_mcp::RemoteTool
+impl core::marker::Freeze for ruxiq_mcp::RemoteTool
+impl core::marker::Move for ruxiq_mcp::RemoteTool
+impl core::marker::Send for ruxiq_mcp::RemoteTool
+impl core::marker::Sync for ruxiq_mcp::RemoteTool
+impl core::marker::Unpin for ruxiq_mcp::RemoteTool
+impl core::marker::UnsafeUnpin for ruxiq_mcp::RemoteTool
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_mcp::RemoteTool
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_mcp::RemoteTool
+pub struct ruxiq_mcp::ServerInfo
+pub ruxiq_mcp::ServerInfo::name: alloc::string::String
+pub ruxiq_mcp::ServerInfo::protocol_version: alloc::string::String
+pub ruxiq_mcp::ServerInfo::version: alloc::string::String
+impl core::clone::Clone for ruxiq_mcp::ServerInfo
+pub fn ruxiq_mcp::ServerInfo::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_mcp::ServerInfo
+impl core::cmp::PartialEq for ruxiq_mcp::ServerInfo
+pub fn ruxiq_mcp::ServerInfo::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_mcp::ServerInfo
+pub fn ruxiq_mcp::ServerInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_mcp::ServerInfo
+impl serde_core::ser::Serialize for ruxiq_mcp::ServerInfo
+pub fn ruxiq_mcp::ServerInfo::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_mcp::ServerInfo
+pub fn ruxiq_mcp::ServerInfo::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_mcp::ServerInfo
+impl core::marker::Freeze for ruxiq_mcp::ServerInfo
+impl core::marker::Move for ruxiq_mcp::ServerInfo
+impl core::marker::Send for ruxiq_mcp::ServerInfo
+impl core::marker::Sync for ruxiq_mcp::ServerInfo
+impl core::marker::Unpin for ruxiq_mcp::ServerInfo
+impl core::marker::UnsafeUnpin for ruxiq_mcp::ServerInfo
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_mcp::ServerInfo
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_mcp::ServerInfo
+#[non_exhaustive] pub struct ruxiq_mcp::StdioConfig
+pub ruxiq_mcp::StdioConfig::args: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_mcp::StdioConfig::command: alloc::string::String
+pub ruxiq_mcp::StdioConfig::cwd: core::option::Option<std::path::PathBuf>
+pub ruxiq_mcp::StdioConfig::env: std::collections::hash::map::HashMap<alloc::string::String, alloc::string::String>
+impl ruxiq_mcp::StdioConfig
+pub fn ruxiq_mcp::StdioConfig::cwd(self, impl core::convert::Into<std::path::PathBuf>) -> Self
+pub fn ruxiq_mcp::StdioConfig::env(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_mcp::StdioConfig::new(impl core::convert::Into<alloc::string::String>, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
+pub fn ruxiq_mcp::StdioConfig::spawn(&self) -> ruxiq_mcp::Result<ruxiq_mcp::StreamTransport>
+impl core::marker::Forget for ruxiq_mcp::StdioConfig
+impl core::marker::Freeze for ruxiq_mcp::StdioConfig
+impl core::marker::Move for ruxiq_mcp::StdioConfig
+impl core::marker::Send for ruxiq_mcp::StdioConfig
+impl core::marker::Sync for ruxiq_mcp::StdioConfig
+impl core::marker::Unpin for ruxiq_mcp::StdioConfig
+impl core::marker::UnsafeUnpin for ruxiq_mcp::StdioConfig
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_mcp::StdioConfig
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_mcp::StdioConfig
+pub struct ruxiq_mcp::StreamTransport
+impl ruxiq_mcp::StreamTransport
+pub fn ruxiq_mcp::StreamTransport::new<R, W>(R, W) -> Self where R: tokio::io::async_read::AsyncRead + core::marker::Unpin + core::marker::Send + 'static, W: tokio::io::async_write::AsyncWrite + core::marker::Unpin + core::marker::Send + 'static
+impl ruxiq_mcp::Transport for ruxiq_mcp::StreamTransport
+pub fn ruxiq_mcp::StreamTransport::is_closed(&self) -> bool
+pub fn ruxiq_mcp::StreamTransport::notify<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_mcp::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_mcp::StreamTransport::request<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, serde_json::value::Value, core::time::Duration) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_mcp::Result<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_mcp::StreamTransport::take_list_changed(&self) -> bool
+impl core::marker::Forget for ruxiq_mcp::StreamTransport
+impl core::marker::Freeze for ruxiq_mcp::StreamTransport
+impl core::marker::Move for ruxiq_mcp::StreamTransport
+impl core::marker::Send for ruxiq_mcp::StreamTransport
+impl core::marker::Sync for ruxiq_mcp::StreamTransport
+impl core::marker::Unpin for ruxiq_mcp::StreamTransport
+impl core::marker::UnsafeUnpin for ruxiq_mcp::StreamTransport
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_mcp::StreamTransport
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_mcp::StreamTransport
+pub const ruxiq_mcp::MAX_MESSAGE_BYTES: usize
+pub const ruxiq_mcp::PROTOCOL_VERSION: &str
+pub trait ruxiq_mcp::Transport: core::marker::Send + core::marker::Sync
+pub fn ruxiq_mcp::Transport::is_closed(&self) -> bool
+pub fn ruxiq_mcp::Transport::notify<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_mcp::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_mcp::Transport::request<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, serde_json::value::Value, core::time::Duration) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_mcp::Result<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_mcp::Transport::take_list_changed(&self) -> bool
+impl ruxiq_mcp::Transport for ruxiq_mcp::HttpTransport
+pub fn ruxiq_mcp::HttpTransport::is_closed(&self) -> bool
+pub fn ruxiq_mcp::HttpTransport::notify<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_mcp::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_mcp::HttpTransport::request<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, serde_json::value::Value, core::time::Duration) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_mcp::Result<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_mcp::HttpTransport::take_list_changed(&self) -> bool
+impl ruxiq_mcp::Transport for ruxiq_mcp::StreamTransport
+pub fn ruxiq_mcp::StreamTransport::is_closed(&self) -> bool
+pub fn ruxiq_mcp::StreamTransport::notify<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, serde_json::value::Value) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_mcp::Result<()>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_mcp::StreamTransport::request<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 str, serde_json::value::Value, core::time::Duration) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_mcp::Result<serde_json::value::Value>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn ruxiq_mcp::StreamTransport::take_list_changed(&self) -> bool
+pub type ruxiq_mcp::Result<T> = core::result::Result<T, ruxiq_mcp::McpError>

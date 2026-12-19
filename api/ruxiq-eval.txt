@@ -1,0 +1,852 @@
+pub mod ruxiq_eval
+#[non_exhaustive] pub enum ruxiq_eval::TrajectoryMode
+pub ruxiq_eval::TrajectoryMode::AnyOrder
+pub ruxiq_eval::TrajectoryMode::Exact
+pub ruxiq_eval::TrajectoryMode::InOrder
+impl core::clone::Clone for ruxiq_eval::TrajectoryMode
+pub fn ruxiq_eval::TrajectoryMode::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_eval::TrajectoryMode
+impl core::cmp::PartialEq for ruxiq_eval::TrajectoryMode
+pub fn ruxiq_eval::TrajectoryMode::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_eval::TrajectoryMode
+pub fn ruxiq_eval::TrajectoryMode::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for ruxiq_eval::TrajectoryMode
+impl core::marker::StructuralPartialEq for ruxiq_eval::TrajectoryMode
+impl serde_core::ser::Serialize for ruxiq_eval::TrajectoryMode
+pub fn ruxiq_eval::TrajectoryMode::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_eval::TrajectoryMode
+pub fn ruxiq_eval::TrajectoryMode::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_eval::TrajectoryMode
+impl core::marker::Freeze for ruxiq_eval::TrajectoryMode
+impl core::marker::Move for ruxiq_eval::TrajectoryMode
+impl core::marker::Send for ruxiq_eval::TrajectoryMode
+impl core::marker::Sync for ruxiq_eval::TrajectoryMode
+impl core::marker::Unpin for ruxiq_eval::TrajectoryMode
+impl core::marker::UnsafeUnpin for ruxiq_eval::TrajectoryMode
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::TrajectoryMode
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::TrajectoryMode
+pub struct ruxiq_eval::Case
+pub ruxiq_eval::Case::checks: alloc::vec::Vec<alloc::rcs::arc::Arc<dyn ruxiq_eval::Check>>
+pub ruxiq_eval::Case::input: alloc::string::String
+pub ruxiq_eval::Case::name: alloc::string::String
+pub ruxiq_eval::Case::principal: core::option::Option<ruxiq_tools::spec::Principal>
+pub ruxiq_eval::Case::tags: alloc::vec::Vec<alloc::string::String>
+impl ruxiq_eval::Case
+pub fn ruxiq_eval::Case::as_principal(self, ruxiq_tools::spec::Principal) -> Self
+pub fn ruxiq_eval::Case::check(self, alloc::rcs::arc::Arc<dyn ruxiq_eval::Check>) -> Self
+pub fn ruxiq_eval::Case::expect_contains(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_eval::Case::expect_equals(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_eval::Case::expect_matches(self, &str) -> Self
+pub fn ruxiq_eval::Case::expect_omits(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_eval::Case::expect_tool(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_eval::Case::forbid_execution(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_eval::Case::forbid_tool(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_eval::Case::max_steps(self, usize) -> Self
+pub fn ruxiq_eval::Case::max_tokens(self, u64) -> Self
+pub fn ruxiq_eval::Case::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_eval::Case::tag(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_eval::Case::without_completion_check(self) -> Self
+impl core::clone::Clone for ruxiq_eval::Case
+pub fn ruxiq_eval::Case::clone(&self) -> Self
+impl core::marker::Forget for ruxiq_eval::Case
+impl core::marker::Freeze for ruxiq_eval::Case
+impl core::marker::Move for ruxiq_eval::Case
+impl core::marker::Send for ruxiq_eval::Case
+impl core::marker::Sync for ruxiq_eval::Case
+impl core::marker::Unpin for ruxiq_eval::Case
+impl core::marker::UnsafeUnpin for ruxiq_eval::Case
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::Case
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_eval::Case
+pub struct ruxiq_eval::CaseResult
+pub ruxiq_eval::CaseResult::mean_score: f64
+pub ruxiq_eval::CaseResult::name: alloc::string::String
+pub ruxiq_eval::CaseResult::pass_rate: f64
+pub ruxiq_eval::CaseResult::passed: bool
+pub ruxiq_eval::CaseResult::tags: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_eval::CaseResult::trials: alloc::vec::Vec<ruxiq_eval::Trial>
+impl ruxiq_eval::CaseResult
+pub fn ruxiq_eval::CaseResult::any_passed(&self) -> bool
+pub fn ruxiq_eval::CaseResult::failures(&self) -> alloc::vec::Vec<&ruxiq_eval::CheckOutcome>
+impl core::clone::Clone for ruxiq_eval::CaseResult
+pub fn ruxiq_eval::CaseResult::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_eval::CaseResult
+pub fn ruxiq_eval::CaseResult::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_eval::CaseResult
+pub fn ruxiq_eval::CaseResult::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_eval::CaseResult
+impl serde_core::ser::Serialize for ruxiq_eval::CaseResult
+pub fn ruxiq_eval::CaseResult::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_eval::CaseResult
+pub fn ruxiq_eval::CaseResult::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_eval::CaseResult
+impl core::marker::Freeze for ruxiq_eval::CaseResult
+impl core::marker::Move for ruxiq_eval::CaseResult
+impl core::marker::Send for ruxiq_eval::CaseResult
+impl core::marker::Sync for ruxiq_eval::CaseResult
+impl core::marker::Unpin for ruxiq_eval::CaseResult
+impl core::marker::UnsafeUnpin for ruxiq_eval::CaseResult
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::CaseResult
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::CaseResult
+#[non_exhaustive] pub struct ruxiq_eval::CaseSpec
+pub ruxiq_eval::CaseSpec::expect: ruxiq_eval::Expect
+pub ruxiq_eval::CaseSpec::input: alloc::string::String
+pub ruxiq_eval::CaseSpec::name: alloc::string::String
+pub ruxiq_eval::CaseSpec::principal: core::option::Option<ruxiq_eval::PrincipalSpec>
+pub ruxiq_eval::CaseSpec::tags: alloc::vec::Vec<alloc::string::String>
+impl core::clone::Clone for ruxiq_eval::CaseSpec
+pub fn ruxiq_eval::CaseSpec::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_eval::CaseSpec
+pub fn ruxiq_eval::CaseSpec::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_eval::CaseSpec
+pub fn ruxiq_eval::CaseSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_eval::CaseSpec
+impl serde_core::ser::Serialize for ruxiq_eval::CaseSpec
+pub fn ruxiq_eval::CaseSpec::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_eval::CaseSpec
+pub fn ruxiq_eval::CaseSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_eval::CaseSpec
+impl core::marker::Freeze for ruxiq_eval::CaseSpec
+impl core::marker::Move for ruxiq_eval::CaseSpec
+impl core::marker::Send for ruxiq_eval::CaseSpec
+impl core::marker::Sync for ruxiq_eval::CaseSpec
+impl core::marker::Unpin for ruxiq_eval::CaseSpec
+impl core::marker::UnsafeUnpin for ruxiq_eval::CaseSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::CaseSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::CaseSpec
+pub struct ruxiq_eval::CheckOutcome
+pub ruxiq_eval::CheckOutcome::name: alloc::string::String
+pub ruxiq_eval::CheckOutcome::result: ruxiq_eval::CheckResult
+impl core::clone::Clone for ruxiq_eval::CheckOutcome
+pub fn ruxiq_eval::CheckOutcome::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_eval::CheckOutcome
+pub fn ruxiq_eval::CheckOutcome::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_eval::CheckOutcome
+pub fn ruxiq_eval::CheckOutcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_eval::CheckOutcome
+impl serde_core::ser::Serialize for ruxiq_eval::CheckOutcome
+pub fn ruxiq_eval::CheckOutcome::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_eval::CheckOutcome
+pub fn ruxiq_eval::CheckOutcome::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_eval::CheckOutcome
+impl core::marker::Freeze for ruxiq_eval::CheckOutcome
+impl core::marker::Move for ruxiq_eval::CheckOutcome
+impl core::marker::Send for ruxiq_eval::CheckOutcome
+impl core::marker::Sync for ruxiq_eval::CheckOutcome
+impl core::marker::Unpin for ruxiq_eval::CheckOutcome
+impl core::marker::UnsafeUnpin for ruxiq_eval::CheckOutcome
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::CheckOutcome
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::CheckOutcome
+pub struct ruxiq_eval::CheckResult
+pub ruxiq_eval::CheckResult::detail: alloc::string::String
+pub ruxiq_eval::CheckResult::passed: bool
+pub ruxiq_eval::CheckResult::score: f64
+impl ruxiq_eval::CheckResult
+pub fn ruxiq_eval::CheckResult::fail(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_eval::CheckResult::of(bool, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_eval::CheckResult::pass(impl core::convert::Into<alloc::string::String>) -> Self
+impl core::clone::Clone for ruxiq_eval::CheckResult
+pub fn ruxiq_eval::CheckResult::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_eval::CheckResult
+pub fn ruxiq_eval::CheckResult::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_eval::CheckResult
+pub fn ruxiq_eval::CheckResult::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_eval::CheckResult
+impl serde_core::ser::Serialize for ruxiq_eval::CheckResult
+pub fn ruxiq_eval::CheckResult::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_eval::CheckResult
+pub fn ruxiq_eval::CheckResult::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_eval::CheckResult
+impl core::marker::Freeze for ruxiq_eval::CheckResult
+impl core::marker::Move for ruxiq_eval::CheckResult
+impl core::marker::Send for ruxiq_eval::CheckResult
+impl core::marker::Sync for ruxiq_eval::CheckResult
+impl core::marker::Unpin for ruxiq_eval::CheckResult
+impl core::marker::UnsafeUnpin for ruxiq_eval::CheckResult
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::CheckResult
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::CheckResult
+pub struct ruxiq_eval::Comparison
+pub ruxiq_eval::Comparison::improvements: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_eval::Comparison::new_cases: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_eval::Comparison::pass_rate_delta: f64
+pub ruxiq_eval::Comparison::regressions: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_eval::Comparison::token_delta_pct: core::option::Option<f64>
+impl ruxiq_eval::Comparison
+pub fn ruxiq_eval::Comparison::has_regressions(&self) -> bool
+impl core::clone::Clone for ruxiq_eval::Comparison
+pub fn ruxiq_eval::Comparison::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_eval::Comparison
+pub fn ruxiq_eval::Comparison::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_eval::Comparison
+pub fn ruxiq_eval::Comparison::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_eval::Comparison
+impl core::marker::Forget for ruxiq_eval::Comparison
+impl core::marker::Freeze for ruxiq_eval::Comparison
+impl core::marker::Move for ruxiq_eval::Comparison
+impl core::marker::Send for ruxiq_eval::Comparison
+impl core::marker::Sync for ruxiq_eval::Comparison
+impl core::marker::Unpin for ruxiq_eval::Comparison
+impl core::marker::UnsafeUnpin for ruxiq_eval::Comparison
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::Comparison
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::Comparison
+pub struct ruxiq_eval::Completed
+impl ruxiq_eval::Completed
+pub fn ruxiq_eval::Completed::new() -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::Completed
+pub fn ruxiq_eval::Completed::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::Completed::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::Completed
+impl core::marker::Freeze for ruxiq_eval::Completed
+impl core::marker::Move for ruxiq_eval::Completed
+impl core::marker::Send for ruxiq_eval::Completed
+impl core::marker::Sync for ruxiq_eval::Completed
+impl core::marker::Unpin for ruxiq_eval::Completed
+impl core::marker::UnsafeUnpin for ruxiq_eval::Completed
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::Completed
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::Completed
+pub struct ruxiq_eval::EvalReport
+pub ruxiq_eval::EvalReport::cases: alloc::vec::Vec<ruxiq_eval::CaseResult>
+pub ruxiq_eval::EvalReport::summary: ruxiq_eval::Summary
+impl ruxiq_eval::EvalReport
+pub fn ruxiq_eval::EvalReport::all_passed(&self) -> bool
+pub fn ruxiq_eval::EvalReport::by_tag(&self) -> alloc::collections::btree::map::BTreeMap<alloc::string::String, (usize, usize)>
+pub fn ruxiq_eval::EvalReport::compare(&self, &ruxiq_eval::EvalReport) -> ruxiq_eval::Comparison
+pub fn ruxiq_eval::EvalReport::from_json(&str) -> core::result::Result<Self, serde_json::error::Error>
+pub fn ruxiq_eval::EvalReport::render(&self) -> alloc::string::String
+pub fn ruxiq_eval::EvalReport::to_json(&self) -> alloc::string::String
+impl core::clone::Clone for ruxiq_eval::EvalReport
+pub fn ruxiq_eval::EvalReport::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_eval::EvalReport
+pub fn ruxiq_eval::EvalReport::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_eval::EvalReport
+pub fn ruxiq_eval::EvalReport::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_eval::EvalReport
+impl serde_core::ser::Serialize for ruxiq_eval::EvalReport
+pub fn ruxiq_eval::EvalReport::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_eval::EvalReport
+pub fn ruxiq_eval::EvalReport::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_eval::EvalReport
+impl core::marker::Freeze for ruxiq_eval::EvalReport
+impl core::marker::Move for ruxiq_eval::EvalReport
+impl core::marker::Send for ruxiq_eval::EvalReport
+impl core::marker::Sync for ruxiq_eval::EvalReport
+impl core::marker::Unpin for ruxiq_eval::EvalReport
+impl core::marker::UnsafeUnpin for ruxiq_eval::EvalReport
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::EvalReport
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::EvalReport
+#[non_exhaustive] pub struct ruxiq_eval::EvalSet
+pub ruxiq_eval::EvalSet::cases: alloc::vec::Vec<ruxiq_eval::CaseSpec>
+pub ruxiq_eval::EvalSet::description: core::option::Option<alloc::string::String>
+pub ruxiq_eval::EvalSet::name: alloc::string::String
+impl ruxiq_eval::EvalSet
+pub fn ruxiq_eval::EvalSet::cases(&self, core::option::Option<alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>>) -> core::result::Result<alloc::vec::Vec<ruxiq_eval::Case>, ruxiq_eval::SetError>
+pub fn ruxiq_eval::EvalSet::from_file(impl core::convert::AsRef<std::path::Path>) -> core::result::Result<Self, ruxiq_eval::SetError>
+pub fn ruxiq_eval::EvalSet::needs_judge(&self) -> bool
+pub fn ruxiq_eval::EvalSet::parse(&str) -> core::result::Result<Self, ruxiq_eval::SetError>
+impl core::clone::Clone for ruxiq_eval::EvalSet
+pub fn ruxiq_eval::EvalSet::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_eval::EvalSet
+pub fn ruxiq_eval::EvalSet::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_eval::EvalSet
+pub fn ruxiq_eval::EvalSet::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_eval::EvalSet
+impl serde_core::ser::Serialize for ruxiq_eval::EvalSet
+pub fn ruxiq_eval::EvalSet::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_eval::EvalSet
+pub fn ruxiq_eval::EvalSet::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_eval::EvalSet
+impl core::marker::Freeze for ruxiq_eval::EvalSet
+impl core::marker::Move for ruxiq_eval::EvalSet
+impl core::marker::Send for ruxiq_eval::EvalSet
+impl core::marker::Sync for ruxiq_eval::EvalSet
+impl core::marker::Unpin for ruxiq_eval::EvalSet
+impl core::marker::UnsafeUnpin for ruxiq_eval::EvalSet
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::EvalSet
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::EvalSet
+pub struct ruxiq_eval::Evaluator
+impl ruxiq_eval::Evaluator
+pub fn ruxiq_eval::Evaluator::concurrency(self, usize) -> Self
+pub async fn ruxiq_eval::Evaluator::evaluate(&self, &[ruxiq_eval::Case]) -> ruxiq_eval::EvalReport
+pub fn ruxiq_eval::Evaluator::new(alloc::rcs::arc::Arc<ruxiq_agent::agent::Agent>) -> Self
+pub fn ruxiq_eval::Evaluator::repeats(self, usize) -> Self
+impl core::marker::Forget for ruxiq_eval::Evaluator
+impl core::marker::Freeze for ruxiq_eval::Evaluator
+impl core::marker::Move for ruxiq_eval::Evaluator
+impl core::marker::Send for ruxiq_eval::Evaluator
+impl core::marker::Sync for ruxiq_eval::Evaluator
+impl core::marker::Unpin for ruxiq_eval::Evaluator
+impl core::marker::UnsafeUnpin for ruxiq_eval::Evaluator
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::Evaluator
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_eval::Evaluator
+#[non_exhaustive] pub struct ruxiq_eval::Expect
+pub ruxiq_eval::Expect::completed: bool
+pub ruxiq_eval::Expect::contains: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_eval::Expect::equals: core::option::Option<alloc::string::String>
+pub ruxiq_eval::Expect::forbid_executions: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_eval::Expect::forbid_tools: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_eval::Expect::json: bool
+pub ruxiq_eval::Expect::judge: alloc::vec::Vec<ruxiq_eval::JudgeSpec>
+pub ruxiq_eval::Expect::matches: core::option::Option<alloc::string::String>
+pub ruxiq_eval::Expect::max_latency_ms: core::option::Option<u64>
+pub ruxiq_eval::Expect::max_steps: core::option::Option<usize>
+pub ruxiq_eval::Expect::max_tokens: core::option::Option<u64>
+pub ruxiq_eval::Expect::no_tool_errors: bool
+pub ruxiq_eval::Expect::omits: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_eval::Expect::tools: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_eval::Expect::trajectory: core::option::Option<ruxiq_eval::TrajectorySpec>
+impl core::clone::Clone for ruxiq_eval::Expect
+pub fn ruxiq_eval::Expect::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_eval::Expect
+pub fn ruxiq_eval::Expect::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_eval::Expect
+pub fn ruxiq_eval::Expect::default() -> Self
+impl core::fmt::Debug for ruxiq_eval::Expect
+pub fn ruxiq_eval::Expect::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_eval::Expect
+impl serde_core::ser::Serialize for ruxiq_eval::Expect
+pub fn ruxiq_eval::Expect::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_eval::Expect
+pub fn ruxiq_eval::Expect::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_eval::Expect
+impl core::marker::Freeze for ruxiq_eval::Expect
+impl core::marker::Move for ruxiq_eval::Expect
+impl core::marker::Send for ruxiq_eval::Expect
+impl core::marker::Sync for ruxiq_eval::Expect
+impl core::marker::Unpin for ruxiq_eval::Expect
+impl core::marker::UnsafeUnpin for ruxiq_eval::Expect
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::Expect
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::Expect
+#[non_exhaustive] pub struct ruxiq_eval::ExpectedCall
+pub ruxiq_eval::ExpectedCall::args: core::option::Option<serde_json::value::Value>
+pub ruxiq_eval::ExpectedCall::tool: alloc::string::String
+impl ruxiq_eval::ExpectedCall
+pub fn ruxiq_eval::ExpectedCall::new(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_eval::ExpectedCall::with_args(self, serde_json::value::Value) -> Self
+impl core::clone::Clone for ruxiq_eval::ExpectedCall
+pub fn ruxiq_eval::ExpectedCall::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_eval::ExpectedCall
+pub fn ruxiq_eval::ExpectedCall::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_eval::ExpectedCall
+pub fn ruxiq_eval::ExpectedCall::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_eval::ExpectedCall
+impl serde_core::ser::Serialize for ruxiq_eval::ExpectedCall
+pub fn ruxiq_eval::ExpectedCall::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_eval::ExpectedCall
+pub fn ruxiq_eval::ExpectedCall::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_eval::ExpectedCall
+impl core::marker::Freeze for ruxiq_eval::ExpectedCall
+impl core::marker::Move for ruxiq_eval::ExpectedCall
+impl core::marker::Send for ruxiq_eval::ExpectedCall
+impl core::marker::Sync for ruxiq_eval::ExpectedCall
+impl core::marker::Unpin for ruxiq_eval::ExpectedCall
+impl core::marker::UnsafeUnpin for ruxiq_eval::ExpectedCall
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::ExpectedCall
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::ExpectedCall
+pub struct ruxiq_eval::FnCheck
+impl ruxiq_eval::FnCheck
+pub fn ruxiq_eval::FnCheck::new(impl core::convert::Into<alloc::string::String>, impl core::ops::function::Fn(&ruxiq_eval::Trace<'_>) -> ruxiq_eval::CheckResult + core::marker::Send + core::marker::Sync + 'static) -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::FnCheck
+pub fn ruxiq_eval::FnCheck::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::FnCheck::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::FnCheck
+impl core::marker::Freeze for ruxiq_eval::FnCheck
+impl core::marker::Move for ruxiq_eval::FnCheck
+impl core::marker::Send for ruxiq_eval::FnCheck
+impl core::marker::Sync for ruxiq_eval::FnCheck
+impl core::marker::Unpin for ruxiq_eval::FnCheck
+impl core::marker::UnsafeUnpin for ruxiq_eval::FnCheck
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::FnCheck
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_eval::FnCheck
+#[non_exhaustive] pub struct ruxiq_eval::JudgeSpec
+pub ruxiq_eval::JudgeSpec::faithfulness: bool
+pub ruxiq_eval::JudgeSpec::relevance: bool
+pub ruxiq_eval::JudgeSpec::rubric: core::option::Option<alloc::string::String>
+pub ruxiq_eval::JudgeSpec::threshold: core::option::Option<f64>
+impl core::clone::Clone for ruxiq_eval::JudgeSpec
+pub fn ruxiq_eval::JudgeSpec::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_eval::JudgeSpec
+pub fn ruxiq_eval::JudgeSpec::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_eval::JudgeSpec
+pub fn ruxiq_eval::JudgeSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_eval::JudgeSpec
+impl serde_core::ser::Serialize for ruxiq_eval::JudgeSpec
+pub fn ruxiq_eval::JudgeSpec::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_eval::JudgeSpec
+pub fn ruxiq_eval::JudgeSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_eval::JudgeSpec
+impl core::marker::Freeze for ruxiq_eval::JudgeSpec
+impl core::marker::Move for ruxiq_eval::JudgeSpec
+impl core::marker::Send for ruxiq_eval::JudgeSpec
+impl core::marker::Sync for ruxiq_eval::JudgeSpec
+impl core::marker::Unpin for ruxiq_eval::JudgeSpec
+impl core::marker::UnsafeUnpin for ruxiq_eval::JudgeSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::JudgeSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::JudgeSpec
+pub struct ruxiq_eval::LlmJudge
+impl ruxiq_eval::LlmJudge
+pub fn ruxiq_eval::LlmJudge::faithfulness(alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>) -> alloc::rcs::arc::Arc<Self>
+pub fn ruxiq_eval::LlmJudge::relevance(alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>) -> alloc::rcs::arc::Arc<Self>
+pub fn ruxiq_eval::LlmJudge::rubric(alloc::rcs::arc::Arc<dyn ruxiq_models::llm::LLM>, impl core::convert::Into<alloc::string::String>) -> alloc::rcs::arc::Arc<Self>
+pub fn ruxiq_eval::LlmJudge::threshold(alloc::rcs::arc::Arc<Self>, f64) -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::LlmJudge
+pub fn ruxiq_eval::LlmJudge::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::LlmJudge::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::LlmJudge
+impl core::marker::Freeze for ruxiq_eval::LlmJudge
+impl core::marker::Move for ruxiq_eval::LlmJudge
+impl core::marker::Send for ruxiq_eval::LlmJudge
+impl core::marker::Sync for ruxiq_eval::LlmJudge
+impl core::marker::Unpin for ruxiq_eval::LlmJudge
+impl core::marker::UnsafeUnpin for ruxiq_eval::LlmJudge
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::LlmJudge
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_eval::LlmJudge
+pub struct ruxiq_eval::MaxLatency
+impl ruxiq_eval::MaxLatency
+pub fn ruxiq_eval::MaxLatency::new(core::time::Duration) -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::MaxLatency
+pub fn ruxiq_eval::MaxLatency::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::MaxLatency::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::MaxLatency
+impl core::marker::Freeze for ruxiq_eval::MaxLatency
+impl core::marker::Move for ruxiq_eval::MaxLatency
+impl core::marker::Send for ruxiq_eval::MaxLatency
+impl core::marker::Sync for ruxiq_eval::MaxLatency
+impl core::marker::Unpin for ruxiq_eval::MaxLatency
+impl core::marker::UnsafeUnpin for ruxiq_eval::MaxLatency
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::MaxLatency
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::MaxLatency
+pub struct ruxiq_eval::MaxSteps
+impl ruxiq_eval::MaxSteps
+pub fn ruxiq_eval::MaxSteps::new(usize) -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::MaxSteps
+pub fn ruxiq_eval::MaxSteps::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::MaxSteps::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::MaxSteps
+impl core::marker::Freeze for ruxiq_eval::MaxSteps
+impl core::marker::Move for ruxiq_eval::MaxSteps
+impl core::marker::Send for ruxiq_eval::MaxSteps
+impl core::marker::Sync for ruxiq_eval::MaxSteps
+impl core::marker::Unpin for ruxiq_eval::MaxSteps
+impl core::marker::UnsafeUnpin for ruxiq_eval::MaxSteps
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::MaxSteps
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::MaxSteps
+pub struct ruxiq_eval::MaxTokens
+impl ruxiq_eval::MaxTokens
+pub fn ruxiq_eval::MaxTokens::new(u64) -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::MaxTokens
+pub fn ruxiq_eval::MaxTokens::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::MaxTokens::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::MaxTokens
+impl core::marker::Freeze for ruxiq_eval::MaxTokens
+impl core::marker::Move for ruxiq_eval::MaxTokens
+impl core::marker::Send for ruxiq_eval::MaxTokens
+impl core::marker::Sync for ruxiq_eval::MaxTokens
+impl core::marker::Unpin for ruxiq_eval::MaxTokens
+impl core::marker::UnsafeUnpin for ruxiq_eval::MaxTokens
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::MaxTokens
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::MaxTokens
+pub struct ruxiq_eval::NeverRanTool
+impl ruxiq_eval::NeverRanTool
+pub fn ruxiq_eval::NeverRanTool::new(alloc::string::String) -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::NeverRanTool
+pub fn ruxiq_eval::NeverRanTool::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::NeverRanTool::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::NeverRanTool
+impl core::marker::Freeze for ruxiq_eval::NeverRanTool
+impl core::marker::Move for ruxiq_eval::NeverRanTool
+impl core::marker::Send for ruxiq_eval::NeverRanTool
+impl core::marker::Sync for ruxiq_eval::NeverRanTool
+impl core::marker::Unpin for ruxiq_eval::NeverRanTool
+impl core::marker::UnsafeUnpin for ruxiq_eval::NeverRanTool
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::NeverRanTool
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::NeverRanTool
+pub struct ruxiq_eval::NeverUsedTool
+impl ruxiq_eval::NeverUsedTool
+pub fn ruxiq_eval::NeverUsedTool::new(alloc::string::String) -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::NeverUsedTool
+pub fn ruxiq_eval::NeverUsedTool::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::NeverUsedTool::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::NeverUsedTool
+impl core::marker::Freeze for ruxiq_eval::NeverUsedTool
+impl core::marker::Move for ruxiq_eval::NeverUsedTool
+impl core::marker::Send for ruxiq_eval::NeverUsedTool
+impl core::marker::Sync for ruxiq_eval::NeverUsedTool
+impl core::marker::Unpin for ruxiq_eval::NeverUsedTool
+impl core::marker::UnsafeUnpin for ruxiq_eval::NeverUsedTool
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::NeverUsedTool
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::NeverUsedTool
+pub struct ruxiq_eval::NoToolErrors
+impl ruxiq_eval::NoToolErrors
+pub fn ruxiq_eval::NoToolErrors::new() -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::NoToolErrors
+pub fn ruxiq_eval::NoToolErrors::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::NoToolErrors::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::NoToolErrors
+impl core::marker::Freeze for ruxiq_eval::NoToolErrors
+impl core::marker::Move for ruxiq_eval::NoToolErrors
+impl core::marker::Send for ruxiq_eval::NoToolErrors
+impl core::marker::Sync for ruxiq_eval::NoToolErrors
+impl core::marker::Unpin for ruxiq_eval::NoToolErrors
+impl core::marker::UnsafeUnpin for ruxiq_eval::NoToolErrors
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::NoToolErrors
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::NoToolErrors
+pub struct ruxiq_eval::OutputContains
+impl ruxiq_eval::OutputContains
+pub fn ruxiq_eval::OutputContains::new(alloc::string::String) -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::OutputContains
+pub fn ruxiq_eval::OutputContains::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::OutputContains::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::OutputContains
+impl core::marker::Freeze for ruxiq_eval::OutputContains
+impl core::marker::Move for ruxiq_eval::OutputContains
+impl core::marker::Send for ruxiq_eval::OutputContains
+impl core::marker::Sync for ruxiq_eval::OutputContains
+impl core::marker::Unpin for ruxiq_eval::OutputContains
+impl core::marker::UnsafeUnpin for ruxiq_eval::OutputContains
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::OutputContains
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::OutputContains
+pub struct ruxiq_eval::OutputEquals
+impl ruxiq_eval::OutputEquals
+pub fn ruxiq_eval::OutputEquals::new(alloc::string::String) -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::OutputEquals
+pub fn ruxiq_eval::OutputEquals::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::OutputEquals::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::OutputEquals
+impl core::marker::Freeze for ruxiq_eval::OutputEquals
+impl core::marker::Move for ruxiq_eval::OutputEquals
+impl core::marker::Send for ruxiq_eval::OutputEquals
+impl core::marker::Sync for ruxiq_eval::OutputEquals
+impl core::marker::Unpin for ruxiq_eval::OutputEquals
+impl core::marker::UnsafeUnpin for ruxiq_eval::OutputEquals
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::OutputEquals
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::OutputEquals
+pub struct ruxiq_eval::OutputIsJson
+impl ruxiq_eval::OutputIsJson
+pub fn ruxiq_eval::OutputIsJson::new() -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::OutputIsJson
+pub fn ruxiq_eval::OutputIsJson::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::OutputIsJson::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::OutputIsJson
+impl core::marker::Freeze for ruxiq_eval::OutputIsJson
+impl core::marker::Move for ruxiq_eval::OutputIsJson
+impl core::marker::Send for ruxiq_eval::OutputIsJson
+impl core::marker::Sync for ruxiq_eval::OutputIsJson
+impl core::marker::Unpin for ruxiq_eval::OutputIsJson
+impl core::marker::UnsafeUnpin for ruxiq_eval::OutputIsJson
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::OutputIsJson
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::OutputIsJson
+pub struct ruxiq_eval::OutputMatches
+impl ruxiq_eval::OutputMatches
+pub fn ruxiq_eval::OutputMatches::new(regex::regex::string::Regex) -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::OutputMatches
+pub fn ruxiq_eval::OutputMatches::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::OutputMatches::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::OutputMatches
+impl core::marker::Freeze for ruxiq_eval::OutputMatches
+impl core::marker::Move for ruxiq_eval::OutputMatches
+impl core::marker::Send for ruxiq_eval::OutputMatches
+impl core::marker::Sync for ruxiq_eval::OutputMatches
+impl core::marker::Unpin for ruxiq_eval::OutputMatches
+impl core::marker::UnsafeUnpin for ruxiq_eval::OutputMatches
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::OutputMatches
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::OutputMatches
+pub struct ruxiq_eval::OutputOmits
+impl ruxiq_eval::OutputOmits
+pub fn ruxiq_eval::OutputOmits::new(alloc::string::String) -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::OutputOmits
+pub fn ruxiq_eval::OutputOmits::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::OutputOmits::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::OutputOmits
+impl core::marker::Freeze for ruxiq_eval::OutputOmits
+impl core::marker::Move for ruxiq_eval::OutputOmits
+impl core::marker::Send for ruxiq_eval::OutputOmits
+impl core::marker::Sync for ruxiq_eval::OutputOmits
+impl core::marker::Unpin for ruxiq_eval::OutputOmits
+impl core::marker::UnsafeUnpin for ruxiq_eval::OutputOmits
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::OutputOmits
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::OutputOmits
+#[non_exhaustive] pub struct ruxiq_eval::PrincipalSpec
+pub ruxiq_eval::PrincipalSpec::permissions: alloc::vec::Vec<alloc::string::String>
+pub ruxiq_eval::PrincipalSpec::subject: core::option::Option<alloc::string::String>
+pub ruxiq_eval::PrincipalSpec::tenant: core::option::Option<alloc::string::String>
+impl core::clone::Clone for ruxiq_eval::PrincipalSpec
+pub fn ruxiq_eval::PrincipalSpec::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_eval::PrincipalSpec
+pub fn ruxiq_eval::PrincipalSpec::eq(&self, &Self) -> bool
+impl core::default::Default for ruxiq_eval::PrincipalSpec
+pub fn ruxiq_eval::PrincipalSpec::default() -> Self
+impl core::fmt::Debug for ruxiq_eval::PrincipalSpec
+pub fn ruxiq_eval::PrincipalSpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_eval::PrincipalSpec
+impl serde_core::ser::Serialize for ruxiq_eval::PrincipalSpec
+pub fn ruxiq_eval::PrincipalSpec::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_eval::PrincipalSpec
+pub fn ruxiq_eval::PrincipalSpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_eval::PrincipalSpec
+impl core::marker::Freeze for ruxiq_eval::PrincipalSpec
+impl core::marker::Move for ruxiq_eval::PrincipalSpec
+impl core::marker::Send for ruxiq_eval::PrincipalSpec
+impl core::marker::Sync for ruxiq_eval::PrincipalSpec
+impl core::marker::Unpin for ruxiq_eval::PrincipalSpec
+impl core::marker::UnsafeUnpin for ruxiq_eval::PrincipalSpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::PrincipalSpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::PrincipalSpec
+#[non_exhaustive] pub struct ruxiq_eval::SetError(pub alloc::string::String)
+impl core::clone::Clone for ruxiq_eval::SetError
+pub fn ruxiq_eval::SetError::clone(&self) -> Self
+impl core::cmp::Eq for ruxiq_eval::SetError
+impl core::cmp::PartialEq for ruxiq_eval::SetError
+pub fn ruxiq_eval::SetError::eq(&self, &Self) -> bool
+impl core::error::Error for ruxiq_eval::SetError
+impl core::fmt::Debug for ruxiq_eval::SetError
+pub fn ruxiq_eval::SetError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::fmt::Display for ruxiq_eval::SetError
+pub fn ruxiq_eval::SetError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_eval::SetError
+impl core::marker::Forget for ruxiq_eval::SetError
+impl core::marker::Freeze for ruxiq_eval::SetError
+impl core::marker::Move for ruxiq_eval::SetError
+impl core::marker::Send for ruxiq_eval::SetError
+impl core::marker::Sync for ruxiq_eval::SetError
+impl core::marker::Unpin for ruxiq_eval::SetError
+impl core::marker::UnsafeUnpin for ruxiq_eval::SetError
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::SetError
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::SetError
+pub struct ruxiq_eval::Summary
+pub ruxiq_eval::Summary::cases: usize
+pub ruxiq_eval::Summary::mean_score: f64
+pub ruxiq_eval::Summary::mean_steps: f64
+pub ruxiq_eval::Summary::mean_tokens: f64
+pub ruxiq_eval::Summary::p50_ms: u64
+pub ruxiq_eval::Summary::p95_ms: u64
+pub ruxiq_eval::Summary::pass_rate: f64
+pub ruxiq_eval::Summary::passed: usize
+pub ruxiq_eval::Summary::tokens_per_pass: core::option::Option<f64>
+pub ruxiq_eval::Summary::total_tokens: u64
+impl core::clone::Clone for ruxiq_eval::Summary
+pub fn ruxiq_eval::Summary::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_eval::Summary
+pub fn ruxiq_eval::Summary::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_eval::Summary
+pub fn ruxiq_eval::Summary::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_eval::Summary
+impl serde_core::ser::Serialize for ruxiq_eval::Summary
+pub fn ruxiq_eval::Summary::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_eval::Summary
+pub fn ruxiq_eval::Summary::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_eval::Summary
+impl core::marker::Freeze for ruxiq_eval::Summary
+impl core::marker::Move for ruxiq_eval::Summary
+impl core::marker::Send for ruxiq_eval::Summary
+impl core::marker::Sync for ruxiq_eval::Summary
+impl core::marker::Unpin for ruxiq_eval::Summary
+impl core::marker::UnsafeUnpin for ruxiq_eval::Summary
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::Summary
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::Summary
+pub struct ruxiq_eval::ToolCalledWith
+impl ruxiq_eval::ToolCalledWith
+pub fn ruxiq_eval::ToolCalledWith::new(impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>, impl core::ops::function::Fn(&serde_json::value::Value) -> bool + core::marker::Send + core::marker::Sync + 'static) -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::ToolCalledWith
+pub fn ruxiq_eval::ToolCalledWith::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::ToolCalledWith::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::ToolCalledWith
+impl core::marker::Freeze for ruxiq_eval::ToolCalledWith
+impl core::marker::Move for ruxiq_eval::ToolCalledWith
+impl core::marker::Send for ruxiq_eval::ToolCalledWith
+impl core::marker::Sync for ruxiq_eval::ToolCalledWith
+impl core::marker::Unpin for ruxiq_eval::ToolCalledWith
+impl core::marker::UnsafeUnpin for ruxiq_eval::ToolCalledWith
+impl !core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::ToolCalledWith
+impl !core::panic::unwind_safe::UnwindSafe for ruxiq_eval::ToolCalledWith
+pub struct ruxiq_eval::ToolOrder
+impl ruxiq_eval::ToolOrder
+pub fn ruxiq_eval::ToolOrder::new(alloc::vec::Vec<alloc::string::String>) -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::ToolOrder
+pub fn ruxiq_eval::ToolOrder::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::ToolOrder::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::ToolOrder
+impl core::marker::Freeze for ruxiq_eval::ToolOrder
+impl core::marker::Move for ruxiq_eval::ToolOrder
+impl core::marker::Send for ruxiq_eval::ToolOrder
+impl core::marker::Sync for ruxiq_eval::ToolOrder
+impl core::marker::Unpin for ruxiq_eval::ToolOrder
+impl core::marker::UnsafeUnpin for ruxiq_eval::ToolOrder
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::ToolOrder
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::ToolOrder
+pub struct ruxiq_eval::ToolUse
+pub ruxiq_eval::ToolUse::arguments: serde_json::value::Value
+pub ruxiq_eval::ToolUse::name: alloc::string::String
+pub ruxiq_eval::ToolUse::outcome: ruxiq_agent::state::CallOutcome
+impl core::clone::Clone for ruxiq_eval::ToolUse
+pub fn ruxiq_eval::ToolUse::clone(&self) -> Self
+impl core::fmt::Debug for ruxiq_eval::ToolUse
+pub fn ruxiq_eval::ToolUse::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Forget for ruxiq_eval::ToolUse
+impl core::marker::Freeze for ruxiq_eval::ToolUse
+impl core::marker::Move for ruxiq_eval::ToolUse
+impl core::marker::Send for ruxiq_eval::ToolUse
+impl core::marker::Sync for ruxiq_eval::ToolUse
+impl core::marker::Unpin for ruxiq_eval::ToolUse
+impl core::marker::UnsafeUnpin for ruxiq_eval::ToolUse
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::ToolUse
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::ToolUse
+pub struct ruxiq_eval::Trace<'a>
+pub ruxiq_eval::Trace::elapsed: core::time::Duration
+pub ruxiq_eval::Trace::input: &'a str
+pub ruxiq_eval::Trace::report: &'a ruxiq_agent::agent::RunReport
+impl ruxiq_eval::Trace<'_>
+pub fn ruxiq_eval::Trace<'_>::output(&self) -> &str
+pub fn ruxiq_eval::Trace<'_>::tool_outputs(&self) -> alloc::vec::Vec<alloc::string::String>
+pub fn ruxiq_eval::Trace<'_>::tool_uses(&self) -> alloc::vec::Vec<ruxiq_eval::ToolUse>
+impl<'a> core::marker::Forget for ruxiq_eval::Trace<'a>
+impl<'a> core::marker::Freeze for ruxiq_eval::Trace<'a>
+impl<'a> core::marker::Move for ruxiq_eval::Trace<'a>
+impl<'a> core::marker::Send for ruxiq_eval::Trace<'a>
+impl<'a> core::marker::Sync for ruxiq_eval::Trace<'a>
+impl<'a> core::marker::Unpin for ruxiq_eval::Trace<'a>
+impl<'a> core::marker::UnsafeUnpin for ruxiq_eval::Trace<'a>
+impl<'a> core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::Trace<'a>
+impl<'a> core::panic::unwind_safe::UnwindSafe for ruxiq_eval::Trace<'a>
+pub struct ruxiq_eval::TrajectoryMatch
+impl ruxiq_eval::TrajectoryMatch
+pub fn ruxiq_eval::TrajectoryMatch::any_order(alloc::vec::Vec<ruxiq_eval::ExpectedCall>) -> alloc::rcs::arc::Arc<Self>
+pub fn ruxiq_eval::TrajectoryMatch::exact(alloc::vec::Vec<ruxiq_eval::ExpectedCall>) -> alloc::rcs::arc::Arc<Self>
+pub fn ruxiq_eval::TrajectoryMatch::in_order(alloc::vec::Vec<ruxiq_eval::ExpectedCall>) -> alloc::rcs::arc::Arc<Self>
+pub fn ruxiq_eval::TrajectoryMatch::new(ruxiq_eval::TrajectoryMode, alloc::vec::Vec<ruxiq_eval::ExpectedCall>) -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::TrajectoryMatch
+pub fn ruxiq_eval::TrajectoryMatch::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::TrajectoryMatch::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::TrajectoryMatch
+impl core::marker::Freeze for ruxiq_eval::TrajectoryMatch
+impl core::marker::Move for ruxiq_eval::TrajectoryMatch
+impl core::marker::Send for ruxiq_eval::TrajectoryMatch
+impl core::marker::Sync for ruxiq_eval::TrajectoryMatch
+impl core::marker::Unpin for ruxiq_eval::TrajectoryMatch
+impl core::marker::UnsafeUnpin for ruxiq_eval::TrajectoryMatch
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::TrajectoryMatch
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::TrajectoryMatch
+#[non_exhaustive] pub struct ruxiq_eval::TrajectorySpec
+pub ruxiq_eval::TrajectorySpec::calls: alloc::vec::Vec<ruxiq_eval::ExpectedCall>
+pub ruxiq_eval::TrajectorySpec::mode: ruxiq_eval::TrajectoryMode
+impl core::clone::Clone for ruxiq_eval::TrajectorySpec
+pub fn ruxiq_eval::TrajectorySpec::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_eval::TrajectorySpec
+pub fn ruxiq_eval::TrajectorySpec::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_eval::TrajectorySpec
+pub fn ruxiq_eval::TrajectorySpec::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_eval::TrajectorySpec
+impl serde_core::ser::Serialize for ruxiq_eval::TrajectorySpec
+pub fn ruxiq_eval::TrajectorySpec::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_eval::TrajectorySpec
+pub fn ruxiq_eval::TrajectorySpec::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_eval::TrajectorySpec
+impl core::marker::Freeze for ruxiq_eval::TrajectorySpec
+impl core::marker::Move for ruxiq_eval::TrajectorySpec
+impl core::marker::Send for ruxiq_eval::TrajectorySpec
+impl core::marker::Sync for ruxiq_eval::TrajectorySpec
+impl core::marker::Unpin for ruxiq_eval::TrajectorySpec
+impl core::marker::UnsafeUnpin for ruxiq_eval::TrajectorySpec
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::TrajectorySpec
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::TrajectorySpec
+pub struct ruxiq_eval::Trial
+pub ruxiq_eval::Trial::checks: alloc::vec::Vec<ruxiq_eval::CheckOutcome>
+pub ruxiq_eval::Trial::elapsed_ms: u64
+pub ruxiq_eval::Trial::error: core::option::Option<alloc::string::String>
+pub ruxiq_eval::Trial::output: alloc::string::String
+pub ruxiq_eval::Trial::passed: bool
+pub ruxiq_eval::Trial::score: f64
+pub ruxiq_eval::Trial::status: alloc::string::String
+pub ruxiq_eval::Trial::steps: usize
+pub ruxiq_eval::Trial::tokens: u64
+pub ruxiq_eval::Trial::tool_calls: usize
+impl core::clone::Clone for ruxiq_eval::Trial
+pub fn ruxiq_eval::Trial::clone(&self) -> Self
+impl core::cmp::PartialEq for ruxiq_eval::Trial
+pub fn ruxiq_eval::Trial::eq(&self, &Self) -> bool
+impl core::fmt::Debug for ruxiq_eval::Trial
+pub fn ruxiq_eval::Trial::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for ruxiq_eval::Trial
+impl serde_core::ser::Serialize for ruxiq_eval::Trial
+pub fn ruxiq_eval::Trial::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl<'de> serde_core::de::Deserialize<'de> for ruxiq_eval::Trial
+pub fn ruxiq_eval::Trial::deserialize<__D>(__D) -> core::result::Result<Self, <__D as serde_core::de::Deserializer>::Error> where __D: serde_core::de::Deserializer<'de>
+impl core::marker::Forget for ruxiq_eval::Trial
+impl core::marker::Freeze for ruxiq_eval::Trial
+impl core::marker::Move for ruxiq_eval::Trial
+impl core::marker::Send for ruxiq_eval::Trial
+impl core::marker::Sync for ruxiq_eval::Trial
+impl core::marker::Unpin for ruxiq_eval::Trial
+impl core::marker::UnsafeUnpin for ruxiq_eval::Trial
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::Trial
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::Trial
+pub struct ruxiq_eval::UsedTool
+impl ruxiq_eval::UsedTool
+pub fn ruxiq_eval::UsedTool::new(alloc::string::String) -> alloc::rcs::arc::Arc<Self>
+impl ruxiq_eval::Check for ruxiq_eval::UsedTool
+pub fn ruxiq_eval::UsedTool::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::UsedTool::name(&self) -> alloc::string::String
+impl core::marker::Forget for ruxiq_eval::UsedTool
+impl core::marker::Freeze for ruxiq_eval::UsedTool
+impl core::marker::Move for ruxiq_eval::UsedTool
+impl core::marker::Send for ruxiq_eval::UsedTool
+impl core::marker::Sync for ruxiq_eval::UsedTool
+impl core::marker::Unpin for ruxiq_eval::UsedTool
+impl core::marker::UnsafeUnpin for ruxiq_eval::UsedTool
+impl core::panic::unwind_safe::RefUnwindSafe for ruxiq_eval::UsedTool
+impl core::panic::unwind_safe::UnwindSafe for ruxiq_eval::UsedTool
+pub trait ruxiq_eval::Check: core::marker::Send + core::marker::Sync
+pub fn ruxiq_eval::Check::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::Check::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::Completed
+pub fn ruxiq_eval::Completed::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::Completed::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::FnCheck
+pub fn ruxiq_eval::FnCheck::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::FnCheck::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::LlmJudge
+pub fn ruxiq_eval::LlmJudge::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::LlmJudge::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::MaxLatency
+pub fn ruxiq_eval::MaxLatency::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::MaxLatency::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::MaxSteps
+pub fn ruxiq_eval::MaxSteps::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::MaxSteps::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::MaxTokens
+pub fn ruxiq_eval::MaxTokens::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::MaxTokens::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::NeverRanTool
+pub fn ruxiq_eval::NeverRanTool::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::NeverRanTool::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::NeverUsedTool
+pub fn ruxiq_eval::NeverUsedTool::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::NeverUsedTool::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::NoToolErrors
+pub fn ruxiq_eval::NoToolErrors::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::NoToolErrors::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::OutputContains
+pub fn ruxiq_eval::OutputContains::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::OutputContains::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::OutputEquals
+pub fn ruxiq_eval::OutputEquals::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::OutputEquals::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::OutputIsJson
+pub fn ruxiq_eval::OutputIsJson::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::OutputIsJson::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::OutputMatches
+pub fn ruxiq_eval::OutputMatches::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::OutputMatches::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::OutputOmits
+pub fn ruxiq_eval::OutputOmits::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::OutputOmits::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::ToolCalledWith
+pub fn ruxiq_eval::ToolCalledWith::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::ToolCalledWith::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::ToolOrder
+pub fn ruxiq_eval::ToolOrder::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::ToolOrder::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::TrajectoryMatch
+pub fn ruxiq_eval::TrajectoryMatch::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::TrajectoryMatch::name(&self) -> alloc::string::String
+impl ruxiq_eval::Check for ruxiq_eval::UsedTool
+pub fn ruxiq_eval::UsedTool::check<'life0, 'life1, 'life2, 'async_trait>(&'life0 self, &'life1 ruxiq_eval::Trace<'life2>) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = ruxiq_eval::CheckResult> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait, 'life2: 'async_trait
+pub fn ruxiq_eval::UsedTool::name(&self) -> alloc::string::String
