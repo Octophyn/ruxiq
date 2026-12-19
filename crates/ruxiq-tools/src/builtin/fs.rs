@@ -38,9 +38,11 @@ async fn resolve(root: &Path, rel: &str) -> Result<PathBuf, ToolError> {
         ));
     }
     let joined = root.join(rel);
-    // canonicalise the deepest existing ancestor to catch symlink escapes
+    // canonicalise the deepest existing ancestor to catch symlink escapes. Existence is checked without following
+    // links: a dangling symlink counts as existing, so canonicalising it fails instead of the check passing on its
+    // parent and the write then following the link out of the root.
     let mut existing = joined.as_path();
-    while !tokio::fs::try_exists(existing).await.unwrap_or(false) {
+    while tokio::fs::symlink_metadata(existing).await.is_err() {
         match existing.parent() {
             Some(p) => existing = p,
             None => break,
@@ -86,7 +88,16 @@ pub fn read_only_file_tools(root: impl AsRef<Path>) -> std::io::Result<Vec<Arc<d
                         meta.len()
                     )));
                 }
-                let bytes = tokio::fs::read(&path).await.map_err(io)?;
+                // bounded even if the file grows after the size check
+                use tokio::io::AsyncReadExt;
+                let mut bytes = Vec::with_capacity(meta.len() as usize);
+                tokio::fs::File::open(&path)
+                    .await
+                    .map_err(io)?
+                    .take(MAX_READ)
+                    .read_to_end(&mut bytes)
+                    .await
+                    .map_err(io)?;
                 Ok(String::from_utf8_lossy(&bytes).into_owned())
             }
         },

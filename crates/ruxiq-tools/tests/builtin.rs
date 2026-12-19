@@ -191,3 +191,29 @@ async fn http_rejects_bad_schemes_and_unlisted_hosts() {
         Err(ToolError::InvalidInput(_))
     ));
 }
+
+/// A symlink whose target does not exist yet must not let `write_file` create a file outside the root.
+#[cfg(unix)]
+#[tokio::test]
+async fn dangling_symlinks_cannot_write_outside_the_root() {
+    let dir = tempfile::tempdir().unwrap();
+    let outside = tempfile::tempdir().unwrap();
+    let target = outside.path().join("planted");
+    std::os::unix::fs::symlink(&target, dir.path().join("dangling")).unwrap();
+    let r = reg(file_tools(dir.path()).unwrap());
+    for append in [false, true] {
+        let res = run(
+            &r,
+            "write_file",
+            json!({"path": "dangling", "content": "x", "append": append}),
+        )
+        .await;
+        assert!(res.is_err(), "append={append}: {res:?}");
+        assert!(!target.exists(), "append={append}: wrote outside the root");
+    }
+    assert!(
+        run(&r, "read_file", json!({"path": "dangling"}))
+            .await
+            .is_err()
+    );
+}

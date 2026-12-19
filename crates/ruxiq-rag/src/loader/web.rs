@@ -78,6 +78,21 @@ pub struct WebLoader {
     parsers: ParserRegistry,
 }
 
+/// At most `max` bytes of a response body, read incrementally so a hostile server cannot make us buffer more. A read
+/// error ends the body early.
+async fn read_capped(resp: reqwest::Response, max: usize) -> Vec<u8> {
+    let mut body = Vec::new();
+    let mut chunks = resp.bytes_stream();
+    while let Some(Ok(chunk)) = chunks.next().await {
+        let room = max - body.len();
+        body.extend_from_slice(&chunk[..chunk.len().min(room)]);
+        if body.len() >= max {
+            break;
+        }
+    }
+    body
+}
+
 fn is_private_ip(ip: IpAddr) -> bool {
     match ip {
         IpAddr::V4(v4) => {
@@ -89,14 +104,39 @@ fn is_private_ip(ip: IpAddr) -> bool {
                 || v4.is_broadcast()
                 || v4.is_multicast()
                 || a == 0 // "this network"
+                || a >= 240 // reserved
                 || (a == 100 && (64..128).contains(&b)) // carrier-grade NAT
+                || (a == 192 && b == 0 && v4.octets()[2] == 0) // IETF protocol assignments
+                || (a == 198 && (b == 18 || b == 19)) // benchmarking
         }
         IpAddr::V6(v6) => {
+            let s = v6.segments();
+            let embedded = |hi: u16, lo: u16| {
+                IpAddr::V4(std::net::Ipv4Addr::new(
+                    (hi >> 8) as u8,
+                    hi as u8,
+                    (lo >> 8) as u8,
+                    lo as u8,
+                ))
+            };
+            // addresses that carry an IPv4 address and can reach it: NAT64 (64:ff9b::/96, local-use 64:ff9b:1::/48),
+            // 6to4 (2002::/16) and the deprecated IPv4-compatible form (::a.b.c.d)
+            if s[0] == 0x64 && s[1] == 0xff9b {
+                return s[2] == 1 || is_private_ip(embedded(s[6], s[7]));
+            }
+            if s[0] == 0x2002 {
+                return is_private_ip(embedded(s[1], s[2]));
+            }
+            if s[..6] == [0; 6] && !v6.is_loopback() && !v6.is_unspecified() {
+                return is_private_ip(embedded(s[6], s[7]));
+            }
             v6.is_loopback()
                 || v6.is_unspecified()
                 || v6.is_multicast()
-                || (v6.segments()[0] & 0xfe00) == 0xfc00 // unique local
-                || (v6.segments()[0] & 0xffc0) == 0xfe80 // link local
+                || (s[0] & 0xfe00) == 0xfc00 // unique local
+                || (s[0] & 0xffc0) == 0xfe80 // link local
+                || (s[0] & 0xffc0) == 0xfec0 // site local (deprecated)
+                || (s[0] == 0x2001 && s[1] == 0x0db8) // documentation
                 || v6.to_ipv4_mapped().is_some_and(|v4| is_private_ip(IpAddr::V4(v4)))
         }
     }
@@ -314,10 +354,9 @@ impl Crawl<'_> {
         .await;
         let (robots, problem) = match self.client.get(robots_url.clone()).send().await {
             Ok(resp) if resp.status().is_success() => {
-                let body = resp.bytes().await.map(|b| b.to_vec()).unwrap_or_default();
-                // RFC 9309: parse at most 500 KiB
-                let body = &body[..body.len().min(500 * 1024)];
-                (Robots::parse(&String::from_utf8_lossy(body)), None)
+                // RFC 9309: parse at most 500 KiB (and never hold more than that)
+                let body = read_capped(resp, 500 * 1024).await;
+                (Robots::parse(&String::from_utf8_lossy(&body)), None)
             }
             Ok(resp) if resp.status().is_client_error() => (Robots::allow_all(), None),
             Ok(resp) => (
@@ -393,7 +432,8 @@ impl Loader for WebLoader {
                     crawl.pace(map.host_str().unwrap_or_default(), self.config.min_delay).await;
                     let Ok(resp) = crawl.client.get(map.clone()).send().await else { continue };
                     if !resp.status().is_success() { continue; }
-                    let Ok(body) = resp.text().await else { continue };
+                    let body = read_capped(resp, self.config.max_bytes).await;
+                    let body = String::from_utf8_lossy(&body);
                     for loc in sitemap_locations(&body) {
                         let Ok(u) = Url::parse(&loc) else { continue };
                         if loc.ends_with(".xml") {
@@ -576,6 +616,28 @@ mod tests {
             ["https://e.com/a", "https://e.com/b?x=1&y=2"]
         );
         assert!(sitemap_locations("<broken><loc>unterminated").is_empty());
+    }
+
+    #[test]
+    fn ipv6_forms_that_reach_internal_ipv4_are_private() {
+        for ip in [
+            "64:ff9b::a9fe:a9fe",
+            "64:ff9b:1::1",
+            "2002:7f00:1::1",
+            "::127.0.0.1",
+            "::ffff:10.0.0.1",
+            "198.18.0.1",
+        ] {
+            assert!(is_private_ip(ip.parse().unwrap()), "{ip}");
+        }
+        for ip in [
+            "64:ff9b::101:101",
+            "2002:101:101::1",
+            "2606:4700:4700::1111",
+            "1.1.1.1",
+        ] {
+            assert!(!is_private_ip(ip.parse().unwrap()), "{ip}");
+        }
     }
 
     #[test]
