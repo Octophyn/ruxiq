@@ -47,8 +47,10 @@ jobs:
   # breaking changes since the last release tag must come with a minor version bump
   semver:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
+      - name: free disk space (each crate is built twice, old and new, with all features)
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -61,9 +63,26 @@ jobs:
           tool: cargo-semver-checks
       - name: compare with the last release
         run: |
-          tag=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
-          if [ -z "$tag" ]; then echo "no release tag yet; nothing to compare with"; exit 0; fi
-          cargo semver-checks --workspace --all-features --baseline-rev "$tag"
+          # the last release before this commit: on a release tag, the previous release, never the tag itself
+          tag=$(git describe --tags --abbrev=0 --match 'v*' HEAD^ 2>/dev/null || true)
+          if [ -z "$tag" ]; then echo "no earlier release tag; nothing to compare with"; exit 0; fi
+          echo "comparing with $tag"
+          # library crates (proc-macro crates have no API semver-checks can read)
+          crates=$(cargo metadata --format-version 1 --no-deps | python3 -c '
+          import json, sys
+          for p in json.load(sys.stdin)["packages"]:
+              if any("lib" in t["kind"] for t in p["targets"]):
+                  print(p["name"])
+          ')
+          # one crate at a time, removing its two builds afterwards, so the disk never holds more than one pair
+          failed=""
+          for c in $crates; do
+            echo "::group::$c"
+            cargo semver-checks -p "$c" --all-features --baseline-rev "$tag" || failed="$failed $c"
+            rm -rf target/semver-checks
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then echo "semver violations or errors in:$failed"; exit 1; fi
 
   # every crate packaged and built from its .crate file, as crates.io would (nothing is uploaded)
   package:
