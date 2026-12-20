@@ -20,14 +20,43 @@ struct Args {
     args: Vec<String>,
 }
 
+/// Variables a program gets from the parent process by default: what programs need to find each other, locate
+/// home and temporary directories, and pick a locale. None of them usually holds a secret.
+const DEFAULT_INHERITED: &[&str] = &[
+    "PATH",
+    "HOME",
+    "USER",
+    "LOGNAME",
+    "LANG",
+    "LC_ALL",
+    "LC_CTYPE",
+    "TZ",
+    "TMPDIR",
+    "TERM",
+    // Windows: programs fail to start or find their files without these
+    "SYSTEMROOT",
+    "WINDIR",
+    "PATHEXT",
+    "TEMP",
+    "TMP",
+    "USERPROFILE",
+    "COMSPEC",
+];
+
 /// Runs allow-listed programs directly (never through a shell), in a fixed directory,
 /// with a timeout and bounded output. Marked `Dangerous`, so approval policies
 /// ask a person by default.
+///
+/// Programs start with a **cleared environment**: only `PATH`, `HOME`, the locale, temporary-directory and (on
+/// Windows) system variables are passed through, so API keys and other secrets in the parent's environment never
+/// reach them. Pass more with [`env`](Self::env) and [`inherit_env`](Self::inherit_env).
 pub struct ShellTool {
     spec: ToolSpec,
     allowed: Vec<String>,
     cwd: Option<PathBuf>,
     timeout: Duration,
+    inherit: Vec<String>,
+    env: Vec<(String, String)>,
 }
 
 impl ShellTool {
@@ -45,7 +74,22 @@ impl ShellTool {
             allowed: allowed.into_iter().map(Into::into).collect(),
             cwd: None,
             timeout: Duration::from_secs(30),
+            inherit: vec![],
+            env: vec![],
         }
+    }
+
+    /// Sets `key` to `value` in every program's environment (overrides an inherited value).
+    pub fn env(mut self, key: impl Into<String>, value: impl Into<String>) -> Self {
+        self.env.push((key.into(), value.into()));
+        self
+    }
+
+    /// Also passes these variables through from this process's environment, when set. Only name variables the
+    /// programs need: anything passed is visible to whatever the agent runs.
+    pub fn inherit_env(mut self, names: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.inherit.extend(names.into_iter().map(Into::into));
+        self
     }
 
     /// Runs commands in `dir`.
@@ -92,7 +136,18 @@ impl Tool for ShellTool {
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
-            .kill_on_drop(true);
+            .kill_on_drop(true)
+            .env_clear();
+        let inherited = DEFAULT_INHERITED
+            .iter()
+            .copied()
+            .chain(self.inherit.iter().map(String::as_str));
+        for name in inherited {
+            if let Some(v) = std::env::var_os(name) {
+                cmd.env(name, v);
+            }
+        }
+        cmd.envs(self.env.iter().map(|(k, v)| (k, v)));
         if let Some(d) = &self.cwd {
             cmd.current_dir(d);
         }

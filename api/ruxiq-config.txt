@@ -1043,6 +1043,8 @@ impl core::panic::unwind_safe::UnwindSafe for ruxiq_config::SharedLimitsSpec
 pub struct ruxiq_config::ShellSpec
 pub ruxiq_config::ShellSpec::allow: alloc::vec::Vec<alloc::string::String>
 pub ruxiq_config::ShellSpec::cwd: core::option::Option<alloc::string::String>
+pub ruxiq_config::ShellSpec::env: alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::string::String>
+pub ruxiq_config::ShellSpec::inherit_env: alloc::vec::Vec<alloc::string::String>
 pub ruxiq_config::ShellSpec::timeout_secs: core::option::Option<u64>
 impl core::clone::Clone for ruxiq_config::ShellSpec
 pub fn ruxiq_config::ShellSpec::clone(&self) -> Self

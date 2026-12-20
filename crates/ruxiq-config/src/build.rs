@@ -866,6 +866,10 @@ async fn build_tools(
             if let Some(secs) = s.timeout_secs {
                 tool = tool.timeout(Duration::from_secs(secs));
             }
+            for (k, v) in &s.env {
+                tool = tool.env(k, v);
+            }
+            tool = tool.inherit_env(s.inherit_env.iter().cloned());
             add(Arc::new(tool))?;
         }
     }

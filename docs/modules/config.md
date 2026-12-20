@@ -253,7 +253,7 @@ paces this agent's model calls (`key` defaults to `<provider>/<model>`; agents w
 | `use` | Names of catalog tools to give this agent. |
 | `files: { root, writable }` | Confined file tools under `root` (read-only unless `writable`). |
 | `http: { hosts, max_bytes }` | HTTP fetch limited to `hosts` (all *public* hosts if empty — SSRF protections always apply). |
-| `shell: { allow, cwd, timeout_secs }` | Run only the listed programs; no shell interpretation. |
+| `shell: { allow, cwd, timeout_secs, env, inherit_env }` | Run only the listed programs; no shell interpretation. Programs get a cleared environment: `env` sets variables, `inherit_env` passes named ones through. |
 | `sql: { path, writable, tables, max_rows }` | SQLite access with table allow-list and row cap. |
 | `code: { languages, timeout_secs, memory_mb, network, allow_weak_isolation }` | Sandboxed code execution; refuses to run without a sandbox unless `allow_weak_isolation`. |
 | `search: { searxng, max_results }` | Web search through a SearXNG instance. |

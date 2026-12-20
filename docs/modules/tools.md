@@ -416,6 +416,20 @@ program names run (no `/`), with stdin closed, a timeout, and capped output. The
 Do not allow-list interpreters (`bash`, `python`, `node`) or programs that run others (`env`, `xargs`, `find -exec`): use
 `CodeTool` and its sandbox for code execution.
 
+Programs start with a **cleared environment**, so API keys and other secrets in your process's environment never reach
+them: only `PATH`, `HOME`, `USER`, `LOGNAME`, the locale (`LANG`, `LC_ALL`, `LC_CTYPE`), `TZ`, `TMPDIR`, `TERM` and, on
+Windows, the system variables programs need to start are passed through. Give programs what they need explicitly:
+
+```rust
+use ruxiq_tools::builtin::ShellTool;
+
+let git = ShellTool::new(["git"])
+    .env("GIT_TERMINAL_PROMPT", "0") // set a variable
+    .inherit_env(["SSH_AUTH_SOCK"]); // pass one through from this process, when set
+```
+
+Anything passed this way is visible to every program the agent runs, so never pass credentials the agent should not see.
+
 ### HTTP GET (`http`)
 
 ```rust

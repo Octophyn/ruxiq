@@ -6,7 +6,7 @@ may break the public API and a patch release (`0.1.1`) will not. Every crate in 
 
 ## [Unreleased]
 
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-20
 
 The first public release.
 
@@ -111,6 +111,12 @@ listed because code written against earlier snapshots may notice them.
   structure nor appear in a parse error; a set-but-empty API key variable is a startup error.
 - **Builds**: `ruxiq-rag` compiles warning-free with any single feature (its redirect helper is built only with
   `qdrant` or `rerank-http`); `serde_json` 1.0.157 or newer (RUSTSEC-2026-0649, -0650, -0659).
+- **Security hardening**: the shell tool (`ShellTool`, config `tools.shell`) runs programs with a cleared environment,
+  so API keys and other secrets never reach them; pass variables with `.env()` / `.inherit_env()` (config `env`,
+  `inherit_env`). `write_file` refuses dangling symlinks that would lead out of its root, and `read_file` stays within
+  its 1 MiB limit even if the file grows while it is read. The HTTP tools and `WebLoader` also refuse IPv6 addresses
+  that reach internal IPv4 ones (NAT64, 6to4, IPv4-compatible) and reserved IPv4 ranges. `WebLoader` reads at most
+  500 KiB of `robots.txt` and `max_bytes` of each sitemap.
 
 ### Documentation and project
 

@@ -567,6 +567,25 @@ async fn sql_code_and_search_tools_can_be_declared() {
 }
 
 #[cfg(feature = "builtin-tools")]
+#[tokio::test]
+async fn the_shell_tool_takes_environment_settings() {
+    let toml = "[agents.a]\n[agents.a.model]\nprovider = \"catalog\"\nmodel = \"m\"\n[agents.a.tools.shell]\nallow = [\"git\"]\ninherit_env = [\"SSH_AUTH_SOCK\"]\n[agents.a.tools.shell.env]\nGIT_TERMINAL_PROMPT = \"0\"\n";
+    let llm = Arc::new(ScriptedLlm::new(vec![Reply::text("ok")]));
+    let app = cfg(toml)
+        .await
+        .build(&Catalog::new().llm("m", llm.clone()))
+        .await
+        .unwrap();
+    app.agent("a").unwrap().run("hi").await.unwrap();
+    assert!(
+        llm.prompts()[0]
+            .tools
+            .iter()
+            .any(|t| t.name == "run_command")
+    );
+}
+
+#[cfg(feature = "builtin-tools")]
 fn rusqlite_free_seed(path: &std::path::Path) {
     // create an empty SQLite file without depending on rusqlite here: the tool opens it read-only, so it needs a header
     let status = std::process::Command::new("python3").args(["-c", &format!("import sqlite3; c = sqlite3.connect({:?}); c.execute('create table people (id integer)'); c.commit()", path.display().to_string())]).status();

@@ -796,6 +796,13 @@ pub struct ShellSpec {
     pub cwd: Option<String>,
     /// Longest a command may take.
     pub timeout_secs: Option<u64>,
+    /// Variables set in every program's environment. Programs otherwise start with a cleared environment (only
+    /// `PATH`, `HOME`, locale and temporary-directory variables pass through), so secrets never reach them.
+    #[serde(default)]
+    pub env: BTreeMap<String, String>,
+    /// Variables passed through from the server's environment, when set.
+    #[serde(default)]
+    pub inherit_env: Vec<String>,
 }
 
 /// The SQL tool.

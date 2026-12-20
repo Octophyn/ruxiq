@@ -120,6 +120,36 @@ async fn only_listed_programs_run_and_without_a_shell() {
     }
 }
 
+/// Programs start with a cleared environment, so secrets in this process's environment never reach them. `cargo test`
+/// sets `CARGO_PKG_NAME` here, standing in for a secret such as an API key.
+#[cfg(unix)]
+#[tokio::test]
+async fn programs_do_not_inherit_the_environment() {
+    assert!(std::env::var_os("CARGO_PKG_NAME").is_some());
+    let env_of = |tool: ShellTool| async move {
+        run(
+            &reg(vec![Arc::new(tool)]),
+            "run_command",
+            json!({"program": "env"}),
+        )
+        .await
+        .unwrap()
+    };
+
+    let out = env_of(ShellTool::new(["env"])).await;
+    assert!(!out.contains("CARGO_PKG_NAME"), "{out}");
+    assert!(out.contains("PATH="), "PATH is passed through: {out}");
+
+    let out = env_of(
+        ShellTool::new(["env"])
+            .inherit_env(["CARGO_PKG_NAME"])
+            .env("GIT_TERMINAL_PROMPT", "0"),
+    )
+    .await;
+    assert!(out.contains("CARGO_PKG_NAME=ruxiq-tools"), "{out}");
+    assert!(out.contains("GIT_TERMINAL_PROMPT=0"), "{out}");
+}
+
 #[tokio::test]
 async fn slow_programs_time_out() {
     let r = reg(vec![Arc::new(

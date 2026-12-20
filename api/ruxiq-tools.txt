@@ -302,6 +302,8 @@ impl !core::panic::unwind_safe::UnwindSafe for ruxiq_tools::builtin::SearxngProv
 pub struct ruxiq_tools::builtin::ShellTool
 impl ruxiq_tools::builtin::ShellTool
 pub fn ruxiq_tools::builtin::ShellTool::cwd(self, impl core::convert::Into<std::path::PathBuf>) -> Self
+pub fn ruxiq_tools::builtin::ShellTool::env(self, impl core::convert::Into<alloc::string::String>, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn ruxiq_tools::builtin::ShellTool::inherit_env(self, impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
 pub fn ruxiq_tools::builtin::ShellTool::new(impl core::iter::traits::collect::IntoIterator<Item = impl core::convert::Into<alloc::string::String>>) -> Self
 pub fn ruxiq_tools::builtin::ShellTool::timeout(self, core::time::Duration) -> Self
 impl ruxiq_tools::Tool for ruxiq_tools::builtin::ShellTool
