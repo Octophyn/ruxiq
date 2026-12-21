@@ -1,6 +1,6 @@
 # Ruxiq technical documentation
 
-<p align="center"><img src="assets/ruxiq-logo.png" alt="Ruxiq" width="160"></p>
+<p align="center"><img src="assets/ruxiq-logo.png" alt="Ruxiq" width="320"></p>
 
 Ruxiq (pronounced "rux-IQ": **Ru**st + **x** + **IQ**) is a pure-Rust platform for building production agentic AI applications: model access, tools with a security pipeline, a durable agent runtime, retrieval, memory, workflows, graphs, multi-agent
 patterns, guardrails, observability, evaluation, serving (HTTP/gRPC/A2A), identity, and a job queue — as small crates that compose.
