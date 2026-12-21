@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/ruxiq-logo.png" alt="Ruxiq logo" width="180"></p>
+<p align="center"><img src="docs/assets/ruxiq-logo.png" alt="Ruxiq logo" width="360"></p>
 
 # Ruxiq
 
@@ -101,3 +101,15 @@ python3 docs/tools/check_samples.py                  # the documentation's code 
 python3 docs/tools/check_samples.py --claims         # and the behaviour it states
 cargo deny check                                     # advisories, licences, sources
 ```
+
+## Contributing
+
+Ruxiq is designed and maintained by a single developer. It is published for anyone to use under the licences below, but it
+is **not open to code contributions for now: pull requests are not accepted.** Bug reports and feature requests are welcome
+as [issues](https://github.com/Octophyn/ruxiq/issues), and questions in
+[discussions](https://github.com/Octophyn/ruxiq/discussions). Security problems go through [`SECURITY.md`](SECURITY.md),
+never a public issue.
+
+## License
+
+Licensed under either of [Apache License 2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT), at your option.

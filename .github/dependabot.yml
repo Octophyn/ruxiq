@@ -1,0 +1,28 @@
+# Weekly dependency updates, grouped into one pull request per ecosystem.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    target-branch: dev
+    ignore:
+      # the workspace's own crates: their versions move with a release
+      - dependency-name: "ruxiq*"
+    groups:
+      cargo:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    target-branch: dev
+    ignore:
+      # its version is the Rust toolchain itself: the MSRV job pins one on purpose
+      - dependency-name: "dtolnay/rust-toolchain"
+    groups:
+      actions:
+        patterns: ["*"]

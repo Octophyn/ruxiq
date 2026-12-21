@@ -1,0 +1,23 @@
+name: Documentation
+description: Something in the docs, the API documentation or the README is wrong, missing or unclear.
+labels: [documentation, triage]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The path or link of the page, with the section if you can.
+      placeholder: docs/modules/tools.md
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording
+      description: Optional.

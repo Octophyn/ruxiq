@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in Ruxiq does not work as documented.
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Ruxiq is maintained by one person and pull requests are not accepted, so a clear report is the most useful contribution there is.
+        **Security problems go through the Security tab, never a public issue.**
+  - type: input
+    id: crates
+    attributes:
+      label: Ruxiq crates, versions and features
+      description: From your Cargo.toml, e.g. `ruxiq = { version = "0.1.0", features = ["agent", "openai"] }`, or `ruxiq --version` for the CLI.
+    validations:
+      required: true
+  - type: input
+    id: rust
+    attributes:
+      label: Rust version and OS
+      placeholder: rustc 1.90.0, x86_64 Linux
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Model provider
+      description: If a model is involved, e.g. OpenAI, Anthropic, Gemini, Ollama, and the model name.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the full error, log lines or response body. Remove API keys and other secrets.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: Link the documentation page if the behaviour is documented.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The smallest program or configuration that shows it. A failing test with a scripted model is the best reproduction.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+      description: Relevant configuration (secrets removed), what you already tried.
