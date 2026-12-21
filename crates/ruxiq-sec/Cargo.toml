@@ -15,7 +15,7 @@ all-features = true
 
 [dependencies]
 async-trait = "0.1"
-base64 = "0.22"
+base64 = "0.23"
 ruxiq-agent = { version = "0.1.0", path = "../ruxiq-agent" }
 ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools" }
 regex = "1"

@@ -65,19 +65,19 @@ ruxiq-models = { version = "0.1.0", path = "../ruxiq-models", default-features =
 ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools", optional = true }
 futures-util = "0.3"
 reqwest = { version = "0.13.4", features = ["json", "stream"], optional = true }
-rusqlite = { version = "0.41.1", features = ["bundled", "hooks", "limits"], optional = true }
+rusqlite = { version = "0.44.0", features = ["bundled", "hooks", "limits"], optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-sha2 = "0.10"
+sha2 = "0.11"
 thiserror = "2"
 tokio = { version = "1", features = ["rt", "fs", "sync", "macros", "time", "process", "io-util", "net"] }
-walkdir = "2"
+walkdir = "3"
 regex = "1"
 tracing = "0.1"
 
 [dev-dependencies]
 ruxiq-testkit = { path = "../ruxiq-testkit", features = ["rag"] }
-lopdf = "0.47"
+lopdf = "0.48"
 zip = { version = "9", default-features = false, features = ["deflate"] }
 tempfile = "3"
 tokio = { version = "1", features = ["full"] }

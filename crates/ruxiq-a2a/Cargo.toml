@@ -26,7 +26,7 @@ ruxiq-agent = { version = "0.1.0", path = "../ruxiq-agent" }
 ruxiq-serve = { version = "0.1.0", path = "../ruxiq-serve" }
 ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools" }
 futures-util = "0.3"
-rusqlite = { version = "0.41.1", features = ["bundled"], optional = true }
+rusqlite = { version = "0.44.0", features = ["bundled"], optional = true }
 reqwest = { version = "0.13.4", features = ["stream", "json"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

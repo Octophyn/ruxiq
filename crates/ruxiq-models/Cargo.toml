@@ -25,7 +25,7 @@ http = ["dep:reqwest", "dep:async-stream"]
 [dependencies]
 async-stream = { version = "0.3", optional = true }
 async-trait = "0.1.92"
-base64 = "0.22"
+base64 = "0.23"
 futures-util = "0.3"
 reqwest = { version = "0.13.4", features = ["json", "stream", "form"], optional = true }
 schemars = "1"

@@ -34,14 +34,14 @@ async-trait = "0.1"
 ruxiq-macros = { version = "0.1.0", path = "../ruxiq-macros" }
 ruxiq-models = { version = "0.1.0", path = "../ruxiq-models", default-features = false }
 futures-util = "0.3"
-jsonschema = { version = "0.60.2", default-features = false }
+jsonschema = { version = "0.66.1", default-features = false }
 schemars = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
 tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
 tracing = "0.1"
-rusqlite = { version = "0.41.1", optional = true, features = ["bundled", "hooks", "limits"] }
+rusqlite = { version = "0.44.0", optional = true, features = ["bundled", "hooks", "limits"] }
 reqwest = { version = "0.13.4", optional = true, features = ["stream"] }
 serde_yaml_ng = { version = "0.10", optional = true }
 
