@@ -28,7 +28,7 @@ ruxiq-memory = { version = "0.1.0", path = "../ruxiq-memory", default-features =
 ruxiq-models = { version = "0.1.0", path = "../ruxiq-models", default-features = false }
 ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools" }
 futures-util = "0.3"
-rusqlite = { version = "0.41.1", features = ["bundled"], optional = true }
+rusqlite = { version = "0.44.0", features = ["bundled"], optional = true }
 schemars = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
