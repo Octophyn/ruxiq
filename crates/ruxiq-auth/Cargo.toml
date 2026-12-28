@@ -20,11 +20,11 @@ async-trait = "0.1"
 axum = { version = "0.8", default-features = false }
 ruxiq-serve = { version = "0.1.0", path = "../ruxiq-serve" }
 ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools" }
-jsonwebtoken = "9"
+jsonwebtoken = "12"
 reqwest = { version = "0.13.4", features = ["json"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-sha2 = "0.10"
+sha2 = "0.11"
 thiserror = "2"
 tokio = { version = "1", features = ["sync", "time", "macros"] }
 tracing = "0.1"

@@ -25,7 +25,7 @@ async-trait = "0.1"
 ruxiq-models = { version = "0.1.0", path = "../ruxiq-models", default-features = false }
 ruxiq-tools = { version = "0.1.0", path = "../ruxiq-tools", optional = true }
 regex = "1"
-rusqlite = { version = "0.41.1", features = ["bundled"], optional = true }
+rusqlite = { version = "0.44.0", features = ["bundled"], optional = true }
 schemars = { version = "1", optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
